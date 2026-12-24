@@ -1,12 +1,15 @@
 # -*- coding: utf-8 -*-
-"""Step 2/3: 拉取 105 只 A 股 2026Q3/2025 年报实际增速（东财 RPT_F10_FINANCE_MAINFINADATA）
+"""Step 2/3 (snapshot-aware): 拉取 105 只 A 股 2026Q3/2025 年报实际增速（东财 RPT_F10_FINANCE_MAINFINADATA）
 与机构一致预期（东财 RPT_WEB_RESPREDICT：EPS 2025A-2028E、覆盖机构数、评级家数、目标价区间）。
 """
-import json, urllib.request, urllib.parse, ssl, time
+import json, urllib.request, urllib.parse, ssl, time, os, sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 base = Path(__file__).resolve().parents[1]
+SNAPSHOT = os.environ.get('SNAPSHOT', '2026-12-24')
+RAW_DIR = base / 'data' / 'snapshots' / SNAPSHOT / 'raw'
+RAW_DIR.mkdir(parents=True, exist_ok=True)
 ctx = ssl.create_default_context()
 H = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', 'Referer': 'https://data.eastmoney.com/'}
 
@@ -74,7 +77,10 @@ with ThreadPoolExecutor(max_workers=10) as ex:
         actuals[c] = pick
 print('actuals fetched in', round(time.time()-t0,1),'s; with q3_2026:', sum(1 for v in actuals.values() if 'q3_2026' in v), 'no q3:', [c for c,v in actuals.items() if 'q3_2026' not in v][:15])
 
-json.dump({'consensus': consensus, 'actuals': actuals}, open(base / 'data' / 'raw' / 'fund_forecast_raw.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+out_path = RAW_DIR / 'fund_forecast_raw.json'
+if out_path.exists() and '--force' not in sys.argv:
+    raise SystemExit(f"拒绝覆盖已发布快照: {out_path}\n如确需重抓，请使用新的 SNAPSHOT 环境变量或追加 --force。")
+out_path.write_text(json.dumps({'consensus': consensus, 'actuals': actuals}, ensure_ascii=False, indent=2), encoding='utf-8')
 
 # quick check sample
 for c in ['600519','300750','300760','000333','000651','000858','600036','601838']:

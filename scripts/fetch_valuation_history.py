@@ -1,14 +1,19 @@
 # -*- coding: utf-8 -*-
-"""Step 1/3: 拉取 105 只 A 股近 5 年日频 PE/PB（东财 RPT_VALUEANALYSIS_DET），
+"""Step 1/3 (snapshot-aware): 拉取 105 只 A 股近 5 年日频 PE/PB（东财 RPT_VALUEANALYSIS_DET），
 计算 PE/PB 5 年分位、v1 预期回报 R、利差与初步估值状态。
 数据来源：东方财富公开接口；无风险利率采用 2026-12-23 中债 10 年期国债 1.52%。
 """
-import json, urllib.request, urllib.parse, ssl, time, csv, math
+import json, urllib.request, urllib.parse, ssl, time, csv, math, os, sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from collections import Counter
 
 base = Path(__file__).resolve().parents[1]
+SNAPSHOT = os.environ.get('SNAPSHOT', '2026-12-24')
+SNAP_DIR = base / 'data' / 'snapshots' / SNAPSHOT
+RAW_DIR = SNAP_DIR / 'raw'
+PROC_DIR = SNAP_DIR / 'processed'
+PROC_DIR.mkdir(parents=True, exist_ok=True)
 ctx = ssl.create_default_context()
 H = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', 'Referer': 'https://data.eastmoney.com/'}
 
@@ -39,7 +44,7 @@ def fetch_val(code, start='2021-12-23'):
     return code, rows
 
 # ---- assemble A-share universe (105 rows from master) ----
-master = json.load(open(base / 'data' / 'processed' / 'master_rows.json', encoding='utf-8')) if (base / 'data' / 'processed' / 'master_rows.json').exists() else None
+master = json.load(open(PROC_DIR / 'master_rows.json', encoding='utf-8')) if (PROC_DIR / 'master_rows.json').exists() else None
 if master is None:
     # rebuild from master CSV
     raw = list(csv.reader(open(base / 'docs' / '02-company-universe' / '中国企业研究总单-完整版.csv', encoding='utf-8-sig')))[1:]
@@ -50,11 +55,11 @@ if master is None:
             master.append({'seq': r[0], 'section': r[2], 'name': r[3], 'code': code, 'mkt': r[5], 'industry': r[6], 'valuation': r[8], 'note': r[9]})
 
 # fundamentals lookup from saved sources
-M = json.load(open(base / 'data' / 'raw' / 'all_metrics_M.json', encoding='utf-8'))
-final_list = json.load(open(base / 'data' / 'raw' / 'final_list_for_html.json', encoding='utf-8'))['list']
+M = json.load(open(RAW_DIR / 'all_metrics_M.json', encoding='utf-8'))
+final_list = json.load(open(RAW_DIR / 'final_list_for_html.json', encoding='utf-8'))['list']
 final_by = {r['code']: r for r in final_list}
-redchip = {r['code']: r for r in json.load(open(base / 'data' / 'raw' / 'redchip_a.json', encoding='utf-8'))}
-screen_fin = json.load(open(base / 'data' / 'raw' / 'screen_full.json', encoding='utf-8'))['fin']
+redchip = {r['code']: r for r in json.load(open(RAW_DIR / 'redchip_a.json', encoding='utf-8'))}
+screen_fin = json.load(open(RAW_DIR / 'screen_full.json', encoding='utf-8'))['fin']
 # redchip fin refetch (3 codes) to get 2021-2025 NP series for CAGR
 def fetch_fin_series(secu):
     q = {'reportName':'RPT_F10_FINANCE_MAINFINADATA','columns':'SECURITY_CODE,REPORT_DATE,PARENTNETPROFIT','filter':f'(SECUCODE="{secu}")','pageNumber':1,'pageSize':40}
@@ -98,7 +103,7 @@ def pct_rank(series_sorted, x):
     i = bisect.bisect_right(series_sorted, x)
     return round(i / len(series_sorted) * 100, 1)
 
-REQ = {'A': 6.5, 'B': 7.5, 'C': 6.5, 'D': 7.5, 'O': 7.5}
+REQ = {'A': 6.5, 'B': 7.5, 'C': 6.5, 'D': 7.5, 'M': 7.5, 'O': 7.5}  # M 层补录：7.5%（与 README 一致；2.0 曾漏键默认 7.0%）
 def tier_of(section):
     if 'A 核心' in section: return 'A'
     if 'B 细分' in section: return 'B'
@@ -194,5 +199,8 @@ for st in ['深度偏低','偏低','合理','偏高','数据失真(PE≤0/极高
     for x in sorted(sub, key=lambda z: (z['pe_pct5y'] if z['pe_pct5y'] is not None else 999)):
         print(f"{x['name']} {x['code']} [{x['tier']}] PE={x['pe_ttm']} 分位={x['pe_pct5y']}% PB={x['pb_mrq']}({x['pb_pct5y']}%) 息率={x['div_yield_ttm']}% g={x['g_used']} R={x['r_mid']}% req={x['r_req']} spread={x['spread_pp']} 市值={x['mcap_yi']:.0f}亿")
 
-json.dump(out, open(base / 'data' / 'processed' / 'valuation_pilot_A.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+out_path = PROC_DIR / 'valuation_pilot_final.json'
+if out_path.exists() and '--force' not in sys.argv:
+    raise SystemExit(f"拒绝覆盖已发布快照: {out_path}\n如确需重抓，请使用新的 SNAPSHOT 环境变量或追加 --force。")
+out_path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding='utf-8')
 print('\nsaved valuation_pilot_A.json')
