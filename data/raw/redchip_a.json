@@ -1,0 +1,44 @@
+[
+  {
+    "code": "600941",
+    "name": "中国移动",
+    "listing": "2022-01-05",
+    "em_ind": "信息技术-通信运营-通信运营",
+    "roe_min5": 9.9,
+    "roe_avg5": 10.1,
+    "roic_avg5": 9.2,
+    "ncfo_np5": 2.23,
+    "payout25": 74.3,
+    "yield_ttm": 4.46,
+    "mcap": 22930,
+    "pe_ttm": 17.92
+  },
+  {
+    "code": "601728",
+    "name": "中国电信",
+    "listing": "2021-08-20",
+    "em_ind": "信息技术-通信运营-通信运营",
+    "roe_min5": 6.4,
+    "roe_avg5": 6.9,
+    "roic_avg5": 6.0,
+    "ncfo_np5": 4.56,
+    "payout25": 75.0,
+    "yield_ttm": 3.58,
+    "mcap": 6424,
+    "pe_ttm": 22.45
+  },
+  {
+    "code": "600938",
+    "name": "中国海油",
+    "listing": "2022-04-21",
+    "em_ind": "化石能源-石油天然气-石油天然气开采",
+    "roe_min5": 15.4,
+    "roe_avg5": 19.2,
+    "roic_avg5": 15.9,
+    "ncfo_np5": 1.67,
+    "payout25": 44.6,
+    "yield_ttm": 4.19,
+    "mcap": 14653,
+    "pe_ttm": 10.52
+  }
+]
