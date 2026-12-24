@@ -29,6 +29,7 @@ docs/
   01-resources/                       # 资源调研：20 强评估 + 交互评估表
   02-company-universe/                # 研究对象名单：A 股 105 + 港股 22 + 美股 24 + ETF 17 = 168 总单
   03-valuation-alert/                 # 估值提醒 1.0 与 2.1 报告 / 仪表盘 / CSV
+  04-audit/                           # 第三方审计说明书（v2.1.1：范围/哈希/公式/抽查样本/T1–T10 清单）
 data/
   snapshots/2026-12-24/               # 冻结快照（唯一的发布数据）
     manifest.json                     # 抓取时间、接口、参数、行数、sha256、基线提交
@@ -61,6 +62,7 @@ tests/
 | 105 家 43 列全量明细 CSV | `docs/03-valuation-alert/A股估值基本面预期综合提醒-2026-12-24.csv` |
 | P1a 茅台立项卡 | `dossiers/600519-贵州茅台/README.md` |
 | 快照清单（sha256/行数/接口/参数） | `data/snapshots/2026-12-24/manifest.json` |
+| **第三方审计说明书（交审计方用）** | `docs/04-audit/第三方审计说明书-v2.1.1-2026-12-24.md` |
 
 > HTML 均为单文件、无外部依赖、可直接浏览器打开。
 
