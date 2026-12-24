@@ -1,13 +1,13 @@
 {
   "snapshot_id": "2026-12-24",
-  "generated_at": "2026-12-24T09:30:10+08:00",
+  "generated_at": "2026-12-24T09:42:07+08:00",
   "as_of_price_date": "2026-12-23",
   "as_of_financials": "2026Q3 (2026-09-30 YTD) & FY2025 annual",
   "as_of_consensus": "2026-12-24 morning (Eastmoney RPT_WEB_RESPREDICT snapshot)",
   "base_commit": "43c498a045dc12bdd978bb55beec6787b2c9b7b",
   "model_versions": {
     "valuation_pilot": "v1 (M tier r_req corrected to 7.5%)",
-    "valuation_v2": "v2.1"
+    "valuation_v2": "v2.1.1"
   },
   "parameters": {
     "risk_free_10y": 1.52,
@@ -52,7 +52,7 @@
       "provider": "东方财富",
       "endpoint": "datacenter-web.eastmoney.com RPT_WEB_RESPREDICT",
       "filter": "(SECURITY_CODE=\"{code}\")",
-      "note": "覆盖机构数、买卖评级家数、EPS 2025A-2028E、目标价上下限；104/105 家非空"
+      "note": "覆盖机构数、买卖评级家数、EPS 2025A-2028E、目标价上下限；原始非空 104/105，有效覆盖（>=3家且 EPS1/2/3>0）99/105"
     },
     {
       "dataset": "行情/ETF折溢价",
@@ -134,9 +134,24 @@
     },
     {
       "path": "processed/valuation_v2_final.json",
-      "bytes": 210429,
-      "sha256": "95256f86a622446aa5000c3b129c3d5e58c037c26b1b05d9781ac46003c4c69d",
+      "bytes": 210659,
+      "sha256": "919ee04ad9325a88b844927ba2335d3e938c649e2310b40b40e287d4782f44bf",
       "records": 105
     }
+  ],
+  "consensus_coverage": {
+    "raw_non_null": "104/105",
+    "effective_orgs_ge_3_and_eps_positive": "99/105",
+    "excluded_6": [
+      "三鑫医疗",
+      "九典制药",
+      "新媒股份",
+      "凌霄泵业",
+      "新坐标",
+      "福晶科技"
+    ]
+  },
+  "review_notes": [
+    "v2.1.1: fwd PE changed 99/99 of consensus-covered names; coverage wording split 104 raw / 99 effective; boundary labels for 三鑫医疗 and 弘亚数控/伟星新材/陕西煤业"
   ]
 }

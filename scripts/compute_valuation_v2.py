@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""估值提醒规则引擎  v2.1
+"""估值提醒规则引擎  v2.1.1（v2.1 冻结版）
 
 输入（快照目录 data/snapshots/<snapshot>/）:
   processed/valuation_pilot_final.json   # 5 年 PE/PB 分位 + 股息率 + ROE/ROIC + 分红率（v1 结果）
@@ -14,6 +14,7 @@ v2.1 相对 2.0 的修正:
   3. 机构一致预期启用条件增加 EPS1(2025A)>0 校验，避免 eps1 缺失时进入加权分支
   4. 去掉 `value or 0` 式取值（0 是有效数值，不能当缺失），改用显式 None 判断
   5. 综合标签改为中性分项式命名（去掉“双杀风险/勿追高/转弱预警”等行动化字样），并带 model_version 与 snapshot_id
+  6. v2.1.1：无有效一致预期且估值偏低/实际不弱 → 估值偏低｜实际未转弱·预期覆盖不足；估值偏高且实际为降幅收窄/修复或低基数修复 → 估值偏高｜景气修复中
 """
 from __future__ import annotations
 
@@ -28,7 +29,7 @@ RISK_FREE = 1.52
 ERP = 5.5
 REQ = {'A': 6.5, 'B': 7.5, 'C': 6.5, 'D': 7.5, 'M': 7.5, 'O': 7.5}
 DEFAULT_REQ = 7.0
-MODEL_VERSION = 'v2.1'
+MODEL_VERSION = 'v2.1.1'
 DEFAULT_SNAPSHOT = '2026-12-24'
 
 # 估值阈值（与 docs 一致）
@@ -53,9 +54,12 @@ L_WEAK = '估值合理｜实际或预期转弱'
 L_HIGH_WEAK = '估值偏高｜实际或预期走弱'
 L_HIGH_FLAT = '估值偏高｜增长平淡'
 L_HIGH_STRONG = '估值偏高｜景气仍强'
+L_LOW_NOCONS = '估值偏低｜实际未转弱·预期覆盖不足'
+L_HIGH_RECOVER = '估值偏高｜景气修复中'
 L_OBS = '观察池｜不适用常规估值模型'
 L_NA = '数据不足｜不适用'
-ALL_LABELS = [L_BLEND_OK, L_FLAW, L_FIXING, L_ACC, L_TRACK, L_DIV, L_WEAK, L_HIGH_WEAK, L_HIGH_FLAT, L_HIGH_STRONG, L_OBS, L_NA]
+ALL_LABELS = [L_BLEND_OK, L_FLAW, L_FIXING, L_ACC, L_TRACK, L_DIV, L_WEAK,
+              L_HIGH_WEAK, L_HIGH_RECOVER, L_HIGH_FLAT, L_HIGH_STRONG, L_LOW_NOCONS, L_OBS, L_NA]
 
 
 def to_float(v: Any) -> float | None:
@@ -159,8 +163,15 @@ def classify_valuation(tier: str, pe_ttm: float | None, pe_pct: float | None, pb
     return st, conflict
 
 
-def combine_alert(tier: str, val_st: str, fund: str, exp: str, divergence: bool) -> str:
-    """把估值状态、实际经营状态、预期状态合成为中性标签（不构成买卖结论）。"""
+def combine_alert(tier: str, val_st: str, fund: str, exp: str, divergence: bool, has_cons: bool = True) -> str:
+    """把估值状态、实际经营状态、预期状态合成为中性标签（不构成买卖结论）。
+
+    v2.1.1 边界语义：
+      - 估值偏低 + 实际不差但无有效一致预期（覆盖<3家或EPS非正）→ L_LOW_NOCONS，
+        不声称“预期未转弱”（未覆盖就不做预期判断）。
+      - 估值偏高 + 实际处于“降幅收窄/修复”或“低基数修复” → L_HIGH_RECOVER（景气修复中），
+        不归入“景气仍强”。
+    """
     if tier == 'O':
         return L_OBS
     exp_down = exp.startswith('预期下修') or exp.startswith('兑现压力')
@@ -171,10 +182,14 @@ def combine_alert(tier: str, val_st: str, fund: str, exp: str, divergence: bool)
             return L_FLAW
         if fund in ('低基数修复', '降幅收窄/修复'):
             return L_FIXING
+        if not has_cons:
+            return L_LOW_NOCONS
         return L_BLEND_OK
     if val_st == '偏高':
         if weak_fund or exp_down:
             return L_HIGH_WEAK
+        if fund in ('降幅收窄/修复', '低基数修复'):
+            return L_HIGH_RECOVER
         if fund == '平稳/微降' or exp.startswith('预期低于历史'):
             return L_HIGH_FLAT
         return L_HIGH_STRONG
@@ -266,7 +281,7 @@ def compute_all(records: list[dict], consensus: dict, actuals: dict, snapshot_id
             x['tier'], to_float(x.get('pe_ttm')), to_float(x.get('pe_pct5y')), to_float(x.get('pb_pct5y')),
             spread2, bool(x.get('is_bank')),
         )
-        combined = combine_alert(x['tier'], val_st, fund, exp, divergence)
+        combined = combine_alert(x['tier'], val_st, fund, exp, divergence, has_cons=has_cons)
         flags = []
         if divergence:
             flags.append('扣非背离')

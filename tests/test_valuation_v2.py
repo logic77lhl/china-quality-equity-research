@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""估值提醒规则引擎 v2.1 回归测试（仅标准库 unittest，离线可跑）。
+"""估值提醒规则引擎 v2.1.1 回归测试（仅标准库 unittest，离线可跑）。
 
 运行（仓库根目录）：
     python -m unittest discover -s tests -v
@@ -159,6 +159,20 @@ class TestCombinedLabels(unittest.TestCase):
         self.assertEqual(eng.combine_alert('A', '偏高', '平稳/微降', '预期稳健', False), eng.L_HIGH_FLAT)
         self.assertEqual(eng.combine_alert('A', '偏高', '加速', '预期稳健', False), eng.L_HIGH_STRONG)
 
+    def test_v211_boundary_labels(self):
+        # v2.1.1：无有效一致预期时，不声称“预期未转弱”
+        no_cons = '覆盖不足（不参与预期加权）'
+        self.assertEqual(eng.combine_alert('B', '偏低', '稳健', no_cons, False, has_cons=False), eng.L_LOW_NOCONS)
+        self.assertEqual(eng.combine_alert('B', '偏低', '加速', no_cons, False, has_cons=False), eng.L_LOW_NOCONS)
+        # 有有效预期时仍为正常“实际与预期未转弱”
+        self.assertEqual(eng.combine_alert('B', '偏低', '稳健', '预期高于历史（偏乐观）', False, has_cons=True), eng.L_BLEND_OK)
+        # v2.1.1：偏高 + 降幅收窄/修复（或低基数修复）→ 景气修复中，不归入景气仍强
+        self.assertEqual(eng.combine_alert('B', '偏高', '降幅收窄/修复', '预期高于历史（偏乐观）', False, True), eng.L_HIGH_RECOVER)
+        self.assertEqual(eng.combine_alert('C', '偏高', '低基数修复', '低基数修复·预期弹性大（参考性弱）', False, True), eng.L_HIGH_RECOVER)
+        # 偏高 + 加速仍为景气仍强；偏高 + 平稳仍为增长平淡
+        self.assertEqual(eng.combine_alert('A', '偏高', '加速', '预期稳健', False, True), eng.L_HIGH_STRONG)
+        self.assertEqual(eng.combine_alert('A', '偏高', '平稳/微降', '预期稳健', False, True), eng.L_HIGH_FLAT)
+
 
 class TestFrozenSnapshot(unittest.TestCase):
     """对冻结快照做不变量检查（如果仓库中无快照则跳过）。"""
@@ -171,13 +185,21 @@ class TestFrozenSnapshot(unittest.TestCase):
     def test_snapshot_invariants(self):
         self.assertEqual(len(self.rows), 105)
         for r in self.rows:
-            self.assertEqual(r.get('model_version'), 'v2.1')
+            self.assertEqual(r.get('model_version'), eng.MODEL_VERSION)
             self.assertIn(r['combined'], eng.ALL_LABELS)
             if r.get('has_cons'):
                 self.assertEqual(r['fwd_pe26'], round(r['price'] / r['eps2'], 2))
                 self.assertEqual(r['fwd_pe27'], round(r['price'] / r['eps3'], 2))
             if r.get('tier') == 'M':
                 self.assertEqual(r['r_req'], 7.5)
+        # 覆盖口径：原始非空 104/105，有效覆盖（>=3家且 EPS1/2/3>0）99/105
+        self.assertEqual(sum(1 for r in self.rows if (r.get('orgs') or 0) > 0), 104)
+        self.assertEqual(sum(1 for r in self.rows if r.get('has_cons')), 99)
+        # v2.1.1 边界标签固定样本
+        byname = {x['name']: x for x in self.rows}
+        self.assertEqual(byname['三鑫医疗']['combined'], eng.L_LOW_NOCONS)
+        for nm in ('弘亚数控', '伟星新材', '陕西煤业'):
+            self.assertEqual(byname[nm]['combined'], eng.L_HIGH_RECOVER)
 
 
 if __name__ == '__main__':
