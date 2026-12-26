@@ -48,10 +48,8 @@ class DsmPipelineTest(unittest.TestCase):
         by = {x["代码"]: x for x in rows}
         self.assertEqual(by["600519"]["J信号"], "日线超卖")
         self.assertEqual(by["600519"]["change_kind"], "new_os")
-        # 北交所 92 交易日 < 120：有 J 值也不参与判定
         self.assertEqual(by["920138"]["J信号"], "数据不足")
         self.assertIsNone(by["920138"]["日J"])
-        # DSM 缺失行保留占位，不消失
         self.assertEqual(by["000001"]["J信号"], "数据不足")
 
     def test_03_redlines_untouched(self):
@@ -63,21 +61,29 @@ class DsmPipelineTest(unittest.TestCase):
         st = json.loads((RS / "output" / "research_queue.json").read_text(encoding="utf-8"))
         self.assertEqual(st["total"], 146)
         self.assertEqual(st["combined_total"], 205)
+        cards = json.loads((REPO / "data" / "company_cards.json").read_text(encoding="utf-8"))
+        self.assertEqual(cards["total"], 178)
+        by = {c["code"]: c for c in cards["cards"]}
+        self.assertEqual(by["600519"]["name"], "贵州茅台")
+        self.assertTrue(by["600519"]["annual10"])
+        self.assertEqual(by["605117"]["name"], "德业股份")
+        self.assertTrue(by["605117"]["dossier"]["three_lines"])
 
     def test_04_generated_pages_links_and_boundary(self):
         index_p = REPO / "index.html"
         self.assertTrue(index_p.exists(), "index.html 不存在，请先运行 python pipeline/run_daily.py")
         index = index_p.read_text(encoding="utf-8")
-        self.assertIn("观企", index)
-        self.assertIn("fresh", index)
-        self.assertIn("guanqi.todos.", index)
-        self.assertIn("估值快照", index)
+        self.assertIn("公司卡片目录", index)
+        self.assertIn("过去 5 / 10 年财报与分红", index)
+        self.assertIn("护城河 / 首要验证点", index)
+        self.assertIn("不输出买卖建议、目标价", index)
+        # 首页为纯自包含 HTML，不链接任何 Markdown 文件
+        self.assertFalse(re.search(r'href=["\'][^"\']+\.md', index), "首页不应包含 .md 直链")
 
         pages = [index_p] + sorted((REPO / "本期交付").glob("价格层定期复核-*.html")) + \
                 sorted((REPO / "本期交付").glob("季度变化-*.html"))
         for p in pages:
             h = p.read_text(encoding="utf-8")
-            # 合规声明「不输出买卖建议、目标价」属于允许文本，先剥离再查真实违规形态
             h_clean = h.replace("不输出买卖建议、目标价", "").replace("不输出目标价", "")
             for bad in ("周线级别", "月线级别", "目标价：", "目标价为", "买入目标"):
                 self.assertNotIn(bad, h_clean, f"{p.name} 含禁用词 {bad}")

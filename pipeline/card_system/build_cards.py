@@ -1,0 +1,386 @@
+# -*- coding: utf-8 -*-
+"""从 DSM 基本面/分红/行情缓存 + 观企总单/季报/队列/德业档案，生成 178 家公司目录与卡片页。
+
+纯 Python 标准库；无外部 pip 依赖；不写证据台账、不改 verified、不输出买卖建议或目标价。
+用法：
+  python build_cards.py            # 在线从 DSM 取最新 CSV（带本地缓存）
+  python build_cards.py --offline  # 只用 card_system/_dsm_cache 中的缓存
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import json
+import os
+import re
+import time
+import urllib.request
+from collections import defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+WORKSPACE = HERE.parent
+RS = WORKSPACE / "research-system"
+CACHE = Path(os.environ.get("DSM_CARD_CACHE", str(HERE / "_dsm_cache")))
+DSM_REPO = "logic77lhl/daily-stock-metrics"
+
+UA = "guanqi-company-cards/1.0"
+
+
+def _http(url: str, timeout: int = 30, attempts: int = 2, accept: str = "application/vnd.github+json") -> bytes:
+    headers = {"User-Agent": UA, "Accept": accept, "Cache-Control": "no-cache"}
+    tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if tok and "api.github.com" in url:
+        headers["Authorization"] = f"Bearer {tok}"
+    last = None
+    for i in range(attempts):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=timeout) as r:
+                return r.read()
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            if i < attempts - 1:
+                time.sleep(1.2)
+    raise RuntimeError(f"GET {url} failed: {last}")
+
+
+def dsm_csv(relpath: str, offline: bool = False) -> tuple[str, str]:
+    """返回 (csv_text, source_tag)。优先本地缓存（离线模式必用缓存）。"""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    fp = CACHE / Path(relpath).name
+    if fp.exists():
+        return fp.read_text(encoding="utf-8-sig"), "cache"
+    if offline:
+        raise FileNotFoundError(f"离线缓存缺失：{fp}")
+    raw = None
+    try:
+        raw = _http(f"https://raw.githubusercontent.com/{DSM_REPO}/main/{relpath}", timeout=25, attempts=2)
+    except Exception:  # noqa: BLE001
+        raw = _http(f"https://api.github.com/repos/{DSM_REPO}/contents/{relpath}?ref=main",
+                    timeout=30, attempts=2, accept="application/vnd.github.raw+json")
+    txt = raw.decode("utf-8-sig")
+    fp.write_text(txt, encoding="utf-8")
+    return txt, "dsm"
+
+
+def _f(v, default=None):
+    try:
+        if v is None or str(v).strip() == "":
+            return default
+        return float(v)
+    except (TypeError, ValueError):
+        return default
+
+
+def _round(v, n=1):
+    return None if v is None else round(v, n)
+
+
+def _pct(v, n=1):
+    return None if v is None else round(v * 100, n)
+
+
+def load_roster() -> list[dict]:
+    with (RS / "output/A股研究总单-2026版-2026-12-26.csv").open(encoding="utf-8-sig", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def load_q3() -> dict:
+    return {r["代码"]: r for r in json.loads(
+        (RS / "output/periodic_review/季报复核-2026Q3.json").read_text(encoding="utf-8"))["rows"]}
+
+
+def load_cards() -> dict:
+    q = json.loads((RS / "output/research_queue.json").read_text(encoding="utf-8"))
+    p = json.loads((RS / "output/p1_additions.json").read_text(encoding="utf-8"))
+    out = {}
+    for c in q.get("cards", []) + p.get("cards", []):
+        out[c["code"]] = c
+    return out
+
+
+def load_facts() -> dict:
+    """远端仓库使用精简 facts（避免提交 1.5MB 全量队列）；本地可回退全量队列文件。"""
+    fp = RS / "output/company_card_facts.json"
+    if fp.exists():
+        return json.loads(fp.read_text(encoding="utf-8"))
+    return {"cards": load_cards(), "deye_dossier": deye_dossier()}
+
+
+def load_price(as_of: str) -> dict:
+    """价格层复核 JSON（含 J 信号与较昨日变化），缺省回退 DSM metrics CSV。"""
+    p = RS / "output/market_review" / f"价格层复核-{as_of}.json"
+    if p.exists():
+        d = json.loads(p.read_text(encoding="utf-8"))
+        return {r["代码"]: r for r in d.get("rows", [])}, d
+    return {}, {}
+
+
+def parse_core_indicator(s: str) -> dict:
+    """从总单「核心指标」文本解析 5 年 ROE / ROIC / 净现比 / 毛利率。"""
+    out = {}
+    m = re.search(r"5年加权ROE:\s*最低([\d.\-]+)%/平均([\d.\-]+)%", s or "")
+    if m:
+        out["roe_min5"], out["roe_avg5"] = float(m.group(1)), float(m.group(2))
+    m = re.search(r"5年均ROIC\s*([\d.\-]+)%", s or "")
+    if m:
+        out["roic_avg5"] = float(m.group(1))
+    m = re.search(r"5年累计净现比\s*([\d.\-]+)", s or "")
+    if m:
+        out["netcash5"] = float(m.group(1))
+    m = re.search(r"2025毛利率\s*([\d.\-]+)%", s or "")
+    if m:
+        out["gm2025"] = float(m.group(1))
+    return out
+
+
+def parse_key_facts(facts: list[str]) -> dict:
+    out = {}
+    for f in facts or []:
+        m = re.search(r"2025 分红率\s*([\d.]+)%", f)
+        if m:
+            out["payout2025"] = float(m.group(1))
+        m = re.search(r"PE-TTM\s*([\d.]+)x，5 年分位\s*([\d.]+)%", f)
+        if m:
+            out["pe_ttm"], out["pe_pct5"] = float(m.group(1)), float(m.group(2))
+        m = re.search(r"估值：(深度偏低|偏低|合理|偏高|深度偏高)", f)
+        if m:
+            out["valuation"] = m.group(1)
+        m = re.search(r"5 年 ROE 最低\s*([\d.]+)%\s*/\s*均值\s*([\d.]+)%", f)
+        if m:
+            out["roe_min5"], out["roe_avg5"] = float(m.group(1)), float(m.group(2))
+        m = re.search(r"5 年均 ROIC\s*([\d.]+)%", f)
+        if m:
+            out["roic_avg5"] = float(m.group(1))
+        m = re.search(r"5 年累计净现比\s*([\d.]+)", f)
+        if m:
+            out["netcash5"] = float(m.group(1))
+        m = re.search(r"2025 毛利率\s*([\d.]+)%", f)
+        if m:
+            out["gm2025"] = float(m.group(1))
+    return out
+
+
+def deye_dossier() -> dict:
+    """提取德业完整研究档案的一页结论与护城河判断（原文摘要，非新结论）。"""
+    p = RS / "research/605117-德业股份/德业股份-第一份完整企业研究档案-2026-12-24.md"
+    if not p.exists():
+        return {}
+    txt = p.read_text(encoding="utf-8")
+    sec = txt.split("### 0.1 三句话", 1)
+    three = []
+    if len(sec) > 1:
+        block = sec[1].split("### 0.2", 1)[0]
+        three = [re.sub(r"\s+", " ", x).strip() for x in re.findall(r"^\d+\.\s+(.+)$", block, re.M)][:3]
+    moat = ""
+    m = re.search(r"\|\s*J2\s*\|\s*(.+?)\s*\|\s*推断\s*\|", txt)
+    if m:
+        moat = m.group(1).strip()
+    return {
+        "title": "第一份完整企业研究档案（草稿 · 待独立复核）",
+        "three_lines": three,
+        "moat_judgement": moat,
+        "boundary": "研究草稿，verified=0；不支持买入/卖出/目标价。",
+    }
+
+
+def build(offline: bool = False, as_of_override: str = "", out_html: Path | None = None,
+          out_json: Path | None = None, dsm_run_url: str = "") -> dict:
+    roster = load_roster()
+    q3map = load_q3()
+    facts = load_facts()
+    cardmap = facts["cards"]
+
+    #  DSM 最新采集日期：优先本地价格层 JSON 文件名，否则从远端 output 目录探测
+    local_price = sorted((RS / "output/market_review").glob("价格层复核-*.json"))
+    as_of = local_price[-1].name[len("价格层复核-"):-len(".json")] if local_price else "2026-12-25"
+    dates = []
+    if not offline:
+        try:
+            listing = json.loads(_http(f"https://api.github.com/repos/{DSM_REPO}/contents/output?ref=main",
+                                       timeout=20, attempts=2).decode("utf-8"))
+            dates = sorted([x["name"] for x in listing if isinstance(x, dict)
+                            and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(x.get("name", "")))], reverse=True)
+        except Exception:  # noqa: BLE001
+            pass
+    dsm_date = as_of_override or (dates[0] if dates else as_of)
+    if dsm_date not in dates and dates:
+        dsm_date = dates[0]
+    fund_txt, _ = dsm_csv("_fin_cache/fundamentals.csv", offline)
+    div_txt, _ = dsm_csv("_fin_cache/dividends.csv", offline)
+    metrics_txt, _ = dsm_csv(f"output/{dsm_date}/metrics_{dsm_date}.csv", offline)
+    fund_rows = list(csv.DictReader(io.StringIO(fund_txt)))
+    div_rows = list(csv.DictReader(io.StringIO(div_txt)))
+    metrics_rows = list(csv.DictReader(io.StringIO(metrics_txt)))
+
+    by_code = defaultdict(list)
+    for r in fund_rows:
+        by_code[r["code"]].append(r)
+    div_by_code = defaultdict(list)
+    for r in div_rows:
+        div_by_code[r["code"]].append(r)
+    met_by_code = {str(r.get("代码", "")).zfill(6): r for r in metrics_rows}
+    price_map, _ = load_price(as_of)
+
+    # 年报：按财务年度合并 Q4 行 + 该年度全部分红（中期+年末）
+    annual_by_code = {}
+    for code, rows in by_code.items():
+        q4 = {r["year"]: r for r in rows if r["quarter"] == "4" and _f(r["revenue"]) is not None}
+        dps_y = defaultdict(float)
+        yld_y = defaultdict(list)
+        for d in div_by_code.get(code, []):
+            yr = (d.get("reportDate") or "")[:4]
+            v = _f(d.get("cashPs"))
+            if yr.isdigit() and v:
+                dps_y[yr] += v
+                yv = _f(d.get("yieldAtEx"))
+                if yv is not None:
+                    yld_y[yr].append(yv)
+        ann = []
+        for y in sorted(q4, key=int):
+            r = q4[y]
+            rev = (_f(r["revenue"]) or 0) / 1e8
+            npf = (_f(r["netProfit"]) or 0) / 1e8
+            share = _f(r["totalShare"])
+            dps = dps_y.get(y, 0.0)
+            payout = (dps * share / (_f(r["netProfit"]) or 1) * 100) if (share and _f(r["netProfit"])) else None
+            ann.append({
+                "y": int(y), "rev": _round(rev, 2), "np": _round(npf, 2),
+                "revYoY": _round(_f(r["yoyRev"]), 1), "npYoY": _round(_f(r["yoyNi"]), 1),
+                "roe": _pct(_f(r["roe"])), "gm": _pct(_f(r["gpMargin"])),
+                "dps": _round(dps, 4), "payout": _round(payout, 1),
+                "yield": _round(sum(yld_y.get(y, [])) * 100, 2) if yld_y.get(y) else None,
+            })
+        annual_by_code[code] = ann
+
+    # 最近 8 个报告期（按 statDate 倒序）
+    quarters_by_code = {}
+    for code, rows in by_code.items():
+        valid = [r for r in rows if r.get("statDate") and _f(r["revenue"]) is not None]
+        valid.sort(key=lambda r: r["statDate"], reverse=True)
+        qs = []
+        for r in valid[:8]:
+            qs.append({
+                "label": (r.get("reportName") or f"{r['year']}Q{r['quarter']}").replace("年报", "Q4"),
+                "rev": _round((_f(r["revenue"]) or 0) / 1e8, 2),
+                "np": _round((_f(r["netProfit"]) or 0) / 1e8, 2),
+                "revYoY": _round(_f(r["yoyRev"]), 1), "npYoY": _round(_f(r["yoyNi"]), 1),
+                "qRevYoY": _round(_f(r["qRevYoy"]), 1), "qNpYoY": _round(_f(r["qNpYoy"]), 1),
+                "roe": _pct(_f(r["roe"])),
+            })
+        quarters_by_code[code] = qs
+
+    dossier = facts.get("deye_dossier") or {}
+    cards = []
+    for idx, r in enumerate(roster, 1):
+        code = r["代码"]
+        core = parse_core_indicator(r.get("核心指标"))
+        q = q3map.get(code, {})
+        card = cardmap.get(code, {})
+        kf = parse_key_facts(card.get("key_facts"))
+        sm = card.get("screen_metrics") or {}
+        for src, keys in ((kf, ("roe_min5", "roe_avg5", "roic_avg5", "netcash5", "gm2025")),
+                          (sm, ("roe_min5", "roe_avg5", "roic_avg5", "netcash5"))):
+            for k_name in keys:
+                if core.get(k_name) is None and src.get(k_name) is not None:
+                    core[k_name] = float(src[k_name])
+        if core.get("payout2025") is None and kf.get("payout2025") is not None:
+            core["payout2025"] = kf["payout2025"]
+        if kf.get("payout2025") is None and sm.get("payout2025") is not None:
+            kf["payout2025"] = float(sm["payout2025"])
+        m = met_by_code.get(code, {})
+        pr = price_map.get(code, {})
+        jtag = pr.get("J信号") or ("中性" if _f(m.get("日线J")) is not None else "数据不足")
+        ann = annual_by_code.get(code, [])
+        a25 = next((a for a in reversed(ann) if a["y"] == 2025), None)
+        if a25:
+            if kf.get("payout2025") is None and a25.get("payout") is not None:
+                kf["payout2025"] = a25["payout"]
+            if a25.get("yield") is not None and sm.get("div_yield") is None:
+                sm["div_yield"] = a25["yield"]
+        ann10 = ann[-10:]
+        ann5 = ann[-5:]
+        dps5 = [a["dps"] for a in ann5 if a["dps"]]
+        c_question = next((x["q"] for x in card.get("questions", []) if x.get("dim") == "C"), "")
+        strength_parts = []
+        if core.get("roe_avg5") is not None:
+            strength_parts.append(f"5 年加权 ROE 均值 {core['roe_avg5']}%、最低 {core['roe_min5']}%")
+        if core.get("roic_avg5") is not None:
+            strength_parts.append(f"5 年均 ROIC {core['roic_avg5']}%")
+        if core.get("netcash5") is not None:
+            strength_parts.append(f"5 年累计净现比 {core['netcash5']}")
+        if core.get("gm2025") is not None:
+            strength_parts.append(f"2025 毛利率 {core['gm2025']}%")
+        if kf.get("payout2025") is not None:
+            strength_parts.append(f"2025 分红率 {kf['payout2025']}%")
+        cards.append({
+            "seq": int(r.get("序号") or idx),
+            "code": code, "name": r["名称"], "group": r["分组"], "layer": r["层级"],
+            "industry": r["行业"], "market": r["市场"],
+            "mcap": _f(r.get("总市值(亿)")), "pe": _f(r.get("PE_TTM")), "pb": _f(r.get("PB")),
+            "q3": q.get("季报级别") or r.get("2026Q3季报复核") or "",
+            "q3_trigger": q.get("触发项", ""),
+            "q3_rev": q.get("Q3累计营收(亿)"), "q3_rev_yoy": q.get("Q3累计营收同比"),
+            "q3_np": q.get("Q3累计归母(亿)"), "q3_np_yoy": q.get("Q3累计归母同比"),
+            "core": core, "valuation": kf.get("valuation", ""), "pe_pct5": kf.get("pe_pct5"),
+            "payout2025": kf.get("payout2025"), "div_yield": sm.get("div_yield"),
+            "strength": "｜".join(strength_parts) or "暂无结构化核心指标",
+            "verify_point": r.get("首要验证点", ""),
+            "moat_question": c_question,
+            "dossier": dossier if code == "605117" else None,
+            "annual5": ann5, "annual10": ann10,
+            "quarters": quarters_by_code.get(code, []),
+            "div5_sum": _round(sum(dps5), 4) if dps5 else None,
+            "has_fin": bool(ann),
+            "d": _f(m.get("日线J")), "w": _f(m.get("周线J")), "mo": _f(m.get("月线J")),
+            "jtag": jtag,
+            "close": _f(m.get("最新价")),
+            "signal_change": pr.get("信号变化", ""),
+            "research_status": card.get("research_status", "已入总单"),
+        })
+
+    out = {
+        "generated": time.strftime("%Y-%m-%d %H:%M", time.localtime()),
+        "as_of": dsm_date, "price_as_of": as_of, "total": len(cards),
+        "fin_covered": sum(1 for c in cards if c["has_fin"]),
+        "dsm_run_url": dsm_run_url,
+        "cards": cards,
+    }
+    jpath = out_json or (HERE / "company_cards.json")
+    hpath = out_html or (HERE / "index.html")
+    jpath.parent.mkdir(parents=True, exist_ok=True)
+    hpath.parent.mkdir(parents=True, exist_ok=True)
+    jtext = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
+    jpath.write_text(jtext, encoding="utf-8")
+    tpl = (HERE / "template.html").read_text(encoding="utf-8")
+    html = tpl.replace("__CARDS_JSON__", jtext.replace("</", "<\\/"))
+    hpath.write_text(html, encoding="utf-8")
+    print(json.dumps({"total": out["total"], "fin_covered": out["fin_covered"],
+                      "as_of": dsm_date, "html_bytes": len(html.encode("utf-8"))}, ensure_ascii=False))
+    return out
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--as-of", default="", help="DSM 采集日期 YYYY-MM-DD（由推送事件传入）")
+    ap.add_argument("--out-html", default="")
+    ap.add_argument("--out-json", default="")
+    ap.add_argument("--dsm-run-url", default="")
+    ap.add_argument("--export-facts", default="", help="导出远端仓库所需的精简卡片事实 JSON")
+    args = ap.parse_args()
+    if args.export_facts:
+        all_cards = load_cards()
+        slim = {code: {
+            "name": c.get("name"), "key_facts": c.get("key_facts", []),
+            "questions": [x for x in c.get("questions", []) if x.get("dim") == "C"],
+            "screen_metrics": c.get("screen_metrics"),
+            "research_status": c.get("research_status"),
+        } for code, c in all_cards.items()}
+        Path(args.export_facts).write_text(json.dumps({"cards": slim, "deye_dossier": deye_dossier()},
+                                                        ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        print(json.dumps({"exported_cards": len(slim), "deye_dossier": bool(deye_dossier())}, ensure_ascii=False))
+    else:
+        build(args.offline, args.as_of, Path(args.out_html) if args.out_html else None,
+              Path(args.out_json) if args.out_json else None, args.dsm_run_url)

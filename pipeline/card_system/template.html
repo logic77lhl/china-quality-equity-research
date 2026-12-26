@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>观企 · 公司卡片目录</title>
+<style>
+:root{--bg:#f6f8fb;--ink:#17212b;--muted:#5b6874;--line:#e3e8ef;--blue:#1d5fd6;--green:#177245;--greenbg:#e9f7ef;--amber:#9a5b00;--amberbg:#fff5e0;--red:#b42318;--redbg:#fdecea;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:13.5px;line-height:1.6}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 16px 64px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{margin:0;font-size:25px;letter-spacing:.01em}
+.brand{color:var(--blue);font-weight:700;letter-spacing:.14em;font-size:11.5px;margin-bottom:4px}
+.sub{color:var(--muted);font-size:12.5px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 12px}
+.stat b{font-size:19px;margin-right:4px}.stat span{color:var(--muted);font-size:11.5px}
+.bar{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=search]{flex:1;min-width:230px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;outline:none}
+input[type=search]:focus{border-color:var(--blue)}
+select{padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12.5px;color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#f8fafc;border-radius:18px;padding:5px 11px;font-size:12px;cursor:pointer;user-select:none}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.count{color:var(--muted);font-size:12px;margin-left:auto}
+.tablebox{background:var(--card);border:1px solid var(--line);border-radius:11px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#fafbfd;color:var(--muted);font-weight:600;font-size:12px;cursor:pointer;position:sticky;top:0;z-index:1}
+th:hover{color:var(--blue)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#f2f7ff}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:1px 7px;border-radius:5px;font-size:11.5px;font-weight:700}
+.t-red{background:var(--redbg);color:var(--red)}.t-green{background:var(--greenbg);color:var(--green)}.t-amber{background:var(--amberbg);color:var(--amber)}.t-blue{background:#e8f1ff;color:var(--blue)}.t-gray{background:#f1f4f8;color:var(--muted)}
+.nm{font-weight:700}.code{color:var(--muted);font-size:11.5px;margin-left:5px}
+.mask{position:fixed;inset:0;background:rgba(15,25,40,.45);display:none;z-index:20;align-items:flex-start;justify-content:center;padding:22px 12px}
+.mask.open{display:flex}
+.modal{background:var(--card);border-radius:14px;width:min(980px,100%);max-height:calc(100vh - 44px);overflow:auto;box-shadow:0 18px 60px rgba(15,25,40,.22)}
+.mhead{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;z-index:2}
+.mhead h2{margin:0;font-size:20px}
+.close{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 12px;cursor:pointer;font-size:13px}
+.mbody{padding:16px 20px 28px}
+.sec{margin:18px 0 0}
+.sec h3{margin:0 0 9px;font-size:14.5px;border-left:3px solid var(--blue);padding-left:8px}
+.lead{background:#f7faff;border:1px solid #dce8fb;border-radius:9px;padding:11px 13px;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}
+.kpi{background:#fafbfd;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.kpi b{display:block;font-size:17px}.kpi span{color:var(--muted);font-size:11.5px}
+.note{color:var(--muted);font-size:12px;margin-top:8px}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 11px;font-size:12px;cursor:pointer}
+.tab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.chart{width:100%;height:210px;display:block;border:1px solid var(--line);border-radius:8px;background:#fff;margin-bottom:10px}
+.mini{overflow:auto;border:1px solid var(--line);border-radius:8px}
+.mini table{font-size:12px} .mini th,.mini td{padding:6px 8px}
+.quote{border-left:3px solid var(--amber);background:var(--amberbg);border-radius:0 8px 8px 0;padding:8px 12px;font-size:12.5px;color:#6f4400}
+.boundary{margin-top:20px;padding:10px 13px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:12px}
+@media(max-width:640px){h1{font-size:20px}.mhead,.mbody{padding-left:13px;padding-right:13px}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand">观企 · GUANQI</div>
+      <h1>公司卡片目录</h1>
+      <div class="sub" id="meta"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="bar">
+    <input type="search" id="q" placeholder="搜公司名称 / 代码 / 行业（如 德业、605117、茅台、白酒）">
+    <div class="chips" id="filters"></div>
+    <select id="sort">
+      <option value="seq">默认排序（总单序号）</option>
+      <option value="roe">5 年 ROE 均值 ↓</option>
+      <option value="mcap">总市值 ↓</option>
+      <option value="pe">PE-TTM ↑</option>
+      <option value="payout">2025 分红率 ↓</option>
+      <option value="q3">季报红优先</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="tablebox">
+    <table>
+      <thead><tr>
+        <th class="num" data-k="seq">#</th><th data-k="name">公司</th><th data-k="industry">行业 / 层级</th>
+        <th data-k="q3">季报</th><th class="num" data-k="roe">5年ROE</th><th class="num" data-k="pe">PE</th>
+        <th class="num" data-k="payout">分红率</th><th data-k="jtag">J 信号</th><th>财报</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="note">点任意一行打开公司卡片：优势与核心指标、近 5/10 年营收与利润、季度、分红、护城河/首要验证点。价格层仅看 KDJ 的 J 值，J 超卖 ≠ 买点；证据台账 10 条、verified=0，不输出买卖建议与目标价。</div>
+</div>
+
+<div class="mask" id="mask"><div class="modal" id="modal">
+  <div class="mhead"><h2 id="mname"></h2><span id="mtags"></span><button class="close" id="close">关闭 ✕</button></div>
+  <div class="mbody" id="mbody"></div>
+</div></div>
+
+<script id="card-data" type="application/json">__CARDS_JSON__</script>
+<script>
+const D = JSON.parse(document.getElementById('card-data').textContent);
+const C = D.cards;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = (v, d=1) => (v == null || v === '' ? '—' : Number(v).toFixed(d));
+const tag = (t) => {
+  if (!t) return '<span class="tag t-gray">—</span>';
+  let cls = 't-gray';
+  if (t === '红' || t.includes('超买')) cls = 't-red';
+  else if (t === '绿') cls = 't-green';
+  else if (t === '黄' || t.includes('超卖') || t.includes('新低') || t.includes('共振')) cls = 't-amber';
+  else if (t.includes('中性')) cls = 't-blue';
+  return `<span class="tag ${cls}">${esc(t)}</span>`;
+};
+
+$('meta').textContent = `版次 ${D.generated} ｜ 价格截至 ${D.as_of} ｜ 季报 2026Q3 ｜ 数据源：daily-stock-metrics + 观企总单`;
+const red = C.filter(c=>c.q3==='红').length, core = C.filter(c=>c.group==='核心').length;
+$('stats').innerHTML = [
+  [D.total,'家公司'],[core,'核心'],[red,'季报红'],[D.fin_covered,'家有完整财报历史']
+].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+
+const FILTERS = [
+  ['all','全部'],['core','核心'],['red','季报红'],
+  ['roe20','5年ROE≥20%'],['payout50','分红率≥50%'],['fin','有十年财报']
+];
+let active='all', sortKey='seq', sortAsc=true;
+$('filters').innerHTML = FILTERS.map(([k,l])=>`<div class="chip ${k==='all'?'on':''}" data-f="${k}">${l}</div>`).join('');
+$('filters').onclick = e => {
+  const t = e.target.closest('.chip'); if (!t) return;
+  active = t.dataset.f;
+  [...$('filters').children].forEach(x=>x.classList.toggle('on', x===t));
+  render();
+};
+$('q').oninput = render;
+$('sort').onchange = e => { sortKey = e.target.value; sortAsc = false; render(); };
+document.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => {
+  const k = th.dataset.k;
+  sortAsc = (sortKey === k) ? !sortAsc : (k==='name'||k==='industry'||k==='q3');
+  sortKey = k; render();
+});
+const val = (c,k) => ({
+  seq:c.seq, name:c.name, industry:c.industry, q3:({'红':0,'黄':1,'绿':2}[c.q3]??9),
+  roe:c.core.roe_avg5, mcap:c.mcap, pe:c.pe, payout:c.payout2025, jtag:c.jtag
+}[k]);
+
+function filtered(){
+  const q = $('q').value.trim().toLowerCase();
+  let r = C.filter(c => {
+    if (q && !(`${c.name} ${c.code} ${c.industry} ${c.layer}`.toLowerCase().includes(q))) return false;
+    if (active==='core' && c.group!=='核心') return false;
+    if (active==='red' && c.q3!=='红') return false;
+    if (active==='roe20' && !(c.core.roe_avg5>=20)) return false;
+    if (active==='payout50' && !(c.payout2025>=50)) return false;
+    if (active==='fin' && !c.has_fin) return false;
+    return true;
+  });
+  r.sort((a,b)=>{
+    const x=val(a,sortKey), y=val(b,sortKey);
+    if (typeof x==='string' || typeof y==='string') return (String(x??'').localeCompare(String(y??''),'zh'))*(sortAsc?1:-1);
+    if (x==null && y==null) return a.seq-b.seq;
+    if (x==null) return 1; if (y==null) return -1;
+    return (x-y)*(sortAsc?1:-1) || a.seq-b.seq;
+  });
+  return r;
+}
+function render(){
+  const r = filtered();
+  $('count').textContent = `显示 ${r.length} / ${D.total} 家`;
+  $('rows').innerHTML = r.map(c => `<tr data-code="${c.code}">
+    <td class="num">${c.seq}</td>
+    <td><span class="nm">${esc(c.name)}</span><span class="code">${c.code}</span></td>
+    <td class="hide-s">${esc(c.industry)} <span class="code">${esc(c.layer)}</span></td>
+    <td>${tag(c.q3)}</td>
+    <td class="num">${num(c.core.roe_avg5)}%</td>
+    <td class="num">${num(c.pe)}</td>
+    <td class="num">${num(c.payout2025)}%</td>
+    <td>${tag(c.jtag)}</td>
+    <td>${c.has_fin ? '<span class="tag t-green">5/10年+分红</span>' : '<span class="tag t-amber">待补抓</span>'}</td>
+  </tr>`).join('') || '<tr><td colspan="9" style="color:var(--muted)">没有匹配的公司</td></tr>';
+}
+$('rows').onclick = e => { const tr=e.target.closest('tr[data-code]'); if (tr) open(tr.dataset.code); };
+
+let cur = null, range = 5;
+function svgChart(ann){
+  const W=920,H=200,pl=48,pr=48,pt=18,pb=28;
+  const max = Math.max(1, ...ann.map(a=>Math.max(a.rev||0,a.np||0)));
+  const n = ann.length, iw=(W-pl-pr)/n, bw=Math.min(28,iw*0.34);
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  for(let i=0;i<=4;i++){
+    const y=pt+(H-pt-pb)*i/4, v=max*(1-i/4);
+    s+=`<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#e9edf3"/>`;
+    s+=`<text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#7a8794">${Math.round(v)}</text>`;
+  }
+  const pts=[];
+  ann.forEach((a,i)=>{
+    const x=pl+iw*i+iw/2, yr=pt+(H-pt-pb)*(1-(a.rev||0)/max), yn=pt+(H-pt-pb)*(1-(a.np||0)/max);
+    s+=`<rect x="${x-bw-1}" y="${yr}" width="${bw}" height="${Math.max(1,pt+H-pt-pb-yr)}" fill="#bcd4ff" rx="2"/>`;
+    s+=`<text x="${x}" y="${H-8}" text-anchor="middle" font-size="11" fill="#5b6874">${a.y}</text>`;
+    s+=`<text x="${x-bw/2-1}" y="${yr-4}" text-anchor="middle" font-size="9" fill="#1d5fd6">${num(a.rev,0)}</text>`;
+    pts.push([x+bw+1,yn]);
+  });
+  s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#b42318" stroke-width="2"/>`;
+  pts.forEach((p,i)=>{ s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#b42318"/><text x="${p[0]}" y="${p[1]-7}" text-anchor="middle" font-size="9" fill="#b42318">${num(ann[i].np,0)}</text>`; });
+  s+=`</svg><div class="note">蓝柱 = 营业收入（亿元）｜红线 = 归母净利润（亿元）｜来源：DSM 季报/年报缓存</div>`;
+  return s;
+}
+function annTable(ann){
+  return `<div class="mini"><table><thead><tr><th>年份</th><th class="num">营收(亿)</th><th class="num">同比</th><th class="num">归母(亿)</th><th class="num">同比</th><th class="num">ROE</th><th class="num">毛利率</th><th class="num">每股分红</th><th class="num">分红率</th></tr></thead><tbody>${ann.map(a=>`<tr>
+    <td>${a.y}${a.y===2026?' *':''}</td><td class="num">${num(a.rev)}</td><td class="num">${a.revYoY==null?'—':num(a.revYoY)+'%'}</td>
+    <td class="num">${num(a.np)}</td><td class="num">${a.npYoY==null?'—':num(a.npYoY)+'%'}</td><td class="num">${a.roe==null?'—':num(a.roe)+'%'}</td>
+    <td class="num">${a.gm==null?'—':num(a.gm)+'%'}</td><td class="num">${a.dps?num(a.dps,3):'—'}</td><td class="num">${a.payout==null?'—':num(a.payout)+'%'}</td>
+  </tr>`).join('')}</tbody></table></div>`;
+}
+function qTable(qs){
+  return `<div class="mini"><table><thead><tr><th>报告期</th><th class="num">累计营收(亿)</th><th class="num">营收同比</th><th class="num">累计归母(亿)</th><th class="num">归母同比</th><th class="num">单季营收同比</th><th class="num">单季归母同比</th><th class="num">ROE</th></tr></thead><tbody>${qs.map(q=>`<tr>
+    <td>${esc(q.label)}</td><td class="num">${num(q.rev)}</td><td class="num">${q.revYoY==null?'—':num(q.revYoY)+'%'}</td>
+    <td class="num">${num(q.np)}</td><td class="num">${q.npYoY==null?'—':num(q.npYoY)+'%'}</td>
+    <td class="num">${q.qRevYoY==null?'—':num(q.qRevYoY)+'%'}</td><td class="num">${q.qNpYoY==null?'—':num(q.qNpYoY)+'%'}</td>
+    <td class="num">${q.roe==null?'—':num(q.roe)+'%'}</td>
+  </tr>`).join('')}</tbody></table></div>`;
+}
+function divTable(ann){
+  const ds = ann.filter(a=>a.dps>0);
+  return ds.length ? `<div class="mini"><table><thead><tr><th>财务年度</th><th class="num">每股分红(元)</th><th class="num">对应股息率</th><th class="num">估算分红率</th></tr></thead><tbody>${ds.map(a=>`<tr>
+    <td>${a.y}</td><td class="num">${num(a.dps,3)}</td><td class="num">${a.yield==null?'—':num(a.yield,2)+'%'}</td><td class="num">${a.payout==null?'—':num(a.payout)+'%'}</td>
+  </tr>`).join('')}</tbody></table></div>${cur.div5_sum?`<div class="note">近 5 个完整年度累计每股分红 <b>${num(cur.div5_sum,3)} 元</b>（含中期与年末，按报告年度合并）。</div>`:''}`
+  : '<div class="note">暂无分红记录。</div>';
+}
+function open(code){
+  cur = C.find(c=>c.code===code); if(!cur) return;
+  range = 5;
+  $('mname').innerHTML = `${esc(cur.name)}<span class="code">${cur.code} · ${esc(cur.market)}</span>`;
+  $('mtags').innerHTML = [cur.group, tag(cur.q3), tag(cur.jtag), cur.has_fin?'<span class="tag t-green">完整财报</span>':'<span class="tag t-amber">基本面待补</span>'].join(' ');
+  $('mbody').innerHTML = body();
+  $('mask').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function body(){
+  const c=cur, k=c.core, ann = range===5 ? c.annual5 : c.annual10;
+  const kpi = [
+    ['5年ROE 均值/最低', k.roe_avg5==null?'—':`${k.roe_avg5}% / ${k.roe_min5}%`],
+    ['5年均 ROIC', k.roic_avg5==null?'—':`${k.roic_avg5}%`],
+    ['5年累计净现比', k.netcash5==null?'—':k.netcash5],
+    ['2025 毛利率', k.gm2025==null?'—':`${k.gm2025}%`],
+    ['2025 分红率', c.payout2025==null?'—':`${c.payout2025}%`],
+    ['总市值 / PE-TTM', `${c.mcap==null?'—':c.mcap+'亿'} / ${c.pe==null?'—':c.pe+'x'}`],
+    ['PE 5年分位', c.pe_pct5==null?'—':`${c.pe_pct5}%`],
+  ];
+  const dossierHtml = c.dossier ? `<div class="sec"><h3>深研档案摘要 · 德业股份</h3>
+    <div class="quote"><b>${esc(c.dossier.title)}</b><br>${c.dossier.three_lines.map((x,i)=>`<div>${i+1}. ${esc(x)}</div>`).join('')}</div>
+    <div class="note"><b>护城河判断（原文 J2）：</b>${esc(c.dossier.moat_judgement)}</div>
+    <div class="note">${esc(c.dossier.boundary)}</div></div>` : '';
+  const finHtml = c.has_fin ? `
+    <div class="tabs"><button class="tab ${range===5?'on':''}" data-r="5">近 5 年</button><button class="tab ${range===10?'on':''}" data-r="10">近 10 年</button></div>
+    ${svgChart(ann)}${annTable(ann)}`
+    : `<div class="quote">这家公司在 DSM 新入池，基本面与分红历史正在补抓；以下仍展示已核实的总单核心指标与 2026Q3 季报复核。</div>`;
+  return `
+    <div class="sec"><h3>一页优势与核心指标</h3>
+      <div class="lead">${esc(c.strength)}${c.valuation?` ｜ 估值标签：<b>${esc(c.valuation)}</b>`:''}</div>
+      <div class="kpis">${kpi.map(([s,v])=>`<div class="kpi"><b>${esc(v)}</b><span>${esc(s)}</span></div>`).join('')}</div>
+      <div class="note">最新季报 ${tag(c.q3)} 2026Q3：累计营收 ${c.q3_rev==null?'—':c.q3_rev+'亿'}（${c.q3_rev_yoy==null?'—':c.q3_rev_yoy+'%'}），归母 ${c.q3_np==null?'—':c.q3_np+'亿'}（${c.q3_np_yoy==null?'—':c.q3_np_yoy+'%'}）；收盘 ${c.close==null?'—':c.close+'元'}，日/周/月 J = ${num(c.d)} / ${num(c.w)} / ${num(c.mo)}（${esc(c.jtag)}${c.signal_change&&c.signal_change!=='无变化'?'，'+esc(c.signal_change):''}）。</div>
+      ${c.q3_trigger?`<div class="note">季报触发项：${esc(c.q3_trigger)}</div>`:''}
+    </div>
+    ${dossierHtml}
+    <div class="sec"><h3>过去 5 / 10 年财报与分红</h3>${finHtml}</div>
+    <div class="sec"><h3>最近季度</h3>${c.quarters.length?qTable(c.quarters):'<div class="note">DSM 季度序列待补抓；上方已列出 2026Q3 季报复核结果。</div>'}</div>
+    <div class="sec"><h3>分红明细</h3>${c.has_fin?divTable(c.annual10):'<div class="note">DSM 分红序列待补抓。</div>'}</div>
+    <div class="sec"><h3>护城河 / 首要验证点</h3>
+      <div class="quote"><b>首要验证点：</b>${esc(c.verify_point || '—')}</div>
+      ${c.moat_question?`<div class="note"><b>护城河待验证问题（C 维，非结论）：</b>${esc(c.moat_question)}</div>`:''}
+      <div class="note">研究状态：${esc(c.research_status)}。除德业草稿外，其余公司未形成独立复核的护城河结论，不臆造判断。</div>
+    </div>
+    <div class="boundary">边界：J 超卖 ≠ 买点；下跌趋势中 J 可钝化。财报层与价格层并列、不叠加为单一分数；不输出买卖建议、目标价，不自动修改研究结论与证据台账（10 条、verified=0）。数据来自 daily-stock-metrics 缓存与观企总单/季报复核，带 * 的 2026 年行为未完整年度。</div>`;
+}
+$('mbody').onclick = e => { const t=e.target.closest('.tab[data-r]'); if(!t) return; range=+t.dataset.r; $('mbody').innerHTML=body(); };
+const close = () => { $('mask').classList.remove('open'); document.body.style.overflow=''; };
+$('close').onclick = close;
+$('mask').onclick = e => { if(e.target===$('mask')) close(); };
+document.addEventListener('keydown', e => { if(e.key==='Escape') close(); });
+render();
+</script>
+</body>
+</html>
