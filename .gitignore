@@ -6,3 +6,6 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+_site/
+pipeline/本期交付/
+pipeline/index.html

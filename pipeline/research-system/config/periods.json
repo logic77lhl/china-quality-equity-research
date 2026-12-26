@@ -1,0 +1,51 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-26",
+  "current": "2026Q3",
+  "date_tag": "2026-12-26",
+  "valuation_snapshot": "2026-12-24",
+  "trading_days_to_review": 15,
+  "paths": {
+    "workspace": "本期交付",
+    "roster": "output/A股研究总单-2026版-{date_tag}.csv",
+    "market_dataset": "output/full_market_scan/market_dataset.csv",
+    "quarterly_json": "output/periodic_review/季报复核-{period}.json",
+    "quarterly_csv": "output/periodic_review/季报复核-{period}.csv",
+    "quarterly_md": "output/periodic_review/季报复核-{period}.md",
+    "quarterly_html": "output/periodic_review/季报复核-{period}.html",
+    "annual_json": "output/periodic_review/年度复核-{annual_year}.json",
+    "p1_additions": "output/p1_additions.json",
+    "p1_cards_md": "{workspace}/P1深研任务卡-增补{n}家-{date_tag}.md",
+    "p1_cards_html": "{workspace}/P1深研任务卡-增补{n}家-{date_tag}.html",
+    "queue": "output/research_queue.json",
+    "system_state": "output/system_state.json",
+    "valuation_source": "_archive/估值提醒仪表盘2.1-2026-12-24.html",
+    "valuation_out": "{workspace}/估值提醒仪表盘2.2-含季报复核-{date_tag}.html",
+    "valuation_csv_out": "{workspace}/A股估值基本面预期综合提醒-含季报级别-{date_tag}.csv",
+    "changes_md": "{workspace}/季度变化-{period}.md",
+    "changes_html": "{workspace}/季度变化-{period}.html",
+    "workbench_out": "{workspace}/观企-研究队列工作台.html",
+    "entry_html": "index.html",
+    "delivery_dir": "{workspace}"
+  },
+  "periods": {
+    "2026Q3": {
+      "report_date": "2026-09-30",
+      "yoy_base": "2025-09-30",
+      "single_base": "2026-06-30",
+      "prev_period": "2026Q2",
+      "prev_year": "2025Q3",
+      "deadline": "2026-11-13",
+      "announced": true
+    },
+    "2026Q4": {
+      "report_date": "2026-12-31",
+      "yoy_base": "2025-12-31",
+      "single_base": "2026-09-30",
+      "prev_period": "2026Q3",
+      "prev_year": "2025Q4",
+      "deadline": "2027-02-12",
+      "announced": false
+    }
+  }
+}

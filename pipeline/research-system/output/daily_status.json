@@ -1,0 +1,23 @@
+{
+  "source": "daily-stock-metrics",
+  "dsm_file": "output/2026-12-25/metrics_2026-12-25.csv",
+  "csv_sha256": "b80ead70ea55b01b4d582188186af16ac7b48083e21b83064c968a0addcf9578",
+  "as_of": "2026-12-25",
+  "run_at": "2026-12-26 20:25:38 北京时间",
+  "run_url": "",
+  "dsm_total_rows": 448,
+  "matched": 178,
+  "expected": 178,
+  "counts": {
+    "日J<20": 68,
+    "日J<0": 35,
+    "周J<20": 23,
+    "月J<20": 64,
+    "三周期共振超卖": 17,
+    "三周期共振新低": 0,
+    "日J>80": 40,
+    "数据不足": 2
+  },
+  "fetch_failed": false,
+  "missing_codes": []
+}

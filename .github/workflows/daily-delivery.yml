@@ -1,0 +1,110 @@
+name: daily-delivery
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 北京时间 = UTC+8。DSM 外部定时在北京 16:35 触发采集（通常几分钟内完成）；
+    # GitHub 原生 schedule 有 0~9 小时延迟，故铺开多档兜底。同一份 DSM CSV 幂等不产生空提交。
+    - cron: "50 8 * * 1-5"   # 北京 16:50（收盘采集后首档）
+    - cron: "30 9 * * 1-5"   # 北京 17:30（兜底 1）
+    - cron: "30 12 * * 1-5"  # 北京 20:30（兜底 2）
+    - cron: "30 1 * * 2-6"   # 北京次日 09:30（跨午夜补漏档）
+
+concurrency:
+  group: guanqi-daily-delivery
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+env:
+  TZ: Asia/Shanghai
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run daily pipeline (pull DSM metrics -> rebuild price/changes/entry)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python pipeline/run_daily.py
+
+      - name: Offline tests, link check & redlines
+        run: python -m unittest discover -s tests -v
+
+      - name: Commit and push changes (skip if unchanged)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html 本期交付 data/price_history \
+            pipeline/research-system/output/daily_status.json \
+            pipeline/research-system/output/market_review/market_review_ledger.json \
+            pipeline/research-system/output/market_review/dsm_base_bars.json
+          if git diff --cached --quiet; then
+            echo "内容无变化（同一交易日幂等），跳过提交"
+            exit 0
+          fi
+          AS_OF=$(python -c 'import json; print(json.load(open("pipeline/research-system/output/daily_status.json", encoding="utf-8"))["as_of"])')
+          git commit -m "daily delivery $(date +%F) price as_of=$AS_OF"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::push 连续失败"
+          exit 1
+
+      # Pages 总是发布：拉取失败但旧产物可用时也能把「带琥珀色警告横幅」的页面更新上去；
+      # 若流水线在写文件前硬失败（如代码错误或覆盖不足保护），前面步骤已 exit 非零，不会走到部署。
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Stage clean site directory
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp -r index.html 本期交付 _site/
+          touch _site/.nojekyll
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deploy_1
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait before deploy retry
+        if: always() && steps.deploy_1.outcome == 'failure'
+        run: sleep 30
+
+      - name: Deploy to GitHub Pages (retry 2)
+        id: deploy_2
+        if: always() && steps.deploy_1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait before deploy retry 2
+        if: always() && steps.deploy_1.outcome == 'failure' && steps.deploy_2.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy to GitHub Pages (retry 3)
+        if: always() && steps.deploy_1.outcome == 'failure' && steps.deploy_2.outcome == 'failure'
+        uses: actions/deploy-pages@v4

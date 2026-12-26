@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A股研究总单 · 价格层复核（KDJ-J，2026-12-25）</title>
+<style>
+:root{--ink:#1c2330;--muted:#5b6675;--line:#dfe5ec;--bg:#f6f8fb;--card:#fff;--brand:#14508c;--brand2:#e8f0f9;--warn:#8a5a00;--warnbg:#fff7e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 60px}
+h1{font-size:26px;line-height:1.35;margin:6px 0 18px;color:var(--brand)}
+h2{font-size:19px;margin:34px 0 12px;padding-left:10px;border-left:4px solid var(--brand)}
+h3{font-size:16px;margin:26px 0 8px;color:#123f70}
+p{margin:8px 0}
+blockquote{margin:8px 0;padding:9px 14px;background:var(--brand2);border-left:3px solid #9db9d8;border-radius:4px;color:#243b55;font-size:14px}
+blockquote p{margin:4px 0}
+ul,ol{margin:8px 0 8px 22px;padding:0}
+li{margin:4px 0}
+code{background:#eef2f7;border:1px solid #dde5ee;border-radius:4px;padding:0 4px;font:13px/1.5 Consolas,"Courier New",monospace;color:#0f3d70}
+table{border-collapse:collapse;width:100%;background:var(--card);margin:10px 0 18px;font-size:13px;box-shadow:0 1px 2px rgba(20,50,90,.06)}
+th,td{border:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#eef3f9;color:#17395f;font-weight:600;white-space:nowrap}
+td[align="right"],th[align="right"]{text-align:right;white-space:nowrap}
+tbody tr:nth-child(even){background:#fafcfe}
+tbody tr:hover{background:#f1f6fc}
+.note{color:var(--muted);font-size:13px}
+.wrap>table:first-of-type{font-size:14px}
+@media (max-width:820px){table{display:block;overflow-x:auto;white-space:nowrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>A股研究总单 · 价格层复核（KDJ-J，2026-12-25）</h1>
+<blockquote>
+<p>规则 <code>config/market_review_rules.json</code> v2.0.0（极简版：<strong>月线/周线红黄绿已撤掉，只看 J 值</strong>）｜ 对象：A股研究总单 178 家 ｜ 数据：daily-stock-metrics 每日行情（腾讯前复权日K，北交所新浪日K） ｜ 当期季报参照：2026Q3 ｜ 基准：沪深300</p>
+</blockquote>
+<blockquote>
+<p><strong>定位</strong>：季度复核看财报三色，价格层只看 KDJ 的 J 值；两层并列、不叠加为单一分数。J 超卖只作观察与复核分流，<strong>不构成买卖建议，不自动改研究结论与证据台账</strong>。</p>
+</blockquote>
+<h2>一、结论</h2>
+<ul>
+<li>口径：KDJ(9,3,3)，J=3K−2D；周线（周一~周日）、月线（自然月）由日线重采样后同式重算。阈值沿用旧仓库 <code>daily-stock-metrics</code>：J&lt;20 超卖、J&lt;0 新低、J&gt;80 超买。</li>
+<li>可判 J <strong>176</strong> 家（数据不足 2 家不判）｜ 日J&lt;20 <strong>68</strong> 家（其中日J&lt;0 深度超卖 35 家）｜ 周J&lt;20 23 家｜月J&lt;20 64 家｜ <strong>三周期共振超卖（含新低）17 家</strong>｜日J&gt;80 超买 40 家。</li>
+<li>标签分布：三周期共振超卖 17 家、日线超卖 51 家、日线超买 40 家、中性 68 家、数据不足 2 家。</li>
+<li>动作：<strong>三周期共振新低</strong> → 只记录：三周期 J&lt;0，可能尚未止跌；不列入低吸候选，不改研究结论；<strong>三周期共振超卖</strong> → 重点观察：日/周/月 J 同时 &lt;20；与季报红叠加 → 优先回原文核对；不直接当买点；<strong>日线超卖</strong> → 观察：日J&lt;20，等周线/月线确认，不改研究结论；<strong>日线超买</strong> → 观察：日J&gt;80，不追高，不改研究结论；<strong>中性</strong> → 维持：无 J 超卖/超买信号；<strong>数据不足</strong> → 待行情补全：上市不足 120 交易日，不参与 J 判定</li>
+</ul>
+<h2>二、三周期共振超卖名单（17 家，日/周/月 J 同时 &lt;20）</h2>
+<table><thead><tr>
+<th align="left">公司（代码）</th>
+<th align="left">分组</th>
+<th align="right">日J</th>
+<th align="right">周J</th>
+<th align="right">月J</th>
+<th align="left">季报级别</th>
+<th align="right">月涨跌%</th>
+<th align="left">建议动作</th>
+</tr></thead><tbody>
+<tr>
+<td align="left">恒瑞医药（600276）</td>
+<td align="left">核心</td>
+<td align="right">-8.3</td>
+<td align="right">-6.3</td>
+<td align="right">18.4</td>
+<td align="left">绿</td>
+<td align="right">—</td>
+<td align="left">重点观察：日/周/月 J 同时 &lt;20；与季报红叠加 → 优先回原文核对；不直接当买点</td>
+</tr>
+<tr>
+<td align="left">沪电股份（002463）</td>
+<td align="left">核心</td>
+<td align="right">-6.8</td>
+<td align="right">3.8</td>
+<td align="right">-8.8</td>
+<td align="left">黄</td>
+<td align="right">—</td>
+<td align="left">重点观察：日/周/月 J 同时 &lt;20；与季报红叠加 → 优先回原文核对；不直接当买点</td>
+</tr>
+<tr>
+<td align="left">锦波生物（920982）</td>
+<td align="left">观察</td>
+<td align="right">-6.1</td>
+<td align="right">-4.3</td>
+<td align="right">8.5</td>
+<td align="left">红</td>
+<td align="right">—</td>
+<td align="left">重点观察：日/周/月 J 同时 &lt;20；与季报红叠加 → 优先回原文核对；不直接当买点</td>
+</tr>
+<tr>
+<td align="left">大族数控（301200）</td>
+<td align="left">观察</td>
+<td align="right">-4.5</td>
+<td align="right">8.4</td>
+<td align="right">-19.6</td>
+<td align="left">黄</td>
+<td align="right">—</td>
+<td align="left">重点观察：日/周/月 J 同时 &lt;20；与季报红叠加 → 优先回原文核对；不直接当买点</td>
+</tr>
+<tr>
+<td align="left">博迁新材（605376）</td>
+<td align="left">观察</td>
+<td align="right">-3.0</td>
+<td align="right">13.3</td>
+<td align="right">-22.3</td>
+<td align="left">黄</td>
+<td align="right">—</td>
+<td align="left">重点观察：日/周/月 J 同时 &lt;20；与季报红叠加 → 优先回原文核对；不直接当买点</td>
+</tr>
+<tr>
+<td align="left">强瑞技术（301128）</td>
+<td align="left">核心</td>
+<td align="right">-2.6</td>
+<td align="right">4.2</td>
+<td align="right">-16.8</td>
+<td align="left">黄</td>
+<td align="right">—</td>
+<td align="left">重点观察：日/周/月 J 同时 &lt;20；与季报红叠加 → 优先回原文核对；不直接当买点</td>
+</tr>
+<tr>
+<td align="left">东方电缆（603606）</td>
+<td align="left">核心</td>
+<td align="right">-1.4</td>
+<td align="right">-0.8</td>
+<td align="right">1.1</td>
+<td align="left">黄</td>
+<td align="right">—</td>
+<td align="left">重点观察：日/周/月 J 同时 &lt;20；与季报红叠加 → 优先回原文核对；不直接当买点</td>
+</tr>
+<tr>
+<td align="left">思特威（688213）</td>
+<td align="left">观察</td>
+<td align="right">-0.2</td>
+<td align="right">-8.9</td>
+<td align="right">5.3</td>
+<td align="left">黄</td>
+<td align="right">—</td>
+<td align="left">重点观察：日/周/月 J 同时 &lt;20；与季报红叠加 → 优先回原文核对；不直接当买点</td>
+</tr>
+<tr>
+<td align="left">工业富联（601138）</td>
+<td align="left">核心</td>
+<td align="right">-0.1</td>
+<td align="right">7.5</td>
+<td align="right">-8.7</td>
+<td align="left">黄</td>
+<td align="right">—</td>
+<td align="left">重点观察：日/周/月 J 同时 &lt;20；与季报红叠加 → 优先回原文核对；不直接当买点</td>
+</tr>
+<tr>
+<td align="left">神火股份（000933）</td>
+<td align="left">核心</td>
+<td align="right">5.4</td>
+<td align="right">2.0</td>
+<td align="right">-9.0</td>
+<td align="left">绿</td>
+<td align="right">—</td>
+<td align="left">重点观察：日/周/月 J 同时 &lt;20；与季报红叠加 → 优先回原文核对；不直接当买点</td>
+</tr>
+<tr>
+<td align="left">阳光电源（300274）</td>
+<td align="left">观察</td>
+<td align="right">6.3</td>
+<td align="right">7.0</td>
+<td align="right">-9.6</td>
+<td align="left">红</td>
+<td align="right">—</td>
+<td align="left">重点观察：日/周/月 J 同时 &lt;20；与季报红叠加 → 优先回原文核对；不直接当买点</td>
+</tr>
+<tr>
+<td align="left">世纪华通（002602）</td>
+<td align="left">核心</td>
+<td align="right">8.0</td>
+<td align="right">8.7</td>
+<td align="right">-4.5</td>
+<td align="left">绿</td>
+<td align="right">—</td>
+<td align="left">重点观察：日/周/月 J 同时 &lt;20；与季报红叠加 → 优先回原文核对；不直接当买点</td>
+</tr>
+<tr>
+<td align="left">蓝特光学（688127）</td>
+<td align="left">核心</td>
+<td align="right">8.0</td>
+<td align="right">17.1</td>
+<td align="right">-17.1</td>
+<td align="left">绿</td>
+<td align="right">—</td>
+<td align="left">重点观察：日/周/月 J 同时 &lt;20；与季报红叠加 → 优先回原文核对；不直接当买点</td>
+</tr>
+<tr>
+<td align="left">德业股份（605117）</td>
+<td align="left">核心</td>
+<td align="right">8.3</td>
+<td align="right">-2.1</td>
+<td align="right">-13.2</td>
+<td align="left">绿</td>
+<td align="right">—</td>
+<td align="left">重点观察：日/周/月 J 同时 &lt;20；与季报红叠加 → 优先回原文核对；不直接当买点</td>
+</tr>
+<tr>
+<td align="left">华测导航（300627）</td>
+<td align="left">核心</td>
+<td align="right">10.0</td>
+<td align="right">18.8</td>
+<td align="right">-0.9</td>
+<td align="left">红</td>
+<td align="right">—</td>
+<td align="left">重点观察：日/周/月 J 同时 &lt;20；与季报红叠加 → 优先回原文核对；不直接当买点</td>
+</tr>
+<tr>
+<td align="left">中熔电气（301031）</td>
+<td align="left">核心</td>
+<td align="right">13.7</td>
+<td align="right">-1.2</td>
+<td align="right">-8.7</td>
+<td align="left">黄</td>
+<td align="right">—</td>
+<td align="left">重点观察：日/周/月 J 同时 &lt;20；与季报红叠加 → 优先回原文核对；不直接当买点</td>
+</tr>
+<tr>
+<td align="left">比亚迪（002594）</td>
+<td align="left">核心</td>
+<td align="right">18.4</td>
+<td align="right">16.6</td>
+<td align="right">1.7</td>
+<td align="left">黄</td>
+<td align="right">—</td>
+<td align="left">重点观察：日/周/月 J 同时 &lt;20；与季报红叠加 → 优先回原文核对；不直接当买点</td>
+</tr>
+</tbody></table>
+<p>其中<strong>季报同为红</strong>（优先回原文核对）：3 家——锦波生物（920982）、阳光电源（300274）、华测导航（300627）。</p>
+<p><strong>日J&lt;0 深度超卖共 35 家</strong>（含未达三周期共振者）：恒瑞医药（-8.3）、沪电股份（-6.8）、锦波生物（-6.1）、大族数控（-4.5）、博迁新材（-3.0）、强瑞技术（-2.6）、东方电缆（-1.4）、思特威（-0.2）、工业富联（-0.1）、珀莱雅（-18.0）、强一股份（-17.3）、久立特材（-16.4）、万华化学（-14.4）、爱美客（-12.9）、天孚通信（-11.1）、盐湖股份（-11.0）、飞科电器（-10.4）、三全食品（-9.4）、北方华创（-9.2）、影石创新（-8.9）、拓荆科技（-7.0）、重庆啤酒（-6.7）、德力佳（-5.1）、沃尔核材（-5.0）、国电南瑞（-4.5）、三鑫医疗（-4.3）、法拉电子（-3.6）、润本股份（-3.2）、东鹏饮料（-3.1）、华能蒙电（-2.9）、宏发股份（-2.2）、华测检测（-1.0）、海天味业（-0.8）、苏泊尔（-0.6）、热威股份（-0.6）。完整名单与逐家 J 值见 <code>价格层复核-2026-12-25.csv</code>。</p>
+<h2>三、边界与复跑</h2>
+<ul>
+<li>月线 / 周线的 J 值由日线按自然周 / 自然月聚合后重算，不是 5 / 20 交易日滚动窗（20 日涨跌、距 52 周高点仅为辅助读数）。</li>
+<li>上市不足 120 个交易日者列「数据不足」，不参与 J 判定；价格为前复权收盘价，除权除息日涨跌已还原。</li>
+<li>季报级别列仅作跨层参照（来自 <code>季报复核-2026Q3.json</code>），两层规则独立，不合并。</li>
+<li>J 超卖 ≠ 买点：下跌趋势中 J 可在超卖区钝化多日；本期样本中位回撤约 -24%，单独「日J&lt;20」噪声较大，优先看「三周期共振超卖」与「日J&lt;0」，并与季报红叠加情况交叉验证。</li>
+<li>复跑：<code>python scripts/market_review.py --stage all</code>（或 <code>--stage fetch</code> / <code>--stage review</code>）；台账 <code>market_review_ledger.json</code> 只记每码每期 J 值与历史，不记红黄绿与 watch。</li>
+</ul>
+</div>
+</body>
+</html>
