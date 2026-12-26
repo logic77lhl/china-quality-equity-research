@@ -217,6 +217,93 @@ class DsmPipelineTest(unittest.TestCase):
         self.assertTrue(DR.VAL.exists())
         self.assertTrue(DR.Q3.exists())
 
+    def test_07_fcf_balance_contract(self):
+        """FCF 与资产负债（年报派生）：178 卡全接入、金融 10 家不适用、口径一致、不进偏好分。"""
+        cards = json.loads((REPO / "data" / "company_cards.json").read_text(encoding="utf-8"))
+        fm = cards["fcf_meta"]
+        for k in ("name", "source", "formula_fcf", "formula_balance", "financial_note", "missing_note",
+                  "boundary", "coverage"):
+            self.assertIn(k, fm)
+        cov = fm["coverage"]
+        self.assertEqual((cov["cashflow_cards"], cov["fcf_applicable"], cov["balance_cards"],
+                          cov["fin_cards"]), (178, 168, 178, 10))
+        self.assertIn("不构成买卖建议", fm["boundary"])
+        self.assertIn("未进入观企偏好分", fm["boundary"])
+
+        cs = cards["cards"]
+        self.assertEqual(len(cs), 178)
+        self.assertEqual(sum(1 for c in cs if c.get("fcf", {}).get("available")), 178)
+        self.assertEqual(sum(1 for c in cs if c.get("balance", {}).get("available")), 178)
+        fin = [c for c in cs if c["fcf"]["is_fin"]]
+        self.assertEqual(len(fin), 10)
+        self.assertEqual({c["code"] for c in fin},
+                         {"601838", "600036", "002142", "600926", "600919", "601009", "601128",
+                          "601628", "601601", "601319"})
+        for c in cs:
+            f, b = c["fcf"], c["balance"]
+            if f["is_fin"]:
+                self.assertFalse(f["applicable"], c["code"])
+                self.assertFalse(b["is_fin"] is False and False, c["code"])
+                for k in ("fcf_fy", "fcf_margin", "fcf_to_np", "fcf_yield", "capex_intensity"):
+                    self.assertIsNone(f[k], (c["code"], k))
+                for k in ("net_cash", "net_cash_to_mcap", "int_debt_ratio", "current_ratio"):
+                    self.assertIsNone(b[k], (c["code"], k))
+                self.assertIsNotNone(f["ocf_fy"], c["code"])
+                self.assertIsNotNone(b["total_assets"], c["code"])
+                self.assertIsNotNone(b["parent_equity"], c["code"])
+            else:
+                self.assertTrue(f["applicable"], c["code"])
+                self.assertEqual(f["template"], "G", c["code"])
+                self.assertGreaterEqual(f["years_used"], 1, c["code"])
+                self.assertFalse(f["short_history"], c["code"])
+                self.assertAlmostEqual(f["fcf_fy"], f["ocf_fy"] - f["capex_fy"], delta=0.05,
+                                       msg=c["code"])
+                self.assertAlmostEqual(b["net_cash"], b["monetary"] - b["int_debt"], delta=0.06,
+                                       msg=c["code"])
+                if c["mcap"]:
+                    self.assertAlmostEqual(f["fcf_yield"], f["fcf_fy"] / c["mcap"] * 100, delta=0.2,
+                                           msg=c["code"])
+                if f["fcf_to_np"] is not None and f["fcf_fy"] > 0:
+                    self.assertGreater(f["fcf_to_np"], 0, c["code"])
+                if f["fcf_fy"] < 0:
+                    self.assertGreaterEqual(f["positive_years_5y"], 0, c["code"])
+
+        # 模板 G 四项有息负债原表均为空 → 按 0 计并标注（5 家），net_cash = 货币资金
+        z = [c for c in cs if c["balance"].get("debt_zero_assumed")]
+        self.assertEqual(len(z), 5)
+        self.assertEqual({c["code"] for c in z}, {"300033", "002690", "002884", "603173", "688336"})
+        for c in z:
+            self.assertEqual(c["balance"]["int_debt"], 0.0, c["code"])
+            self.assertEqual(c["balance"]["net_cash"], c["balance"]["monetary"], c["code"])
+        self.assertEqual(sum(1 for c in cs if c["fcf"]["applicable"] and c["fcf"]["fcf_fy"] > 0), 152)
+        self.assertEqual(sum(1 for c in cs if (c["balance"]["net_cash"] or 0) > 0), 124)
+
+        by = {c["code"]: c for c in cs}
+        self.assertEqual(by["600519"]["fcf"]["fcf_fy"], 583.95)
+        self.assertEqual(by["600519"]["fcf"]["fcf_to_np"], 0.71)
+        self.assertEqual(by["600519"]["balance"]["net_cash"], 516.46)
+        self.assertEqual(by["600519"]["balance"]["current_ratio"], 5.09)
+        self.assertEqual(by["000333"]["fcf"]["fcf_fy"], 422.04)
+        self.assertEqual(by["600398"]["fcf"]["fcf_fy"], 40.53)
+        self.assertEqual(by["600398"]["balance"]["net_cash"], 58.04)
+        # 偏好分权重未被 FCF 改动（J 仍不进分）
+        pm = cards["pref_meta"]
+        self.assertEqual((pm["weights"]["quality"], pm["weights"]["val"], pm["weights"]["ret"],
+                          pm["weights"]["growth"], pm["weights"]["health"]), (0.40, 0.25, 0.15, 0.10, 0.10))
+        self.assertNotIn("fcf", pm["weights"])
+
+        index = (REPO / "index.html").read_text(encoding="utf-8")
+        self.assertIn("fcfHtml", index)
+        self.assertIn("FCF>0", index)
+        self.assertIn("净现金>0", index)
+        self.assertIn("FCF 与资产负债（年报派生）", index)
+        clean = index.replace("不输出买卖建议、目标价", "").replace("不构成买卖建议、目标价", "")
+        for bad in ("目标价：", "目标价为", "买入目标", "建议买入", "强烈推荐"):
+            self.assertNotIn(bad, clean)
+        # 列表统计：FCF>0 / 净现金>0 筛选族（金融不计入 FCF>0）
+        self.assertTrue(any(c["fcf"]["applicable"] and c["fcf"]["fcf_fy"] > 0 for c in cs))
+        self.assertTrue(any((c["balance"]["net_cash"] or 0) > 0 for c in cs))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

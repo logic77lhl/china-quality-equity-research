@@ -1,5 +1,14 @@
 # 变更记录
 
+## v2.6.0 — 2026-12-26
+
+- **公司卡片接入「FCF 与资产负债」（年报派生，信息增强、不进偏好分）**：`pipeline/card_system/build_cards.py` 读取 DSM 新缓存 `_fin_cache/cashflow.csv` + `balance.csv`，为 178/178 张卡挂 `fcf` / `balance` 字段与顶层 `fcf_meta`。
+  - FCF = 经营现金流净额 − 购建长期资产支付的现金（`NETCASH_OPERATE − CONSTRUCT_LONG_ASSET`）；净现金 = 货币资金 −（短借+长借+应付债券+一年内到期）；派生 FCF/营收、FCF/归母、FCF 收益率、capex/营收、近 5 年累计 FCF 与正向年数、净现金/市值、有息负债率、流动比率、商誉/应收/存货相对规模。
+  - 金融 10 家（7 银行 + 3 保险，模板 B/I/S）`applicable=false`：FCF、净现金、流动比率不适用置空，只展示 OCF 与总资产/归母净资产/货币资金，不以 0 替代；`FCF>0` 筛选自动排除。
+  - 口径覆盖：`fcf_applicable` 168 / `balance_cards` 178 / `fin_cards` 10 / `cf_latest` 与 `bal_latest` 均为 2026-09-30；模板 G 四项有息负债原表全空按 0 计并标 `debt_zero_assumed`（5 家）。近 5 年数据不足标 `short_history`（当前 0 家），缺失显示「—」。
+  - 页面：卡片弹窗新增 FCF/资产负债 KPI 区块与口径说明；图例新增一行；筛选新增「FCF>0」（152 家）与「净现金>0」（124 家）。**偏好分权重不变**（质量40/估值25/回报15/成长10/季报健康10，J 仍不进分）。
+  - 数据源侧配套：DSM `fetch_cashflow.py` 抓取 178/178 家 8,850 行现金流年报（OCF/capex 0 缺失），`balance.csv` 补齐 4 家北交所（9,537 行、448/448 码）。仓库单测新增 `test_07_fcf_balance_contract`。
+
 ## v2.5.0 — 2026-12-26
 
 - **新增「高股息 / 股东回报标的介入复核」**（规则 `dividend_review_rules.json` v1.0.0，纯标准库引擎 `pipeline/research-system/scripts/dividend_review.py`）：对 178 家按固定顺序「资产类型 → 缺项封顶 C → 一票否决 D → 待解项 B2 → 主锚股息率 vs 6%」输出 A/B1/B2/C/D 研究介入等级与条件化观察阈值（主锚 DPS ÷ 6%，不是目标价）。

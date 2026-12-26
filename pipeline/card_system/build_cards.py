@@ -294,6 +294,157 @@ def dividend_link_html() -> str:
         return '<span>高股息介入观察（待生成）</span>'
 
 
+FIN_TEMPLATES = {"B", "I", "S"}
+
+
+def _dsm_csv_opt(relpath: str, offline: bool = False) -> str:
+    """可选 DSM 缓存：文件缺失/拉取失败时返回空串，不阻塞卡片生成。"""
+    try:
+        txt, _ = dsm_csv(relpath, offline)
+        return txt
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def _annual_map(txt: str) -> dict:
+    """{code: {year: row}}：只取 reportDate 为 12-31 的年报行（现金流/资产负债表同口径）。"""
+    out = defaultdict(dict)
+    if not txt:
+        return out
+    for r in csv.DictReader(io.StringIO(txt)):
+        rd = (r.get("reportDate") or "")[:10]
+        if len(rd) == 10 and rd[4] == "-" and rd[5:7] == "12":
+            try:
+                out[str(r["code"]).zfill(6)][int(rd[:4])] = r
+            except (KeyError, ValueError):
+                continue
+    return out
+
+
+def _yi(v):
+    """元 → 亿元（保留 2 位）；None 透传。"""
+    return None if v is None else round(v / 1e8, 2)
+
+
+def attach_fcf_balance(cards: list, cf_txt: str, bal_txt: str) -> dict:
+    """给每张卡挂 fcf / balance 派生指标（年报口径）并返回 fcf_meta。
+
+    FCF = NETCASH_OPERATE − CONSTRUCT_LONG_ASSET（现金流量表，年报累计）；
+    净现金 = MONETARYFUNDS − (SHORT_LOAN+LONG_LOAN+BOND_PAYABLE+NONCURRENT_LIAB_1YEAR)；
+    金融（模板 B/I/S：银行/保险/券商）：FCF、净现金、流动比率一律 None（不适用，不以 0 替代）。
+    """
+    cf_ann = _annual_map(cf_txt)
+    bal_ann = _annual_map(bal_txt)
+    cf_latest = ""
+    for r in csv.DictReader(io.StringIO(cf_txt)) if cf_txt else []:
+        cf_latest = max(cf_latest, (r.get("reportDate") or "")[:10])
+    bal_latest = ""
+    for r in csv.DictReader(io.StringIO(bal_txt)) if bal_txt else []:
+        bal_latest = max(bal_latest, (r.get("reportDate") or "")[:10])
+
+    for c in cards:
+        code = c["code"]
+        ann = {a["y"]: a for a in (c.get("annual10") or [])}
+        mc = c.get("mcap")
+
+        # ---------------- balance
+        by = bal_ann.get(code, {})
+        byear = max(by) if by else None
+        brow = by.get(byear) if byear is not None else None
+        tpl = ((brow or {}).get("template") or "").strip()
+        is_fin = tpl in FIN_TEMPLATES
+        bal = {"available": bool(brow), "year": byear, "template": tpl or None, "is_fin": is_fin,
+               "total_assets": None, "total_liab": None, "parent_equity": None, "monetary": None,
+               "goodwill": None, "int_debt": None, "net_cash": None, "net_cash_to_mcap": None,
+               "int_debt_ratio": None, "current_ratio": None, "goodwill_to_equity": None,
+               "receivable_to_rev": None, "inventory_to_rev": None, "debt_zero_assumed": False}
+        if brow:
+            ta = _f(brow.get("TOTAL_ASSETS"))
+            tl = _f(brow.get("TOTAL_LIABILITIES"))
+            peq = _f(brow.get("TOTAL_PARENT_EQUITY"))
+            cash = _f(brow.get("MONETARYFUNDS"))
+            gw = _f(brow.get("GOODWILL"))
+            parts = [_f(brow.get(k)) for k in ("SHORT_LOAN", "LONG_LOAN", "BOND_PAYABLE", "NONCURRENT_LIAB_1YEAR")]
+            has_debt = any(x is not None for x in parts)
+            debt = sum(x for x in parts if x is not None) if has_debt else None
+            # 模板 G（一般工商业）四项有息负债均为空 = 报告未列示该科目（东财对 0 值行不返回）→ 按 0 计并标注；
+            # 其他模板（银行/保险/券商）不推断，保持 None。
+            zero_assumed = (not has_debt) and tpl == "G"
+            if zero_assumed:
+                debt = 0.0
+            rev = (ann.get(byear) or {}).get("rev")
+            bal.update({"total_assets": _yi(ta), "total_liab": _yi(tl), "parent_equity": _yi(peq),
+                        "monetary": _yi(cash), "goodwill": _yi(gw), "int_debt": _yi(debt),
+                        "debt_zero_assumed": zero_assumed})
+            if not is_fin:
+                nc = (cash - debt) if (cash is not None and debt is not None) else None
+                ca, cl = _f(brow.get("TOTAL_CURRENT_ASSETS")), _f(brow.get("TOTAL_CURRENT_LIAB"))
+                rec, inv = _f(brow.get("ACCOUNTS_RECE")), _f(brow.get("INVENTORY"))
+                bal.update({
+                    "net_cash": _yi(nc),
+                    "net_cash_to_mcap": round(nc / 1e8 / mc * 100, 1) if (nc is not None and mc) else None,
+                    "int_debt_ratio": round(debt / ta * 100, 1) if (debt is not None and ta) else None,
+                    "current_ratio": round(ca / cl, 2) if (ca is not None and cl) else None,
+                    "goodwill_to_equity": round(gw / peq * 100, 1) if (gw is not None and peq) else None,
+                    "receivable_to_rev": round(rec / 1e8 / rev * 100, 1) if (rec is not None and rev) else None,
+                    "inventory_to_rev": round(inv / 1e8 / rev * 100, 1) if (inv is not None and rev) else None,
+                })
+        c["balance"] = bal
+
+        # ---------------- FCF
+        cfy = cf_ann.get(code, {})
+        cyear = max(cfy) if cfy else None
+        crow = cfy.get(cyear) if cyear is not None else None
+        cf_tpl = ((crow or {}).get("template") or "").strip()
+        fin = is_fin or cf_tpl in FIN_TEMPLATES
+        fcf = {"available": bool(crow), "year": cyear, "template": cf_tpl or None, "is_fin": fin,
+               "applicable": bool(crow) and not fin, "ocf_fy": None, "capex_fy": None, "fcf_fy": None,
+               "fcf_margin": None, "fcf_to_np": None, "fcf_yield": None, "capex_intensity": None,
+               "years_used": 0, "fcf_5y_sum": None, "positive_years_5y": None, "short_history": False}
+        if crow:
+            ocf = _f(crow.get("NETCASH_OPERATE"))
+            capex = _f(crow.get("CONSTRUCT_LONG_ASSET"))
+            fcf.update({"ocf_fy": _yi(ocf), "capex_fy": _yi(capex)})
+            a = ann.get(cyear) or {}
+            rev, npf = a.get("rev"), a.get("np")
+            if not fin and ocf is not None and capex is not None:
+                f = ocf - capex
+                fcf.update({
+                    "fcf_fy": _yi(f),
+                    "fcf_margin": round(f / 1e8 / rev * 100, 1) if rev else None,
+                    "fcf_to_np": round(f / 1e8 / npf, 2) if (npf and npf > 0) else None,
+                    "fcf_yield": round(f / 1e8 / mc * 100, 2) if mc else None,
+                    "capex_intensity": round(capex / 1e8 / rev * 100, 1) if rev else None,
+                })
+                fy5 = []
+                for y in sorted(cfy)[-5:]:
+                    rr = cfy[y]
+                    o, cp = _f(rr.get("NETCASH_OPERATE")), _f(rr.get("CONSTRUCT_LONG_ASSET"))
+                    if o is not None and cp is not None:
+                        fy5.append((o - cp) / 1e8)
+                fcf.update({"years_used": len(fy5), "fcf_5y_sum": round(sum(fy5), 2),
+                            "positive_years_5y": sum(1 for x in fy5 if x > 0), "short_history": len(fy5) < 5})
+        c["fcf"] = fcf
+
+    meta = {
+        "name": "FCF 与资产负债（派生）",
+        "source": "DSM _fin_cache/cashflow.csv + balance.csv（东财 datacenter 公开接口，L2）；年报口径（12-31，单位亿元）",
+        "formula_fcf": "FCF = NETCASH_OPERATE − CONSTRUCT_LONG_ASSET；fcf_yield = FCF ÷ 总市值；fcf_margin = FCF ÷ 营收；capex_intensity = capex ÷ 营收",
+        "formula_balance": "净现金 = 货币资金 − (短期借款+长期借款+应付债券+一年内到期非流动负债)；有息负债率 = 有息负债 ÷ 总资产；流动比率 = 流动资产 ÷ 流动负债；商誉/应收/存货相对归母净资产或营收",
+        "financial_note": "银行/保险/券商（模板 B/I/S，10 家）FCF、净现金、流动比率不适用（capex 无经济含义、存款是负债），仅展示 OCF 与总资产/净资产/货币资金，不以 0 替代",
+        "missing_note": "缺失字段显示「—」且不参与筛选；模板 G 四项有息负债原表均为空时视为 0（debt_zero_assumed，卡片注明）；近 5 年不足 5 个年报标 short_history，不按 0 补齐",
+        "boundary": "仅用于研究复核与信息展示，不构成买卖建议、目标价或收益预测；未进入观企偏好分权重（偏好分仍为质量40/估值25/回报15/成长10/季报健康10）。",
+        "coverage": {
+            "cashflow_cards": sum(1 for c in cards if c["fcf"]["available"]),
+            "fcf_applicable": sum(1 for c in cards if c["fcf"]["applicable"]),
+            "balance_cards": sum(1 for c in cards if c["balance"]["available"]),
+            "fin_cards": sum(1 for c in cards if c["balance"]["is_fin"]),
+            "cf_latest": cf_latest or None, "bal_latest": bal_latest or None,
+        },
+    }
+    return meta
+
+
 def build(offline: bool = False, as_of_override: str = "", out_html: Path | None = None,
           out_json: Path | None = None, dsm_run_url: str = "") -> dict:
     roster = load_roster()
@@ -322,6 +473,8 @@ def build(offline: bool = False, as_of_override: str = "", out_html: Path | None
     fund_rows = list(csv.DictReader(io.StringIO(fund_txt)))
     div_rows = list(csv.DictReader(io.StringIO(div_txt)))
     metrics_rows = list(csv.DictReader(io.StringIO(metrics_txt)))
+    cf_txt = _dsm_csv_opt("_fin_cache/cashflow.csv", offline)
+    bal_txt = _dsm_csv_opt("_fin_cache/balance.csv", offline)
 
     by_code = defaultdict(list)
     for r in fund_rows:
@@ -454,6 +607,7 @@ def build(offline: bool = False, as_of_override: str = "", out_html: Path | None
     pref = compute_pref(cards)
     for c in cards:
         c["pref"] = pref[c["code"]]
+    fcf_meta = attach_fcf_balance(cards, cf_txt, bal_txt)
 
     out = {
         "generated": time.strftime("%Y-%m-%d %H:%M", time.localtime()),
@@ -469,6 +623,7 @@ def build(offline: bool = False, as_of_override: str = "", out_html: Path | None
                       "季报健康=绿100/黄55/红10；缺失子项记50中性并标注。J信号属价格层，独立展示、不计入。",
             "boundary": "仅用于研究复核顺序，不是买卖建议、目标价或收益预测。",
         },
+        "fcf_meta": fcf_meta,
         "cards": cards,
     }
     jpath = out_json or (HERE / "company_cards.json")

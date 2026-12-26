@@ -88,6 +88,7 @@ tbody tr:hover{background:#f2f7ff}
     <div class="row"><b>季报复核（财报层 · 季度更新）：</b><span class="tag t-green">季报·绿</span> 无触发项 <span class="tag t-amber">季报·黄</span> 盈利/现金流/毛利率等转弱预警 <span class="tag t-red">季报·红</span> 风险红灯（须 15 个交易日内回原文核对）</div>
     <div class="row"><b>J 信号（价格层 · 每日更新，与季报独立不叠加）：</b><span class="tag t-blue">超卖</span> 日J&lt;20 或三周期共振超卖（观察） <span class="tag t-purple">共振新低</span> 日/周/月 J 同时&lt;0 <span class="tag t-orange">超买</span> 日J&gt;80 <span class="tag t-gray">中性 / 数据不足</span>（上市&lt;120交易日不判）</div>
     <div class="row"><b>观企偏好分（研究复核排序，非买卖信号）：</b>质量 40% ｜ 估值 25% ｜ 股东回报 15% ｜ 成长 10% ｜ 季报健康 10%；各子项为 178 家内百分位，缺失记 50 中性；J 信号不计入总分</div>
+    <div class="row"><b>FCF 与资产负债（年报派生）：</b>FCF = 经营现金流净额 − 资本开支（购建长期资产支付的现金）；净现金 = 货币资金 − 有息负债；金融业（银行/保险/券商）FCF、净现金、流动比率不适用（仅展示 OCF 与总资产/净资产/货币资金）；缺失显示「—」，仅作研究信息、不进偏好分。</div>
     <div class="row">⚠️ J 超卖 ≠ 买点；财报层与价格层并列展示、不互相抵消；偏好分只用于研究复核先后，不输出买卖建议、目标价，也不是收益预测。</div>
   </div>
 
@@ -158,7 +159,8 @@ $('stats').innerHTML = [
 
 const FILTERS = [
   ['all','全部'],['core','核心'],['red','季报红'],['pref70','偏好分≥70'],
-  ['roe20','5年ROE≥20%'],['payout50','分红率≥50%'],['fin','有十年财报']
+  ['roe20','5年ROE≥20%'],['payout50','分红率≥50%'],['fin','有十年财报'],
+  ['fcfpos','FCF>0'],['ncfpos','净现金>0']
 ];
 let active='all', sortKey='pref', sortAsc=false;
 $('filters').innerHTML = FILTERS.map(([k,l])=>`<div class="chip ${k==='all'?'on':''}" data-f="${k}">${l}</div>`).join('');
@@ -191,6 +193,8 @@ function filtered(){
     if (active==='roe20' && !(c.core.roe_avg5>=20)) return false;
     if (active==='payout50' && !(c.payout2025>=50)) return false;
     if (active==='fin' && !c.has_fin) return false;
+    if (active==='fcfpos' && !(c.fcf && c.fcf.applicable && c.fcf.fcf_fy > 0)) return false;
+    if (active==='ncfpos' && !(c.balance && c.balance.net_cash > 0)) return false;
     return true;
   });
   r.sort((a,b)=>{
@@ -291,6 +295,58 @@ function prefHtml(c){
     <div class="note">各维为名单内百分位（0–100，越高越靠前）：质量 = ROE 5年均值/最低 + ROIC 5年均值 + 5年累计净现比（各 1/4）；估值 = 1/PE 55% + PE 5年分位 45%（越低越便宜）；股东回报 = 2025分红率 50% + 股息率 50%；成长 = 2026Q3 营收/归母同比各 50%；季报健康 = 绿 100 / 黄 55 / 红 10。J 信号属价格层，不计入。</div>
   </div>`;
 }
+function fcfHtml(c){
+  const f = c.fcf || {}, b = c.balance || {}, fm = D.fcf_meta || {};
+  if(!f.available && !b.available){
+    return `<div class="prefbox"><div class="prefhead"><b>FCF 与资产负债</b><span class="preftag">DSM 现金流 / 资产负债表缓存待接入</span></div><div class="note">未取到 FCF 与资产负债表数据（_fin_cache/cashflow.csv、balance.csv），本卡暂不展示该口径。</div></div>`;
+  }
+  const val = (v, d=2) => (v==null || v==='' || isNaN(v)) ? '—' : `${Number(v).toFixed(d)}亿`;
+  const pct = (v, d=1) => (v==null || v==='' || isNaN(v)) ? '—' : `${Number(v).toFixed(d)}%`;
+  const fin = !!f.is_fin || !!b.is_fin;
+  let kp;
+  if(fin){
+    kp = [
+      ['经营现金流 OCF', val(f.ocf_fy)],
+      ['总资产', val(b.total_assets)],
+      ['归母净资产', val(b.parent_equity)],
+      ['货币资金', val(b.monetary)],
+      ['有息负债', val(b.int_debt)],
+      ['年报', f.year || b.year || '—'],
+    ];
+  } else {
+    kp = [
+      ['FCF（年报）', val(f.fcf_fy)],
+      ['经营现金流 OCF', val(f.ocf_fy)],
+      ['资本开支 capex', val(f.capex_fy)],
+      ['FCF / 营收', pct(f.fcf_margin)],
+      ['FCF / 归母', f.fcf_to_np==null?'—':Number(f.fcf_to_np).toFixed(2)+'x'],
+      ['FCF 收益率', pct(f.fcf_yield, 2)],
+      ['近5年累计 FCF', val(f.fcf_5y_sum)],
+      ['近5年 FCF 为正', f.years_used ? `${f.positive_years_5y} / ${f.years_used} 年` : '—'],
+      ['capex / 营收', pct(f.capex_intensity)],
+      ['净现金', val(b.net_cash)],
+      ['净现金 / 市值', pct(b.net_cash_to_mcap)],
+      ['有息负债率', pct(b.int_debt_ratio)],
+      ['流动比率', b.current_ratio==null?'—':Number(b.current_ratio).toFixed(2)],
+      ['商誉 / 归母', pct(b.goodwill_to_equity)],
+      ['应收 / 营收', pct(b.receivable_to_rev)],
+      ['存货 / 营收', pct(b.inventory_to_rev)],
+    ];
+  }
+  const miss = [];
+  if(!f.available) miss.push('现金流表缺失');
+  else if(!f.applicable && !fin) miss.push('FCF 缺 OCF/capex');
+  if(f.short_history) miss.push(`FCF 仅 ${f.years_used} 个年报（<5 年，未补 0）`);
+  if(!b.available) miss.push('资产负债表缺失');
+  const note = fin
+    ? '金融业（模板对应银行/保险/券商）：FCF、净现金、流动比率不适用（capex 无经济含义、存款属负债），仅展示 OCF 与总资产/净资产/货币资金。'
+    : 'FCF = 经营现金流净额 − 购建固定资产、无形资产和其他长期资产支付的现金；净现金 = 货币资金 − 有息负债（短借+长借+应付债券+一年内到期）；年报口径。' + (b.debt_zero_assumed ? ' 有息负债原表未列示，按 0 计。' : '');
+  return `<div class="prefbox">
+    <div class="prefhead"><b>FCF 与资产负债</b><span class="preftag">年报 ${esc(String(f.year || b.year || '—'))} · 派生口径（公开接口，未进偏好分）</span></div>
+    <div class="kpis">${kp.map(([s,v])=>`<div class="kpi"><b>${esc(v)}</b><span>${esc(s)}</span></div>`).join('')}</div>
+    <div class="note">${esc(note)}${miss.length?' ｜ 缺失：'+esc(miss.join('；')):''} ｜ ${esc(fm.boundary || '仅用于研究复核与信息展示，不构成买卖建议、目标价或收益预测。')}</div>
+  </div>`;
+}
 function body(){
   const c=cur, k=c.core, ann = range===5 ? c.annual5 : c.annual10;
   const kpi = [
@@ -314,6 +370,7 @@ function body(){
     <div class="sec"><h3>一页优势与核心指标</h3>
       <div class="lead">${esc(c.strength)}${c.valuation?` ｜ 估值标签：<b>${esc(c.valuation)}</b>`:''}</div>
       ${prefHtml(c)}
+      ${fcfHtml(c)}
       <div class="kpis">${kpi.map(([s,v])=>`<div class="kpi"><b>${esc(v)}</b><span>${esc(s)}</span></div>`).join('')}</div>
       <div class="note">最新季报 ${q3Tag(c.q3)} 2026Q3：累计营收 ${c.q3_rev==null?'—':c.q3_rev+'亿'}（${c.q3_rev_yoy==null?'—':c.q3_rev_yoy+'%'}），归母 ${c.q3_np==null?'—':c.q3_np+'亿'}（${c.q3_np_yoy==null?'—':c.q3_np_yoy+'%'}）；收盘 ${c.close==null?'—':c.close+'元'}，日/周/月 J = ${num(c.d)} / ${num(c.w)} / ${num(c.mo)}（${esc(c.jtag)}${c.signal_change&&c.signal_change!=='无变化'?'，'+esc(c.signal_change):''}）。</div>
       ${c.q3_trigger?`<div class="note">季报触发项：${esc(c.q3_trigger)}</div>`:''}
