@@ -34,26 +34,30 @@ DSM_REPO = "logic77lhl/daily-stock-metrics"
 UA = "guanqi-daily-delivery/1.0"
 
 
-def _http(url: str, timeout: int = 30) -> bytes:
-    headers = {"User-Agent": UA, "Accept": "application/vnd.github+json"}
+def _http(url: str, timeout: int = 20, attempts: int = 3, raw_accept: bool = False) -> bytes:
+    headers = {"User-Agent": UA, "Accept": "application/vnd.github.raw+json" if raw_accept else "application/vnd.github+json",
+               "Cache-Control": "no-cache"}
     tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     if tok and "api.github.com" in url:
         headers["Authorization"] = f"Bearer {tok}"
     last = None
-    for i in range(3):
+    for i in range(attempts):
         try:
             req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read()
         except Exception as exc:  # noqa: BLE001
             last = exc
-            if i < 2:
-                time.sleep(1.5 * (i + 1))
+            if i < attempts - 1:
+                time.sleep(1.2 * (i + 1))
     raise RuntimeError(f"GET {url} failed: {last}")
 
 
-def fetch_latest_dsm_csv() -> tuple[str, list[dict], str]:
-    """返回 (远端路径, CSV行列表, CSV sha256)。"""
+def fetch_latest_dsm_csv(roster_codes: set[str] | None = None) -> tuple[str, list[dict], str]:
+    """返回 (远端路径, CSV行列表, CSV sha256)。
+
+    优先选最近且对观企名单覆盖达标（>=80%）的日期目录；raw 域名不可达时回退 GitHub Contents API。
+    """
     import hashlib
     import re
     api = f"https://api.github.com/repos/{DSM_REPO}/contents/output?ref=main"
@@ -63,18 +67,41 @@ def fetch_latest_dsm_csv() -> tuple[str, list[dict], str]:
          and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(x.get("name", "")))],
         reverse=True,
     )
+    min_cov = max(10, int(0.8 * len(roster_codes))) if roster_codes else 0
     errs = []
-    for d in dirs[:8]:
+    fallback = None  # (coverage, date, path, rows, sha)
+    for d in dirs[:6]:
         path = f"output/{d}/metrics_{d}.csv"
         raw_url = f"https://raw.githubusercontent.com/{DSM_REPO}/main/{path}"
+        raw = None
         try:
-            raw = _http(raw_url, timeout=40)
-            rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
-            if len(rows) >= 100 and rows and "日线J" in rows[0]:
-                return path, rows, hashlib.sha256(raw).hexdigest()
-            errs.append(f"{path}: rows={len(rows)}")
+            raw = _http(raw_url, timeout=15, attempts=2)
         except Exception as exc:  # noqa: BLE001
-            errs.append(f"{path}: {type(exc).__name__}")
+            errs.append(f"{path} raw: {type(exc).__name__}")
+        if raw is None:
+            try:
+                api_url = f"https://api.github.com/repos/{DSM_REPO}/contents/{path}?ref=main"
+                raw = _http(api_url, timeout=20, attempts=2, raw_accept=True)
+            except Exception as exc:  # noqa: BLE001
+                errs.append(f"{path} api: {type(exc).__name__}")
+                continue
+        try:
+            rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
+        except Exception as exc:  # noqa: BLE001
+            errs.append(f"{path} parse: {type(exc).__name__}")
+            continue
+        if len(rows) < 100 or not rows or "日线J" not in rows[0]:
+            errs.append(f"{path}: rows={len(rows)}")
+            continue
+        codes = {str(r.get("代码", "")).zfill(6) for r in rows}
+        cov = len(codes & roster_codes) if roster_codes else len(codes)
+        if not min_cov or cov >= min_cov:
+            return path, rows, hashlib.sha256(raw).hexdigest()
+        if fallback is None or cov > fallback[0]:
+            fallback = (cov, d, path, rows, hashlib.sha256(raw).hexdigest())
+        errs.append(f"{path}: roster_cov={cov}")
+    if fallback is not None:
+        return fallback[2], fallback[3], fallback[4]
     raise RuntimeError("未找到可用的 DSM metrics CSV：" + "; ".join(errs))
 
 
@@ -104,7 +131,8 @@ def run_daily(metrics_csv: Path | None = None, period: str | None = None,
         if metrics_csv is not None:
             src_path, dsm_rows, sha = load_metrics_csv(metrics_csv)
         else:
-            src_path, dsm_rows, sha = fetch_latest_dsm_csv()
+            roster_codes = {r["代码"].zfill(6) for r in roster}
+            src_path, dsm_rows, sha = fetch_latest_dsm_csv(roster_codes)
     except Exception as exc:  # noqa: BLE001
         if metrics_csv is not None or not list(MR.MRO.glob("价格层复核-*.json")):
             raise
