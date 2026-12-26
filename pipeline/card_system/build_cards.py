@@ -54,11 +54,13 @@ def dsm_csv(relpath: str, offline: bool = False) -> tuple[str, str]:
     if offline:
         raise FileNotFoundError(f"离线缓存缺失：{fp}")
     raw = None
+    # 优先走 Contents API：raw.githubusercontent.com 的 CDN 可能缓存旧版（实测 dividends.csv
+    # 推送后 raw 仍回退旧内容，导致本地分红表比线上少 23 行）。
     try:
-        raw = _http(f"https://raw.githubusercontent.com/{DSM_REPO}/main/{relpath}", timeout=25, attempts=2)
-    except Exception:  # noqa: BLE001
         raw = _http(f"https://api.github.com/repos/{DSM_REPO}/contents/{relpath}?ref=main",
-                    timeout=30, attempts=2, accept="application/vnd.github.raw+json")
+                    timeout=40, attempts=2, accept="application/vnd.github.raw+json")
+    except Exception:  # noqa: BLE001
+        raw = _http(f"https://raw.githubusercontent.com/{DSM_REPO}/main/{relpath}", timeout=25, attempts=2)
     txt = raw.decode("utf-8-sig")
     fp.write_text(txt, encoding="utf-8")
     return txt, "dsm"
