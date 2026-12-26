@@ -77,6 +77,26 @@ def main() -> int:
         print(f"::error::build_cards 失败（rc={cr.returncode}），保留线上上一版")
         return cr.returncode
 
+    # 高股息 / 股东回报标的介入时机复核（A/B/C/D 研究介入等级 + 条件化观察阈值）
+    dr_rules = json.loads((RS / "config" / "dividend_review_rules.json").read_text(encoding="utf-8"))
+    dr = subprocess.run([sys.executable, "-u", str(RS / "scripts" / "dividend_review.py"), "--quiet"],
+                        capture_output=True, text=True, encoding="utf-8", errors="replace")
+    sys.stdout.write(dr.stdout)
+    sys.stderr.write(dr.stderr)
+    if dr.returncode != 0:
+        print(f"::error::dividend_review 失败（rc={dr.returncode}），保留线上上一版")
+        return dr.returncode
+    dr_out = RS / dr_rules["outputs"]["dir"]
+    for pat in ("高股息介入观察-*.html", "高股息介入复核-*.csv", "高股息介入复核-*.md", "高股息介入复核-*.json"):
+        for old in deliv_root.glob(pat):
+            old.unlink()
+    for key in ("html", "csv", "md", "json"):
+        name = dr_rules["outputs"][key]
+        src = dr_out / name
+        if not src.exists():
+            raise RuntimeError(f"缺少应生成产物：{src}")
+        shutil.copy2(src, deliv_root / name)
+
     hist = REPO / "data" / "price_history"
     hist.mkdir(parents=True, exist_ok=True)
     price_json = RS / "output" / "market_review" / f"价格层复核-{status['as_of']}.json"

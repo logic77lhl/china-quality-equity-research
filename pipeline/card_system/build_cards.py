@@ -283,6 +283,17 @@ def compute_pref(cards: list[dict]) -> dict:
     return out
 
 
+def dividend_link_html() -> str:
+    """延伸页面入口：高股息介入观察（文件名取自规则配置 outputs.html）。"""
+    try:
+        r = json.loads((RS / "config" / "dividend_review_rules.json").read_text(encoding="utf-8"))
+        name = r["outputs"]["html"]
+        ver = r.get("version", "")
+        return f'<a href="本期交付/{name}">高股息介入观察 · A/B/C/D 研究介入等级（规则 v{ver}）</a>'
+    except Exception:  # noqa: BLE001
+        return '<span>高股息介入观察（待生成）</span>'
+
+
 def build(offline: bool = False, as_of_override: str = "", out_html: Path | None = None,
           out_json: Path | None = None, dsm_run_url: str = "") -> dict:
     roster = load_roster()
@@ -467,7 +478,8 @@ def build(offline: bool = False, as_of_override: str = "", out_html: Path | None
     jtext = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
     jpath.write_text(jtext, encoding="utf-8")
     tpl = (HERE / "template.html").read_text(encoding="utf-8")
-    html = tpl.replace("__CARDS_JSON__", jtext.replace("</", "<\\/"))
+    html = (tpl.replace("__CARDS_JSON__", jtext.replace("</", "<\\/"))
+               .replace("__DIV_LINK__", dividend_link_html()))
     hpath.write_text(html, encoding="utf-8")
     print(json.dumps({"total": out["total"], "fin_covered": out["fin_covered"],
                       "as_of": dsm_date, "html_bytes": len(html.encode("utf-8"))}, ensure_ascii=False))

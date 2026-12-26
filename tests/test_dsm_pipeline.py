@@ -81,7 +81,8 @@ class DsmPipelineTest(unittest.TestCase):
         self.assertFalse(re.search(r'href=["\'][^"\']+\.md', index), "首页不应包含 .md 直链")
 
         pages = [index_p] + sorted((REPO / "本期交付").glob("价格层定期复核-*.html")) + \
-                sorted((REPO / "本期交付").glob("季度变化-*.html"))
+                sorted((REPO / "本期交付").glob("季度变化-*.html")) + \
+                sorted((REPO / "本期交付").glob("高股息介入观察-*.html"))
         for p in pages:
             h = p.read_text(encoding="utf-8")
             h_clean = h.replace("不输出买卖建议、目标价", "").replace("不输出目标价", "")
@@ -141,6 +142,80 @@ class DsmPipelineTest(unittest.TestCase):
         self.assertIn("const jTag", index)
         self.assertIn("t-purple", index)  # 共振新低独立色，不再复用季报红
         self.assertNotIn("不叠加为单一分数", index)
+
+    def test_06_dividend_review_contract(self):
+        """高股息 / 股东回报介入复核（规则 v1.0.0）：A/B/C/D 五档、J 不参与、产物与首页入口一致。"""
+        rules = json.loads((RS / "config" / "dividend_review_rules.json").read_text(encoding="utf-8"))
+        self.assertEqual(rules["version"], "1.0.0")
+        d = rules["defaults"]
+        self.assertEqual((d["normal_yield_pct"], d["stress_safe_yield_pct"], d["stress_floor_yield_pct"]),
+                         (6.0, 4.0, 3.0))
+        self.assertEqual((d["stress_dps_factor"], d["deep_dps_factor"], d["b_near_yield_pct"]), (0.8, 0.7, 5.0))
+        self.assertEqual(set(rules["vetoes"]), {"V0_NO_DIVIDEND", "V1_CASH_COVER", "V3_DIV_INSTABILITY",
+                                                "V4_DOWNTREND", "V6_ST"})
+        self.assertEqual(rules["grades"]["order"], ["A", "B1", "B2", "C", "D"])
+        self.assertEqual(rules["dividend"]["report_year"], 2025)
+        self.assertIn("KDJ-J", rules["boundary"])
+        self.assertIn("不输出买卖建议", rules["boundary"])
+
+        out = RS / "output" / "dividend_review"
+        j = json.loads((out / rules["outputs"]["json"]).read_text(encoding="utf-8"))
+        self.assertEqual(j["meta"]["rule_version"], "1.0.0")
+        s = j["meta"]["summary"]
+        self.assertEqual((s["total"], s["A"], s["B1"], s["B2"], s["C"], s["D"]), (178, 1, 44, 90, 13, 30))
+        self.assertEqual(s["A"] + s["B1"] + s["B2"] + s["C"] + s["D"], 178)
+        self.assertEqual((s["B1_near"], s["B1_far"], s["B2_near"], s["yield_ge_6"]), (6, 38, 13, 12))
+        self.assertEqual(s["veto_by"], {"V4_DOWNTREND": 20, "V1_CASH_COVER": 3,
+                                        "V3_DIV_INSTABILITY": 5, "V0_NO_DIVIDEND": 3})
+        rows = j["rows"]
+        self.assertEqual(len(rows), 178)
+        self.assertEqual([r["seq"] for r in rows], list(range(1, 179)))
+        by = {r["code"]: r for r in rows}
+        self.assertEqual([(r["code"], r["name"]) for r in rows if r["sub"] == "A"], [("600398", "海澜之家")])
+        self.assertEqual(by["600398"]["grade"], "A")
+        self.assertGreaterEqual(by["600398"]["y_primary"], 6.0)
+        for r in rows:
+            if r["sub"] == "D":
+                self.assertTrue(r["vetoes"], r["code"])
+            else:
+                self.assertEqual(r["vetoes"], [], r["code"])
+            if r["sub"] == "C":
+                self.assertTrue(r["missing"], r["code"])
+            if r["sub"] == "B2":
+                self.assertTrue(r["flags"], r["code"])
+        # 金融 10 家（7 银行 + 3 保险）缺资本数据封顶 C（或更高否决）；强周期 24 家主锚用 10 年中位
+        self.assertEqual(sum(1 for r in rows if r["is_fin"]), 10)
+        self.assertEqual(sum(1 for r in rows if r["is_cyc"]), 24)
+        self.assertTrue(all(r["primary_basis"] == "norm_10y_median" for r in rows if r["is_cyc"]))
+
+        with open(out / rules["outputs"]["csv"], encoding="utf-8-sig", newline="") as fh:
+            cr = list(csv.DictReader(fh))
+        self.assertEqual(len(cr), 178)
+        md = (out / rules["outputs"]["md"]).read_text(encoding="utf-8")
+        self.assertIn("不是买卖建议、目标价或收益预测", md)
+        html = (out / rules["outputs"]["html"]).read_text(encoding="utf-8")
+        self.assertIn("高股息介入观察", html)
+        self.assertIn('id="div-data"', html)
+        self.assertIn("不是目标价", html)
+        clean = html.replace("不输出买卖建议、目标价", "").replace("目标价或收益预测", "")
+        for bad in ("目标价：", "目标价为", "买入目标", "建议买入"):
+            self.assertNotIn(bad, clean)
+
+        # 本期交付同步 + 首页入口可达
+        for k in ("html", "csv", "md", "json"):
+            self.assertTrue((REPO / "本期交付" / rules["outputs"][k]).exists(), rules["outputs"][k])
+        index = (REPO / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'本期交付/{rules["outputs"]["html"]}', index)
+        self.assertIn("高股息介入观察", index)
+
+        # 仓库布局下的路径解析（数据源指到 repo 内文件）
+        if str(RS / "scripts") not in sys.path:
+            sys.path.insert(0, str(RS / "scripts"))
+        import dividend_review as DR  # noqa: E402
+        self.assertEqual(DR.CARDS.resolve(), (REPO / "data" / "company_cards.json").resolve())
+        self.assertEqual(DR.SCAN.resolve(), (RS / "data" / "scan_flags.csv").resolve())
+        self.assertTrue(DR.VAL.exists())
+        self.assertTrue(DR.Q3.exists())
 
 
 if __name__ == "__main__":

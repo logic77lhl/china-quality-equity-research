@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>观企 · 高股息介入观察</title>
+<style>
+:root{--bg:#f6f8fb;--ink:#17212b;--muted:#5b6874;--line:#e3e8ef;--blue:#1d5fd6;--green:#177245;--greenbg:#e9f7ef;--amber:#9a5b00;--amberbg:#fff5e0;--red:#b42318;--redbg:#fdecea;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:13.5px;line-height:1.6}
+.wrap{max-width:1320px;margin:0 auto;padding:20px 16px 64px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{margin:0;font-size:25px;letter-spacing:.01em}
+.brand{color:var(--blue);font-weight:700;letter-spacing:.14em;font-size:11.5px;margin-bottom:4px}
+.sub{color:var(--muted);font-size:12.5px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 12px}
+.stat b{font-size:19px;margin-right:4px}.stat span{color:var(--muted);font-size:11.5px}
+.legend{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 14px;margin-bottom:12px;font-size:12.3px;color:var(--muted);line-height:1.7}
+.legend b{color:var(--ink)} .legend .row{margin:3px 0}
+.bar{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=search]{flex:1;min-width:220px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;outline:none}
+input[type=search]:focus{border-color:var(--blue)}
+select{padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12.5px;color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#f8fafc;border-radius:18px;padding:5px 11px;font-size:12px;cursor:pointer;user-select:none}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.count{color:var(--muted);font-size:12px;margin-left:auto}
+.tablebox{background:var(--card);border:1px solid var(--line);border-radius:11px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#fafbfd;color:var(--muted);font-weight:600;font-size:12px;cursor:pointer;position:sticky;top:0;z-index:1}
+th:hover{color:var(--blue)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#f2f7ff}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:1px 7px;border-radius:5px;font-size:11.5px;font-weight:700}
+.t-red{background:var(--redbg);color:var(--red)}.t-green{background:var(--greenbg);color:var(--green)}.t-amber{background:var(--amberbg);color:var(--amber)}.t-blue{background:#e8f1ff;color:var(--blue)}.t-gray{background:#f1f4f8;color:var(--muted)}
+.nm{font-weight:700}.code{color:var(--muted);font-size:11.5px;margin-left:5px}
+.reason{max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:12px}
+.note{color:var(--muted);font-size:12px;margin-top:8px}
+.mask{position:fixed;inset:0;background:rgba(15,25,40,.45);display:none;z-index:20;align-items:flex-start;justify-content:center;padding:22px 12px}
+.mask.open{display:flex}
+.modal{background:var(--card);border-radius:14px;width:min(900px,100%);max-height:calc(100vh - 44px);overflow:auto;box-shadow:0 18px 60px rgba(15,25,40,.22)}
+.mhead{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;z-index:2}
+.mhead h2{margin:0;font-size:20px}
+.close{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 12px;cursor:pointer;font-size:13px}
+.mbody{padding:16px 20px 26px}
+.sec{margin:0 0 16px}
+.sec h3{margin:0 0 8px;font-size:14px;border-left:3px solid var(--blue);padding-left:8px}
+.lead{background:#f7faff;border:1px solid #dce8fb;border-radius:9px;padding:10px 12px;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.kpi{background:#fafbfd;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.kpi b{display:block;font-size:16px}.kpi span{color:var(--muted);font-size:11.5px}
+.li{background:#fafbfd;border:1px solid var(--line);border-radius:8px;padding:8px 11px;margin:5px 0;font-size:12.5px}
+.li.dead{background:var(--redbg);border-color:#f6c9c3;color:#7a1c12}
+.li.warn{background:var(--amberbg);border-color:#f3ddb5;color:#6f4400}
+.li.ok{background:var(--greenbg);border-color:#c5e6d3;color:#0f5132}
+.boundary{margin-top:16px;padding:10px 13px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:12px}
+@media(max-width:640px){h1{font-size:20px}.mhead,.mbody{padding-left:13px;padding-right:13px}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand">观企 · GUANQI</div>
+      <h1>高股息介入观察</h1>
+      <div class="sub" id="meta"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="legend">
+    <div class="row"><b>结论级别（研究介入条件，不是买卖信号）：</b>
+      <span class="tag t-green">A 条件齐备</span> 无否决/无缺项/无待解项 且 主锚股息率 ≥ 6%　
+      <span class="tag t-blue">B1 价格未到</span> 质量干净，但股息率不足（near ≥5% / far &lt;5%）　
+      <span class="tag t-amber">B2 有待解项</span> 季报黄、现金覆盖 0.6–1.0、分红率 &gt;100%、连续派现 &lt;5 年等　
+      <span class="tag t-gray">C 观察</span> 缺项：金融缺资本数据、记录不足、季报红未达 V4
+      <span class="tag t-red">D 否决</span> V0 无分红 / V1 5年 OCF 覆盖 &lt;0.6 / V3 中断≥2年或削减≥2次 / V4 季报红且累计归母 ≤−20% / V6 ST
+    </div>
+    <div class="row"><b>口径：</b>主锚股息率 = 主锚 DPS ÷ 现价（非强周期用 2025 年度含中期+年度 DPS；强周期用近 10 年实施 DPS 中位数）｜观察阈值 = 主锚 DPS ÷ 6%（现价 ≤ 阈值 表示达到正常门槛）｜压力：DPS −20% 后 ≥4%，−30% 后 ≥3%｜TTM 与东财「近12月股息率」仅作对照。</div>
+    <div class="row">⚠️ J 信号（KDJ）不参与判定，`J 超卖 ≠ 买点`；本页为研究复核规则输出，不输出买卖建议、目标价或收益预测。</div>
+  </div>
+
+  <div class="bar">
+    <input type="search" id="q" placeholder="搜公司 / 代码 / 行业（如 茅台、600519、煤炭）">
+    <div class="chips" id="filters"></div>
+    <select id="sort">
+      <option value="seq">默认排序（A→D，同级别按股息率）</option>
+      <option value="y">主锚股息率 ↓</option>
+      <option value="to_watch">距观察阈值近 → 远</option>
+      <option value="cover">5年OCF覆盖 ↓</option>
+      <option value="pref">偏好分 ↓</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="tablebox">
+    <table>
+      <thead><tr>
+        <th class="num" data-k="seq">#</th><th data-k="name">公司 / 行业</th><th data-k="sub">级别</th>
+        <th class="num" data-k="y">主锚股息率</th><th class="num" data-k="watch">现价 → 观察阈值</th>
+        <th data-k="q3">季报</th><th class="num" data-k="cover">5年OCF覆盖</th>
+        <th class="num" data-k="payout">2025分红率</th><th class="num" data-k="consec">连续派现</th>
+        <th>待解 / 否决 / 缺项</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="note" id="footnote"></div>
+</div>
+
+<div class="mask" id="mask"><div class="modal" id="modal">
+  <div class="mhead"><h2 id="mname"></h2><span id="mtags"></span><button class="close" id="close">关闭 ✕</button></div>
+  <div class="mbody" id="mbody"></div>
+</div></div>
+
+<script id="div-data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('div-data').textContent);
+const M = D.meta, R = D.rows;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = (v, d=1) => (v == null || v === '' ? '—' : Number(v).toFixed(d));
+const pctS = (v, d=1) => (v == null || v === '' ? '—' : (v > 0 ? '+' : '') + Number(v).toFixed(d) + '%');
+const subCls = s => s === 'A' ? 't-green' : (s === 'B1' ? 't-blue' : (s === 'B2' ? 't-amber' : (s === 'C' ? 't-gray' : 't-red')));
+const subLabel = r => r.sub === 'B1' ? (r.tier === 'near' ? 'B1·近' : 'B1') : (r.sub === 'B2' ? (r.tier === 'near' ? 'B2·近' : 'B2') : r.sub);
+const q3Tag = t => {
+  if (!t) return '<span class="tag t-gray">—</span>';
+  const c = t === '红' ? 't-red' : t === '黄' ? 't-amber' : t === '绿' ? 't-green' : 't-gray';
+  return `<span class="tag ${c}">${esc(t)}</span>`;
+};
+const reasonOf = r => r.veto_text || r.missing_text || r.flag_text || '—';
+
+$('meta').textContent = `规则 v${M.rule_version} ｜ 价格快照 ${M.snapshot.price_as_of} ｜ 季报复核 ${M.snapshot.q3_review} ｜ 估值快照 ${M.snapshot.valuation_as_of}`;
+const s = M.summary;
+$('stats').innerHTML = [
+  [s.A, 'A 条件齐备'], [s.B1, 'B1 价格未到'], [s.B2, 'B2 有待解项'], [s.C, 'C 观察'], [s.D, 'D 否决'], [s.yield_ge_6, '股息率≥6%']
+].map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join('');
+$('footnote').innerHTML = `共 ${s.total} 家（A ${s.A} / B1 ${s.B1}，其中 near ${s.B1_near} / B2 ${s.B2}，其中 near ${s.B2_near} / C ${s.C} / D ${s.D}）｜否决：V1 ${s.veto_by.V1_CASH_COVER || 0}、V3 ${s.veto_by.V3_DIV_INSTABILITY || 0}、V4 ${s.veto_by.V4_DOWNTREND || 0}、V0 ${s.veto_by.V0_NO_DIVIDEND || 0}、V6 ${s.veto_by.V6_ST || 0}｜来源：DSM 2026-12-25 + 季报复核 2026Q3 + 全市场扫描 2026-12-26（S3/派生口径，verified=0）。<br>边界：${esc(M.boundary)}`;
+
+const FILTERS = [['all','全部'],['A','A'],['B1','B1'],['B2','B2'],['C','C'],['D','D'],['y6','股息率≥6%']];
+let active = 'all', sortKey = 'seq', sortAsc = true;
+$('filters').innerHTML = FILTERS.map(([k, l]) => `<div class="chip ${k === 'all' ? 'on' : ''}" data-f="${k}">${l}</div>`).join('');
+$('filters').onclick = e => {
+  const t = e.target.closest('.chip'); if (!t) return;
+  active = t.dataset.f;
+  [...$('filters').children].forEach(x => x.classList.toggle('on', x === t));
+  render();
+};
+$('q').oninput = render;
+$('sort').onchange = e => { sortKey = e.target.value; sortAsc = (sortKey === 'seq'); render(); };
+document.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => {
+  const k = th.dataset.k;
+  sortAsc = (sortKey === k) ? !sortAsc : (k === 'seq');
+  sortKey = k; render();
+});
+const val = (r, k) => ({
+  seq: r.seq,
+  name: r.name,
+  sub: ({'A': 0, 'B1': 1, 'B2': 2, 'C': 3, 'D': 4}[r.sub] ?? 9) * 10 + (r.tier === 'near' ? 0 : 1),
+  y: r.y_primary,
+  watch: r.to_watch_pct,
+  cover: r.ocf_cover_5y,
+  payout: r.payout_fy,
+  consec: r.consecutive_years,
+  pref: r.pref_score
+}[k]);
+
+function filtered() {
+  const q = $('q').value.trim().toLowerCase();
+  let r = R.filter(x => {
+    if (q && !(`${x.name} ${x.code} ${x.industry || ''}`.toLowerCase().includes(q))) return false;
+    if (active === 'y6') return x.y_primary >= 6;
+    if (active !== 'all' && x.sub !== active) return false;
+    return true;
+  });
+  r.sort((a, b) => {
+    const x = val(a, sortKey), y = val(b, sortKey);
+    if (typeof x === 'string' || typeof y === 'string') return String(x ?? '').localeCompare(String(y ?? ''), 'zh') * (sortAsc ? 1 : -1) || a.seq - b.seq;
+    if (x == null && y == null) return a.seq - b.seq;
+    if (x == null) return 1;
+    if (y == null) return -1;
+    return (x - y) * (sortAsc ? 1 : -1) || a.seq - b.seq;
+  });
+  return r;
+}
+function render() {
+  const r = filtered();
+  $('count').textContent = `显示 ${r.length} / ${R.length} 家`;
+  $('rows').innerHTML = r.map(x => `<tr data-code="${x.code}">
+    <td class="num">${x.seq}</td>
+    <td><span class="nm">${esc(x.name)}</span><span class="code">${x.code}</span><br><span class="code">${esc(x.industry || '')}${x.is_cyc ? ' · 强周期' : ''}${x.is_fin ? ' · 金融' : ''}</span></td>
+    <td><span class="tag ${subCls(x.sub)}">${subLabel(x)}</span></td>
+    <td class="num"><b>${num(x.y_primary, 2)}%</b><br><span class="code">${x.primary_basis === 'norm_10y_median' ? '10年中位' : 'FY2025'}</span></td>
+    <td class="num">${num(x.price, 2)} → ${x.price_watch == null ? '—' : num(x.price_watch, 2)}<br><span class="code">${x.to_watch_pct == null ? '—' : pctS(x.to_watch_pct, 1)}</span></td>
+    <td>${q3Tag(x.q3)}</td>
+    <td class="num">${x.ocf_cover_5y == null ? '—' : num(x.ocf_cover_5y, 2)}</td>
+    <td class="num">${x.payout_fy == null ? '—' : num(x.payout_fy, 1) + '%'}</td>
+    <td class="num">${x.consecutive_years} 年</td>
+    <td><div class="reason" title="${esc(reasonOf(x))}">${esc(reasonOf(x))}</div></td>
+  </tr>`).join('') || '<tr><td colspan="10" style="color:var(--muted)">没有匹配的公司</td></tr>';
+}
+$('rows').onclick = e => { const tr = e.target.closest('tr[data-code]'); if (tr) open(tr.dataset.code); };
+
+let cur = null;
+function open(code) {
+  cur = R.find(x => x.code === code); if (!cur) return;
+  const c = cur;
+  $('mname').innerHTML = `${esc(c.name)}<span class="code">${c.code} · ${esc(c.industry || '')} · ${esc(c.asset_class)}</span>`;
+  $('mtags').innerHTML = `<span class="tag ${subCls(c.sub)}">${subLabel(c)}</span> ${q3Tag(c.q3)}` + (c.is_cyc ? ' <span class="tag t-amber">强周期·中位DPS</span>' : '');
+  const kpi = [
+    ['主锚股息率', `${num(c.y_primary, 2)}%（${c.primary_basis === 'norm_10y_median' ? '10年中位DPS' : 'FY2025 DPS'}）`],
+    ['主锚 DPS / 现价', `${num(c.dps_primary, 3)} 元 / ${num(c.price, 2)} 元`],
+    ['FY2025 股息率', `${num(c.y_fy, 2)}%（DPS ${num(c.dps_fy, 3)} 元）`],
+    ['TTM 股息率（对照）', `${num(c.y_ttm, 2)}%（DPS ${num(c.dps_ttm, 3)} 元）`],
+    ['观察阈值（现价≤）', c.price_watch == null ? '—' : `${num(c.price_watch, 2)} 元（距 ${pctS(c.to_watch_pct, 1)}）`],
+    ['压力 −20% / 深度 −30%', `${num(c.y_stress, 2)}% / ${num(c.y_deep, 2)}%`],
+    ['5年 OCF 覆盖', c.ocf_cover_5y == null ? '—（未计/缺）' : `${num(c.ocf_cover_5y, 2)}（OCF ${num(c.ocf_5y_yi, 1)}亿 / 分红 ${num(c.div_5y_yi, 2)}亿）`],
+    ['2025 分红率', c.payout_fy == null ? '—' : `${num(c.payout_fy, 1)}%`],
+    ['连续派现 / 近5年', `${c.consecutive_years} 年 / ${c.div_years_5y} 年（中断 ${c.gap_years_5y} 年，削减≥50% ${c.cuts_ge50_5y} 次）`],
+    ['5年股本变动', c.share_chg_5y_pct == null ? '—' : pctS(c.share_chg_5y_pct, 1)],
+    ['PE-TTM / 5年分位', `${num(c.pe, 1)}x / ${c.pe_pct5 == null ? '—' : num(c.pe_pct5, 1) + '%'}`],
+    ['估值状态', c.val_label || '—（不在 105 家估值提醒内）'],
+    ['R2 / r_req / 利差', c.r2 == null ? '—' : `${num(c.r2, 2)}% / ${num(c.r_req, 1)}% / ${c.spread2 == null ? '—' : pctS(c.spread2, 2) + 'pp'}`],
+    ['有息负债率（Q3）', c.int_debt_ratio == null ? '—' : `${num(c.int_debt_ratio, 1)}%（较年初 ${c.int_debt_chg_pp == null ? '—' : pctS(c.int_debt_chg_pp, 2) + 'pp'}）`],
+    ['偏好分 / 排名', c.pref_score == null ? '—' : `${num(c.pref_score, 1)} / #${c.pref_rank}`],
+    ['季报复核', `${c.q3 || '—'}（Q3 累计归母 ${c.q3_np_yoy == null ? '—' : pctS(c.q3_np_yoy, 1)}）`],
+  ];
+  const list = (arr, cls) => arr && arr.length ? arr.map(x => `<div class="li ${cls}">${esc(x.text)}</div>`).join('') : `<div class="li">无</div>`;
+  $('mbody').innerHTML = `
+    <div class="sec"><h3>结论与原因</h3>
+      <div class="lead"><b>${subLabel(c)}：${c.grade === 'A' ? '研究条件齐备（仍需独立复核与 S1 核验；不是买入指令）' : c.grade === 'B' ? '资产基本合格，价格/条件未完全到位' : c.grade === 'C' ? '观察等待（缺项或质量待验证）' : '质量否决或当前不具备条件'}</b><br>
+      主锚股息率 ${num(c.y_primary, 2)}% vs 正常门槛 ${M.defaults.normal_yield_pct}%${c.y_primary >= M.defaults.normal_yield_pct ? '（已达标）' : '（未达标，观察阈值 ' + (c.price_watch == null ? '—' : c.price_watch + ' 元') + '）'}</div>
+      <div style="font-size:12px;color:var(--muted);margin:6px 0 2px">否决项（D）</div>${list(c.vetoes, 'dead')}
+      <div style="font-size:12px;color:var(--muted);margin:6px 0 2px">缺项（封顶 C）</div>${list(c.missing, '')}
+      <div style="font-size:12px;color:var(--muted);margin:6px 0 2px">待解项（B2）</div>${list(c.flags, 'warn')}
+      <div style="font-size:12px;color:var(--muted);margin:6px 0 2px">等待信号（B/C 升级/复核触发）</div>
+      ${c.wait && c.wait.length ? c.wait.map(w => `<div class="li ok">${esc(w)}</div>`).join('') : '<div class="li">—</div>'}
+    </div>
+    <div class="sec"><h3>关键指标</h3><div class="kpis">${kpi.map(([k, v]) => `<div class="kpi"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div></div>
+    <div class="sec"><h3>季报复核触发项</h3><div class="li">${esc(c.q3_trigger || '—')}</div></div>
+    <div class="boundary">口径：${esc(M.boundary)}<br>
+      数据：DSM 基本面/分红缓存（${M.snapshot.price_as_of}）＋ 2026Q3 季报复核 ＋ 全市场五轨扫描（${M.snapshot.scan_as_of}）＋ 估值提醒 ${M.snapshot.valuation_as_of}（仅核心 105 家）；本页全部为 S3/派生口径（derived），未写证据台账（10 条、verified=0），不改研究队列与季报规则。<br>
+      观察阈值为公式化研究触发线（主锚 DPS ÷ 门槛），不是目标价；不输出买卖建议、目标价或收益预测。</div>`;
+  $('mask').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+const close = () => { $('mask').classList.remove('open'); document.body.style.overflow = ''; };
+$('close').onclick = close;
+$('mask').onclick = e => { if (e.target === $('mask')) close(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+render();
+</script>
+</body>
+</html>
