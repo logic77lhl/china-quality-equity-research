@@ -79,7 +79,7 @@ tbody tr:hover{background:#f2f7ff}
       <span class="tag t-gray">C 观察</span> 缺项：金融缺资本数据、记录不足、季报红未达 V4
       <span class="tag t-red">D 否决</span> V0 无分红 / V1 5年 OCF 覆盖 &lt;0.6 / V3 中断≥2年或削减≥2次 / V4 季报红且累计归母 ≤−20% / V6 ST
     </div>
-    <div class="row"><b>口径：</b>主锚股息率 = 主锚 DPS ÷ 现价（非强周期用 2025 年度含中期+年度 DPS；强周期用近 10 年实施 DPS 中位数）｜观察阈值 = 主锚 DPS ÷ 6%（现价 ≤ 阈值 表示达到正常门槛）｜压力：DPS −20% 后 ≥4%，−30% 后 ≥3%｜TTM 与东财「近12月股息率」仅作对照。</div>
+    <div class="row"><b>口径：</b>主锚股息率 = 主锚 DPS ÷ 现价（非强周期用 2025 年度含中期+年度 DPS；强周期用近 10 年实施 DPS 中位数）｜观察阈值 = 主锚 DPS ÷ 6%（现价 ≤ 阈值 表示达到正常门槛）｜压力：DPS −20% 后 ≥4%，−30% 后 ≥3%｜5 年 OCF 覆盖 = 近 5 个年度现金流量表经营现金流净额（NETCASH_OPERATE，年报）÷ 同期实施分红总额，缺失年度回退净现比估算并标口径｜TTM 与东财「近12月股息率」仅作对照。</div>
     <div class="row">⚠️ J 信号（KDJ）不参与判定，`J 超卖 ≠ 买点`；本页为研究复核规则输出，不输出买卖建议、目标价或收益预测。</div>
   </div>
 
@@ -135,10 +135,12 @@ const reasonOf = r => r.veto_text || r.missing_text || r.flag_text || '—';
 
 $('meta').textContent = `规则 v${M.rule_version} ｜ 价格快照 ${M.snapshot.price_as_of} ｜ 季报复核 ${M.snapshot.q3_review} ｜ 估值快照 ${M.snapshot.valuation_as_of}`;
 const s = M.summary;
+const BASIS = {actual: '实际OCF', mixed: '实际+估算', est: '净现比估算'};
 $('stats').innerHTML = [
   [s.A, 'A 条件齐备'], [s.B1, 'B1 价格未到'], [s.B2, 'B2 有待解项'], [s.C, 'C 观察'], [s.D, 'D 否决'], [s.yield_ge_6, '股息率≥6%']
 ].map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join('');
-$('footnote').innerHTML = `共 ${s.total} 家（A ${s.A} / B1 ${s.B1}，其中 near ${s.B1_near} / B2 ${s.B2}，其中 near ${s.B2_near} / C ${s.C} / D ${s.D}）｜否决：V1 ${s.veto_by.V1_CASH_COVER || 0}、V3 ${s.veto_by.V3_DIV_INSTABILITY || 0}、V4 ${s.veto_by.V4_DOWNTREND || 0}、V0 ${s.veto_by.V0_NO_DIVIDEND || 0}、V6 ${s.veto_by.V6_ST || 0}｜来源：DSM 2026-12-25 + 季报复核 2026Q3 + 全市场扫描 2026-12-26（S3/派生口径，verified=0）。<br>边界：${esc(M.boundary)}`;
+const OB = s.ocf_basis || {};
+$('footnote').innerHTML = `共 ${s.total} 家（A ${s.A} / B1 ${s.B1}，其中 near ${s.B1_near} / B2 ${s.B2}，其中 near ${s.B2_near} / C ${s.C} / D ${s.D}）｜否决：V1 ${s.veto_by.V1_CASH_COVER || 0}、V3 ${s.veto_by.V3_DIV_INSTABILITY || 0}、V4 ${s.veto_by.V4_DOWNTREND || 0}、V0 ${s.veto_by.V0_NO_DIVIDEND || 0}、V6 ${s.veto_by.V6_ST || 0}｜5年OCF口径：实际 ${OB.actual || 0} 家 / 混合 ${OB.mixed || 0} 家 / 估算 ${OB.est || 0} 家（现金流量表 NETCASH_OPERATE）｜来源：DSM 2026-12-25 + 季报复核 2026Q3 + 全市场扫描 2026-12-26（S3/派生口径，verified=0）。<br>边界：${esc(M.boundary)}`;
 
 const FILTERS = [['all','全部'],['A','A'],['B1','B1'],['B2','B2'],['C','C'],['D','D'],['y6','股息率≥6%']];
 let active = 'all', sortKey = 'seq', sortAsc = true;
@@ -217,7 +219,7 @@ function open(code) {
     ['TTM 股息率（对照）', `${num(c.y_ttm, 2)}%（DPS ${num(c.dps_ttm, 3)} 元）`],
     ['观察阈值（现价≤）', c.price_watch == null ? '—' : `${num(c.price_watch, 2)} 元（距 ${pctS(c.to_watch_pct, 1)}）`],
     ['压力 −20% / 深度 −30%', `${num(c.y_stress, 2)}% / ${num(c.y_deep, 2)}%`],
-    ['5年 OCF 覆盖', c.ocf_cover_5y == null ? '—（未计/缺）' : `${num(c.ocf_cover_5y, 2)}（OCF ${num(c.ocf_5y_yi, 1)}亿 / 分红 ${num(c.div_5y_yi, 2)}亿）`],
+    ['5年 OCF 覆盖', c.ocf_cover_5y == null ? '—（未计/缺）' : `${num(c.ocf_cover_5y, 2)}（OCF ${num(c.ocf_5y_yi, 1)}亿 / 分红 ${num(c.div_5y_yi, 2)}亿${c.ocf_basis ? '，' + (BASIS[c.ocf_basis] || c.ocf_basis) + ' ' + (c.ocf_years_actual || 0) + '/' + ((c.ocf_years_actual || 0) + (c.ocf_years_est || 0)) + ' 年报' : ''}）`],
     ['2025 分红率', c.payout_fy == null ? '—' : `${num(c.payout_fy, 1)}%`],
     ['连续派现 / 近5年', `${c.consecutive_years} 年 / ${c.div_years_5y} 年（中断 ${c.gap_years_5y} 年，削减≥50% ${c.cuts_ge50_5y} 次）`],
     ['5年股本变动', c.share_chg_5y_pct == null ? '—' : pctS(c.share_chg_5y_pct, 1)],

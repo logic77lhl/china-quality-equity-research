@@ -43,6 +43,7 @@ CARDS = _first(WORKSPACE / "data" / "company_cards.json", RS.parent.parent / "da
 CACHE_DIR = _first(WORKSPACE / "card_system" / "_dsm_cache", RS.parent / "card_system" / "_dsm_cache")
 FUND = CACHE_DIR / "fundamentals.csv"
 DIV = CACHE_DIR / "dividends.csv"
+CF = CACHE_DIR / "cashflow.csv"
 # 全市场扫描标志：本地 output/full_market_scan/market_dataset.csv；仓库 research-system/data/scan_flags.csv
 SCAN = _first(RS / "output" / "full_market_scan" / "market_dataset.csv", RS / "data" / "scan_flags.csv")
 Q3 = RS / "output" / "periodic_review" / "季报复核-2026Q3.json"
@@ -68,7 +69,8 @@ CSV_HEADERS = [
     ("y_fy", "FY2025股息率%"), ("dps_fy", "FY2025每股分红(元)"), ("y_ttm", "TTM股息率%"),
     ("price", "现价"), ("price_watch", "观察阈值(现价≤)"), ("to_watch_pct", "距观察价%"),
     ("y_stress", "压力-20%股息率%"), ("y_deep", "深度-30%股息率%"),
-    ("ocf_cover_5y", "5年OCF覆盖"), ("ocf_5y_yi", "5年累计OCF(亿)"), ("div_5y_yi", "5年累计分红(亿)"),
+    ("ocf_cover_5y", "5年OCF覆盖"), ("ocf_basis", "OCF口径"), ("ocf_5y_yi", "5年累计OCF(亿)"),
+    ("div_5y_yi", "5年累计分红(亿)"),
     ("payout_fy", "2025分红率%"), ("div_years_5y", "近5年派现年数"), ("consecutive_years", "连续派现年数"),
     ("gap_years_5y", "近5年中断年数"), ("cuts_ge50_5y", "近5年削减≥50%次数"), ("share_chg_5y_pct", "5年股本变动%"),
     ("is_cyc", "强周期"), ("is_fin", "金融业"), ("st", "ST"), ("q3", "季报级别"), ("q3_np_yoy", "Q3累计归母同比%"),
@@ -118,6 +120,27 @@ def load_dividends(path: Path = DIV) -> dict:
     with Path(path).open(encoding="utf-8-sig", newline="") as fh:
         for r in csv.DictReader(fh):
             out[r["code"]].append(r)
+    return out
+
+
+def load_cashflow(path: Path = CF) -> dict:
+    """现金流量表年报（12-31）经营现金流净额 NETCASH_OPERATE（元）：{code: {year: 元}}。文件缺失时返回空表（回退估算）。"""
+    out = defaultdict(dict)
+    p = Path(path)
+    if not p.exists():
+        return out
+    with p.open(encoding="utf-8-sig", newline="") as fh:
+        for r in csv.DictReader(fh):
+            rd = (r.get("reportDate") or "")[:10]
+            if not rd.endswith("-12-31"):
+                continue
+            v = _f(r.get("NETCASH_OPERATE"))
+            if v is None:
+                continue
+            try:
+                out[str(r["code"]).zfill(6)][int(rd[:4])] = v
+            except (KeyError, TypeError, ValueError):
+                continue
     return out
 
 
@@ -172,27 +195,45 @@ def normalize_dps(series: dict) -> float | None:
     return round(statistics.median(vals), 4) if vals else None
 
 
-def cash_cover_5y(fund_c: dict, divs: list, impl: str, years: int = 5) -> dict:
-    """近 5 年：OCF 估算 = 净现比 cfoToNp × 归母净利润；分红总额 = 实施 DPS × 当年总股本。"""
+def cash_cover_5y(fund_c: dict, cf_c: dict | None, divs: list, impl: str, years: int = 5) -> dict:
+    """近 5 年：OCF 优先用现金流量表实际经营现金流净额（NETCASH_OPERATE，年报 12-31）；
+    该年度现金流表缺失时回退估算 = 净现比 cfoToNp × 归母净利润，并记 basis（actual/mixed/est）；
+    分红总额 = 实施 DPS × 当年总股本。不足 3 个年度或累计分红 ≤ 0 → cover=None（缺项，封顶 C）。"""
     ys = sorted(fund_c.keys())[-years:]
+    cf_c = cf_c or {}
     ocf = 0.0
     div_total = 0.0
     used = 0
+    n_actual = 0
+    n_est = 0
     for y in ys:
         r = fund_c[y]
         npf = _f(r.get("netProfit"))
-        c2n = _f(r.get("cfoToNp"))
         sh = _f(r.get("totalShare"))
-        if None in (npf, c2n, sh) or sh <= 0:
+        if sh is None or sh <= 0:
             continue
-        ocf += c2n * npf
+        act = cf_c.get(y)
+        if act is not None:
+            ocf += act
+            n_actual += 1
+        else:
+            c2n = _f(r.get("cfoToNp"))
+            if npf is None or c2n is None:
+                continue
+            ocf += c2n * npf
+            n_est += 1
         div_total += dps_year(divs, y, {impl}) * sh
         used += 1
+    basis = None
+    if used:
+        basis = "actual" if n_est == 0 else ("est" if n_actual == 0 else "mixed")
     if used < 3 or div_total <= 0:
         return {"cover": None, "ocf_yi": round(ocf / 1e8, 1) if used else None,
-                "div_yi": round(div_total / 1e8, 2) if div_total else None, "years": used}
+                "div_yi": round(div_total / 1e8, 2) if div_total else None, "years": used,
+                "basis": basis, "n_actual": n_actual, "n_est": n_est, "ocf_raw": ocf if used else None}
     return {"cover": round(ocf / div_total, 2), "ocf_yi": round(ocf / 1e8, 1),
-            "div_yi": round(div_total / 1e8, 2), "years": used}
+            "div_yi": round(div_total / 1e8, 2), "years": used,
+            "basis": basis, "n_actual": n_actual, "n_est": n_est, "ocf_raw": ocf}
 
 
 def div_history(divs: list, impl: str, fy: int) -> dict:
@@ -222,9 +263,14 @@ def div_history(divs: list, impl: str, fy: int) -> dict:
             "gap_years": gaps, "cuts_ge50_5y": cuts, "years_5": years_5}
 
 
+def basis_label(cfg: dict, basis: str | None) -> str:
+    labels = ((cfg or {}).get("ocf") or {}).get("basis_labels") or {}
+    return labels.get(basis or "", basis or "—")
+
+
 # ---------------------------------------------------------------- 判定
 def evaluate(code: str, card: dict, fund_c: dict, divs: list, scan_r: dict, q3_r: dict,
-             val_r: dict | None, cfg: dict) -> dict:
+             val_r: dict | None, cfg: dict, cf_c: dict | None = None) -> dict:
     d = cfg["defaults"]
     dv = cfg["dividend"]
     veto_cfg, flag_cfg, cap_cfg = cfg["vetoes"], cfg["flags"], cfg["caps"]
@@ -258,9 +304,10 @@ def evaluate(code: str, card: dict, fund_c: dict, divs: list, scan_r: dict, q3_r
     to_watch = round((price_watch / price - 1) * 100, 1) if (price and price_watch) else None
 
     # 现金流覆盖（金融不适用）
-    cover = {"cover": None, "ocf_yi": None, "div_yi": None, "years": 0}
+    cover = {"cover": None, "ocf_yi": None, "div_yi": None, "years": 0,
+             "basis": None, "n_actual": 0, "n_est": 0, "ocf_raw": None}
     if not is_fin and fund_c:
-        cover = cash_cover_5y(fund_c, divs, impl, 5)
+        cover = cash_cover_5y(fund_c, cf_c or {}, divs, impl, 5)
     hist = div_history(divs, impl, fy)
 
     # 分红率（2025）
@@ -308,9 +355,10 @@ def evaluate(code: str, card: dict, fund_c: dict, divs: list, scan_r: dict, q3_r
             if cap_cfg["ocf_unavailable"]["grade"]:
                 add(missing, "ocf_unavailable", "缺5年经营现金流覆盖（不足3个年度或累计分红为0）")
         elif veto_cfg["V1_CASH_COVER"]["enabled"] and (
-                cover["cover"] < veto_cfg["V1_CASH_COVER"]["max_ocf_cover_5y"] or cover["ocf_yi"] <= 0):
+                cover["cover"] < veto_cfg["V1_CASH_COVER"]["max_ocf_cover_5y"] or (cover["ocf_raw"] or 0) <= 0):
             add(vetoes, "V1_CASH_COVER",
-                f"5年OCF覆盖 {cover['cover']} < {veto_cfg['V1_CASH_COVER']['max_ocf_cover_5y']}（5年OCF {cover['ocf_yi']}亿 vs 分红 {cover['div_yi']}亿）")
+                f"5年OCF覆盖 {cover['cover']} < {veto_cfg['V1_CASH_COVER']['max_ocf_cover_5y']}"
+                f"（5年OCF {cover['ocf_yi']}亿 vs 分红 {cover['div_yi']}亿，口径 {basis_label(cfg, cover['basis'])}）")
     if veto_cfg["V3_DIV_INSTABILITY"]["enabled"]:
         g = veto_cfg["V3_DIV_INSTABILITY"]
         if hist["gap_years_5y"] >= g["gap_years_5y_ge"]:
@@ -389,7 +437,9 @@ def evaluate(code: str, card: dict, fund_c: dict, divs: list, scan_r: dict, q3_r
         "y_stress": y_stress, "y_deep": y_deep,
         "pass_stress_safe": y_stress >= d["stress_safe_yield_pct"],
         "pass_stress_floor": y_deep >= d["stress_floor_yield_pct"],
-        "ocf_cover_5y": cover["cover"], "ocf_5y_yi": cover["ocf_yi"], "div_5y_yi": cover["div_yi"],
+        "ocf_cover_5y": cover["cover"], "ocf_basis": cover["basis"],
+        "ocf_years_actual": cover["n_actual"], "ocf_years_est": cover["n_est"],
+        "ocf_5y_yi": cover["ocf_yi"], "div_5y_yi": cover["div_yi"],
         "payout_fy": payout_fy, "div_years_5y": hist["div_years_5y"],
         "consecutive_years": hist["consecutive_years"], "gap_years_5y": hist["gap_years_5y"],
         "cuts_ge50_5y": hist["cuts_ge50_5y"], "share_chg_5y_pct": share_chg,
@@ -410,7 +460,8 @@ def evaluate(code: str, card: dict, fund_c: dict, divs: list, scan_r: dict, q3_r
     }
 
 
-def build_rows(cfg: dict | None = None, cards=None, fund=None, div=None, scan=None, q3=None, val=None) -> list:
+def build_rows(cfg: dict | None = None, cards=None, fund=None, div=None, scan=None, q3=None, val=None,
+               cf=None) -> list:
     cfg = cfg or load_rules()
     cards = cards if cards is not None else load_cards()
     fund = fund if fund is not None else load_fundamentals()
@@ -418,10 +469,12 @@ def build_rows(cfg: dict | None = None, cards=None, fund=None, div=None, scan=No
     scan = scan if scan is not None else load_scan()
     q3 = q3 if q3 is not None else load_q3()
     val = val if val is not None else load_val()
+    cf = cf if cf is not None else load_cashflow()
     rows = []
     for code in sorted(cards.keys()):
         rows.append(evaluate(code, cards[code], fund.get(code, {}), div.get(code, []),
-                             scan.get(code, {}), q3.get(code, {}), val.get(code), cfg))
+                             scan.get(code, {}), q3.get(code, {}), val.get(code), cfg,
+                             cf.get(code, {})))
     order = {"A": 0, "B": 1, "C": 2, "D": 3}
     rows.sort(key=lambda r: (order[r["grade"]], {"A": 0, "B1": 1, "B2": 2, "C": 3, "D": 4}[r["sub"]],
                              -(r["y_primary"] or 0), -(r["pref_score"] or 0), r["code"]))
@@ -440,6 +493,7 @@ def summarize(rows: list) -> dict:
     c = Counter(r["sub"] for r in rows)
     return {"total": len(rows), "A": c.get("A", 0), "B1": c.get("B1", 0), "B2": c.get("B2", 0),
             "C": c.get("C", 0), "D": c.get("D", 0),
+            "ocf_basis": dict(Counter(r["ocf_basis"] for r in rows if r.get("ocf_basis"))),
             "B1_near": sum(1 for r in rows if r["sub"] == "B1" and r["tier"] == "near"),
             "B1_far": sum(1 for r in rows if r["sub"] == "B1" and r["tier"] == "far"),
             "B2_near": sum(1 for r in rows if r["sub"] == "B2" and r["tier"] == "near"),
@@ -500,7 +554,7 @@ def render_md(payload: dict) -> str:
     A(f"- 主锚股息率 = 主锚 DPS ÷ 现价；观察阈值 = 主锚 DPS ÷ {d['normal_yield_pct']:.0f}%（现价 ≤ 阈值 表示主锚股息率达到正常门槛）。")
     A(f"- 压力：DPS × {d['stress_dps_factor']} 后股息率 ≥ {d['stress_safe_yield_pct']:.0f}%；深度 DPS × {d['deep_dps_factor']} 后 ≥ {d['stress_floor_yield_pct']:.0f}%。")
     A(f"- A 条件：无否决、无缺项、无待解项、主锚股息率 ≥ {d['normal_yield_pct']:.0f}%；B1 = 无否决/无缺项/无待解项但股息率不足；B2 = 存在待解项（季报黄、现金覆盖 0.6–1.0、分红率 >100%、连续派现 <5 年等）；C = 缺项（金融资本、记录不足、季报红未达 V4）；D = 触发 V0 无分红 / V1 现金覆盖 <0.6 / V3 中断≥2 年或削减≥2 次 / V4 季报红且累计归母 ≤-20% / V6 ST。")
-    A(f"- 否决分布：{s['veto_by']}；待解项分布：{s['flag_by']}；缺项分布：{s['missing_by']}。\n")
+    A(f"- 否决分布：{s['veto_by']}；待解项分布：{s['flag_by']}；缺项分布：{s['missing_by']}；5 年 OCF 口径分布：{s.get('ocf_basis')}（actual=现金流量表实际 NETCASH_OPERATE，mixed/est=缺失年度回退净现比估算）。\n")
     for title, sub in (("3. A：研究条件齐备", "A"), ("4. B1-near：资产合格、主锚股息率 ≥5% 但不足 6%", "B1n"),
                        ("5. B1-far：资产合格、股息率 <5%", "B1f")):
         L.append(f"## {title}\n")

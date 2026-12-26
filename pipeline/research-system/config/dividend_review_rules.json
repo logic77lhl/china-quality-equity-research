@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "effective_date": "2026-12-26",
   "title": "观企 · 高股息 / 股东回报标的介入时机复核规则",
   "boundary": "研究复核规则：只输出研究介入条件（A/B/C/D）与条件化观察阈值，不输出买卖建议、目标价、仓位；价格层 KDJ-J 仅记录状态，不参与判定；证据纪律沿用 S1–S4 与 verified=0。",
@@ -25,10 +25,21 @@
   },
   "dividend": {
     "report_year": 2025,
-    "counted_progress": ["实施分配", "股东大会决议通过", "董事会决议通过"],
+    "counted_progress": [
+      "实施分配",
+      "股东大会决议通过",
+      "董事会决议通过"
+    ],
     "implemented_progress": "实施分配",
-    "excluded_progress": ["取消分配", "股东大会否决", "预披露"],
-    "ttm_exdate_window": ["2025-12-26", "2026-12-25"],
+    "excluded_progress": [
+      "取消分配",
+      "股东大会否决",
+      "预披露"
+    ],
+    "ttm_exdate_window": [
+      "2025-12-26",
+      "2026-12-25"
+    ],
     "normalization": {
       "years": 10,
       "method": "median_of_implemented_annual_dps_with_payout",
@@ -38,11 +49,17 @@
     "conflict_note": "卡片 div_yield 为年度除息日股息率合计，全市场扫描「近12月股息率」为东财单字段（口径不明、常只含年度派现）；本规则主锚统一用「年度 DPS ÷ 现价」或强周期中位 DPS ÷ 现价，二者只作对照列，不得混用。"
   },
   "vetoes": {
-    "V0_NO_DIVIDEND": { "enabled": true, "desc": "2025 年度（含中期+年度，实施或已通过）每股现金分红为 0", "grade": "D" },
+    "V0_NO_DIVIDEND": {
+      "enabled": true,
+      "desc": "2025 年度（含中期+年度，实施或已通过）每股现金分红为 0",
+      "grade": "D"
+    },
     "V1_CASH_COVER": {
       "enabled": true,
       "max_ocf_cover_5y": 0.6,
-      "excludes": ["金融业"],
+      "excludes": [
+        "金融业"
+      ],
       "desc": "非金融：近 5 年累计经营现金流 ÷ 近 5 年累计现金分红 < 0.6（或 5 年累计经营现金流为负）"
     },
     "V3_DIV_INSTABILITY": {
@@ -57,30 +74,98 @@
       "q3_np_cum_yoy_le": -20.0,
       "desc": "2026Q3 季报复核为红 且 累计归母同比 ≤ -20%（主业下行，高股息可能来自股价下跌）"
     },
-    "V6_ST": { "enabled": true, "desc": "ST=True" }
+    "V6_ST": {
+      "enabled": true,
+      "desc": "ST=True"
+    }
   },
   "flags": {
-    "ocf_cover_weak": { "lower_pct": 60.0, "upper_pct": 100.0, "desc": "5 年 OCF 覆盖 0.6–1.0：分红部分依赖非经营现金" },
-    "payout_over_100": { "threshold_pct": 100.0, "desc": "2025 分红率 > 100%（DPS × 总股本 ÷ 归母 > 100%）" },
-    "q3_yellow": { "levels": ["黄"], "desc": "季报复核黄：关注项触发（净现比/毛利率/营收/有息负债等）" },
-    "q3_red_no_veto": { "levels": ["红"], "desc": "季报红但未达 V4 阈值" },
-    "consecutive_lt": { "min_years": 5, "desc": "连续派现年数 < 5 年" },
-    "gap_in_5y": { "min_years": 1, "desc": "近 5 年有 1 年派现中断" },
-    "cyclical_normalized": { "desc": "强周期：主锚采用 10 年实施 DPS 中位数（非当年 DPS）" }
+    "ocf_cover_weak": {
+      "lower_pct": 60.0,
+      "upper_pct": 100.0,
+      "desc": "5 年 OCF 覆盖 0.6–1.0：分红部分依赖非经营现金"
+    },
+    "payout_over_100": {
+      "threshold_pct": 100.0,
+      "desc": "2025 分红率 > 100%（DPS × 总股本 ÷ 归母 > 100%）"
+    },
+    "q3_yellow": {
+      "levels": [
+        "黄"
+      ],
+      "desc": "季报复核黄：关注项触发（净现比/毛利率/营收/有息负债等）"
+    },
+    "q3_red_no_veto": {
+      "levels": [
+        "红"
+      ],
+      "desc": "季报红但未达 V4 阈值"
+    },
+    "consecutive_lt": {
+      "min_years": 5,
+      "desc": "连续派现年数 < 5 年"
+    },
+    "gap_in_5y": {
+      "min_years": 1,
+      "desc": "近 5 年有 1 年派现中断"
+    },
+    "cyclical_normalized": {
+      "desc": "强周期：主锚采用 10 年实施 DPS 中位数（非当年 DPS）"
+    }
   },
   "caps": {
-    "record_short": { "div_years_5y_below": 3, "grade": "C", "desc": "近 5 年实际派现年数 < 3，记录不足，待更多年度验证" },
-    "age_short": { "fundamental_years_below": 4, "grade": "C", "desc": "可用年报年度 < 4，历史不足" },
-    "financial_capital_missing": { "grade": "C", "desc": "金融业缺核心一级资本充足率/偿付能力数据（本仓无字段，须 S1）" },
-    "ocf_unavailable": { "grade": "C", "desc": "非金融缺 5 年经营现金流覆盖数据" }
+    "record_short": {
+      "div_years_5y_below": 3,
+      "grade": "C",
+      "desc": "近 5 年实际派现年数 < 3，记录不足，待更多年度验证"
+    },
+    "age_short": {
+      "fundamental_years_below": 4,
+      "grade": "C",
+      "desc": "可用年报年度 < 4，历史不足"
+    },
+    "financial_capital_missing": {
+      "grade": "C",
+      "desc": "金融业缺核心一级资本充足率/偿付能力数据（本仓无字段，须 S1）"
+    },
+    "ocf_unavailable": {
+      "grade": "C",
+      "desc": "非金融缺 5 年经营现金流覆盖数据"
+    }
   },
   "grades": {
-    "order": ["A", "B1", "B2", "C", "D"],
-    "A": { "label": "研究条件齐备", "rule": "无否决；无缺项；无待解项；主锚股息率 ≥ normal_yield_pct（默认 6%）", "note": "不是买入指令；仍需独立复核与 S1 核验" },
-    "B1": { "label": "资产合格，价格未到", "rule": "无否决；无缺项；无待解项；主锚股息率 < normal_yield_pct", "tiers": { "near": "主锚股息率 ≥ 5%（压力 -20% 后仍 ≥4%）", "far": "主锚股息率 < 5%" } },
-    "B2": { "label": "资产基本合格，有待解项或价格未到", "rule": "无否决；无缺项；存在任一待解项（见 flags）" },
-    "C": { "label": "观察等待（数据不足或质量待验证）", "rule": "无否决；存在缺项/记录不足（caps）或季报红未达 V4" },
-    "D": { "label": "质量否决或当前不具备条件", "rule": "触发任一否决项（V0/V1/V3/V4/V6）" }
+    "order": [
+      "A",
+      "B1",
+      "B2",
+      "C",
+      "D"
+    ],
+    "A": {
+      "label": "研究条件齐备",
+      "rule": "无否决；无缺项；无待解项；主锚股息率 ≥ normal_yield_pct（默认 6%）",
+      "note": "不是买入指令；仍需独立复核与 S1 核验"
+    },
+    "B1": {
+      "label": "资产合格，价格未到",
+      "rule": "无否决；无缺项；无待解项；主锚股息率 < normal_yield_pct",
+      "tiers": {
+        "near": "主锚股息率 ≥ 5%（压力 -20% 后仍 ≥4%）",
+        "far": "主锚股息率 < 5%"
+      }
+    },
+    "B2": {
+      "label": "资产基本合格，有待解项或价格未到",
+      "rule": "无否决；无缺项；存在任一待解项（见 flags）"
+    },
+    "C": {
+      "label": "观察等待（数据不足或质量待验证）",
+      "rule": "无否决；存在缺项/记录不足（caps）或季报红未达 V4"
+    },
+    "D": {
+      "label": "质量否决或当前不具备条件",
+      "rule": "触发任一否决项（V0/V1/V3/V4/V6）"
+    }
   },
   "watch_signals": {
     "price": "现价 ≤ {price_watch} 元（主锚 DPS {dps_primary} ÷ {normal_yield_pct}%）",
@@ -98,5 +183,28 @@
     "csv": "高股息介入复核-2026-12-26.csv",
     "md": "高股息介入复核-2026-12-26.md",
     "html": "高股息介入观察-2026-12-26.html"
-  }
+  },
+  "ocf": {
+    "source": "card_system/_dsm_cache/cashflow.csv · NETCASH_OPERATE（现金流量表年报 12-31，合并口径，元）",
+    "fallback": "cfoToNp × netProfit（现金流表缺该年度时回退估算）",
+    "basis_field": "ocf_basis",
+    "basis_labels": {
+      "actual": "实际OCF",
+      "mixed": "实际+估算",
+      "est": "净现比估算"
+    },
+    "note": "v1.1.0：5 年 OCF 覆盖改用现金流量表实际经营现金流净额（原 v1.0.0 为净现比×归母估算）；仅数据缺失年度回退估算并在行内标 ocf_basis；不改任何阈值/门槛/否决条件，仅数据口径升级。"
+  },
+  "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-26",
+      "change": "5 年 OCF 覆盖改用现金流量表实际 NETCASH_OPERATE（缺失年度回退净现比估算并标 ocf_basis）；v1.0 为全估算。阈值与判定顺序不变。"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-26",
+      "change": "初版：A/B1/B2/C/D 五档、V0/V1/V3/V4/V6 否决、缺项封顶 C、待解项 B2。"
+    }
+  ]
 }

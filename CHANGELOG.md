@@ -1,5 +1,14 @@
 # 变更记录
 
+## v2.6.1 — 2026-12-26
+
+- **高股息 / 股东回报介入复核规则升级 v1.1.0（只换 OCF 口径，不改阈值）**：5 年 OCF 覆盖从「净现比 `cfoToNp` × 归母净利润」估算改为 **现金流量表年度实际经营现金流净额 `NETCASH_OPERATE`**（DSM `_fin_cache/cashflow.csv`，年报 12-31，合并口径）；仅某年度缺失才回退估算并记 `ocf_basis = actual / mixed / est`，CSV 新增「OCF口径」列，summary 新增 `ocf_basis` 分布，页面页脚与卡片弹窗显示口径与年报数（168 家全部 actual、5/5 年报）。
+  - 判定影响：178 家中仅 **1 家等级变化**——301128 强瑞技术由 D 转 **B2 far**（5 年 OCF 覆盖 0.58→0.65，解除 V1）；V1 否决 3→2（余 688213 思特威 −2.65、301200 大族数控 0.56）；A 1（600398 海澜之家）/ B1 44 / B2 91 / C 13 / D 29；主锚股息率 ≥6% 仍 12 家。
+  - 顺带修正：V1 的「5 年 OCF ≤ 0」判断改用未舍入原值，避免四舍五入到 0.1 亿的展示值误触发。
+  - 差异清单：`research-system/docs/高股息规则v1.1-实际OCF-差异清单-2026-12-26.md`（汇总对比、等级/V1 变动、阈值跨越、Δ 最大 15 家、抽查与复现）。
+- 单测同步：仓库 `test_06_dividend_review_contract` 与本地 `tests/test_dividend_review.py`（新增 actual/mixed/est 覆写与「实际 OCF 改等级」用例）全部通过（仓库 7 / 本地 104）。
+
+
 ## v2.6.0 — 2026-12-26
 
 - **公司卡片接入「FCF 与资产负债」（年报派生，信息增强、不进偏好分）**：`pipeline/card_system/build_cards.py` 读取 DSM 新缓存 `_fin_cache/cashflow.csv` + `balance.csv`，为 178/178 张卡挂 `fcf` / `balance` 字段与顶层 `fcf_meta`。

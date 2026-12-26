@@ -144,9 +144,11 @@ class DsmPipelineTest(unittest.TestCase):
         self.assertNotIn("不叠加为单一分数", index)
 
     def test_06_dividend_review_contract(self):
-        """高股息 / 股东回报介入复核（规则 v1.0.0）：A/B/C/D 五档、J 不参与、产物与首页入口一致。"""
+        """高股息 / 股东回报介入复核（规则 v1.1.0）：A/B/C/D 五档、OCF 用实际值、J 不参与、产物与首页入口一致。"""
         rules = json.loads((RS / "config" / "dividend_review_rules.json").read_text(encoding="utf-8"))
-        self.assertEqual(rules["version"], "1.0.0")
+        self.assertEqual(rules["version"], "1.1.0")
+        self.assertIn("NETCASH_OPERATE", rules["ocf"]["source"])
+        self.assertEqual(set(rules["ocf"]["basis_labels"]), {"actual", "mixed", "est"})
         d = rules["defaults"]
         self.assertEqual((d["normal_yield_pct"], d["stress_safe_yield_pct"], d["stress_floor_yield_pct"]),
                          (6.0, 4.0, 3.0))
@@ -160,13 +162,15 @@ class DsmPipelineTest(unittest.TestCase):
 
         out = RS / "output" / "dividend_review"
         j = json.loads((out / rules["outputs"]["json"]).read_text(encoding="utf-8"))
-        self.assertEqual(j["meta"]["rule_version"], "1.0.0")
+        self.assertEqual(j["meta"]["rule_version"], "1.1.0")
         s = j["meta"]["summary"]
-        self.assertEqual((s["total"], s["A"], s["B1"], s["B2"], s["C"], s["D"]), (178, 1, 44, 90, 13, 30))
+        self.assertEqual((s["total"], s["A"], s["B1"], s["B2"], s["C"], s["D"]), (178, 1, 44, 91, 13, 29))
         self.assertEqual(s["A"] + s["B1"] + s["B2"] + s["C"] + s["D"], 178)
         self.assertEqual((s["B1_near"], s["B1_far"], s["B2_near"], s["yield_ge_6"]), (6, 38, 13, 12))
-        self.assertEqual(s["veto_by"], {"V4_DOWNTREND": 20, "V1_CASH_COVER": 3,
+        self.assertEqual(s["veto_by"], {"V4_DOWNTREND": 20, "V1_CASH_COVER": 2,
                                         "V3_DIV_INSTABILITY": 5, "V0_NO_DIVIDEND": 3})
+        self.assertEqual(s["ocf_basis"], {"actual": 168})
+        self.assertEqual(s["flag_by"]["ocf_cover_weak"], 5)
         rows = j["rows"]
         self.assertEqual(len(rows), 178)
         self.assertEqual([r["seq"] for r in rows], list(range(1, 179)))
@@ -183,6 +187,10 @@ class DsmPipelineTest(unittest.TestCase):
                 self.assertTrue(r["missing"], r["code"])
             if r["sub"] == "B2":
                 self.assertTrue(r["flags"], r["code"])
+        # 301128 强瑞技术：实际 OCF 0.65 ≥ 0.6 解除 V1（v1.0 估算 0.58 为 D）→ B2 far
+        r = by["301128"]
+        self.assertEqual((r["sub"], r["tier"], r["ocf_cover_5y"], r["ocf_basis"]), ("B2", "far", 0.65, "actual"))
+        self.assertIn("ocf_cover_weak", [f["code"] for f in r["flags"]])
         # 金融 10 家（7 银行 + 3 保险）缺资本数据封顶 C（或更高否决）；强周期 24 家主锚用 10 年中位
         self.assertEqual(sum(1 for r in rows if r["is_fin"]), 10)
         self.assertEqual(sum(1 for r in rows if r["is_cyc"]), 24)
