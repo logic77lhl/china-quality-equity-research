@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import argparse
+import bisect
 import csv
 import io
 import json
@@ -120,11 +121,24 @@ def load_price(as_of: str) -> dict:
 
 
 def parse_core_indicator(s: str) -> dict:
-    """从总单「核心指标」文本解析 5 年 ROE / ROIC / 净现比 / 毛利率。"""
+    """从总单「核心指标」文本解析 5 年 ROE / ROIC / 净现比 / 毛利率。
+
+    兼容两种写法：`5年加权ROE: 最低29.3%/平均37.1%` 与 `5年ROE最低13.1%/均值28.0%`。
+    """
     out = {}
-    m = re.search(r"5年加权ROE:\s*最低([\d.\-]+)%/平均([\d.\-]+)%", s or "")
+    m = re.search(r"5年(?:加权)?ROE\s*[:：]?\s*最低\s*([\d.\-]+)%\s*/\s*(?:均值|平均)\s*([\d.\-]+)%", s or "")
     if m:
         out["roe_min5"], out["roe_avg5"] = float(m.group(1)), float(m.group(2))
+    if "roe_avg5" not in out:
+        # 变体：`5年ROE均值32.5%（区间21.9%–45.3%）`
+        m = re.search(r"5年ROE均值\s*([\d.\-]+)%\s*[（(]\s*区间\s*([\d.\-]+)%\s*[–—\-~至]+\s*([\d.\-]+)%", s or "")
+        if m:
+            out["roe_avg5"], out["roe_min5"] = float(m.group(1)), float(m.group(2))
+    if "roe_avg5" not in out:
+        # 变体：`5年均ROE 17.6%`（仅有均值）
+        m = re.search(r"5年均ROE\s*([\d.\-]+)%", s or "")
+        if m:
+            out["roe_avg5"] = float(m.group(1))
     m = re.search(r"5年均ROIC\s*([\d.\-]+)%", s or "")
     if m:
         out["roic_avg5"] = float(m.group(1))
@@ -185,6 +199,88 @@ def deye_dossier() -> dict:
         "moat_judgement": moat,
         "boundary": "研究草稿，verified=0；不支持买入/卖出/目标价。",
     }
+
+
+# ---- 观企偏好分（用户 2026-12-26 确认口径：质量 40 / 估值 25 / 股东回报 15 / 成长 10 / 季报健康 10）----
+# 仅用于研究复核顺序；J 信号属价格层，独立展示、不计入；不构成买卖建议、目标价或收益预测。
+PREF_WEIGHTS = {"quality": 0.40, "val": 0.25, "ret": 0.15, "growth": 0.10, "health": 0.10}
+PREF_DIMS = [("quality", "质量"), ("val", "估值"), ("ret", "股东回报"), ("growth", "成长"), ("health", "季报健康")]
+PREF_NEUTRAL = 50.0
+PREF_LABELS = {
+    "roe_avg5": "ROE 5年均值", "roe_min5": "ROE 5年最低", "roic_avg5": "ROIC 5年均值",
+    "netcash5": "5年累计净现比", "pe_inv": "PE-TTM", "pe_pct5": "PE 5年分位",
+    "payout2025": "2025分红率", "div_yield": "股息率", "q3_rev_yoy": "Q3营收同比",
+    "q3_np_yoy": "Q3归母同比", "q3": "2026Q3季报复核",
+}
+Q3_HEALTH = {"绿": 100.0, "黄": 55.0, "红": 10.0}
+
+
+def _pctl(pairs, higher_better: bool = True) -> dict:
+    """名单内百分位（0–100，平均秩处理并列）；原始值缺失返回 None。"""
+    vals = sorted(v for _, v in pairs if v is not None)
+    n = len(vals)
+    out = {}
+    for k, v in pairs:
+        if v is None or n == 0:
+            out[k] = None
+            continue
+        lo = bisect.bisect_left(vals, v)
+        hi = bisect.bisect_right(vals, v)
+        p = (lo + 0.5 * (hi - lo)) / n * 100.0
+        out[k] = p if higher_better else 100.0 - p
+    return out
+
+
+def compute_pref(cards: list[dict]) -> dict:
+    """返回 {code: {"score", "rank", "parts", "miss"}}；缺失子项按 50 中性计并登记在 miss。"""
+    getters = {
+        "roe_avg5": (lambda c: c["core"].get("roe_avg5"), True),
+        "roe_min5": (lambda c: c["core"].get("roe_min5"), True),
+        "roic_avg5": (lambda c: c["core"].get("roic_avg5"), True),
+        "netcash5": (lambda c: c["core"].get("netcash5"), True),
+        "pe_inv": (lambda c: (1.0 / c["pe"]) if (c.get("pe") and c["pe"] > 0) else None, True),
+        "pe_pct5": (lambda c: c.get("pe_pct5"), False),
+        "payout2025": (lambda c: c.get("payout2025"), True),
+        "div_yield": (lambda c: c.get("div_yield"), True),
+        "q3_rev_yoy": (lambda c: c.get("q3_rev_yoy"), True),
+        "q3_np_yoy": (lambda c: c.get("q3_np_yoy"), True),
+    }
+    P = {key: _pctl([(c["code"], fn(c)) for c in cards], hb) for key, (fn, hb) in getters.items()}
+    tmp = []
+    for c in cards:
+        k = c["code"]
+        miss = []
+
+        def subw(pairs):
+            total = 0.0
+            for key, w in pairs:
+                v = P[key].get(k)
+                if v is None:
+                    v = PREF_NEUTRAL
+                    miss.append(PREF_LABELS[key])
+                total += w * v
+            return total
+
+        parts = {
+            "quality": round(subw((("roe_avg5", .25), ("roe_min5", .25), ("roic_avg5", .25), ("netcash5", .25))), 1),
+            "val": round(subw((("pe_inv", .55), ("pe_pct5", .45))), 1),
+            "ret": round(subw((("payout2025", .5), ("div_yield", .5))), 1),
+            "growth": round(subw((("q3_rev_yoy", .5), ("q3_np_yoy", .5))), 1),
+            "health": 0.0,
+        }
+        h = Q3_HEALTH.get(c.get("q3") or "")
+        if h is None:
+            h = PREF_NEUTRAL
+            miss.append(PREF_LABELS["q3"])
+        parts["health"] = round(h, 1)
+        score = round(sum(parts[d] * w for d, w in PREF_WEIGHTS.items()), 1)
+        tmp.append((c["seq"], k, score, parts, miss))
+    order = sorted(tmp, key=lambda x: (-x[2], x[0]))
+    out = {}
+    for _, code, score, parts, miss in order:
+        rank = 1 + sum(1 for x in tmp if x[2] > score)
+        out[code] = {"score": score, "rank": rank, "parts": parts, "miss": miss}
+    return out
 
 
 def build(offline: bool = False, as_of_override: str = "", out_html: Path | None = None,
@@ -306,8 +402,10 @@ def build(offline: bool = False, as_of_override: str = "", out_html: Path | None
         dps5 = [a["dps"] for a in ann5 if a["dps"]]
         c_question = next((x["q"] for x in card.get("questions", []) if x.get("dim") == "C"), "")
         strength_parts = []
-        if core.get("roe_avg5") is not None:
+        if core.get("roe_avg5") is not None and core.get("roe_min5") is not None:
             strength_parts.append(f"5 年加权 ROE 均值 {core['roe_avg5']}%、最低 {core['roe_min5']}%")
+        elif core.get("roe_avg5") is not None:
+            strength_parts.append(f"5 年均 ROE {core['roe_avg5']}%")
         if core.get("roic_avg5") is not None:
             strength_parts.append(f"5 年均 ROIC {core['roic_avg5']}%")
         if core.get("netcash5") is not None:
@@ -342,11 +440,24 @@ def build(offline: bool = False, as_of_override: str = "", out_html: Path | None
             "research_status": card.get("research_status", "已入总单"),
         })
 
+    pref = compute_pref(cards)
+    for c in cards:
+        c["pref"] = pref[c["code"]]
+
     out = {
         "generated": time.strftime("%Y-%m-%d %H:%M", time.localtime()),
         "as_of": dsm_date, "price_as_of": as_of, "total": len(cards),
         "fin_covered": sum(1 for c in cards if c["has_fin"]),
         "dsm_run_url": dsm_run_url,
+        "pref_meta": {
+            "name": "观企偏好分", "scale": "0-100",
+            "weights": PREF_WEIGHTS, "neutral": PREF_NEUTRAL,
+            "dims": [{"key": k, "name": nm, "weight": PREF_WEIGHTS[k]} for k, nm in PREF_DIMS],
+            "method": "各子项在 178 家名单内换算百分位（0-100，越高越靠前）；质量=ROE5年均值/5年最低/ROIC5年均值/5年累计净现比各1/4；"
+                      "估值=1/PE 55%+PE5年分位45%；股东回报=2025分红率50%+股息率50%；成长=2026Q3营收同比50%+归母同比50%；"
+                      "季报健康=绿100/黄55/红10；缺失子项记50中性并标注。J信号属价格层，独立展示、不计入。",
+            "boundary": "仅用于研究复核顺序，不是买卖建议、目标价或收益预测。",
+        },
         "cards": cards,
     }
     jpath = out_json or (HERE / "company_cards.json")

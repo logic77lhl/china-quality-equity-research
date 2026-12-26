@@ -103,6 +103,45 @@ class DsmPipelineTest(unittest.TestCase):
             rows = list(csv.DictReader(fh))
         self.assertEqual(len(rows), 178)
 
+    def test_05_pref_score_contract(self):
+        """观企偏好分：五维权重（质量40/估值25/回报15/成长10/季报健康10）、J 不进分、缺失中性。"""
+        cards = json.loads((REPO / "data" / "company_cards.json").read_text(encoding="utf-8"))
+        pm = cards["pref_meta"]
+        self.assertEqual(pm["name"], "观企偏好分")
+        self.assertEqual(pm["neutral"], 50.0)
+        self.assertEqual(set(pm["weights"]), {"quality", "val", "ret", "growth", "health"})
+        self.assertEqual((pm["weights"]["quality"], pm["weights"]["val"], pm["weights"]["ret"],
+                          pm["weights"]["growth"], pm["weights"]["health"]), (0.40, 0.25, 0.15, 0.10, 0.10))
+        self.assertAlmostEqual(sum(pm["weights"].values()), 1.0, places=6)
+        self.assertNotIn("j", pm["weights"])
+        cs = cards["cards"]
+        self.assertEqual(len(cs), 178)
+        for c in cs:
+            p = c["pref"]
+            self.assertTrue(0 <= p["score"] <= 100, c["code"])
+            self.assertEqual(set(p["parts"]), {"quality", "val", "ret", "growth", "health"})
+            self.assertGreaterEqual(p["rank"], 1)
+            self.assertLessEqual(p["rank"], 178)
+            s = sum(p["parts"][k] * pm["weights"][k] for k in pm["weights"])
+            self.assertAlmostEqual(s, p["score"], delta=0.3, msg=c["code"])
+        # 排名单调：score 高的 rank 不大于 score 低的
+        order = sorted(cs, key=lambda c: c["pref"]["rank"])
+        scores = [c["pref"]["score"] for c in order]
+        self.assertEqual(scores, sorted(scores, reverse=True))
+        # 总单两种 ROE 写法都解析到（`5年ROE最低…/均值…`、`5年ROE均值…（区间…）`、`5年均ROE`）
+        by = {c["code"]: c for c in cs}
+        for code in ("300274", "600436", "920599", "600096"):
+            self.assertIsNotNone(by[code]["core"].get("roe_avg5"), code)
+        self.assertEqual(len([c for c in cs if c["core"].get("roe_avg5") is None]), 4)
+
+        index = (REPO / "index.html").read_text(encoding="utf-8")
+        self.assertIn("观企偏好分", index)
+        self.assertIn("研究复核顺序，非买卖信号", index)
+        self.assertIn("const q3Tag", index)
+        self.assertIn("const jTag", index)
+        self.assertIn("t-purple", index)  # 共振新低独立色，不再复用季报红
+        self.assertNotIn("不叠加为单一分数", index)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -33,7 +33,9 @@ tbody tr{cursor:pointer}
 tbody tr:hover{background:#f2f7ff}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 .tag{display:inline-block;padding:1px 7px;border-radius:5px;font-size:11.5px;font-weight:700}
-.t-red{background:var(--redbg);color:var(--red)}.t-green{background:var(--greenbg);color:var(--green)}.t-amber{background:var(--amberbg);color:var(--amber)}.t-blue{background:#e8f1ff;color:var(--blue)}.t-gray{background:#f1f4f8;color:var(--muted)}
+.t-red{background:var(--redbg);color:var(--red)}.t-green{background:var(--greenbg);color:var(--green)}.t-amber{background:var(--amberbg);color:var(--amber)}.t-blue{background:#e8f1ff;color:var(--blue)}.t-purple{background:#f1e9ff;color:#6b3bb5}.t-orange{background:#fff0e0;color:#a84b00}.t-gray{background:#f1f4f8;color:var(--muted)}
+.legend{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 14px;margin-bottom:12px;font-size:12.3px;color:var(--muted);line-height:1.7}
+.legend b{color:var(--ink)} .legend .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:3px 0}
 .nm{font-weight:700}.code{color:var(--muted);font-size:11.5px;margin-left:5px}
 .mask{position:fixed;inset:0;background:rgba(15,25,40,.45);display:none;z-index:20;align-items:flex-start;justify-content:center;padding:22px 12px}
 .mask.open{display:flex}
@@ -48,6 +50,14 @@ tbody tr:hover{background:#f2f7ff}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}
 .kpi{background:#fafbfd;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 .kpi b{display:block;font-size:17px}.kpi span{color:var(--muted);font-size:11.5px}
+.prefbox{background:#f7faff;border:1px solid #dce8fb;border-radius:9px;padding:11px 13px;margin-bottom:10px}
+.prefhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.prefscore{font-size:25px;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}
+.preftag{font-size:12px;color:var(--muted)}
+.pb{display:grid;grid-template-columns:96px 1fr 46px;gap:8px;align-items:center;font-size:12px;margin:3px 0}
+.pt{height:8px;background:#e7edf6;border-radius:5px;overflow:hidden}
+.pf{height:100%;background:linear-gradient(90deg,#7fb0ff,#1d5fd6);border-radius:5px}
+.pv{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
 .note{color:var(--muted);font-size:12px;margin-top:8px}
 .tabs{display:flex;gap:6px;margin-bottom:8px}
 .tab{border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 11px;font-size:12px;cursor:pointer}
@@ -71,11 +81,19 @@ tbody tr:hover{background:#f2f7ff}
     <div class="stats" id="stats"></div>
   </header>
 
+  <div class="legend">
+    <div class="row"><b>季报复核（财报层 · 季度更新）：</b><span class="tag t-green">季报·绿</span> 无触发项 <span class="tag t-amber">季报·黄</span> 盈利/现金流/毛利率等转弱预警 <span class="tag t-red">季报·红</span> 风险红灯（须 15 个交易日内回原文核对）</div>
+    <div class="row"><b>J 信号（价格层 · 每日更新，与季报独立不叠加）：</b><span class="tag t-blue">超卖</span> 日J&lt;20 或三周期共振超卖（观察） <span class="tag t-purple">共振新低</span> 日/周/月 J 同时&lt;0 <span class="tag t-orange">超买</span> 日J&gt;80 <span class="tag t-gray">中性 / 数据不足</span>（上市&lt;120交易日不判）</div>
+    <div class="row"><b>观企偏好分（研究复核排序，非买卖信号）：</b>质量 40% ｜ 估值 25% ｜ 股东回报 15% ｜ 成长 10% ｜ 季报健康 10%；各子项为 178 家内百分位，缺失记 50 中性；J 信号不计入总分</div>
+    <div class="row">⚠️ J 超卖 ≠ 买点；财报层与价格层并列展示、不互相抵消；偏好分只用于研究复核先后，不输出买卖建议、目标价，也不是收益预测。</div>
+  </div>
+
   <div class="bar">
     <input type="search" id="q" placeholder="搜公司名称 / 代码 / 行业（如 德业、605117、茅台、白酒）">
     <div class="chips" id="filters"></div>
     <select id="sort">
-      <option value="seq">默认排序（总单序号）</option>
+      <option value="pref">观企偏好分 ↓</option>
+      <option value="seq">总单序号</option>
       <option value="roe">5 年 ROE 均值 ↓</option>
       <option value="mcap">总市值 ↓</option>
       <option value="pe">PE-TTM ↑</option>
@@ -88,14 +106,14 @@ tbody tr:hover{background:#f2f7ff}
   <div class="tablebox">
     <table>
       <thead><tr>
-        <th class="num" data-k="seq">#</th><th data-k="name">公司</th><th data-k="industry">行业 / 层级</th>
+        <th class="num" data-k="seq">#</th><th data-k="name">公司</th><th class="num" data-k="pref">偏好分</th><th data-k="industry">行业 / 层级</th>
         <th data-k="q3">季报</th><th class="num" data-k="roe">5年ROE</th><th class="num" data-k="pe">PE</th>
         <th class="num" data-k="payout">分红率</th><th data-k="jtag">J 信号</th><th>财报</th>
       </tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
-  <div class="note">点任意一行打开公司卡片：优势与核心指标、近 5/10 年营收与利润、季度、分红、护城河/首要验证点。价格层仅看 KDJ 的 J 值，J 超卖 ≠ 买点；证据台账 10 条、verified=0，不输出买卖建议与目标价。</div>
+  <div class="note">点任意一行打开公司卡片：优先看「观企偏好分」（质量 40% + 估值 25% + 股东回报 15% + 成长 10% + 季报健康 10%，各维为名单内百分位，缺失记 50 中性，J 信号不计入），再展开优势与核心指标、近 5/10 年营收与利润、季度、分红、护城河/首要验证点。价格层仅看 KDJ 的 J 值，J 超卖 ≠ 买点；证据台账 10 条、verified=0，不输出买卖建议与目标价。</div>
 </div>
 
 <div class="mask" id="mask"><div class="modal" id="modal">
@@ -110,13 +128,20 @@ const C = D.cards;
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = (v, d=1) => (v == null || v === '' ? '—' : Number(v).toFixed(d));
-const tag = (t) => {
+// 季报三色：只用于财报层三色复核
+const q3Tag = (t) => {
   if (!t) return '<span class="tag t-gray">—</span>';
+  const cls = t === '红' ? 't-red' : t === '黄' ? 't-amber' : t === '绿' ? 't-green' : 't-gray';
+  return `<span class="tag ${cls}">季报·${esc(t)}</span>`;
+};
+// J 信号：独立色系（蓝=超卖观察 / 紫=共振新低 / 橙=超买 / 灰=中性或数据不足），不与季报红绿黄混用
+const jTag = (t) => {
+  if (!t || t === '中性' || t === '—') return '<span class="tag t-gray">中性</span>';
   let cls = 't-gray';
-  if (t === '红' || t.includes('超买')) cls = 't-red';
-  else if (t === '绿') cls = 't-green';
-  else if (t === '黄' || t.includes('超卖') || t.includes('新低') || t.includes('共振')) cls = 't-amber';
-  else if (t.includes('中性')) cls = 't-blue';
+  if (t.includes('新低')) cls = 't-purple';
+  else if (t.includes('超买')) cls = 't-orange';
+  else if (t.includes('超卖') || t.includes('共振')) cls = 't-blue';
+  else if (t === '数据不足') cls = 't-gray';
   return `<span class="tag ${cls}">${esc(t)}</span>`;
 };
 
@@ -127,10 +152,10 @@ $('stats').innerHTML = [
 ].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
 
 const FILTERS = [
-  ['all','全部'],['core','核心'],['red','季报红'],
+  ['all','全部'],['core','核心'],['red','季报红'],['pref70','偏好分≥70'],
   ['roe20','5年ROE≥20%'],['payout50','分红率≥50%'],['fin','有十年财报']
 ];
-let active='all', sortKey='seq', sortAsc=true;
+let active='all', sortKey='pref', sortAsc=false;
 $('filters').innerHTML = FILTERS.map(([k,l])=>`<div class="chip ${k==='all'?'on':''}" data-f="${k}">${l}</div>`).join('');
 $('filters').onclick = e => {
   const t = e.target.closest('.chip'); if (!t) return;
@@ -147,7 +172,8 @@ document.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => {
 });
 const val = (c,k) => ({
   seq:c.seq, name:c.name, industry:c.industry, q3:({'红':0,'黄':1,'绿':2}[c.q3]??9),
-  roe:c.core.roe_avg5, mcap:c.mcap, pe:c.pe, payout:c.payout2025, jtag:c.jtag
+  roe:c.core.roe_avg5, mcap:c.mcap, pe:c.pe, payout:c.payout2025, jtag:c.jtag,
+  pref:(c.pref?c.pref.score:null)
 }[k]);
 
 function filtered(){
@@ -156,6 +182,7 @@ function filtered(){
     if (q && !(`${c.name} ${c.code} ${c.industry} ${c.layer}`.toLowerCase().includes(q))) return false;
     if (active==='core' && c.group!=='核心') return false;
     if (active==='red' && c.q3!=='红') return false;
+    if (active==='pref70' && !(c.pref && c.pref.score>=70)) return false;
     if (active==='roe20' && !(c.core.roe_avg5>=20)) return false;
     if (active==='payout50' && !(c.payout2025>=50)) return false;
     if (active==='fin' && !c.has_fin) return false;
@@ -176,14 +203,15 @@ function render(){
   $('rows').innerHTML = r.map(c => `<tr data-code="${c.code}">
     <td class="num">${c.seq}</td>
     <td><span class="nm">${esc(c.name)}</span><span class="code">${c.code}</span></td>
+    <td class="num"><b>${c.pref?num(c.pref.score,1):'—'}</b>${c.pref?`<span class="code">#${c.pref.rank}</span>`:''}</td>
     <td class="hide-s">${esc(c.industry)} <span class="code">${esc(c.layer)}</span></td>
-    <td>${tag(c.q3)}</td>
+    <td>${q3Tag(c.q3)}</td>
     <td class="num">${num(c.core.roe_avg5)}%</td>
     <td class="num">${num(c.pe)}</td>
     <td class="num">${num(c.payout2025)}%</td>
-    <td>${tag(c.jtag)}</td>
+    <td>${jTag(c.jtag)}</td>
     <td>${c.has_fin ? '<span class="tag t-green">5/10年+分红</span>' : '<span class="tag t-amber">待补抓</span>'}</td>
-  </tr>`).join('') || '<tr><td colspan="9" style="color:var(--muted)">没有匹配的公司</td></tr>';
+  </tr>`).join('') || '<tr><td colspan="10" style="color:var(--muted)">没有匹配的公司</td></tr>';
 }
 $('rows').onclick = e => { const tr=e.target.closest('tr[data-code]'); if (tr) open(tr.dataset.code); };
 
@@ -237,15 +265,31 @@ function open(code){
   cur = C.find(c=>c.code===code); if(!cur) return;
   range = 5;
   $('mname').innerHTML = `${esc(cur.name)}<span class="code">${cur.code} · ${esc(cur.market)}</span>`;
-  $('mtags').innerHTML = [cur.group, tag(cur.q3), tag(cur.jtag), cur.has_fin?'<span class="tag t-green">完整财报</span>':'<span class="tag t-amber">基本面待补</span>'].join(' ');
+  $('mtags').innerHTML = [cur.group, q3Tag(cur.q3), jTag(cur.jtag), cur.has_fin?'<span class="tag t-green">完整财报</span>':'<span class="tag t-amber">基本面待补</span>'].join(' ');
   $('mbody').innerHTML = body();
   $('mask').classList.add('open');
   document.body.style.overflow='hidden';
 }
+function prefHtml(c){
+  if(!c.pref) return '';
+  const pm = D.pref_meta || {}, w = pm.weights || {};
+  const order = [['quality','质量'],['val','估值'],['ret','股东回报'],['growth','成长'],['health','季报健康']];
+  const bars = order.map(([k,nm])=>{
+    const v = Number(c.pref.parts[k] || 0), ww = Math.round((w[k] || 0) * 100);
+    return `<div class="pb"><span>${nm} ${ww}%</span><div class="pt"><div class="pf" style="width:${Math.max(0,Math.min(100,v))}%"></div></div><span class="pv">${num(v,1)}</span></div>`;
+  }).join('');
+  const miss = (c.pref.miss && c.pref.miss.length)
+    ? `<div class="note">缺失按 50 分中性计（${c.pref.miss.length} 项）：${c.pref.miss.map(esc).join('、')}</div>` : '';
+  return `<div class="prefbox">
+    <div class="prefhead"><b>观企偏好分</b><span class="prefscore">${num(c.pref.score,1)}</span><span class="preftag">第 ${c.pref.rank} / ${D.total} 名 · 研究复核顺序，非买卖信号</span></div>
+    ${bars}${miss}
+    <div class="note">各维为名单内百分位（0–100，越高越靠前）：质量 = ROE 5年均值/最低 + ROIC 5年均值 + 5年累计净现比（各 1/4）；估值 = 1/PE 55% + PE 5年分位 45%（越低越便宜）；股东回报 = 2025分红率 50% + 股息率 50%；成长 = 2026Q3 营收/归母同比各 50%；季报健康 = 绿 100 / 黄 55 / 红 10。J 信号属价格层，不计入。</div>
+  </div>`;
+}
 function body(){
   const c=cur, k=c.core, ann = range===5 ? c.annual5 : c.annual10;
   const kpi = [
-    ['5年ROE 均值/最低', k.roe_avg5==null?'—':`${k.roe_avg5}% / ${k.roe_min5}%`],
+    ['5年ROE 均值/最低', k.roe_avg5==null?'—':`${k.roe_avg5}% / ${k.roe_min5==null?'—':k.roe_min5+'%'}`],
     ['5年均 ROIC', k.roic_avg5==null?'—':`${k.roic_avg5}%`],
     ['5年累计净现比', k.netcash5==null?'—':k.netcash5],
     ['2025 毛利率', k.gm2025==null?'—':`${k.gm2025}%`],
@@ -264,8 +308,9 @@ function body(){
   return `
     <div class="sec"><h3>一页优势与核心指标</h3>
       <div class="lead">${esc(c.strength)}${c.valuation?` ｜ 估值标签：<b>${esc(c.valuation)}</b>`:''}</div>
+      ${prefHtml(c)}
       <div class="kpis">${kpi.map(([s,v])=>`<div class="kpi"><b>${esc(v)}</b><span>${esc(s)}</span></div>`).join('')}</div>
-      <div class="note">最新季报 ${tag(c.q3)} 2026Q3：累计营收 ${c.q3_rev==null?'—':c.q3_rev+'亿'}（${c.q3_rev_yoy==null?'—':c.q3_rev_yoy+'%'}），归母 ${c.q3_np==null?'—':c.q3_np+'亿'}（${c.q3_np_yoy==null?'—':c.q3_np_yoy+'%'}）；收盘 ${c.close==null?'—':c.close+'元'}，日/周/月 J = ${num(c.d)} / ${num(c.w)} / ${num(c.mo)}（${esc(c.jtag)}${c.signal_change&&c.signal_change!=='无变化'?'，'+esc(c.signal_change):''}）。</div>
+      <div class="note">最新季报 ${q3Tag(c.q3)} 2026Q3：累计营收 ${c.q3_rev==null?'—':c.q3_rev+'亿'}（${c.q3_rev_yoy==null?'—':c.q3_rev_yoy+'%'}），归母 ${c.q3_np==null?'—':c.q3_np+'亿'}（${c.q3_np_yoy==null?'—':c.q3_np_yoy+'%'}）；收盘 ${c.close==null?'—':c.close+'元'}，日/周/月 J = ${num(c.d)} / ${num(c.w)} / ${num(c.mo)}（${esc(c.jtag)}${c.signal_change&&c.signal_change!=='无变化'?'，'+esc(c.signal_change):''}）。</div>
       ${c.q3_trigger?`<div class="note">季报触发项：${esc(c.q3_trigger)}</div>`:''}
     </div>
     ${dossierHtml}
@@ -277,7 +322,7 @@ function body(){
       ${c.moat_question?`<div class="note"><b>护城河待验证问题（C 维，非结论）：</b>${esc(c.moat_question)}</div>`:''}
       <div class="note">研究状态：${esc(c.research_status)}。除德业草稿外，其余公司未形成独立复核的护城河结论，不臆造判断。</div>
     </div>
-    <div class="boundary">边界：J 超卖 ≠ 买点；下跌趋势中 J 可钝化。财报层与价格层并列、不叠加为单一分数；不输出买卖建议、目标价，不自动修改研究结论与证据台账（10 条、verified=0）。数据来自 daily-stock-metrics 缓存与观企总单/季报复核，带 * 的 2026 年行为未完整年度。</div>`;
+    <div class="boundary">边界：J 超卖 ≠ 买点；下跌趋势中 J 可钝化。财报层与价格层并列展示、不互相抵消；观企偏好分为五维百分位加权，仅用于研究复核先后，不含 J 信号，不构成买卖建议、目标价或收益预测；不自动修改研究结论与证据台账（10 条、verified=0）。数据来自 daily-stock-metrics 缓存与观企总单/季报复核，带 * 的 2026 年行为未完整年度。</div>`;
 }
 $('mbody').onclick = e => { const t=e.target.closest('.tab[data-r]'); if(!t) return; range=+t.dataset.r; $('mbody').innerHTML=body(); };
 const close = () => { $('mask').classList.remove('open'); document.body.style.overflow=''; };
