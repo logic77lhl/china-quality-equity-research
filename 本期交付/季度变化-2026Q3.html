@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>季度变化与待办 · 2026Q3 · 观企</title>
+<style>
+:root{--bg:#f6f8fb;--ink:#17212b;--muted:#5b6874;--line:#e3e8ef;--blue:#1d5fd6;--green:#177245;--greenbg:#e9f7ef;--amber:#9a5b00;--amberbg:#fff5e0;--red:#b42318;--redbg:#fdecea}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:13px;line-height:1.55}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 16px 60px}
+.hero{background:linear-gradient(135deg,#fff,#eef5ff);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+.hero h1{margin:0 0 6px;font-size:22px}.muted{color:var(--muted);font-size:12.2px}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.btn{display:inline-block;background:var(--blue);color:#fff;padding:8px 14px;border-radius:7px;text-decoration:none;font-weight:700;font-size:12.6px}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid #c6d9f8}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin:12px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:9px;padding:10px 12px}
+.kpi b{font-size:22px;display:block}.kpi span{font-size:11.5px;color:var(--muted)}
+.kpi.g{border-top-color:var(--green)}.kpi.a{border-top-color:#c48900}.kpi.r{border-top-color:var(--red)}.kpi.p{border-top-color:#6941c6}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+.sec-h{font-weight:700;font-size:14.5px;margin:0 0 10px;color:var(--ink)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.chip{background:#f2f5fa;border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:12px;color:var(--muted)}
+.chip b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:12.3px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#f8fafc;color:var(--muted);font-weight:700;white-space:nowrap}
+.code{color:var(--muted);font-size:11px;margin-left:6px}
+.pill{display:inline-block;background:var(--redbg);color:var(--red);border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.bar button{background:#fff;border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;font-size:12px}
+.bar button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.progress{flex:1;min-width:180px;height:8px;background:#eef2f7;border-radius:6px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green);width:0;transition:width .2s}
+.todo{display:flex;gap:10px;align-items:flex-start;padding:10px 6px;border-bottom:1px solid var(--line)}
+.todo:last-child{border-bottom:0}
+.todo input{margin-top:3px;width:16px;height:16px;accent-color:var(--green);cursor:pointer}
+.todo .body{flex:1}
+.todo .t1{font-weight:700}
+.todo .t2{color:var(--muted);font-size:12px}
+.todo select{border:1px solid var(--line);border-radius:5px;padding:3px 6px;font-size:11.8px;background:#fff}
+.todo.done .t1{text-decoration:line-through;color:var(--muted)}
+.tag{display:inline-block;background:var(--redbg);color:var(--red);border-radius:4px;padding:1px 6px;font-size:11px;margin-right:6px}
+.tag.x{background:var(--amberbg);color:var(--amber)}
+.note{background:#fff;border-left:3px solid var(--blue);padding:9px 12px;border-radius:0 6px 6px 0;color:var(--muted);font-size:12px;margin-top:12px}
+a{color:var(--blue)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px}
+.entry{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 13px;text-decoration:none}
+.entry b{display:block;color:var(--ink);font-size:13px;margin-bottom:3px}
+</style></head><body><div class="wrap">
+<div class="hero">
+  <h1>季度变化与待办 · 2026Q3</h1>
+  <div class="muted">版次 2026-12-26 ｜ 价格层截至 2026-12-25 ｜ 核对截止 <b>2027-01-15</b>（15 个交易日内回原文核对） ｜ <a href="../index.html">← 返回唯一入口页</a></div>
+  <div class="top"><a class="btn" href="#todo">直达待办清单（21）</a><a class="btn ghost" href="估值提醒仪表盘2.2-含季报复核-2026-12-26.html">估值提醒 2.2</a><a class="btn ghost" href="价格层定期复核-2026-12-25.html">价格层看板</a><a class="btn ghost" href="观企-研究队列工作台.html">研究队列工作台</a></div>
+</div>
+<div class="cards">
+  <div class="kpi g"><b>82</b><span>财报层绿（2026Q3 / 178）</span></div>
+  <div class="kpi a"><b>75</b><span>财报层黄</span></div>
+  <div class="kpi r"><b>21</b><span>财报层红 · 待核对</span></div>
+  <div class="kpi p"><b>17</b><span>价格层共振超卖（J&lt;20）</span></div>
+  <div class="kpi"><b>13</b><span>估值盘 105 家季报红</span></div>
+  <div class="kpi"><b>205</b><span>研究队列（P1 77）</span></div>
+</div>
+<div class="panel"><div class="sec-h">一、本季变化</div><div class='sec-h'>较 2026Q2 的级别迁移</div><div class='chips'></div><p class='muted'>无转弱名单。</p></div>
+<div class="panel" id="todo"><div class="sec-h">二、待办清单（回原文核对）</div>
+  <div class="muted" style="margin-bottom:8px">勾选与核对结论只存本机浏览器（<code>guanqi.todos.2026Q3</code>），<b>不写入证据台账、不改变 verified</b>。</div>
+  <div class="bar">
+    <button id="fAll" class="on">全部</button><button id="fOpen">未完成</button><button id="fDone">已完成</button>
+    <span class="muted" id="cnt"></span><div class="progress"><i id="pg"></i></div>
+    <button id="reset">清空勾选</button>
+  </div>
+  <div id="list"></div>
+</div>
+<div class="panel"><div class="sec-h">三、交付面直达</div><div class="grid">
+  <a class="entry" href="../index.html"><b>观企 · 本季度（入口页）</b><span class="muted">一页看清本季状态与下一步</span></a>
+  <a class="entry" href="估值提醒仪表盘2.2-含季报复核-2026-12-26.html"><b>估值提醒仪表盘 2.2</b><span class="muted">估值 × 基本面 × 机构预期 + 2026Q3 季报列</span></a>
+  <a class="entry" href="价格层定期复核-2026-12-25.html"><b>价格层 · KDJ-J 极简版</b><span class="muted">日/周/月 J 值与超卖观察名单</span></a>
+  <a class="entry" href="观企-研究队列工作台.html"><b>研究队列工作台</b><span class="muted">205 张任务卡 · P1 77</span></a>
+  <a class="entry" href="P1深研任务卡-增补59家-2026-12-26.html"><b>P1 深研任务卡（增补 59 家）</b><span class="muted">只列事实与待验证问题</span></a>
+  <a class="entry" href="季度变化-2026Q3.md"><b>本季变化 · Markdown</b><span class="muted">可复制、可归档的一页摘要</span></a>
+</div></div>
+<div class="note">两层并列、不叠加：财报层看季报三色（<code>config/review_rules.json</code>），价格层只看 KDJ 的 J 值（<code>config/market_review_rules.json</code> v2.0.0）。<b>J 超卖 ≠ 买点</b>；下跌趋势中 J 可钝化。不输出买卖建议、目标价，不自动改研究结论与证据台账。下季双击 <code>季度更新.cmd</code> 即可，不改任何 .py。</div>
+</div><script>
+const KEY='guanqi.todos.2026Q3';
+const TODOS=[{"id": "red-2026Q3-601628", "kind": "季报红灯回原文核对", "code": "601628", "name": "中国人寿", "group": "核心", "layer": "原D·金融", "reason": "Q3累计归母同比-46.7%≤-30%；Q3单季归母亏损-450.59亿；Q3单季归母同比-135.5%≤-50%；Q3累计营收同比-31.6%；Q3累计ROE同比-15.11pp", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}, {"id": "red-2026Q3-601319", "kind": "季报红灯回原文核对", "code": "601319", "name": "中国人保", "group": "核心", "layer": "原D·金融", "reason": "Q3累计归母同比-32.0%≤-30%；Q3单季归母亏损-49.28亿；Q3单季归母同比-124.3%≤-50%；Q3累计ROE同比-6.20pp", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}, {"id": "red-2026Q3-601601", "kind": "季报红灯回原文核对", "code": "601601", "name": "中国太保", "group": "核心", "layer": "原D·金融", "reason": "Q3单季归母同比-68.4%≤-50%；Q3累计归母同比-20.3%；Q3累计营收同比-15.5%；Q3累计ROE同比-4.40pp", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}, {"id": "red-2026Q3-300274", "kind": "季报红灯回原文核对", "code": "300274", "name": "阳光电源", "group": "观察", "layer": "观察·季度红灯（T1）", "reason": "Q3累计归母同比-44.5%≤-30%；Q3单季归母同比-67.7%≤-50%；Q3累计营收同比-26.4%；Q3累计ROE同比-14.81pp；累计净现比0.55", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}, {"id": "red-2026Q3-000568", "kind": "季报红灯回原文核对", "code": "000568", "name": "泸州老窖", "group": "核心", "layer": "原·漏网补录", "reason": "Q3累计归母同比-47.3%≤-30%；Q3单季归母同比-57.0%≤-50%；Q3累计营收同比-36.6%；Q3累计ROE同比-10.37pp；毛利率同比-3.5pp", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}, {"id": "red-2026Q3-600436", "kind": "季报红灯回原文核对", "code": "600436", "name": "片仔癀", "group": "观察", "layer": "观察·季度红灯（T1）", "reason": "Q3累计归母同比-39.5%≤-30%；Q3单季归母同比-71.7%≤-50%；Q3累计营收同比-14.7%；Q3累计ROE同比-5.58pp", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}, {"id": "red-2026Q3-000596", "kind": "季报红灯回原文核对", "code": "000596", "name": "古井贡酒", "group": "观察", "layer": "观察·季度红灯（T1）", "reason": "Q3累计归母同比-42.9%≤-30%；Q3单季归母同比-68.0%≤-50%；Q3累计营收同比-22.3%；Q3累计ROE同比-6.48pp", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}, {"id": "red-2026Q3-600096", "kind": "季报红灯回原文核对", "code": "600096", "name": "云天化", "group": "观察", "layer": "观察·季度红灯（T3）", "reason": "Q3单季归母同比-62.2%≤-50%；Q3累计归母同比-22.3%；Q3累计营收同比-15.8%；Q3累计ROE同比-5.60pp", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}, {"id": "red-2026Q3-300979", "kind": "季报红灯回原文核对", "code": "300979", "name": "华利集团", "group": "核心", "layer": "原·漏网补录", "reason": "Q3累计归母同比-35.4%≤-30%；Q3累计营收同比-12.0%；Q3累计ROE同比-4.42pp", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}, {"id": "red-2026Q3-688775", "kind": "季报红灯回原文核对", "code": "688775", "name": "影石创新", "group": "观察", "layer": "观察·季度红灯（T1）", "reason": "Q3累计归母同比-94.0%≤-30%；Q3单季归母同比-93.6%≤-50%；Q3累计ROE同比-17.60pp；累计净现比-89.15；累计经营现金流-42.6亿为负；毛利率同比-11.4pp；有息负债率较年初+20.4pp", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}, {"id": "red-2026Q3-000921", "kind": "季报红灯回原文核对", "code": "000921", "name": "海信家电", "group": "观察", "layer": "观察·季度红灯（T5）", "reason": "Q3累计归母同比-34.2%≤-30%；Q3单季归母同比-74.0%≤-50%；Q3累计ROE同比-6.70pp", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}, {"id": "red-2026Q3-002555", "kind": "季报红灯回原文核对", "code": "002555", "name": "三七互娱", "group": "核心", "layer": "原A·核心复利白马", "reason": "Q3累计归母同比-37.3%≤-30%；Q3单季归母亏损-2.96亿；Q3单季归母同比-131.3%≤-50%；Q3累计ROE同比-6.70pp", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}, {"id": "red-2026Q3-603568", "kind": "季报红灯回原文核对", "code": "603568", "name": "伟明环保", "group": "核心", "layer": "原B·细分隐形冠军", "reason": "Q3累计归母同比-34.3%≤-30%；Q3单季归母同比-33.4%；Q3累计营收同比-16.8%；Q3累计ROE同比-5.87pp", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}, {"id": "red-2026Q3-603605", "kind": "季报红灯回原文核对", "code": "603605", "name": "珀莱雅", "group": "核心", "layer": "原B·细分隐形冠军", "reason": "Q3单季归母同比-61.2%≤-50%；累计净现比0.37", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}, {"id": "red-2026Q3-002318", "kind": "季报红灯回原文核对", "code": "002318", "name": "久立特材", "group": "核心", "layer": "原B·细分隐形冠军", "reason": "Q3累计归母同比-64.1%≤-30%；Q3单季归母同比-86.0%≤-50%；Q3累计营收同比-37.5%；Q3累计ROE同比-10.55pp；累计净现比-0.40；累计经营现金流-1.8亿为负；毛利率同比-5.5pp", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}, {"id": "red-2026Q3-300627", "kind": "季报红灯回原文核对", "code": "300627", "name": "华测导航", "group": "核心", "layer": "原B·细分隐形冠军", "reason": "Q3单季归母同比-78.6%≤-50%；Q3累计归母同比-25.1%；Q3累计ROE同比-4.75pp；累计净现比-0.12；累计经营现金流-0.5亿为负", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}, {"id": "red-2026Q3-920982", "kind": "季报红灯回原文核对", "code": "920982", "name": "锦波生物", "group": "观察", "layer": "观察·北交所", "reason": "Q3累计归母同比-37.7%≤-30%；Q3单季归母同比-58.9%≤-50%；Q3累计营收同比-17.8%；Q3累计ROE同比-14.66pp；毛利率同比-7.1pp", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}, {"id": "red-2026Q3-003006", "kind": "季报红灯回原文核对", "code": "003006", "name": "百亚股份", "group": "核心", "layer": "原B·细分隐形冠军", "reason": "Q3累计归母同比-43.9%≤-30%；Q3单季归母亏损-0.42亿；Q3单季归母同比-174.0%≤-50%；Q3累计ROE同比-7.24pp", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}, {"id": "red-2026Q3-300705", "kind": "季报红灯回原文核对", "code": "300705", "name": "九典制药", "group": "核心", "layer": "原B·细分隐形冠军", "reason": "Q3累计归母同比-41.0%≤-30%；Q3单季归母同比-30.2%；Q3累计ROE同比-5.74pp；毛利率同比-12.6pp", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}, {"id": "red-2026Q3-920029", "kind": "季报红灯回原文核对", "code": "920029", "name": "开发科技", "group": "观察", "layer": "观察·北交所", "reason": "Q3累计归母同比-53.0%≤-30%；Q3单季归母同比-51.0%≤-50%；Q3累计营收同比-18.0%；Q3累计ROE同比-10.84pp；累计净现比-0.10；累计经营现金流-0.3亿为负；毛利率同比-3.6pp；有息负债率较年初+14.3pp", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}, {"id": "red-2026Q3-301004", "kind": "季报红灯回原文核对", "code": "301004", "name": "嘉益股份", "group": "核心", "layer": "原B·细分隐形冠军", "reason": "Q3累计归母同比-34.3%≤-30%；Q3累计营收同比-16.3%；Q3累计ROE同比-5.97pp；毛利率同比-5.8pp", "action": "15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核", "deadline": "2027-01-15", "streak_red": 1, "priority": 1}];
+let state={};try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
+let filter='all';
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function render(){
+  const box=document.getElementById('list');
+  const rows=TODOS.filter(t=>filter==='all'||(filter==='open'?!state[t.id]?.done:!!state[t.id]?.done));
+  box.innerHTML=rows.map((t,i)=>{
+    const s=state[t.id]||{};
+    return `<div class="todo ${s.done?'done':''}" data-id="${t.id}">
+      <input type="checkbox" ${s.done?'checked':''} aria-label="完成核对">
+      <div class="body"><div class="t1"><span class="tag ${t.kind.indexOf('交叉')>=0?'x':''}">${t.kind}</span>${t.name}<span class="code">${t.code}</span></div>
+      <div class="t2">${t.reason}</div>
+      <div class="t2">截止 ${t.deadline}${t.streak_red?' · 连续红灯 '+t.streak_red+' 季':''} ｜ 建议动作：${t.action}</div></div>
+      <select aria-label="核对结论"><option value="">核对结论…</option><option value="确认恶化" ${s.conclusion==='确认恶化'?'selected':''}>确认恶化 → 降观察池</option><option value="维持" ${s.conclusion==='维持'?'selected':''}>维持</option><option value="待核" ${s.conclusion==='待核'?'selected':''}>待核</option></select>
+    </div>`;
+  }).join('')||'<p class="muted">此筛选下无条目。</p>';
+  box.querySelectorAll('.todo').forEach(el=>{
+    const id=el.dataset.id;
+    el.querySelector('input').onchange=e=>{state[id]={...(state[id]||{}),done:e.target.checked};save();render()};
+    el.querySelector('select').onchange=e=>{state[id]={...(state[id]||{}),conclusion:e.target.value};save();render()};
+  });
+  const done=TODOS.filter(t=>state[t.id]?.done).length;
+  document.getElementById('cnt').textContent=`已完成 ${done} / ${TODOS.length}`;
+  document.getElementById('pg').style.width=(TODOS.length?done/TODOS.length*100:0)+'%';
+}
+document.getElementById('fAll').onclick=e=>{filter='all';setOn(e.target);render()};
+document.getElementById('fOpen').onclick=e=>{filter='open';setOn(e.target);render()};
+document.getElementById('fDone').onclick=e=>{filter='done';setOn(e.target);render()};
+document.getElementById('reset').onclick=()=>{if(confirm('清空本季勾选与核对结论？')){state={};save();render()}};
+function setOn(b){document.querySelectorAll('.bar button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+render();
+</script></body></html>

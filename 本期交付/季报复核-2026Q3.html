@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A股研究总单 · 季报复核（2026Q3）</title>
+<style>
+:root{--ink:#1c2330;--muted:#5b6675;--line:#dfe5ec;--bg:#f6f8fb;--card:#fff;--brand:#14508c;--brand2:#e8f0f9;--warn:#8a5a00;--warnbg:#fff7e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 60px}
+h1{font-size:26px;line-height:1.35;margin:6px 0 18px;color:var(--brand)}
+h2{font-size:19px;margin:34px 0 12px;padding-left:10px;border-left:4px solid var(--brand)}
+h3{font-size:16px;margin:26px 0 8px;color:#123f70}
+p{margin:8px 0}
+blockquote{margin:8px 0;padding:9px 14px;background:var(--brand2);border-left:3px solid #9db9d8;border-radius:4px;color:#243b55;font-size:14px}
+blockquote p{margin:4px 0}
+ul,ol{margin:8px 0 8px 22px;padding:0}
+li{margin:4px 0}
+code{background:#eef2f7;border:1px solid #dde5ee;border-radius:4px;padding:0 4px;font:13px/1.5 Consolas,"Courier New",monospace;color:#0f3d70}
+table{border-collapse:collapse;width:100%;background:var(--card);margin:10px 0 18px;font-size:13px;box-shadow:0 1px 2px rgba(20,50,90,.06)}
+th,td{border:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#eef3f9;color:#17395f;font-weight:600;white-space:nowrap}
+td[align="right"],th[align="right"]{text-align:right;white-space:nowrap}
+tbody tr:nth-child(even){background:#fafcfe}
+tbody tr:hover{background:#f1f6fc}
+.note{color:var(--muted);font-size:13px}
+.wrap>table:first-of-type{font-size:14px}
+@media (max-width:820px){table{display:block;overflow-x:auto;white-space:nowrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>A股研究总单 · 季报复核（2026Q3）</h1>
+<blockquote>
+<p>规则版本 <code>config/review_rules.json</code> v1.0.0 ｜ 复核对象：A股研究总单 2026 版 178 家（核心 164 + 观察 14）｜ 数据：2026Q3 累计季报主指标（东财 <code>RPT_F10_FINANCE_MAINFINADATA</code>），单季 = 本季累计 − 上季累计 ｜ 二手数据，红色项须回原文核对</p>
+</blockquote>
+<h2>一、结论</h2>
+<ul>
+<li><strong>绿 82 家 ／ 黄 75 家 ／ 红 21 家</strong>（占核心+观察 178 家）</li>
+<li>分级规则：<strong>红</strong> = ST｜累计归母同比 ≤ -30%｜Q3 单季亏损｜Q3 单季归母同比 ≤ -50%；<strong>黄</strong> = 累计归母同比 ≤ -10%｜单季归母同比 ≤ -20%｜累计营收同比 ≤ -10%｜累计 ROE 同比 ≤ -2pp｜累计净现比 ≤ 0.6｜累计经营现金流为负｜毛利率同比 ≤ -3pp｜有息负债率较年初 +8pp 以上；<strong>绿</strong> = 以上均不触发。</li>
+<li>动作：红 → 15 个交易日内回原文核对，确认恶化 → 降观察池；黄 → 列入关注，连续 2 季黄 → 降观察池；绿 → 维持，下季常规复核。</li>
+</ul>
+<table><thead><tr>
+<th align="left">分组</th>
+<th align="right">绿</th>
+<th align="right">黄</th>
+<th align="right">红</th>
+<th align="right">合计</th>
+</tr></thead><tbody>
+<tr>
+<td align="left">核心</td>
+<td align="right">80</td>
+<td align="right">71</td>
+<td align="right">13</td>
+<td align="right">164</td>
+</tr>
+<tr>
+<td align="left">观察</td>
+<td align="right">2</td>
+<td align="right">4</td>
+<td align="right">8</td>
+<td align="right">14</td>
+</tr>
+</tbody></table>
+<h2>二、红灯名单（须回原文核对）</h2>
+<table><thead><tr>
+<th align="left">公司（代码）</th>
+<th align="left">层级</th>
+<th align="left">轨道</th>
+<th align="right">市值(亿)</th>
+<th align="left">触发项</th>
+<th align="left">建议动作</th>
+</tr></thead><tbody>
+<tr>
+<td align="left">中国人寿（601628）</td>
+<td align="left">原D·金融</td>
+<td align="left">原层</td>
+<td align="right">9774</td>
+<td align="left">Q3累计归母同比-46.7%≤-30%；Q3单季归母亏损-450.59亿；Q3单季归母同比-135.5%≤-50%；Q3累计营收同比-31.6%；Q3累计ROE同比-15.11pp</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+<tr>
+<td align="left">中国人保（601319）</td>
+<td align="left">原D·金融</td>
+<td align="left">原层</td>
+<td align="right">3197</td>
+<td align="left">Q3累计归母同比-32.0%≤-30%；Q3单季归母亏损-49.28亿；Q3单季归母同比-124.3%≤-50%；Q3累计ROE同比-6.20pp</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+<tr>
+<td align="left">中国太保（601601）</td>
+<td align="left">原D·金融</td>
+<td align="left">原层</td>
+<td align="right">3023</td>
+<td align="left">Q3单季归母同比-68.4%≤-50%；Q3累计归母同比-20.3%；Q3累计营收同比-15.5%；Q3累计ROE同比-4.40pp</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+<tr>
+<td align="left">阳光电源（300274）</td>
+<td align="left">观察·季度红灯（T1）</td>
+<td align="left">T1</td>
+<td align="right">1352</td>
+<td align="left">Q3累计归母同比-44.5%≤-30%；Q3单季归母同比-67.7%≤-50%；Q3累计营收同比-26.4%；Q3累计ROE同比-14.81pp；累计净现比0.55</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+<tr>
+<td align="left">泸州老窖（000568）</td>
+<td align="left">原·漏网补录</td>
+<td align="left">原层</td>
+<td align="right">1348</td>
+<td align="left">Q3累计归母同比-47.3%≤-30%；Q3单季归母同比-57.0%≤-50%；Q3累计营收同比-36.6%；Q3累计ROE同比-10.37pp；毛利率同比-3.5pp</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+<tr>
+<td align="left">片仔癀（600436）</td>
+<td align="left">观察·季度红灯（T1）</td>
+<td align="left">T1</td>
+<td align="right">824</td>
+<td align="left">Q3累计归母同比-39.5%≤-30%；Q3单季归母同比-71.7%≤-50%；Q3累计营收同比-14.7%；Q3累计ROE同比-5.58pp</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+<tr>
+<td align="left">古井贡酒（000596）</td>
+<td align="left">观察·季度红灯（T1）</td>
+<td align="left">T1</td>
+<td align="right">566</td>
+<td align="left">Q3累计归母同比-42.9%≤-30%；Q3单季归母同比-68.0%≤-50%；Q3累计营收同比-22.3%；Q3累计ROE同比-6.48pp</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+<tr>
+<td align="left">云天化（600096）</td>
+<td align="left">观察·季度红灯（T3）</td>
+<td align="left">T3</td>
+<td align="right">497</td>
+<td align="left">Q3单季归母同比-62.2%≤-50%；Q3累计归母同比-22.3%；Q3累计营收同比-15.8%；Q3累计ROE同比-5.60pp</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+<tr>
+<td align="left">华利集团（300979）</td>
+<td align="left">原·漏网补录</td>
+<td align="left">原层</td>
+<td align="right">480</td>
+<td align="left">Q3累计归母同比-35.4%≤-30%；Q3累计营收同比-12.0%；Q3累计ROE同比-4.42pp</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+<tr>
+<td align="left">影石创新（688775）</td>
+<td align="left">观察·季度红灯（T1）</td>
+<td align="left">T1</td>
+<td align="right">433</td>
+<td align="left">Q3累计归母同比-94.0%≤-30%；Q3单季归母同比-93.6%≤-50%；Q3累计ROE同比-17.60pp；累计净现比-89.15；累计经营现金流-42.6亿为负；毛利率同比-11.4pp；有息负债率较年初+20.4pp</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+<tr>
+<td align="left">海信家电（000921）</td>
+<td align="left">观察·季度红灯（T5）</td>
+<td align="left">T5</td>
+<td align="right">358</td>
+<td align="left">Q3累计归母同比-34.2%≤-30%；Q3单季归母同比-74.0%≤-50%；Q3累计ROE同比-6.70pp</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+<tr>
+<td align="left">三七互娱（002555）</td>
+<td align="left">原A·核心复利白马</td>
+<td align="left">原层</td>
+<td align="right">330</td>
+<td align="left">Q3累计归母同比-37.3%≤-30%；Q3单季归母亏损-2.96亿；Q3单季归母同比-131.3%≤-50%；Q3累计ROE同比-6.70pp</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+<tr>
+<td align="left">伟明环保（603568）</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="left">原层</td>
+<td align="right">275</td>
+<td align="left">Q3累计归母同比-34.3%≤-30%；Q3单季归母同比-33.4%；Q3累计营收同比-16.8%；Q3累计ROE同比-5.87pp</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+<tr>
+<td align="left">珀莱雅（603605）</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="left">原层</td>
+<td align="right">192</td>
+<td align="left">Q3单季归母同比-61.2%≤-50%；累计净现比0.37</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+<tr>
+<td align="left">久立特材（002318）</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="left">原层</td>
+<td align="right">172</td>
+<td align="left">Q3累计归母同比-64.1%≤-30%；Q3单季归母同比-86.0%≤-50%；Q3累计营收同比-37.5%；Q3累计ROE同比-10.55pp；累计净现比-0.40；累计经营现金流-1.8亿为负；毛利率同比-5.5pp</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+<tr>
+<td align="left">华测导航（300627）</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="left">原层</td>
+<td align="right">153</td>
+<td align="left">Q3单季归母同比-78.6%≤-50%；Q3累计归母同比-25.1%；Q3累计ROE同比-4.75pp；累计净现比-0.12；累计经营现金流-0.5亿为负</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+<tr>
+<td align="left">锦波生物（920982）</td>
+<td align="left">观察·北交所</td>
+<td align="left">T1</td>
+<td align="right">134</td>
+<td align="left">Q3累计归母同比-37.7%≤-30%；Q3单季归母同比-58.9%≤-50%；Q3累计营收同比-17.8%；Q3累计ROE同比-14.66pp；毛利率同比-7.1pp</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+<tr>
+<td align="left">百亚股份（003006）</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="left">原层</td>
+<td align="right">80</td>
+<td align="left">Q3累计归母同比-43.9%≤-30%；Q3单季归母亏损-0.42亿；Q3单季归母同比-174.0%≤-50%；Q3累计ROE同比-7.24pp</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+<tr>
+<td align="left">九典制药（300705）</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="left">原层</td>
+<td align="right">57</td>
+<td align="left">Q3累计归母同比-41.0%≤-30%；Q3单季归母同比-30.2%；Q3累计ROE同比-5.74pp；毛利率同比-12.6pp</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+<tr>
+<td align="left">开发科技（920029）</td>
+<td align="left">观察·北交所</td>
+<td align="left">T1</td>
+<td align="right">53</td>
+<td align="left">Q3累计归母同比-53.0%≤-30%；Q3单季归母同比-51.0%≤-50%；Q3累计营收同比-18.0%；Q3累计ROE同比-10.84pp；累计净现比-0.10；累计经营现金流-0.3亿为负；毛利率同比-3.6pp；有息负债率较年初+14.3pp</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+<tr>
+<td align="left">嘉益股份（301004）</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="left">原层</td>
+<td align="right">43</td>
+<td align="left">Q3累计归母同比-34.3%≤-30%；Q3累计营收同比-16.3%；Q3累计ROE同比-5.97pp；毛利率同比-5.8pp</td>
+<td align="left">15 个交易日内回原文核对；确认恶化 → 降观察池；下期季报必复核</td>
+</tr>
+</tbody></table>
+<h2>三、黄灯名单（关注，下季复核）</h2>
+<table><thead><tr>
+<th align="left">公司（代码）</th>
+<th align="left">分组</th>
+<th align="left">层级</th>
+<th align="right">市值(亿)</th>
+<th align="right">Q3累计归母同比</th>
+<th align="right">Q3单季归母同比</th>
+<th align="left">触发项</th>
+</tr></thead><tbody>
+<tr>
+<td align="left">中国神华（601088）</td>
+<td align="left">核心</td>
+<td align="left">原C·永续现金流与高股东回报</td>
+<td align="right">11364</td>
+<td align="right">+3.8%</td>
+<td align="right">+3.2%</td>
+<td align="left">有息负债率较年初+11.6pp</td>
+</tr>
+<tr>
+<td align="left">长江电力（600900）</td>
+<td align="left">核心</td>
+<td align="left">原C·永续现金流与高股东回报</td>
+<td align="right">7517</td>
+<td align="right">-6.6%</td>
+<td align="right">-23.4%</td>
+<td align="left">Q3单季归母同比-23.4%</td>
+</tr>
+<tr>
+<td align="left">工业富联（601138）</td>
+<td align="left">核心</td>
+<td align="left">新增·准白马（T1）</td>
+<td align="right">7231</td>
+<td align="right">+79.5%</td>
+<td align="right">+60.4%</td>
+<td align="left">累计净现比0.08</td>
+</tr>
+<tr>
+<td align="left">比亚迪（002594）</td>
+<td align="left">核心</td>
+<td align="left">原O·专项观察池</td>
+<td align="right">6833</td>
+<td align="right">-4.2%</td>
+<td align="right">+28.1%</td>
+<td align="left">Q3累计ROE同比-2.11pp</td>
+</tr>
+<tr>
+<td align="left">中国电信（601728）</td>
+<td align="left">核心</td>
+<td align="left">原·漏网补录</td>
+<td align="right">6424</td>
+<td align="right">-14.8%</td>
+<td align="right">-14.7%</td>
+<td align="left">Q3累计归母同比-14.8%</td>
+</tr>
+<tr>
+<td align="left">立讯精密（002475）</td>
+<td align="left">核心</td>
+<td align="left">原A·核心复利白马</td>
+<td align="right">3653</td>
+<td align="right">+13.4%</td>
+<td align="right">+7.0%</td>
+<td align="left">累计净现比-0.49；累计经营现金流-64.3亿为负</td>
+</tr>
+<tr>
+<td align="left">海康威视（002415）</td>
+<td align="left">核心</td>
+<td align="left">原A·核心复利白马</td>
+<td align="right">3330</td>
+<td align="right">+38.5%</td>
+<td align="right">+37.0%</td>
+<td align="left">累计净现比0.56</td>
+</tr>
+<tr>
+<td align="left">五粮液（000858）</td>
+<td align="left">核心</td>
+<td align="left">原O·专项观察池</td>
+<td align="right">2964</td>
+<td align="right">+50.0%</td>
+<td align="right">-48.3%</td>
+<td align="left">Q3单季归母同比-48.3%；累计净现比0.00</td>
+</tr>
+<tr>
+<td align="left">格力电器（000651）</td>
+<td align="left">核心</td>
+<td align="left">原A·核心复利白马</td>
+<td align="right">2213</td>
+<td align="right">-19.5%</td>
+<td align="right">-43.3%</td>
+<td align="left">Q3累计归母同比-19.5%；Q3单季归母同比-43.3%；Q3累计ROE同比-3.73pp</td>
+</tr>
+<tr>
+<td align="left">海尔智家（600690）</td>
+<td align="left">核心</td>
+<td align="left">原A·核心复利白马</td>
+<td align="right">2170</td>
+<td align="right">-13.7%</td>
+<td align="right">-12.3%</td>
+<td align="left">Q3累计归母同比-13.7%；Q3累计ROE同比-2.73pp</td>
+</tr>
+<tr>
+<td align="left">伊利股份（600887）</td>
+<td align="left">核心</td>
+<td align="left">原·漏网补录</td>
+<td align="right">2133</td>
+<td align="right">-15.6%</td>
+<td align="right">-5.6%</td>
+<td align="left">Q3累计归母同比-15.6%；Q3累计ROE同比-3.08pp</td>
+</tr>
+<tr>
+<td align="left">海天味业（603288）</td>
+<td align="left">核心</td>
+<td align="left">原A·核心复利白马</td>
+<td align="right">2084</td>
+<td align="right">+1.2%</td>
+<td align="right">-15.4%</td>
+<td align="left">Q3累计ROE同比-2.09pp；累计净现比0.39</td>
+</tr>
+<tr>
+<td align="left">国电南瑞（600406）</td>
+<td align="left">核心</td>
+<td align="left">原·漏网补录</td>
+<td align="right">1995</td>
+<td align="right">+1.2%</td>
+<td align="right">-3.4%</td>
+<td align="left">累计净现比-0.59；累计经营现金流-29.2亿为负</td>
+</tr>
+<tr>
+<td align="left">中国核电（601985）</td>
+<td align="left">核心</td>
+<td align="left">原C·永续现金流与高股东回报</td>
+<td align="right">1950</td>
+<td align="right">-24.2%</td>
+<td align="right">+3.8%</td>
+<td align="left">Q3累计归母同比-24.2%；Q3累计ROE同比-2.05pp；毛利率同比-6.3pp</td>
+</tr>
+<tr>
+<td align="left">山西汾酒（600809）</td>
+<td align="left">核心</td>
+<td align="left">原A·核心复利白马</td>
+<td align="right">1855</td>
+<td align="right">-26.9%</td>
+<td align="right">-34.5%</td>
+<td align="left">Q3累计归母同比-26.9%；Q3单季归母同比-34.5%；Q3累计营收同比-13.8%；Q3累计ROE同比-11.56pp</td>
+</tr>
+<tr>
+<td align="left">拓荆科技（688072）</td>
+<td align="left">核心</td>
+<td align="left">新增·成长研发（T2）</td>
+<td align="right">1594</td>
+<td align="right">+336.8%</td>
+<td align="right">+135.4%</td>
+<td align="left">累计净现比-0.01；累计经营现金流-0.4亿为负</td>
+</tr>
+<tr>
+<td align="left">汇川技术（300124）</td>
+<td align="left">核心</td>
+<td align="left">原A·核心复利白马</td>
+<td align="right">1570</td>
+<td align="right">+3.4%</td>
+<td align="right">+23.6%</td>
+<td align="left">Q3累计ROE同比-2.34pp；累计净现比0.20</td>
+</tr>
+<tr>
+<td align="left">福耀玻璃（600660）</td>
+<td align="left">核心</td>
+<td align="left">原O·专项观察池</td>
+<td align="right">1510</td>
+<td align="right">-15.0%</td>
+<td align="right">-9.9%</td>
+<td align="left">Q3累计归母同比-15.0%；Q3累计ROE同比-3.69pp</td>
+</tr>
+<tr>
+<td align="left">三花智控（002050）</td>
+<td align="left">核心</td>
+<td align="left">原A·核心复利白马</td>
+<td align="right">1444</td>
+<td align="right">-5.4%</td>
+<td align="right">-9.6%</td>
+<td align="left">Q3累计ROE同比-4.29pp</td>
+</tr>
+<tr>
+<td align="left">沪电股份（002463）</td>
+<td align="left">核心</td>
+<td align="left">原A·核心复利白马</td>
+<td align="right">1314</td>
+<td align="right">+106.9%</td>
+<td align="right">+160.8%</td>
+<td align="left">累计净现比0.48</td>
+</tr>
+<tr>
+<td align="left">华海清科（688120）</td>
+<td align="left">核心</td>
+<td align="left">新增·准白马（T1）</td>
+<td align="right">1062</td>
+<td align="right">+26.6%</td>
+<td align="right">+53.5%</td>
+<td align="left">累计净现比-0.09；累计经营现金流-0.9亿为负</td>
+</tr>
+<tr>
+<td align="left">大秦铁路（601006）</td>
+<td align="left">核心</td>
+<td align="left">原O·专项观察池</td>
+<td align="right">937</td>
+<td align="right">-6.4%</td>
+<td align="right">-25.6%</td>
+<td align="left">Q3单季归母同比-25.6%</td>
+</tr>
+<tr>
+<td align="left">东鹏饮料（605499）</td>
+<td align="left">核心</td>
+<td align="left">原A·核心复利白马</td>
+<td align="right">867</td>
+<td align="right">+10.2%</td>
+<td align="right">-7.8%</td>
+<td align="left">Q3累计ROE同比-15.43pp</td>
+</tr>
+<tr>
+<td align="left">爱尔眼科（300015）</td>
+<td align="left">核心</td>
+<td align="left">原A·核心复利白马</td>
+<td align="right">824</td>
+<td align="right">-26.2%</td>
+<td align="right">-11.6%</td>
+<td align="left">Q3累计归母同比-26.2%；Q3累计ROE同比-4.06pp</td>
+</tr>
+<tr>
+<td align="left">思源电气（002028）</td>
+<td align="left">核心</td>
+<td align="left">新增·准白马（T1）</td>
+<td align="right">780</td>
+<td align="right">+9.7%</td>
+<td align="right">+4.5%</td>
+<td align="left">累计净现比0.41</td>
+</tr>
+<tr>
+<td align="left">公牛集团（603195）</td>
+<td align="left">核心</td>
+<td align="left">原A·核心复利白马</td>
+<td align="right">773</td>
+<td align="right">-5.0%</td>
+<td align="right">-26.0%</td>
+<td align="left">Q3单季归母同比-26.0%</td>
+</tr>
+<tr>
+<td align="left">宇通客车（600066）</td>
+<td align="left">核心</td>
+<td align="left">新增·高股东回报（T5）</td>
+<td align="right">732</td>
+<td align="right">-3.3%</td>
+<td align="right">-3.0%</td>
+<td align="left">Q3累计ROE同比-3.24pp</td>
+</tr>
+<tr>
+<td align="left">宁沪高速（600377）</td>
+<td align="left">核心</td>
+<td align="left">原C·永续现金流与高股东回报</td>
+<td align="right">711</td>
+<td align="right">+0.4%</td>
+<td align="right">-4.5%</td>
+<td align="left">毛利率同比-5.7pp</td>
+</tr>
+<tr>
+<td align="left">新奥股份（600803）</td>
+<td align="left">核心</td>
+<td align="left">原C·永续现金流与高股东回报</td>
+<td align="right">689</td>
+<td align="right">-16.2%</td>
+<td align="right">-22.9%</td>
+<td align="left">Q3累计归母同比-16.2%；Q3单季归母同比-22.9%；Q3累计ROE同比-2.15pp</td>
+</tr>
+<tr>
+<td align="left">大族数控（301200）</td>
+<td align="left">观察</td>
+<td align="left">观察·困境反转（T4）</td>
+<td align="right">578</td>
+<td align="right">+214.0%</td>
+<td align="right">+157.1%</td>
+<td align="left">累计净现比-0.53；累计经营现金流-8.1亿为负</td>
+</tr>
+<tr>
+<td align="left">宏发股份（600885）</td>
+<td align="left">核心</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="right">522</td>
+<td align="right">+23.1%</td>
+<td align="right">+29.4%</td>
+<td align="left">累计净现比0.45</td>
+</tr>
+<tr>
+<td align="left">强一股份（688809）</td>
+<td align="left">核心</td>
+<td align="left">新增·成长研发（T2）</td>
+<td align="right">503</td>
+<td align="right">+49.1%</td>
+<td align="right">+34.1%</td>
+<td align="left">Q3累计ROE同比-11.15pp；毛利率同比-6.3pp</td>
+</tr>
+<tr>
+<td align="left">德赛西威（002920）</td>
+<td align="left">核心</td>
+<td align="left">新增·准白马（T1）</td>
+<td align="right">473</td>
+<td align="right">+2.7%</td>
+<td align="right">+4.5%</td>
+<td align="left">Q3累计ROE同比-6.47pp；累计净现比0.44</td>
+</tr>
+<tr>
+<td align="left">华润三九（000999）</td>
+<td align="left">核心</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="right">452</td>
+<td align="right">-8.3%</td>
+<td align="right">-9.4%</td>
+<td align="left">Q3累计ROE同比-2.01pp</td>
+</tr>
+<tr>
+<td align="left">苏泊尔（002032）</td>
+<td align="left">核心</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="right">443</td>
+<td align="right">-6.8%</td>
+<td align="right">-5.0%</td>
+<td align="left">Q3累计ROE同比-3.59pp；有息负债率较年初+10.1pp</td>
+</tr>
+<tr>
+<td align="left">石头科技（688169）</td>
+<td align="left">核心</td>
+<td align="left">新增·成长研发（T2）</td>
+<td align="right">424</td>
+<td align="right">+41.2%</td>
+<td align="right">+33.0%</td>
+<td align="left">累计净现比-0.21；累计经营现金流-3.0亿为负</td>
+</tr>
+<tr>
+<td align="left">华能蒙电（600863）</td>
+<td align="left">核心</td>
+<td align="left">新增·高股东回报（T5）</td>
+<td align="right">418</td>
+<td align="right">-23.8%</td>
+<td align="right">-27.8%</td>
+<td align="left">Q3累计归母同比-23.8%；Q3单季归母同比-27.8%；Q3累计营收同比-11.7%；Q3累计ROE同比-2.77pp；毛利率同比-5.2pp</td>
+</tr>
+<tr>
+<td align="left">柏楚电子（688188）</td>
+<td align="left">核心</td>
+<td align="left">新增·成长研发（T2）</td>
+<td align="right">406</td>
+<td align="right">+21.7%</td>
+<td align="right">+18.6%</td>
+<td align="left">毛利率同比-5.2pp</td>
+</tr>
+<tr>
+<td align="left">恺英网络（002517）</td>
+<td align="left">核心</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="right">344</td>
+<td align="right">+30.7%</td>
+<td align="right">+1.2%</td>
+<td align="left">毛利率同比-6.3pp</td>
+</tr>
+<tr>
+<td align="left">浙江鼎力（603338）</td>
+<td align="left">核心</td>
+<td align="left">原·漏网补录</td>
+<td align="right">342</td>
+<td align="right">-0.4%</td>
+<td align="right">+10.3%</td>
+<td align="left">累计净现比0.54；毛利率同比-4.8pp</td>
+</tr>
+<tr>
+<td align="left">东航物流（601156）</td>
+<td align="left">核心</td>
+<td align="left">新增·准白马（T1）</td>
+<td align="right">338</td>
+<td align="right">+7.5%</td>
+<td align="right">+2.8%</td>
+<td align="left">毛利率同比-3.6pp</td>
+</tr>
+<tr>
+<td align="left">思特威（688213）</td>
+<td align="left">观察</td>
+<td align="left">观察·困境反转（T4）</td>
+<td align="right">332</td>
+<td align="right">+20.0%</td>
+<td align="right">+2.9%</td>
+<td align="left">累计净现比0.06；有息负债率较年初+10.3pp</td>
+</tr>
+<tr>
+<td align="left">粤高速A（000429）</td>
+<td align="left">核心</td>
+<td align="left">原C·永续现金流与高股东回报</td>
+<td align="right">294</td>
+<td align="right">-15.5%</td>
+<td align="right">-6.5%</td>
+<td align="left">Q3累计归母同比-15.5%；Q3累计ROE同比-2.87pp</td>
+</tr>
+<tr>
+<td align="left">东方电缆（603606）</td>
+<td align="left">核心</td>
+<td align="left">新增·准白马（T1）</td>
+<td align="right">283</td>
+<td align="right">+14.2%</td>
+<td align="right">+8.6%</td>
+<td align="left">累计净现比-0.41；累计经营现金流-4.2亿为负</td>
+</tr>
+<tr>
+<td align="left">丽珠集团（000513）</td>
+<td align="left">核心</td>
+<td align="left">新增·高股东回报（T5）</td>
+<td align="right">264</td>
+<td align="right">-26.6%</td>
+<td align="right">-24.8%</td>
+<td align="left">Q3累计归母同比-26.6%；Q3单季归母同比-24.8%；Q3累计营收同比-19.7%；Q3累计ROE同比-3.27pp；毛利率同比-6.1pp</td>
+</tr>
+<tr>
+<td align="left">福晶科技（002222）</td>
+<td align="left">核心</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="right">259</td>
+<td align="right">+48.8%</td>
+<td align="right">+59.9%</td>
+<td align="left">有息负债率较年初+11.6pp</td>
+</tr>
+<tr>
+<td align="left">三生国健（688336）</td>
+<td align="left">核心</td>
+<td align="left">新增·成长研发（T2）</td>
+<td align="right">258</td>
+<td align="right">+47.3%</td>
+<td align="right">+3.6%</td>
+<td align="left">累计净现比-0.04；累计经营现金流-0.3亿为负</td>
+</tr>
+<tr>
+<td align="left">顾家家居（603816）</td>
+<td align="left">核心</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="right">255</td>
+<td align="right">-9.9%</td>
+<td align="right">-11.0%</td>
+<td align="left">Q3累计ROE同比-3.49pp</td>
+</tr>
+<tr>
+<td align="left">爱美客（300896）</td>
+<td align="left">核心</td>
+<td align="left">原·漏网补录</td>
+<td align="right">249</td>
+<td align="right">-27.6%</td>
+<td align="right">-34.9%</td>
+<td align="left">Q3累计归母同比-27.6%；Q3单季归母同比-34.9%；Q3累计ROE同比-4.10pp</td>
+</tr>
+<tr>
+<td align="left">横店东磁（002056）</td>
+<td align="left">核心</td>
+<td align="left">新增·准白马（T1）</td>
+<td align="right">249</td>
+<td align="right">-8.2%</td>
+<td align="right">-11.1%</td>
+<td align="left">累计净现比0.43；毛利率同比-3.4pp；有息负债率较年初+8.6pp</td>
+</tr>
+<tr>
+<td align="left">博源化工（000683）</td>
+<td align="left">核心</td>
+<td align="left">新增·周期资源（T3）</td>
+<td align="right">247</td>
+<td align="right">+6.7%</td>
+<td align="right">-6.1%</td>
+<td align="left">毛利率同比-4.3pp</td>
+</tr>
+<tr>
+<td align="left">中矿资源（002738）</td>
+<td align="left">核心</td>
+<td align="left">新增·周期资源（T3）</td>
+<td align="right">237</td>
+<td align="right">+695.8%</td>
+<td align="right">+346.5%</td>
+<td align="left">累计净现比0.42</td>
+</tr>
+<tr>
+<td align="left">重庆啤酒（600132）</td>
+<td align="left">核心</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="right">207</td>
+<td align="right">-9.8%</td>
+<td align="right">-14.0%</td>
+<td align="left">Q3累计ROE同比-9.75pp</td>
+</tr>
+<tr>
+<td align="left">达梦数据（688692）</td>
+<td align="left">核心</td>
+<td align="left">新增·准白马（T1）</td>
+<td align="right">205</td>
+<td align="right">+4.2%</td>
+<td align="right">-1.9%</td>
+<td align="left">累计净现比0.59</td>
+</tr>
+<tr>
+<td align="left">锦江航运（601083）</td>
+<td align="left">核心</td>
+<td align="left">新增·周期资源（T3）</td>
+<td align="right">201</td>
+<td align="right">+3.5%</td>
+<td align="right">+21.8%</td>
+<td align="left">毛利率同比-3.6pp</td>
+</tr>
+<tr>
+<td align="left">沃尔核材（002130）</td>
+<td align="left">核心</td>
+<td align="left">新增·准白马（T1）</td>
+<td align="right">187</td>
+<td align="right">+6.8%</td>
+<td align="right">+17.8%</td>
+<td align="left">Q3累计ROE同比-4.31pp；毛利率同比-3.2pp</td>
+</tr>
+<tr>
+<td align="left">悍高集团（001221）</td>
+<td align="left">核心</td>
+<td align="left">新增·准白马（T1）</td>
+<td align="right">173</td>
+<td align="right">+3.6%</td>
+<td align="right">-4.3%</td>
+<td align="left">Q3累计ROE同比-6.46pp</td>
+</tr>
+<tr>
+<td align="left">佛燃能源（002911）</td>
+<td align="left">核心</td>
+<td align="left">原C·永续现金流与高股东回报</td>
+<td align="right">160</td>
+<td align="right">+7.4%</td>
+<td align="right">+8.8%</td>
+<td align="left">Q3累计营收同比-16.8%</td>
+</tr>
+<tr>
+<td align="left">博迁新材（605376）</td>
+<td align="left">观察</td>
+<td align="left">观察·困境反转（T4）</td>
+<td align="right">155</td>
+<td align="right">+49.9%</td>
+<td align="right">+98.8%</td>
+<td align="left">有息负债率较年初+9.6pp</td>
+</tr>
+<tr>
+<td align="left">伟星新材（002372）</td>
+<td align="left">核心</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="right">140</td>
+<td align="right">+0.0%</td>
+<td align="right">-44.3%</td>
+<td align="left">Q3单季归母同比-44.3%</td>
+</tr>
+<tr>
+<td align="left">盾安环境（002011）</td>
+<td align="left">核心</td>
+<td align="left">新增·准白马（T1）</td>
+<td align="right">138</td>
+<td align="right">-5.3%</td>
+<td align="right">+11.9%</td>
+<td align="left">Q3累计ROE同比-2.57pp</td>
+</tr>
+<tr>
+<td align="left">德力佳（603092）</td>
+<td align="left">核心</td>
+<td align="left">新增·准白马（T1）</td>
+<td align="right">138</td>
+<td align="right">+0.2%</td>
+<td align="right">-7.1%</td>
+<td align="left">Q3累计ROE同比-8.40pp；累计净现比0.43</td>
+</tr>
+<tr>
+<td align="left">三全食品（002216）</td>
+<td align="left">核心</td>
+<td align="left">新增·高股东回报（T5）</td>
+<td align="right">112</td>
+<td align="right">+4.5%</td>
+<td align="right">-41.0%</td>
+<td align="left">Q3单季归母同比-41.0%；累计净现比0.53</td>
+</tr>
+<tr>
+<td align="left">盐津铺子（002847）</td>
+<td align="left">核心</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="right">110</td>
+<td align="right">-4.3%</td>
+<td align="right">-33.8%</td>
+<td align="left">Q3单季归母同比-33.8%；Q3累计ROE同比-3.31pp</td>
+</tr>
+<tr>
+<td align="left">杰理科技（920138）</td>
+<td align="left">观察</td>
+<td align="left">观察·北交所</td>
+<td align="right">110</td>
+<td align="right">+1.0%</td>
+<td align="right">-8.2%</td>
+<td align="left">累计净现比0.46</td>
+</tr>
+<tr>
+<td align="left">中熔电气（301031）</td>
+<td align="left">核心</td>
+<td align="left">新增·成长研发（T2）</td>
+<td align="right">100</td>
+<td align="right">+73.1%</td>
+<td align="right">+60.9%</td>
+<td align="left">累计净现比0.36；毛利率同比-4.0pp</td>
+</tr>
+<tr>
+<td align="left">新坐标（603040）</td>
+<td align="left">核心</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="right">96</td>
+<td align="right">-17.4%</td>
+<td align="right">-32.1%</td>
+<td align="left">Q3累计归母同比-17.4%；Q3单季归母同比-32.1%；Q3累计ROE同比-3.88pp</td>
+</tr>
+<tr>
+<td align="left">新媒股份（300770）</td>
+<td align="left">核心</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="right">90</td>
+<td align="right">-9.3%</td>
+<td align="right">-0.6%</td>
+<td align="left">毛利率同比-3.3pp</td>
+</tr>
+<tr>
+<td align="left">纽威数控（688697）</td>
+<td align="left">核心</td>
+<td align="left">新增·准白马（T1）</td>
+<td align="right">88</td>
+<td align="right">+33.6%</td>
+<td align="right">+25.8%</td>
+<td align="left">累计净现比0.32</td>
+</tr>
+<tr>
+<td align="left">承德露露（000848）</td>
+<td align="left">核心</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="right">82</td>
+<td align="right">-2.5%</td>
+<td align="right">-39.0%</td>
+<td align="left">Q3单季归母同比-39.0%；累计净现比-0.17；累计经营现金流-0.6亿为负</td>
+</tr>
+<tr>
+<td align="left">永新股份（002014）</td>
+<td align="left">核心</td>
+<td align="left">原·漏网补录</td>
+<td align="right">80</td>
+<td align="right">+0.9%</td>
+<td align="right">+1.7%</td>
+<td align="left">累计净现比0.47</td>
+</tr>
+<tr>
+<td align="left">强瑞技术（301128）</td>
+<td align="left">核心</td>
+<td align="left">新增·成长研发（T2）</td>
+<td align="right">78</td>
+<td align="right">+20.4%</td>
+<td align="right">-12.5%</td>
+<td align="left">累计净现比-0.92；累计经营现金流-1.3亿为负；有息负债率较年初+9.2pp</td>
+</tr>
+<tr>
+<td align="left">凌霄泵业（002884）</td>
+<td align="left">核心</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="right">60</td>
+<td align="right">-12.4%</td>
+<td align="right">-18.8%</td>
+<td align="left">Q3累计归母同比-12.4%；Q3累计ROE同比-2.29pp；毛利率同比-4.4pp</td>
+</tr>
+<tr>
+<td align="left">福斯达（603173）</td>
+<td align="left">核心</td>
+<td align="left">新增·准白马（T1）</td>
+<td align="right">59</td>
+<td align="right">-12.1%</td>
+<td align="right">+62.3%</td>
+<td align="left">Q3累计归母同比-12.1%；Q3累计ROE同比-4.88pp</td>
+</tr>
+<tr>
+<td align="left">三鑫医疗（300453）</td>
+<td align="left">核心</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="right">51</td>
+<td align="right">+13.7%</td>
+<td align="right">+11.9%</td>
+<td align="left">有息负债率较年初+14.3pp</td>
+</tr>
+</tbody></table>
+<h2>四、全量明细</h2>
+<p>见 <code>季报复核-2026Q3.csv</code>（178 行 × 24 列：营收/归母同比、单季归母及同比、ROE 及同比、经营现金流与净现比、毛利率及同比、有息负债率及较年初变化、级别、触发项、建议动作）。</p>
+<p>复跑：<code>python scripts/periodic_review.py --stage quarterly --period 2026Q3</code></p>
+</div>
+</body>
+</html>

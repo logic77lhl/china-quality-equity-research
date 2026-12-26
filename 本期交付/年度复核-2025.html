@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A股研究总单 · 年度复核（2025 年报基线）</title>
+<style>
+:root{--ink:#1c2330;--muted:#5b6675;--line:#dfe5ec;--bg:#f6f8fb;--card:#fff;--brand:#14508c;--brand2:#e8f0f9;--warn:#8a5a00;--warnbg:#fff7e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 60px}
+h1{font-size:26px;line-height:1.35;margin:6px 0 18px;color:var(--brand)}
+h2{font-size:19px;margin:34px 0 12px;padding-left:10px;border-left:4px solid var(--brand)}
+h3{font-size:16px;margin:26px 0 8px;color:#123f70}
+p{margin:8px 0}
+blockquote{margin:8px 0;padding:9px 14px;background:var(--brand2);border-left:3px solid #9db9d8;border-radius:4px;color:#243b55;font-size:14px}
+blockquote p{margin:4px 0}
+ul,ol{margin:8px 0 8px 22px;padding:0}
+li{margin:4px 0}
+code{background:#eef2f7;border:1px solid #dde5ee;border-radius:4px;padding:0 4px;font:13px/1.5 Consolas,"Courier New",monospace;color:#0f3d70}
+table{border-collapse:collapse;width:100%;background:var(--card);margin:10px 0 18px;font-size:13px;box-shadow:0 1px 2px rgba(20,50,90,.06)}
+th,td{border:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#eef3f9;color:#17395f;font-weight:600;white-space:nowrap}
+td[align="right"],th[align="right"]{text-align:right;white-space:nowrap}
+tbody tr:nth-child(even){background:#fafcfe}
+tbody tr:hover{background:#f1f6fc}
+.note{color:var(--muted);font-size:13px}
+.wrap>table:first-of-type{font-size:14px}
+@media (max-width:820px){table{display:block;overflow-x:auto;white-space:nowrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>A股研究总单 · 年度复核（2025 年报基线）</h1>
+<blockquote>
+<p>规则版本 <code>config/review_rules.json</code> v1.0.0 ｜ 年度口径沿用五轨阈值（<code>scripts/full_market_screen.py:TH</code>）｜ 对象：A股研究总单 2026 版 178 家 ｜ 数据：2021–2025 年报主指标</p>
+</blockquote>
+<h2>一、结论</h2>
+<ul>
+<li>保持 131 ｜ 关注 8 ｜ 预警 0 ｜ 观察 14 ｜ 不适用（旧口径保留）25</li>
+<li>判定：<strong>保持</strong> = 命中任一五轨（记录是否轨道迁移）；<strong>关注</strong> = 未命中任一五轨（连续 2 年未命中 → 预警）；<strong>预警</strong> = ST / 归母为负 / 连续 2 年未命中；<strong>观察</strong> = 观察池成员；<strong>不适用</strong> = 原总单 C/D/O 层（特许经营、金融、观察层，五轨阈值不适用，保留不动）。</li>
+<li>下期候补池：<code>A股全市场优秀企业遗漏名单</code> 中本轮未入单的 <strong>146 家</strong>（仍命中 2025 年五轨），年度重扫时按最新年报数据自动更新，供下一轮圈选。</li>
+</ul>
+<h2>二、需要处理的公司（关注 / 预警）</h2>
+<table><thead><tr>
+<th align="left">公司（代码）</th>
+<th align="left">分组</th>
+<th align="left">层级</th>
+<th align="left">2025命中轨道</th>
+<th align="left">年度结论</th>
+<th align="left">说明</th>
+</tr></thead><tbody>
+<tr>
+<td align="left">中国移动（600941）</td>
+<td align="left">核心</td>
+<td align="left">原·漏网补录</td>
+<td align="left">—</td>
+<td align="left">关注</td>
+<td align="left">2025 年未命中任一五轨（未命中 1/2，第 2 年降预警）</td>
+</tr>
+<tr>
+<td align="left">中国电信（601728）</td>
+<td align="left">核心</td>
+<td align="left">原·漏网补录</td>
+<td align="left">—</td>
+<td align="left">关注</td>
+<td align="left">2025 年未命中任一五轨（未命中 1/2，第 2 年降预警）</td>
+</tr>
+<tr>
+<td align="left">立讯精密（002475）</td>
+<td align="left">核心</td>
+<td align="left">原A·核心复利白马</td>
+<td align="left">—</td>
+<td align="left">关注</td>
+<td align="left">2025 年未命中任一五轨（未命中 1/2，第 2 年降预警）</td>
+</tr>
+<tr>
+<td align="left">伊利股份（600887）</td>
+<td align="left">核心</td>
+<td align="left">原·漏网补录</td>
+<td align="left">—</td>
+<td align="left">关注</td>
+<td align="left">2025 年未命中任一五轨（未命中 1/2，第 2 年降预警）</td>
+</tr>
+<tr>
+<td align="left">宝丰能源（600989）</td>
+<td align="left">核心</td>
+<td align="left">原A·核心复利白马</td>
+<td align="left">—</td>
+<td align="left">关注</td>
+<td align="left">2025 年未命中任一五轨（未命中 1/2，第 2 年降预警）</td>
+</tr>
+<tr>
+<td align="left">蓝晓科技（300487）</td>
+<td align="left">核心</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="left">—</td>
+<td align="left">关注</td>
+<td align="left">2025 年未命中任一五轨（未命中 1/2，第 2 年降预警）</td>
+</tr>
+<tr>
+<td align="left">伟星新材（002372）</td>
+<td align="left">核心</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="left">—</td>
+<td align="left">关注</td>
+<td align="left">2025 年未命中任一五轨（未命中 1/2，第 2 年降预警）</td>
+</tr>
+<tr>
+<td align="left">嘉益股份（301004）</td>
+<td align="left">核心</td>
+<td align="left">原B·细分隐形冠军</td>
+<td align="left">—</td>
+<td align="left">关注</td>
+<td align="left">2025 年未命中任一五轨（未命中 1/2，第 2 年降预警）</td>
+</tr>
+</tbody></table>
+<h2>三、轨道迁移（同属五轨，但主轨变化）</h2>
+<p>无。</p>
+<h2>四、全量明细</h2>
+<p>见 <code>年度复核-2025.csv</code>（178 行）。</p>
+<p>复跑：<code>python scripts/periodic_review.py --stage annual --year 2025</code></p>
+</div>
+</body>
+</html>

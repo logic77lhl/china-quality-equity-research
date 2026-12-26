@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第三方视角评估：距「最终交付」还差几步（2026-12-26）</title>
+<style>
+:root{--ink:#1c2330;--muted:#5b6675;--line:#dfe5ec;--bg:#f6f8fb;--card:#fff;--brand:#14508c;--brand2:#e8f0f9;--warn:#8a5a00;--warnbg:#fff7e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 60px}
+h1{font-size:26px;line-height:1.35;margin:6px 0 18px;color:var(--brand)}
+h2{font-size:19px;margin:34px 0 12px;padding-left:10px;border-left:4px solid var(--brand)}
+h3{font-size:16px;margin:26px 0 8px;color:#123f70}
+p{margin:8px 0}
+blockquote{margin:8px 0;padding:9px 14px;background:var(--brand2);border-left:3px solid #9db9d8;border-radius:4px;color:#243b55;font-size:14px}
+blockquote p{margin:4px 0}
+ul,ol{margin:8px 0 8px 22px;padding:0}
+li{margin:4px 0}
+code{background:#eef2f7;border:1px solid #dde5ee;border-radius:4px;padding:0 4px;font:13px/1.5 Consolas,"Courier New",monospace;color:#0f3d70}
+table{border-collapse:collapse;width:100%;background:var(--card);margin:10px 0 18px;font-size:13px;box-shadow:0 1px 2px rgba(20,50,90,.06)}
+th,td{border:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#eef3f9;color:#17395f;font-weight:600;white-space:nowrap}
+td[align="right"],th[align="right"]{text-align:right;white-space:nowrap}
+tbody tr:nth-child(even){background:#fafcfe}
+tbody tr:hover{background:#f1f6fc}
+.note{color:var(--muted);font-size:13px}
+.wrap>table:first-of-type{font-size:14px}
+@media (max-width:820px){table{display:block;overflow-x:auto;white-space:nowrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>第三方视角评估：距「最终交付」还差几步（2026-12-26）</h1>
+<blockquote>
+<p>评估立场：假设我是<strong>第一次接触这个项目的用户</strong>，也是被请来验收的独立第三方。我不参与前面的建设，只看交付物本身，只按用户给出的三条硬标准衡量：<strong>简单 / 直观 / 好用</strong>，以及<strong>能按季度一次性更新</strong>。</p>
+<p>评估方式：实际打开文件夹与页面逐项点数、实测现有更新链条、核对脚本里的硬编码与依赖（2026-12-26 实测）。</p>
+</blockquote>
+<h2>一、一句话结论</h2>
+<p><strong>现在是一套做得扎实的「研究产线 + 成果档案」，但还不是一个「交给用户就能按季度用的产品」。</strong></p>
+<p>距最终交付 <strong>还差 4 个必做步骤 + 1 个收尾步骤</strong>，其中 2 个是真正的阻断项：</p>
+<table><thead><tr>
+<th align="left">#</th>
+<th align="left">步骤</th>
+<th align="left">性质</th>
+<th align="left">不做的后果</th>
+</tr></thead><tbody>
+<tr>
+<td align="left">1</td>
+<td align="left">去硬编码、报告期配置化</td>
+<td align="left">阻断（工程底座）</td>
+<td align="left">换一个季度就要改 5 处代码/配置，谈不上「一次性」</td>
+</tr>
+<tr>
+<td align="left">2</td>
+<td align="left">一条命令跑完一个季度</td>
+<td align="left">阻断（核心交付）</td>
+<td align="left">每季度要人工跑 8 条命令 + 手工拷 6 个文件 + 手改文档</td>
+</tr>
+<tr>
+<td align="left">3</td>
+<td align="left">唯一入口页「本季度」</td>
+<td align="left">体验（用户第一眼）</td>
+<td align="left">用户打开 175 项文件夹不知道点哪个</td>
+</tr>
+<tr>
+<td align="left">4</td>
+<td align="left">「本季变化 + 待办清单」</td>
+<td align="left">体验（用户第一件事）</td>
+<td align="left">用户看完还是不知道「变了什么、我要做什么」</td>
+</tr>
+<tr>
+<td align="left">5</td>
+<td align="left">交付面收纳 / 打包清单</td>
+<td align="left">收尾</td>
+<td align="left">成品与 53 个过程脚本混在一起，交付观感差</td>
+</tr>
+</tbody></table>
+<p>粗估 <strong>2–3 个工作日当量</strong>。不需要新数据源、不需要新研究、不需要后端/框架/登录，全部保持单文件静态 HTML 即可。</p>
+<h2>二、按用户标准逐条打分</h2>
+<table><thead><tr>
+<th align="left">维度</th>
+<th align="left">用户的原话 / 会问什么</th>
+<th align="left">现状（实测）</th>
+<th align="left">评分</th>
+</tr></thead><tbody>
+<tr>
+<td align="left">内容与规则可信度</td>
+<td align="left">「数对不对、规则说不说得清」</td>
+<td align="left">75 项测试通过、一致性 42/42、季报三色与年度四态都有规则文件与台账</td>
+<td align="left"><strong>4.5 / 5</strong></td>
+</tr>
+<tr>
+<td align="left">打开就知道从哪开始</td>
+<td align="left">「我该点哪个？」</td>
+<td align="left">根目录 175 项；15 个 HTML 并列（2.0/2.1/2.2、试点、工作台、总单、遗漏名单、旧名单…），无 README/索引；2.2 与 P1 深研卡<strong>没有被主看板链接</strong></td>
+<td align="left"><strong>1 / 5</strong></td>
+</tr>
+<tr>
+<td align="left">一眼看懂「这季度怎么样」</td>
+<td align="left">「这个季度怎么样？」</td>
+<td align="left">关键数字散在 5 个页面：总单、季报复核、年度复核、估值 2.2、P1 深研卡；没有「本期首页」把 178 家、红黄绿、关注 8、候补 146 放一屏</td>
+<td align="left"><strong>2 / 5</strong></td>
+</tr>
+<tr>
+<td align="left">一眼知道「我该做什么」</td>
+<td align="left">「所以我要干什么？」</td>
+<td align="left">红灯 21 家「15 个交易日内回原文核对」只写在复核页脚注里，没有待办清单、截止日、勾选状态</td>
+<td align="left"><strong>1.5 / 5</strong></td>
+</tr>
+<tr>
+<td align="left">按季度一次性更新</td>
+<td align="left">「下季度我还得找你吗？」</td>
+<td align="left">见第三节：改 5 处硬编码 + 8 条命令 + 6 次手工拷贝；<code>periodic_review.py</code> 对非 2026Q3 <strong>直接退出</strong></td>
+<td align="left"><strong>1 / 5</strong></td>
+</tr>
+<tr>
+<td align="left">交付面整洁</td>
+<td align="left">「这是一个成品吗？」</td>
+<td align="left">53 个 .py、45 个 .txt、7 个 .js、24 个 .json 与成品混放在根目录</td>
+<td align="left"><strong>1.5 / 5</strong></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>直说：<strong>如果今天就把这个文件夹原样交给用户，它能用来做研究，但不能叫交付。</strong></p>
+</blockquote>
+<h2>三、实测「下一季度要做什么」——当前不是「一次性」</h2>
+<p>把刚做完的这一轮（增补 59 家 + 并入季报列）按季度复跑口径数一遍，真实步骤是：</p>
+<ol>
+<li>改脚本/配置里的日期与路径（<strong>5 类</strong>）：</li>
+</ol>
+<ul>
+<li><code>periodic_review.py</code>：<code>run_quarterly</code> 写死 <code>period != "2026Q3" 直接 SystemExit</code>；<code>qmetrics</code> 写死 <code>2026-09-30 / 2026-06-30 / 2025-09-30 / 2025-06-30 / 2025-12-31</code>；<code>TODAY</code>、报告标题、表头「2026Q3」共 42 处年份字样；</li>
+<li><code>config/review_rules.json</code>：<code>paths</code> 全是带日期的文件名（<code>A股研究总单-2026版-2026-12-26.csv</code>、<code>…遗漏名单-2026-12-26.csv</code>、<code>全市场五轨初筛-2026-12-26.csv</code>）；</li>
+<li><code>p1_additions.py</code> / <code>build_p1_cards.py</code>：写死 <code>2026-12-26</code>、<code>2026Q3</code> 季报 JSON 路径与输出文件名；</li>
+<li><code>build_valuation_dashboard_v22.py</code>：以<strong>冻结的 2.1 HTML</strong> 为母版做字符串替换，是一次性桥接，不是可复用合并器；</li>
+<li><code>build_queue_workbench.py</code>：写死绝对路径 <code><工作区></code>、<code>valuation_v2_final.json</code>（2026-12-24 快照）与 <code>P1深研任务卡-增补59家-2026-12-26.html</code>。</li>
+</ul>
+<ol>
+<li>依次跑 <strong>8 条命令</strong>：全市场抓数 → 五轨初筛 → 遗漏名单报告 → 定期复核 <code>--stage all</code> → P1 深研卡 → 估值仪表盘 2.2 → 队列工作台 → 主看板 <code>cli build</code>。</li>
+<li><strong>手工拷贝 6 个文件</strong>到根目录、手改 README/说明文档、<code>cli build</code> 后手工还原 <code>alerts_history.jsonl</code> 时间戳。</li>
+<li>另一条腿没接上：<strong>估值提醒的行情/PE 分位/一致预期刷新</strong>在 <code>china-quality-equity-research</code> 仓库工具链里（<code>fetch_valuation_history.py</code> / <code>fetch_fundamentals_forecast.py</code> / <code>compute_valuation_v2.py</code>），快照日期写死为 <code>2026-12-24</code>，且正式仓库冻结不能写；下一季要么人工另建快照目录并串行跑完，要么这一步就断更。</li>
+</ol>
+<p><strong>结论</strong>：今天的状态下，2026Q4 / 2027Q1 <strong>不成立</strong>「按季度一次性更新」。不是能力问题，是还没把链条收成「一条命令」。</p>
+<h2>四、目标形态（先说清楚交付长什么样，再谈步骤）</h2>
+<p><strong>用户视角只要两样东西</strong>：</p>
+<ul>
+<li><strong>一个页面</strong>：<code>观企·本季度</code> —— 打开就是本期结论与待办；</li>
+<li><strong>一个动作</strong>：<code>季度更新</code>（双击或一条命令）—— 跑完自动换好新一期的页面，并告诉你「这一季变了什么」。</li>
+</ul>
+<p>其余所有页面（总单、季报复核、年度复核、估值提醒、深研任务卡、工作台）都退居为入口页上的<strong>下钻链接</strong>，用户不需要知道它们的文件名，更不需要知道 2.0/2.1/2.2 的区别。</p>
+<h2>五、还差几步：逐项做什么、验收看什么</h2>
+<h3>第 1 步（阻断·底座）去硬编码、报告期配置化 —— 约 0.5–1 天</h3>
+<ul>
+<li>新增 <code>config/periods.json</code>：如 <code>"2026Q4": {report_date: "2026-12-31", yoy_base: "2025-12-31", single_base: "2025-09-30", prev_quarter: "2026-09-30"}</code>；<code>qmetrics</code> 全从表里取，删掉 <code>if period != "2026Q3": raise</code>。</li>
+<li>文件名 / 路径改为按期间生成（<code>总单-{版次}-{日期}</code>、<code>季报复核-{period}</code>），<code>review_rules.json</code> 的 <code>paths</code> 支持 <code>{period}</code> / <code>{date}</code> 占位；<code>build_queue_workbench.py</code> 去掉绝对路径与固定文件名；<code>valuation 2.2</code> 的合并逻辑改成「输入任意一版估值页 + 当期复核 JSON」的通用函数。</li>
+<li><strong>验收</strong>：用一份 2026Q4 假数据演练，<strong>不改任何一行 .py</strong> 就能跑通；在 <code>scripts/</code> 里 grep 不到 <code>2026Q3</code>、<code>2026-12-26</code> 这类当期字面量（除样式/说明文本外）。</li>
+</ul>
+<h3>第 2 步（阻断·核心）一条命令跑完一个季度 —— 约 1–1.5 天</h3>
+<ul>
+<li><code>scripts/quarterly_update.py --period 2026Q4</code>（外加一个 <code>.cmd</code> 双击壳，规避本机 .ps1 执行策略）。</li>
+<li>串起：抓数（带缓存、断点续跑）→ 五轨初筛 → 总单/观察池（年度才增补）→ 季报复核 → 估值页并入季报列 → 深研卡 → 队列工作台 → 主看板 → 入口页 → 变化摘要。</li>
+<li>硬要求：① <strong>先写临时目录，全部成功才切换</strong>，失败保留上一期成品不动；② <strong>幂等</strong>，同季度重跑结果 diff 为空；③ 每步一行输出（做了什么 / 家数 / 耗时 / 是否用了缓存）；④ 结束打印「下一步待办」。</li>
+<li><strong>验收</strong>：我给 2026Q4 数据就位后，只执行一条命令，不做任何手工编辑、拷贝、还原，就得到新一期的入口页与变化摘要。</li>
+</ul>
+<h3>第 3 步（体验·第一眼）唯一入口页「本季度」 —— 约 0.5 天</h3>
+<ul>
+<li>新建唯一入口（建议根目录 <code>index.html</code> 或 <code>观企-本季度.html</code>），第一屏五行：</li>
+</ul>
+<ol>
+<li>本期标识（2026Q4 · 更新于 … · 数据截至 …）；</li>
+<li>四个大数字：总单 178（核心 164 / 观察 14）｜本季季报 <strong>红 21 / 黄 75 / 绿 82</strong>｜年度关注 8｜候补 146；</li>
+<li><strong>本季待办</strong>（见第 4 步，放在首页而不是藏进脚注）；</li>
+<li>估值提醒入口（含季报列的那一版）、深研任务卡入口、总单入口、方法/规则入口（各一张卡，一句话说清看什么）；</li>
+<li>「本期变化」入口。</li>
+</ol>
+<ul>
+<li><strong>验收</strong>：从一个文件出发，<strong>3 次点击内到达任何一期结论</strong>；用户不需要知道 2.1/2.2、初筛/增补这些内部名字。</li>
+</ul>
+<h3>第 4 步（体验·第一件事）「本季变化 + 待办清单」 —— 约 0.5 天</h3>
+<ul>
+<li><code>季度变化-{period}.md/html</code>：对比上季 / 上年 —— 新进红灯、红转黄、黄转绿、<strong>连续 2 季黄/红（触达降观察）</strong>、新进核心 / 退出核心、估值标签翻转（可选）。</li>
+<li>待办清单：红灯 21 家 × 「15 个交易日内回原文核对」带<strong>截止日期</strong>、勾选状态（本地 localStorage，不写证据台账、不动 verified）、核对结论选项（维持 / 降观察 / 待复查）。</li>
+<li><strong>验收</strong>：用户打开首页 30 秒内能说出「这季变了什么、我这几周要做哪几件事」。</li>
+</ul>
+<h3>第 5 步（收尾）交付面收纳 —— 约 0.5 天</h3>
+<ul>
+<li>根目录只留：入口页 + <code>本期交付/</code>（总单、季报复核、年度复核、估值提醒、P1 深研卡、变化摘要 6 件）+ 一页 README；历史脚本/文本/旧版页面移入 <code>_archive/</code>。</li>
+<li><strong>验收</strong>：新人打开文件夹 10 秒内知道点哪个；归档后一条命令仍可跑通（回归 75 项测试 + 一致性 42 项全过）。</li>
+</ul>
+<h2>六、不需要做的（避免过度工程）</h2>
+<ul>
+<li>不做后端、登录、数据库、账号体系；继续单文件静态 HTML，离线可开。</li>
+<li>不做自动交易/自动买卖/目标价；规则输出只做提示与分级。</li>
+<li>「连续 2 季黄/红 → 降观察」「年度增补圈定」保留人工确认这一下，不自动改总单。</li>
+<li>不把港股/美股/ETF 硬塞进季报三色规则；它们留在研究队列，不扩范围。</li>
+<li>不为好看重写现有视觉，只在入口页做「一屏看懂」。</li>
+</ul>
+<h2>七、建议的推进顺序</h2>
+<ol>
+<li><strong>先 1 → 2</strong>：决定「按季度一次性更新」是否成立，也最能减少以后每次的返工；</li>
+<li><strong>再 3 → 4</strong>：把用户面（第一眼、第一件事）做出来，交付物才像产品；</li>
+<li><strong>最后 5</strong>：收纳与交付清单，作为最后一层包装。</li>
+</ol>
+<p><strong>一句话给决策</strong>：底座已经够了（数据、规则、台账、测试都在），现在缺的不是再研究什么，而是<strong>把已有的东西收成一个入口、一条命令、一页变化</strong>；这三件事做完，就可以交付。</p>
+</div>
+</body>
+</html>
