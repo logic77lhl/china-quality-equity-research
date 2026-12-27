@@ -65,9 +65,9 @@
 
 ## 6. 提交、工作流与线上验收
 
-- 业务与交接提交：见 `git log -1` / 第 6 节补齐（推送后以实际 SHA 为准）。
-- GitHub Actions `daily-delivery.yml`：dispatch run ID 与结果待验收后回填。
-- 线上验收：Pages 首页与交接页 HTTP 200、`ENTRY_COUNT = 15` 待验收后回填。
+- 公开仓业务与交接提交：`ebdfa9bccc6ced07ee31f831dce826d1e2a3c23f`（9 文件，`f06bc626` → `ebdfa9bc`，message `feat(ui): v2.6.7 页面减负改版...`）。
+- GitHub Actions `daily-delivery.yml`：dispatch run **`52120520523`**（headSha `ebdfa9bc`），**19s success**，CI 内 9 项测试通过、Pages 部署成功；CI 未产生新提交，远端 main 保持 `ebdfa9bc`（幂等生效）。
+- 线上验收：`https://logic77lhl.github.io/china-quality-equity-research/` **200 / 931,360 bytes**（含 `颜色怎么读`、`5年盈利`、`核心白马`、`盈利≥20%`、`LAYER_MAP`）；`本期交付/AI协作与交接记录.html` **200 / 346,073 bytes**（`const ENTRY_COUNT = 15;`、`data-eid="20261227-ui-simplify"`、`显示全部 15 条` 均在）。
 
 ## 7. 遗留问题、风险与建议的下一步
 
