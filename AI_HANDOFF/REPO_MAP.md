@@ -35,13 +35,13 @@
 | 根目录 `card_system/` | 公开仓 `pipeline/card_system/` 的开发副本 | 与公开仓基本一致；**以公开仓 `pipeline/card_system/` 为准** |
 | `_archive/2026-12-27-wrapup/` | 不入库 | 本轮 SBC 抽取脚本、年报 PDF（约 251MB）与提取文本（约 87MB）中间产物归档（只移未删），以及 52 周预演 JSON |
 
-## 3. 无私有权限的设备/AI 怎么看私有仓「目录」（看不到正文的替代方案）
+## 2. 无私有权限的设备/AI 怎么看私有仓「目录」（看不到正文的替代方案）
 
 - 公开仓里的 [`AI_HANDOFF/private_repo_manifest.json`](private_repo_manifest.json) 记录私有仓已同步到的 `commit`、`tag`、可见性（`private`）、`file_count`（当前 1,180）与每个文件的 `path` / `size` / `blob_sha`，**不含任何文件正文**。
 - 它由 `AI_HANDOFF/update_private_manifest.py` 在能访问私有仓本地 clone 的机器上生成（自动校验 origin 指向 `guanqi-research`、拒绝收录 `.pdf` / `raw/` / `audit/text/`）。每次私有仓有新同步就重跑一次，与 handoff 记录一起推到公开仓。
 - 若一个外部 AI 问「私有仓里有没有 `scripts/periodic_review.py`、上次改到哪版」，让它查这个 manifest；若它问「把私有仓里 300693 的草稿台账内容贴出来」，而它没有私有仓权限，它应当明确说无法读取，而不是根据摘要编造。
 
-## 4. 本仓（公开仓）目录职责
+## 3. 本仓（公开仓）目录职责
 
 ```text
 .github/workflows/daily-delivery.yml  # 唯一工作流：只接受 workflow_dispatch（DSM 推送 + 手动），跑流水线 + 单测 + 部署 Pages

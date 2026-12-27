@@ -50,7 +50,7 @@ th{background:#f9fafb}
 <header class="top">
   <h1>观企 · AI 协作与交接记录</h1>
   <p>记录每个 AI（工具/模型/设备）在这个项目上做了什么、怎么做的、改到哪个 commit。适用于多电脑、多手机、多 AI 接手。</p>
-  <p>本页生成时间：2026-12-27 10:28 ｜ 共收录 <b id="n-entry">13</b> 篇任务记录 ｜ <a href="https://logic77lhl.github.io/china-quality-equity-research/">返回公司卡片首页</a> ｜ <a href="https://github.com/logic77lhl/china-quality-equity-research/tree/main/AI_HANDOFF" target="_blank" rel="noopener">GitHub 交接目录 ↗</a></p>
+  <p>本页生成时间：2026-12-27 10:30 ｜ 共收录 <b id="n-entry">13</b> 篇任务记录 ｜ <a href="https://logic77lhl.github.io/china-quality-equity-research/">返回公司卡片首页</a> ｜ <a href="https://github.com/logic77lhl/china-quality-equity-research/tree/main/AI_HANDOFF" target="_blank" rel="noopener">GitHub 交接目录 ↗</a></p>
 </header>
 <div class="toolbar">
   <input id="q" type="search" placeholder="搜索：AI 名称（如 WorkBuddy / ChatGPT）、公司代码（如 600036 / 300693）、任务关键词（SBC / 52周 / v1.2.0）…" oninput="filterAll()">
@@ -336,13 +336,13 @@ ai_handoff/entries/yyyy-mm-dd_&lt;ai-tool&gt;-&lt;model-short&gt;_&lt;任务slug
 | 根目录 `card_system/` | 公开仓 `pipeline/card_system/` 的开发副本 | 与公开仓基本一致；**以公开仓 `pipeline/card_system/` 为准** |
 | `_archive/2026-12-27-wrapup/` | 不入库 | 本轮 sbc 抽取脚本、年报 pdf（约 251mb）与提取文本（约 87mb）中间产物归档（只移未删），以及 52 周预演 json |
 
-## 3. 无私有权限的设备/ai 怎么看私有仓「目录」（看不到正文的替代方案）
+## 2. 无私有权限的设备/ai 怎么看私有仓「目录」（看不到正文的替代方案）
 
 - 公开仓里的 [`ai_handoff/private_repo_manifest.json`](private_repo_manifest.json) 记录私有仓已同步到的 `commit`、`tag`、可见性（`private`）、`file_count`（当前 1,180）与每个文件的 `path` / `size` / `blob_sha`，**不含任何文件正文**。
 - 它由 `ai_handoff/update_private_manifest.py` 在能访问私有仓本地 clone 的机器上生成（自动校验 origin 指向 `guanqi-research`、拒绝收录 `.pdf` / `raw/` / `audit/text/`）。每次私有仓有新同步就重跑一次，与 handoff 记录一起推到公开仓。
 - 若一个外部 ai 问「私有仓里有没有 `scripts/periodic_review.py`、上次改到哪版」，让它查这个 manifest；若它问「把私有仓里 300693 的草稿台账内容贴出来」，而它没有私有仓权限，它应当明确说无法读取，而不是根据摘要编造。
 
-## 4. 本仓（公开仓）目录职责
+## 3. 本仓（公开仓）目录职责
 
 ```text
 .github/workflows/daily-delivery.yml  # 唯一工作流：只接受 workflow_dispatch（dsm 推送 + 手动），跑流水线 + 单测 + 部署 pages
@@ -430,9 +430,9 @@ readme.md / changelog.md              # 面向用户/使用者的说明与版本
 └──────────────────────────────────────────────────────────────────────┘</code></pre>
 <h4>原工作机本地目录映射（<code>D:\workbuddy\2026-12-23-14-26-56\</code>）</h4>
 <div class="twrap"><table><thead><tr><th>本地目录</th><th>对应哪个远端</th><th>角色与注意点</th></tr></thead><tbody><tr><td><code>research-system/</code></td><td><code>logic77lhl/guanqi-research</code>（Private）的 clone</td><td><strong>权威研究产线与本地全量代码所在地</strong>（<code>scripts/research_kit/</code>、<code>scripts/periodic_review.py</code>、<code>scripts/quarterly_update.py</code>、<code>src/</code>、<code>tests/</code>（105 项 pytest）、<code>research/&lt;代码&gt;-&lt;名称&gt;/</code> 共 104 家公司档案与草稿台账）。<strong>已于 2026-12-27 同步到私有远端 <code>5911b60</code>（0 未提交积压）</strong>；但 <code>raw/</code> PDF、<code>audit/text/</code>、<code>output/</code> 按 <code>.gitignore</code> 仍只留在本机。换机注意：<code>config.json</code> 默认假设父目录下有 <code>github_repo/china-quality-equity-research</code>（需 tag <code>v2.1.1</code>）与 <code>github_repo/daily-stock-metrics</code>；<code>research_kit/pipeline_config</code> 的 venv 默认 <code>../.venv/Scripts/python.exe</code>（非 Windows 同级布局要改）</td></tr><tr><td><code>_audit_cqer/</code>（本次新建）/ 以后直接 <code>git clone</code> 的目录</td><td><code>logic77lhl/china-quality-equity-research</code>（Public）</td><td><strong>推荐以后各台电脑直接 clone 公开仓改</strong>，改完 push / 推 PR；不要长期维护一个手工复制 <code>_stage2</code></td></tr><tr><td><code>_stage2/</code></td><td>同上（早期手工暂存目录）</td><td>v2.6.x 过程中用于拼 <code>_gh_push_files.py</code> 推送清单的镜像；内容与远端容易有时差，优先用正规 clone</td></tr><tr><td><code>_dsm_work/</code></td><td><code>logic77lhl/daily-stock-metrics</code>（Public）的干净 clone</td><td>DSM 改代码/推 <code>income.csv</code>、<code>sbc.csv</code> 的地方（注意根目录另有一个旧 <code>github_repo/daily-stock-metrics</code> 有未提交污染，别用）</td></tr><tr><td>根目录 <code>card_system/</code></td><td>公开仓 <code>pipeline/card_system/</code> 的开发副本</td><td>与公开仓基本一致；<strong>以公开仓 <code>pipeline/card_system/</code> 为准</strong></td></tr><tr><td><code>_archive/2026-12-27-wrapup/</code></td><td>不入库</td><td>本轮 SBC 抽取脚本、年报 PDF（约 251MB）与提取文本（约 87MB）中间产物归档（只移未删），以及 52 周预演 JSON</td></tr></tbody></table></div>
-<h3>3. 无私有权限的设备/AI 怎么看私有仓「目录」（看不到正文的替代方案）</h3>
+<h3>2. 无私有权限的设备/AI 怎么看私有仓「目录」（看不到正文的替代方案）</h3>
 <ul><li>公开仓里的 <code>AI_HANDOFF/private_repo_manifest.json</code> 记录私有仓已同步到的 <code>commit</code>、<code>tag</code>、可见性（<code>private</code>）、<code>file_count</code>（当前 1,180）与每个文件的 <code>path</code> / <code>size</code> / <code>blob_sha</code>，<strong>不含任何文件正文</strong>。</li><li>它由 <code>AI_HANDOFF/update_private_manifest.py</code> 在能访问私有仓本地 clone 的机器上生成（自动校验 origin 指向 <code>guanqi-research</code>、拒绝收录 <code>.pdf</code> / <code>raw/</code> / <code>audit/text/</code>）。每次私有仓有新同步就重跑一次，与 handoff 记录一起推到公开仓。</li><li>若一个外部 AI 问「私有仓里有没有 <code>scripts/periodic_review.py</code>、上次改到哪版」，让它查这个 manifest；若它问「把私有仓里 300693 的草稿台账内容贴出来」，而它没有私有仓权限，它应当明确说无法读取，而不是根据摘要编造。</li></ul>
-<h3>4. 本仓（公开仓）目录职责</h3>
+<h3>3. 本仓（公开仓）目录职责</h3>
 <pre><code>.github/workflows/daily-delivery.yml  # 唯一工作流：只接受 workflow_dispatch（DSM 推送 + 手动），跑流水线 + 单测 + 部署 Pages
 pipeline/
   run_daily.py                        # 流水线编排（标准库）：dsm_daily 价格层 → build_cards 卡片 → dividend_review → 同步本期交付 → AI_HANDOFF HTML
