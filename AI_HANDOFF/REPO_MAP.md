@@ -16,10 +16,11 @@
 └──────────────────────────────────────────────────────────────────────┘
 
 ┌─ logic77lhl/guanqi-research (PRIVATE, 研究执行工作台私有仓) ───────────┐
-│  远端停在 ff1afe6（2026-12-24）；原电脑本地 research-system/ 是它的    │
-│  clone，领先 158 项未提交/未跟踪变更（A–H 草稿、research_kit 等）。    │
-│  季度复核脚本 periodic_review.py 在这里（不在公开仓），跑出快照后       │
-│  公开仓只消费 output/periodic_review/ 快照与 config/review_rules.json。│
+│  远端已同步至 5911b600f2f9（tag v2.1.0-research-2026-12-27，2026-12-27   │
+│  补同步 1,138 个文本文件，共 1,180 个跟踪文件）；原电脑本地               │
+│  research-system/ 是它的 clone，同步后 0 未提交积压。                    │
+│  季度复核脚本 periodic_review.py 在这里（不在公开仓），跑出快照后         │
+│  公开仓只消费 output/periodic_review/ 快照与 config/review_rules.json。   │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -27,14 +28,20 @@
 
 | 本地目录 | 对应哪个远端 | 角色与注意点 |
 |---|---|---|
-| `research-system/` | `logic77lhl/guanqi-research`（Private）的 clone | **权威研究产线与本地全量代码所在地**（`scripts/research_kit/`、`scripts/periodic_review.py`、`scripts/quarterly_update.py`、`src/`、`tests/`（105 项 pytest）、`research/<代码>-<名称>/` 各公司底稿与草稿台账）。本地有 158 项未同步到私有远端；`.venv` 在上一级工作区根目录 |
+| `research-system/` | `logic77lhl/guanqi-research`（Private）的 clone | **权威研究产线与本地全量代码所在地**（`scripts/research_kit/`、`scripts/periodic_review.py`、`scripts/quarterly_update.py`、`src/`、`tests/`（105 项 pytest）、`research/<代码>-<名称>/` 共 104 家公司档案与草稿台账）。**已于 2026-12-27 同步到私有远端 `5911b60`（0 未提交积压）**；但 `raw/` PDF、`audit/text/`、`output/` 按 `.gitignore` 仍只留在本机。换机注意：`config.json` 默认假设父目录下有 `github_repo/china-quality-equity-research`（需 tag `v2.1.1`）与 `github_repo/daily-stock-metrics`；`research_kit/pipeline_config` 的 venv 默认 `../.venv/Scripts/python.exe`（非 Windows 同级布局要改） |
 | `_audit_cqer/`（本次新建）/ 以后直接 `git clone` 的目录 | `logic77lhl/china-quality-equity-research`（Public） | **推荐以后各台电脑直接 clone 公开仓改**，改完 push / 推 PR；不要长期维护一个手工复制 `_stage2` |
 | `_stage2/` | 同上（早期手工暂存目录） | v2.6.x 过程中用于拼 `_gh_push_files.py` 推送清单的镜像；内容与远端容易有时差，优先用正规 clone |
 | `_dsm_work/` | `logic77lhl/daily-stock-metrics`（Public）的干净 clone | DSM 改代码/推 `income.csv`、`sbc.csv` 的地方（注意根目录另有一个旧 `github_repo/daily-stock-metrics` 有未提交污染，别用） |
 | 根目录 `card_system/` | 公开仓 `pipeline/card_system/` 的开发副本 | 与公开仓基本一致；**以公开仓 `pipeline/card_system/` 为准** |
 | `_archive/2026-12-27-wrapup/` | 不入库 | 本轮 SBC 抽取脚本、年报 PDF（约 251MB）与提取文本（约 87MB）中间产物归档（只移未删），以及 52 周预演 JSON |
 
-## 2. 本仓（公开仓）目录职责
+## 3. 无私有权限的设备/AI 怎么看私有仓「目录」（看不到正文的替代方案）
+
+- 公开仓里的 [`AI_HANDOFF/private_repo_manifest.json`](private_repo_manifest.json) 记录私有仓已同步到的 `commit`、`tag`、可见性（`private`）、`file_count`（当前 1,180）与每个文件的 `path` / `size` / `blob_sha`，**不含任何文件正文**。
+- 它由 `AI_HANDOFF/update_private_manifest.py` 在能访问私有仓本地 clone 的机器上生成（自动校验 origin 指向 `guanqi-research`、拒绝收录 `.pdf` / `raw/` / `audit/text/`）。每次私有仓有新同步就重跑一次，与 handoff 记录一起推到公开仓。
+- 若一个外部 AI 问「私有仓里有没有 `scripts/periodic_review.py`、上次改到哪版」，让它查这个 manifest；若它问「把私有仓里 300693 的草稿台账内容贴出来」，而它没有私有仓权限，它应当明确说无法读取，而不是根据摘要编造。
+
+## 4. 本仓（公开仓）目录职责
 
 ```text
 .github/workflows/daily-delivery.yml  # 唯一工作流：只接受 workflow_dispatch（DSM 推送 + 手动），跑流水线 + 单测 + 部署 Pages
@@ -79,13 +86,13 @@ index.html                            # 首页「公司卡片目录」（自动�
 README.md / CHANGELOG.md              # 面向用户/使用者的说明与版本变更（AI 过程记录放 AI_HANDOFF/，不要混写）
 ```
 
-## 3. 哪些不要手改、哪些可以改
+## 4. 哪些不要手改、哪些可以改
 
 - **不要手改（由脚本生成，下次流水线会覆盖或导致口径漂移）**：`index.html`、`data/company_cards.json`、`data/price_history/*.json`、`pipeline/research-system/output/daily_status.json`、`pipeline/research-system/output/market_review/*`（除理解后修改生成器）、`pipeline/research-system/output/dividend_review/*`、`本期交付/价格层*`、`本期交付/高股息介入*`、`本期交付/AI协作与交接记录.html`。
 - **改了要立刻重生成产物**：改 `template.html` / `build_cards.py` 后 → 跑 `python pipeline/run_daily.py`（在线模式，CI 里也是这么跑；本地没 `_dsm_cache` 时 `--offline` 会因缺 CSV 报错）或推到 GitHub 触发 `daily-delivery.yml`。改 `AI_HANDOFF/*.md` 后 → 跑 `python AI_HANDOFF/build_html.py`。
 - **手写源文件（放心改，但按规则升版本/写记录）**：`config/*.json`（规则，注意版本纪律）、`scripts/*.py`、`build_cards.py`、`template.html`、`tests/test_dsm_pipeline.py`、`README.md`、`CHANGELOG.md`、`AI_HANDOFF/*.md`（除自动生成的 HTML）。
 
-## 4. 新 AI 最容易误读的 8 个事实（已逐条在 2026-12-27 核实）
+## 5. 新 AI 最容易误读的 8 个事实（已逐条在 2026-12-27 核实）
 
 1. **v1.0.0 → v1.1.0 → v1.2.0 高股息分布为什么有三个数字**：v1.0.0 是 `A1 / B1 44 / B2 90 / C 13 / D 30`（v2.5.0 CHANGELOG 记的就是这个）；v1.1.0 因 301128 强瑞技术 D→B2 far（OCF 覆盖 0.58→0.65）变成 `A1 / B1 44 / B2 91 / C 13 / D 29`；v1.2.0 红旗层才是现在的 `A0 / B1 23 / B2 113 / C 13 / D 29`。三组数字都没写错，只是对应版本不同。
 2. **产物文件名里的日期不等于交易日**：高股息产物固定叫 `高股息介入复核-2026-12-26.*` / `高股息介入观察-2026-12-26.html`（来自 `rules["outputs"]` 配置名），但里面主锚价格快照日期是 `2026-12-25`（上一交易日），README 写「2026-12-26 快照」指的是计算快照生成日口径。判断数据新旧看 JSON 内的 `snapshot` / `as_of` 字段，别看文件名猜。

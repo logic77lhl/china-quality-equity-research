@@ -243,6 +243,27 @@
       "status": "已完成（推送后 dispatch daily-delivery 部署）",
       "tests": "仓库 unittest 9 项 OK（含 test_09 防漏登记/密钥扫描）；红线全部保持",
       "redline_checked": true
+    },
+    {
+      "id": "20261227-private-sync-boundary",
+      "entry_file": "entries/2026-12-27_workbuddy-kimi_sync-private-repo-and-boundary-doc.md",
+      "dates": "2026-12-27 10:20 ～ 10:50",
+      "title": "私有研究仓补同步至 GitHub 私有远端 + 公开仓写明两仓分工边界（v2.6.5）",
+      "ai_tool": "WorkBuddy",
+      "model": "Kimi-K3.2-Flash",
+      "device_label": "PC-Windows-WorkBuddy",
+      "evidence_basis": "本次会话亲自执行 git 展开/密钥扫描/pytest/git push/gh api 复核",
+      "repos": [
+        "guanqi-research(Private, 推送)",
+        "china-quality-equity-research(Public, 说明与清单)"
+      ],
+      "commits": {
+        "guanqi-research": "5911b600f2f99d2aef08b39cd5f00d4116a3c156(tag v2.1.0-research-2026-12-27)"
+      },
+      "summary": "把本地 research-system 积压的 1,138 个文本文件（完整产线脚本/research_kit/periodic_review.py/104 家 A-H 草稿台账/测试）安全同步进私有仓（密钥扫描 0 命中、105 passed、PDF/raw/output 继续排除，共 1,180 跟踪文件）；公开仓 README 新增 ##0 对照表写明两仓分工/不入库内容/换机步骤/无私有权限 AI 限制，并新增 private_repo_manifest.json（仅路径/大小/blob sha 无正文）与更新脚本及持续同步纪律。",
+      "status": "私有仓已完成推送验证；公开仓同步推送上线",
+      "tests": "私有仓 pytest 105 passed；公开仓 unittest 9 OK（test_09 扩展 manifest 契约）",
+      "redline_checked": true
     }
   ]
 }

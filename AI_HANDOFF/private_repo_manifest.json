@@ -1,0 +1,5919 @@
+{
+ "schema_version": "1.0",
+ "generated_at": "2026-12-27 10:26",
+ "repo": "logic77lhl/guanqi-research",
+ "visibility": "private",
+ "branch": "main",
+ "commit": "5911b600f2f99d2aef08b39cd5f00d4116a3c156",
+ "tag": "v2.1.0-research-2026-12-27",
+ "file_count": 1180,
+ "note": "仅含私有仓已跟踪文件的路径、字节大小与 git blob sha，不含文件正文；无权限设备可据此了解结构与版本，不能据此读取内容。",
+ "excluded_from_git": [
+  "research/**/raw/（原始年报/季报 PDF、接口页缓存 *_pages.json）",
+  "research/**/audit/text/（PDF 全文提取文本）",
+  "output/（本地生成看板、缓存、规则旧版留档）",
+  "docs/screenshots/、.venv/、_* 临时文件、.env*/密钥文件"
+ ],
+ "files": [
+  {
+   "path": ".gitignore",
+   "size": 256,
+   "blob_sha": "f77c50784af8496a9af465d282428c83d85b1ea3"
+  },
+  {
+   "path": "README.md",
+   "size": 19722,
+   "blob_sha": "f0d10f8f09c613d4c8d3a01ce3c7516f6c380edb"
+  },
+  {
+   "path": "config.json",
+   "size": 1797,
+   "blob_sha": "0d0d04d0efcf13d4d3fa97c5f163d57bbf0b3ce8"
+  },
+  {
+   "path": "config/dividend_review_rules.json",
+   "size": 10445,
+   "blob_sha": "131fce2cf371fb14aafcb2797145fc6c3a0527b9"
+  },
+  {
+   "path": "config/market_review_rules.json",
+   "size": 2670,
+   "blob_sha": "eb8818b924f83296658da9482a2aa80c0c46b923"
+  },
+  {
+   "path": "config/periods.json",
+   "size": 2065,
+   "blob_sha": "e40e2656e58e858e52638a44208dc05de1ae7774"
+  },
+  {
+   "path": "config/review_rules.json",
+   "size": 3347,
+   "blob_sha": "5ede1e8a261ad830ce4aab0b20b124c40d1f38ac"
+  },
+  {
+   "path": "data/alerts_history.jsonl",
+   "size": 34236,
+   "blob_sha": "8ec69b2c929f2ac7b13f0b7377f0fbf4db792a2c"
+  },
+  {
+   "path": "data/evidence.jsonl",
+   "size": 6160,
+   "blob_sha": "df122109399ad3c026feb34446372cd4ced791f3"
+  },
+  {
+   "path": "data/scan_flags.csv",
+   "size": 18686,
+   "blob_sha": "f4338158632a55c923eecab70dedd1a715e86586"
+  },
+  {
+   "path": "data/valuation_anchors.json",
+   "size": 87533,
+   "blob_sha": "36122842b368046615c140cecaf0ddf1c73575f2"
+  },
+  {
+   "path": "docs/146家研究队列-初筛任务卡说明-2026-12-24.md",
+   "size": 10561,
+   "blob_sha": "b621f2839510373c2e01dd425173503a1117eb77"
+  },
+  {
+   "path": "docs/FCF与Balance扩采计划-v1.0-2026-12-26.md",
+   "size": 18898,
+   "blob_sha": "6c3f70ada18dfed5505fc3313432187ed9b4828e"
+  },
+  {
+   "path": "docs/V2.0.1-品牌统一与验收报告.md",
+   "size": 16177,
+   "blob_sha": "f56cda7dd5900990e51e061ab4e261ec4ae80f12"
+  },
+  {
+   "path": "docs/V2终端整改验收报告-2026-12-24.md",
+   "size": 17844,
+   "blob_sha": "13e02210d3ce54c61ec1bed36e98d5607da3e468"
+  },
+  {
+   "path": "docs/人工复核交互原型-300573.html",
+   "size": 92184,
+   "blob_sha": "9d6d20a9d6303fc3a81b89eeb24091959742f250"
+  },
+  {
+   "path": "docs/人工复核交互调研与轻量设计-2026-12-25.md",
+   "size": 10247,
+   "blob_sha": "914d093e145e7809b58aabeaeda8796a31248f50"
+  },
+  {
+   "path": "docs/价格层定期复核-KDJ-J极简版-说明-2026-12-26.md",
+   "size": 4607,
+   "blob_sha": "1c44e75147626d646db7703653db9f77b784d856"
+  },
+  {
+   "path": "docs/增补P1深研卡与季报列并入-说明-2026-12-26.md",
+   "size": 4617,
+   "blob_sha": "cb4dd270482b28954c2e03f466738344774c1894"
+  },
+  {
+   "path": "docs/定期复核标准-年度与季度-v1.0.md",
+   "size": 11913,
+   "blob_sha": "d6e56e1e562c42f477de32fd1ca2e5d81c7df99e"
+  },
+  {
+   "path": "docs/研究队列最终核查报告-2026-12-24.md",
+   "size": 11771,
+   "blob_sha": "f868f04d90aa3e5d1ca87313038e97f85d93090a"
+  },
+  {
+   "path": "docs/私有仓库安全检查与工作台验收报告-2026-12-24.md",
+   "size": 6148,
+   "blob_sha": "a21c18c38f6f161d79275a2754de8fff487cf194"
+  },
+  {
+   "path": "docs/统计口径复核报告-2026-12-24.md",
+   "size": 29253,
+   "blob_sha": "80b711cae17735245c6e3dee7f7a1f08cea20f8d"
+  },
+  {
+   "path": "docs/观企-经典价值投资看公司角度与指标映射表-2026-12-25.md",
+   "size": 26655,
+   "blob_sha": "ae3c34a4072ea1536f95cb3d32bcb3c07658e875"
+  },
+  {
+   "path": "docs/观企-高股息介入时机分析提示词-v1.0-2026-12-26.md",
+   "size": 36822,
+   "blob_sha": "708ad7ec1729f8382be7c80d48a8743dd699f364"
+  },
+  {
+   "path": "docs/页面数据与快照一致性报告-2026-12-24.md",
+   "size": 4284,
+   "blob_sha": "47a87dee23011f1084d3528a6ea12198d3976730"
+  },
+  {
+   "path": "docs/高股息规则v1.1-实际OCF-差异清单-2026-12-26.md",
+   "size": 8288,
+   "blob_sha": "8baf9739ef6a40f0c6af7d10e0fafa8c5ebc7b5c"
+  },
+  {
+   "path": "docs/高股息规则v1.2-红旗层-差异清单-2026-12-27.md",
+   "size": 13036,
+   "blob_sha": "6e69af4b9e625c327e3d61b9dd4d2dde5c624991"
+  },
+  {
+   "path": "research/000333-美的集团/audit/audit_results.json",
+   "size": 2534,
+   "blob_sha": "40118761d5f7dbdfcb174e9405542ad1e9e5a661"
+  },
+  {
+   "path": "research/000333-美的集团/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "7d58f6d02341e4180cc8ff5a7897c6ac122a101e"
+  },
+  {
+   "path": "research/000333-美的集团/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "71276583a4323b36dae2f780584ba7e0b6623b3b"
+  },
+  {
+   "path": "research/000333-美的集团/db_metrics.json",
+   "size": 15348,
+   "blob_sha": "f44fb4ef8265656931325b3638304641471597d7"
+  },
+  {
+   "path": "research/000333-美的集团/derived_metrics.json",
+   "size": 827,
+   "blob_sha": "8bf73b05629ccff3ab966d1390af98157421f488"
+  },
+  {
+   "path": "research/000333-美的集团/evidence_ledger_draft.jsonl",
+   "size": 11200,
+   "blob_sha": "8acc70d4a57918c6b940f8fedfea0abb15ebc644"
+  },
+  {
+   "path": "research/000333-美的集团/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/000333-美的集团/targets.json",
+   "size": 164,
+   "blob_sha": "7c4fb9fb48926280886f6a9baa4b181e0c067c2c"
+  },
+  {
+   "path": "research/000333-美的集团/美的集团-深挖追问表-2026-12-25.md",
+   "size": 30920,
+   "blob_sha": "3dd5111af570cd08ebf9157d03145801c3eab05f"
+  },
+  {
+   "path": "research/000333-美的集团/美的集团-第一份完整企业研究档案-2026-12-25.md",
+   "size": 12830,
+   "blob_sha": "689a9f6f2fb12f9c2e9829ed5e143d8b797e6690"
+  },
+  {
+   "path": "research/000429-粤高速A/audit/audit_results.json",
+   "size": 3093,
+   "blob_sha": "e952fb9b57de0be796f8a6a3f4725c72a7d9ee15"
+  },
+  {
+   "path": "research/000429-粤高速A/audit/ledger_check_report.json",
+   "size": 438,
+   "blob_sha": "46eebb1507ae54320be76a938a42ce4e2139fd30"
+  },
+  {
+   "path": "research/000429-粤高速A/audit/审计说明-2026-12-25.md",
+   "size": 1201,
+   "blob_sha": "95e2fda4c1f95a660efb5c242a72491bbe86f6a5"
+  },
+  {
+   "path": "research/000429-粤高速A/db_metrics.json",
+   "size": 14762,
+   "blob_sha": "a70407388dc26e760326b27a3ade859439699b95"
+  },
+  {
+   "path": "research/000429-粤高速A/derived_metrics.json",
+   "size": 855,
+   "blob_sha": "2e2c6ea88503ff73d91274648f823154e3ccc3da"
+  },
+  {
+   "path": "research/000429-粤高速A/evidence_ledger_draft.jsonl",
+   "size": 13977,
+   "blob_sha": "39bf8a57d37fdd3be3aa70ed6217422f8a19ab19"
+  },
+  {
+   "path": "research/000429-粤高速A/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/000429-粤高速A/targets.json",
+   "size": 162,
+   "blob_sha": "c62a3be15c0339ce61b23effae2a73fa5b3671f1"
+  },
+  {
+   "path": "research/000429-粤高速A/粤高速A-深挖追问表-2026-12-25.md",
+   "size": 30823,
+   "blob_sha": "44d601cec29af6f6c242f1d083c641cc23b21cba"
+  },
+  {
+   "path": "research/000429-粤高速A/粤高速A-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13609,
+   "blob_sha": "9750cd1f69d6ff2ab7b9122fe22cf73910673e09"
+  },
+  {
+   "path": "research/000568-泸州老窖/audit/audit_results.json",
+   "size": 3281,
+   "blob_sha": "f226a518cc9d82e3b0a401b628d84d4112fd5fde"
+  },
+  {
+   "path": "research/000568-泸州老窖/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "4761b48f4cc7b3aeebf9734d32160297d3f01ca0"
+  },
+  {
+   "path": "research/000568-泸州老窖/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "dec5de3b65e4ead4ed6649b76e5568f40fdabcfa"
+  },
+  {
+   "path": "research/000568-泸州老窖/db_metrics.json",
+   "size": 15109,
+   "blob_sha": "ae87268139f14301c42a55fec1c9ab7a8fab5dec"
+  },
+  {
+   "path": "research/000568-泸州老窖/derived_metrics.json",
+   "size": 852,
+   "blob_sha": "17dade080227af2d94bb55f0a06fe4aa5c29b5ca"
+  },
+  {
+   "path": "research/000568-泸州老窖/evidence_ledger_draft.jsonl",
+   "size": 15065,
+   "blob_sha": "ae258a512f736478438f9b61af599fcf5fec8f25"
+  },
+  {
+   "path": "research/000568-泸州老窖/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/000568-泸州老窖/targets.json",
+   "size": 164,
+   "blob_sha": "9d1c54e92dc07f69b4b76b7d08f7dec7c6f785f9"
+  },
+  {
+   "path": "research/000568-泸州老窖/泸州老窖-深挖追问表-2026-12-25.md",
+   "size": 30923,
+   "blob_sha": "2257b8fd9cbffc0f81e8757b976dcf70befee224"
+  },
+  {
+   "path": "research/000568-泸州老窖/泸州老窖-第一份完整企业研究档案-2026-12-25.md",
+   "size": 14145,
+   "blob_sha": "2d183968b007c42823b9910ff3c239278b6c704b"
+  },
+  {
+   "path": "research/000651-格力电器/audit/audit_results.json",
+   "size": 3279,
+   "blob_sha": "1f9554e2c0db9d5309b6477a79d6b523fa793346"
+  },
+  {
+   "path": "research/000651-格力电器/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "181e3f1e2b97863ed50b5499fd6013692f157716"
+  },
+  {
+   "path": "research/000651-格力电器/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "cf3e0d9a19148ceae09db15e60db1aa92f7387a4"
+  },
+  {
+   "path": "research/000651-格力电器/db_metrics.json",
+   "size": 15267,
+   "blob_sha": "3ec59103077af4b8b7e91ce45df979bcc5243592"
+  },
+  {
+   "path": "research/000651-格力电器/derived_metrics.json",
+   "size": 846,
+   "blob_sha": "5be790ade4ebef3ffc058f70b58e81a0881ef993"
+  },
+  {
+   "path": "research/000651-格力电器/evidence_ledger_draft.jsonl",
+   "size": 14930,
+   "blob_sha": "1c3864aeaea92170f76fa3a752e5871ae8c224c2"
+  },
+  {
+   "path": "research/000651-格力电器/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/000651-格力电器/targets.json",
+   "size": 164,
+   "blob_sha": "16b2bfc3b5f5a9e00c09590c5096b0a559e06d59"
+  },
+  {
+   "path": "research/000651-格力电器/格力电器-深挖追问表-2026-12-25.md",
+   "size": 30876,
+   "blob_sha": "74cd162be32b48b04b4a321dff4a3926e9004e1e"
+  },
+  {
+   "path": "research/000651-格力电器/格力电器-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13879,
+   "blob_sha": "7656d50e294ea46d08f54bea0459dff3f3d6294c"
+  },
+  {
+   "path": "research/000848-承德露露/audit/audit_results.json",
+   "size": 3275,
+   "blob_sha": "7ab942479a914e7a2d579e67c924fb9384769000"
+  },
+  {
+   "path": "research/000848-承德露露/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "a8dec10191ff48fde5cada070e08f8bd7c36db7e"
+  },
+  {
+   "path": "research/000848-承德露露/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "816b8702236a661445496ba1dd6f87300c95ec59"
+  },
+  {
+   "path": "research/000848-承德露露/db_metrics.json",
+   "size": 14993,
+   "blob_sha": "ba347a0924362edd58a22d1786a3bcdf2481676d"
+  },
+  {
+   "path": "research/000848-承德露露/derived_metrics.json",
+   "size": 848,
+   "blob_sha": "c315d11880f2f8fd7167ec461251a26642114817"
+  },
+  {
+   "path": "research/000848-承德露露/evidence_ledger_draft.jsonl",
+   "size": 14908,
+   "blob_sha": "e24f24398798c7ce996819656de5d52189acfc7b"
+  },
+  {
+   "path": "research/000848-承德露露/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/000848-承德露露/targets.json",
+   "size": 164,
+   "blob_sha": "8897d73f16b82e27d3a81e63db0520c868e0223d"
+  },
+  {
+   "path": "research/000848-承德露露/承德露露-深挖追问表-2026-12-25.md",
+   "size": 31301,
+   "blob_sha": "d82e9811f0370566a4ff1af46dc3167f81bf3fc2"
+  },
+  {
+   "path": "research/000848-承德露露/承德露露-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13651,
+   "blob_sha": "dec8d452d72737c8bb0e6e3fbec8e1abcc3ba6f3"
+  },
+  {
+   "path": "research/000858-五粮液/audit/audit_results.json",
+   "size": 3270,
+   "blob_sha": "77a72ca24d8d4afb619a1cdb304138b6268bdb53"
+  },
+  {
+   "path": "research/000858-五粮液/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "20ad6b497c79282aba1bc8235a902fb5307edf2e"
+  },
+  {
+   "path": "research/000858-五粮液/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "bccf87e2efd79606cdfe386056e92086180360f3"
+  },
+  {
+   "path": "research/000858-五粮液/db_metrics.json",
+   "size": 15347,
+   "blob_sha": "03791fd7dd3bd2a78098860c4a391b1fd5823178"
+  },
+  {
+   "path": "research/000858-五粮液/derived_metrics.json",
+   "size": 871,
+   "blob_sha": "d189eb865f53b4d69a0470f58b65a54b09823473"
+  },
+  {
+   "path": "research/000858-五粮液/evidence_ledger_draft.jsonl",
+   "size": 15179,
+   "blob_sha": "a61ba2a1ba049f9c13cc9710e223d17be02b8efe"
+  },
+  {
+   "path": "research/000858-五粮液/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/000858-五粮液/targets.json",
+   "size": 161,
+   "blob_sha": "1ef80c4544a51173b14709d9a6a5997e2443ade5"
+  },
+  {
+   "path": "research/000858-五粮液/五 粮 液-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13878,
+   "blob_sha": "e0fc73b048e6b3506c8724bda787bf26128b9c07"
+  },
+  {
+   "path": "research/000858-五粮液/五粮液-深挖追问表-2026-12-25.md",
+   "size": 30725,
+   "blob_sha": "319d9730141b37969472ec8b2a7ed2d7e66edb61"
+  },
+  {
+   "path": "research/000895-双汇发展/audit/audit_results.json",
+   "size": 3282,
+   "blob_sha": "007a384eecd606ea466119c8058f26667e6248e7"
+  },
+  {
+   "path": "research/000895-双汇发展/audit/ledger_check_report.json",
+   "size": 463,
+   "blob_sha": "6ad597ab9507b32b97603742301c0524ff259e0a"
+  },
+  {
+   "path": "research/000895-双汇发展/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "1198316bc75b60db91bc3eb66a3aebb190ae61f7"
+  },
+  {
+   "path": "research/000895-双汇发展/db_metrics.json",
+   "size": 14996,
+   "blob_sha": "dac259e287cbf551860be715bb22d44b1766e800"
+  },
+  {
+   "path": "research/000895-双汇发展/derived_metrics.json",
+   "size": 835,
+   "blob_sha": "ba1abf603791eec729f983a8f5a301261f38375a"
+  },
+  {
+   "path": "research/000895-双汇发展/evidence_ledger_draft.jsonl",
+   "size": 14817,
+   "blob_sha": "c41edaea19d016756c9aa321a6715b0b589393f1"
+  },
+  {
+   "path": "research/000895-双汇发展/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/000895-双汇发展/targets.json",
+   "size": 164,
+   "blob_sha": "b8ca5c4e802b2f9aee421a049656772a85efb9b9"
+  },
+  {
+   "path": "research/000895-双汇发展/双汇发展-深挖追问表-2026-12-25.md",
+   "size": 30911,
+   "blob_sha": "fc1292241affdf145c38d4d49426b8eb8df1b681"
+  },
+  {
+   "path": "research/000895-双汇发展/双汇发展-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13735,
+   "blob_sha": "526eafd2c604cf67d3ed0054b01169e4644cd9a1"
+  },
+  {
+   "path": "research/000999-华润三九/audit/audit_results.json",
+   "size": 3273,
+   "blob_sha": "d80c0f09a1e07289de44c4fec416229341643e4b"
+  },
+  {
+   "path": "research/000999-华润三九/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "ba64c6af4fa642b123ed1cb8bc7ec7e2cda3cf32"
+  },
+  {
+   "path": "research/000999-华润三九/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "d5d90357623570f70f9d6cd79074b7f415bbb9d7"
+  },
+  {
+   "path": "research/000999-华润三九/db_metrics.json",
+   "size": 15193,
+   "blob_sha": "ec1b1e59187d46251c9bfdfd06647175bb954c77"
+  },
+  {
+   "path": "research/000999-华润三九/derived_metrics.json",
+   "size": 855,
+   "blob_sha": "130e4818b454e26a188432028d18fa04bf6cd466"
+  },
+  {
+   "path": "research/000999-华润三九/evidence_ledger_draft.jsonl",
+   "size": 15171,
+   "blob_sha": "f85a9690cc1f6dc16b8febc303a7915c7be8045b"
+  },
+  {
+   "path": "research/000999-华润三九/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/000999-华润三九/targets.json",
+   "size": 164,
+   "blob_sha": "ee35c3327fb4d0c7170dcb4c0fa677443cb797f9"
+  },
+  {
+   "path": "research/000999-华润三九/华润三九-深挖追问表-2026-12-25.md",
+   "size": 30910,
+   "blob_sha": "70cdb67b38e8a919f6c58694f1e1e7ed7074f77d"
+  },
+  {
+   "path": "research/000999-华润三九/华润三九-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13904,
+   "blob_sha": "24466fad939497c6c66a61904a0fde6a6ac4f9d7"
+  },
+  {
+   "path": "research/002003-伟星股份/audit/audit_results.json",
+   "size": 3102,
+   "blob_sha": "aec3d6b88dcdb526396965b557301f284577e9f0"
+  },
+  {
+   "path": "research/002003-伟星股份/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "5601efda290ab82ed2cc0e317cf4680dc1e309be"
+  },
+  {
+   "path": "research/002003-伟星股份/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "3efbdb329833025825c1a99ec50952731aa02d36"
+  },
+  {
+   "path": "research/002003-伟星股份/db_metrics.json",
+   "size": 11827,
+   "blob_sha": "fd80c773799fac1fd0dfe6809d311162214d3565"
+  },
+  {
+   "path": "research/002003-伟星股份/derived_metrics.json",
+   "size": 845,
+   "blob_sha": "f453523b119e90ec162d1e6a57d3bf2aea7f560c"
+  },
+  {
+   "path": "research/002003-伟星股份/evidence_ledger_draft.jsonl",
+   "size": 14115,
+   "blob_sha": "3d5e2ede7b235573e79ed82986fc3557996d5401"
+  },
+  {
+   "path": "research/002003-伟星股份/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002003-伟星股份/targets.json",
+   "size": 164,
+   "blob_sha": "5c1ea188a2c8832696edcb25b40d1404378a9a39"
+  },
+  {
+   "path": "research/002003-伟星股份/伟星股份-深挖追问表-2026-12-25.md",
+   "size": 31188,
+   "blob_sha": "ebcef406d067d6d214fdd19f40d7e8d219f84fe6"
+  },
+  {
+   "path": "research/002003-伟星股份/伟星股份-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13590,
+   "blob_sha": "894398478f9341c8467a95403e5015b4f7f785fd"
+  },
+  {
+   "path": "research/002014-永新股份/audit/audit_results.json",
+   "size": 3096,
+   "blob_sha": "0fa4e0f47a8b95a5f324215fba07fd7b6f9d6f56"
+  },
+  {
+   "path": "research/002014-永新股份/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "5943a9839e017f58e315650150ab84e252975c8e"
+  },
+  {
+   "path": "research/002014-永新股份/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "692ee102720c5e04d6c37004b3d1b478ae33b248"
+  },
+  {
+   "path": "research/002014-永新股份/db_metrics.json",
+   "size": 12074,
+   "blob_sha": "44dd942e75c953406f48620526a2d0096a9e84b5"
+  },
+  {
+   "path": "research/002014-永新股份/derived_metrics.json",
+   "size": 838,
+   "blob_sha": "ee76786bb4901561a4d4f15871dafee0d3cd31f5"
+  },
+  {
+   "path": "research/002014-永新股份/evidence_ledger_draft.jsonl",
+   "size": 13935,
+   "blob_sha": "976850bfec56796f17746b9a4dfa1a3ab960a354"
+  },
+  {
+   "path": "research/002014-永新股份/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002014-永新股份/targets.json",
+   "size": 164,
+   "blob_sha": "2f45e8c01d0ebd8410e3dc10e97b4fd2a23737be"
+  },
+  {
+   "path": "research/002014-永新股份/永新股份-深挖追问表-2026-12-25.md",
+   "size": 31160,
+   "blob_sha": "c2a6bec88cba6aa0ba70bdc8052bd4fb96f5926a"
+  },
+  {
+   "path": "research/002014-永新股份/永新股份-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13708,
+   "blob_sha": "daa9adc1ff54b49887c1160e430600cbd483285d"
+  },
+  {
+   "path": "research/002032-苏泊尔/audit/audit_results.json",
+   "size": 3283,
+   "blob_sha": "7b08ae86d66cd46637fdfcc14e465d2a0690b009"
+  },
+  {
+   "path": "research/002032-苏泊尔/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "34cc8d51bfeb970f83a35bb6398aa30703a3af27"
+  },
+  {
+   "path": "research/002032-苏泊尔/audit/审计说明-2026-12-25.md",
+   "size": 1199,
+   "blob_sha": "e981e8577dd300e091631adc0f1a500e11a1b76c"
+  },
+  {
+   "path": "research/002032-苏泊尔/db_metrics.json",
+   "size": 14971,
+   "blob_sha": "9e319c7cdde5f6f09de3b4f008cefa494f530250"
+  },
+  {
+   "path": "research/002032-苏泊尔/derived_metrics.json",
+   "size": 843,
+   "blob_sha": "6bc29c5e6ccb6a71caba00b927774d22359f9d5c"
+  },
+  {
+   "path": "research/002032-苏泊尔/evidence_ledger_draft.jsonl",
+   "size": 14909,
+   "blob_sha": "79aebb164510c5adb4be18c891b1119ddd7671d1"
+  },
+  {
+   "path": "research/002032-苏泊尔/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002032-苏泊尔/targets.json",
+   "size": 161,
+   "blob_sha": "67d9f5fc2970b659408131b779d7c6a8699bde37"
+  },
+  {
+   "path": "research/002032-苏泊尔/苏泊尔-深挖追问表-2026-12-25.md",
+   "size": 30740,
+   "blob_sha": "34821dde112f2962dbb586aedd75362925421289"
+  },
+  {
+   "path": "research/002032-苏泊尔/苏泊尔-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13802,
+   "blob_sha": "526450783f3c669f954c158f33620646663465cc"
+  },
+  {
+   "path": "research/002050-三花智控/audit/audit_results.json",
+   "size": 3277,
+   "blob_sha": "46526c9b593ef32f3e7cd43adf2f525b58e3dbea"
+  },
+  {
+   "path": "research/002050-三花智控/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "4d844dd3c51e303774bd300b577e8f8092c69107"
+  },
+  {
+   "path": "research/002050-三花智控/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "0f9930f8078e591aeab0f6e00e97b6ad73a3b0fc"
+  },
+  {
+   "path": "research/002050-三花智控/db_metrics.json",
+   "size": 15064,
+   "blob_sha": "e8af1127b082ea59370a4fcca3a8189aa2facb2a"
+  },
+  {
+   "path": "research/002050-三花智控/derived_metrics.json",
+   "size": 851,
+   "blob_sha": "09c5ae91d1a9306a4fe77defffc01c55d850558c"
+  },
+  {
+   "path": "research/002050-三花智控/evidence_ledger_draft.jsonl",
+   "size": 14964,
+   "blob_sha": "a7001f49ebe1131898bdabb66c6768abfeee119d"
+  },
+  {
+   "path": "research/002050-三花智控/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002050-三花智控/targets.json",
+   "size": 164,
+   "blob_sha": "d20b98864503808d434066962c762ffb53631a51"
+  },
+  {
+   "path": "research/002050-三花智控/三花智控-深挖追问表-2026-12-25.md",
+   "size": 30962,
+   "blob_sha": "1316389ec908326c6d633bdf42db0237497e2980"
+  },
+  {
+   "path": "research/002050-三花智控/三花智控-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13913,
+   "blob_sha": "46171507b3428e7efa8cae066c2ac8e89acf553c"
+  },
+  {
+   "path": "research/002128-电投能源/audit/audit_results.json",
+   "size": 3286,
+   "blob_sha": "9b26e2d4762fcec163c9ee6b17096b3e77ba8e19"
+  },
+  {
+   "path": "research/002128-电投能源/audit/ledger_check_report.json",
+   "size": 463,
+   "blob_sha": "5d678a68b1cc7f991a96036ff558981e2fef9b79"
+  },
+  {
+   "path": "research/002128-电投能源/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "e2128327b86d3a8db8f66e04db2c94cf3fd90046"
+  },
+  {
+   "path": "research/002128-电投能源/db_metrics.json",
+   "size": 15049,
+   "blob_sha": "b15790c5148c3199fa498b2e8b9b7cb42d4865f3"
+  },
+  {
+   "path": "research/002128-电投能源/derived_metrics.json",
+   "size": 844,
+   "blob_sha": "952a98d50bed0f40f8b0a87ef21a68543c13c2b1"
+  },
+  {
+   "path": "research/002128-电投能源/evidence_ledger_draft.jsonl",
+   "size": 14931,
+   "blob_sha": "298c3852d1616189d6f9586accf160a827ff8e33"
+  },
+  {
+   "path": "research/002128-电投能源/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002128-电投能源/targets.json",
+   "size": 164,
+   "blob_sha": "acb2e21e3815b4a772e500a75e82890cbeaf0694"
+  },
+  {
+   "path": "research/002128-电投能源/电投能源-深挖追问表-2026-12-25.md",
+   "size": 30938,
+   "blob_sha": "46cbd32c6805ca7d123baac30471e670a9e5ecc3"
+  },
+  {
+   "path": "research/002128-电投能源/电投能源-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13849,
+   "blob_sha": "58ad1e437101395f20b45a24af19fb47762813ef"
+  },
+  {
+   "path": "research/002142-宁波银行/audit/audit_results.json",
+   "size": 2172,
+   "blob_sha": "b1f7cc09fc2cc513c102e2220f5b4af5473405cb"
+  },
+  {
+   "path": "research/002142-宁波银行/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "e9395876ac3226cba85e70e98459c9c4f71b9d90"
+  },
+  {
+   "path": "research/002142-宁波银行/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "1553a2abd57689e379ec5c171381d4cd0d68f858"
+  },
+  {
+   "path": "research/002142-宁波银行/db_metrics.json",
+   "size": 14504,
+   "blob_sha": "1d8cf8ff64d258e10361089f3b656ac321d84cf9"
+  },
+  {
+   "path": "research/002142-宁波银行/derived_metrics.json",
+   "size": 770,
+   "blob_sha": "1f8422fdce9e8476156fdd2a48af4a1c6cc8ef4e"
+  },
+  {
+   "path": "research/002142-宁波银行/evidence_ledger_draft.jsonl",
+   "size": 9788,
+   "blob_sha": "031485d7c085b82696267cdc3ba90b27752c25c4"
+  },
+  {
+   "path": "research/002142-宁波银行/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002142-宁波银行/targets.json",
+   "size": 164,
+   "blob_sha": "152413a969913c35a48fa0c49be3b53806018cb2"
+  },
+  {
+   "path": "research/002142-宁波银行/宁波银行-深挖追问表-2026-12-25.md",
+   "size": 30300,
+   "blob_sha": "12ef485c381848031d2f1dcdcca4427342c8067c"
+  },
+  {
+   "path": "research/002142-宁波银行/宁波银行-第一份完整企业研究档案-2026-12-25.md",
+   "size": 12348,
+   "blob_sha": "20f934fb255d80c8f26ff91adea17914fed72f06"
+  },
+  {
+   "path": "research/002222-福晶科技/audit/audit_results.json",
+   "size": 2919,
+   "blob_sha": "80036c6383571ecbe7611daf8fe0d98f88ae3981"
+  },
+  {
+   "path": "research/002222-福晶科技/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "7c7526a6bc37d9933e6f297905cb0d2bb616c892"
+  },
+  {
+   "path": "research/002222-福晶科技/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "3c94ff34df87ba8bfe360c21e796b53e62c8388d"
+  },
+  {
+   "path": "research/002222-福晶科技/db_metrics.json",
+   "size": 11871,
+   "blob_sha": "72f3906e3ebeb7b99b67853551862cc12a3e47f9"
+  },
+  {
+   "path": "research/002222-福晶科技/derived_metrics.json",
+   "size": 780,
+   "blob_sha": "417b4918c8788f0bed1c0f96eec4d406aed1125b"
+  },
+  {
+   "path": "research/002222-福晶科技/evidence_ledger_draft.jsonl",
+   "size": 13204,
+   "blob_sha": "50d3bb8518093d32ec55657afe5ab96448ed0c43"
+  },
+  {
+   "path": "research/002222-福晶科技/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002222-福晶科技/targets.json",
+   "size": 164,
+   "blob_sha": "f5ce23e08d70e0229a995339ad4a8a2573359cfd"
+  },
+  {
+   "path": "research/002222-福晶科技/福晶科技-深挖追问表-2026-12-25.md",
+   "size": 31173,
+   "blob_sha": "0c9d9ff7e8cac38f73ebd67085aa7b07cce1f2ef"
+  },
+  {
+   "path": "research/002222-福晶科技/福晶科技-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13197,
+   "blob_sha": "614522fb76ce4923b4b1b6c1f1075ff7e89d629b"
+  },
+  {
+   "path": "research/002318-久立特材/audit/audit_results.json",
+   "size": 3092,
+   "blob_sha": "f505ad369360af62d761c8bddcdc7a4ff23c0dc5"
+  },
+  {
+   "path": "research/002318-久立特材/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "cc31718d08802a0bebd1a5674eaa831bf458fa46"
+  },
+  {
+   "path": "research/002318-久立特材/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "5d009bef950bd993890624f8c67287b6a3f072a4"
+  },
+  {
+   "path": "research/002318-久立特材/db_metrics.json",
+   "size": 11978,
+   "blob_sha": "965620bd8ce4aab97b7e4c59a25b03a2c9c203fd"
+  },
+  {
+   "path": "research/002318-久立特材/derived_metrics.json",
+   "size": 848,
+   "blob_sha": "4a7ca81d7d5551fd631ad162eede48b290707304"
+  },
+  {
+   "path": "research/002318-久立特材/evidence_ledger_draft.jsonl",
+   "size": 14122,
+   "blob_sha": "321ccd703412a7e3337c70486725a392ae30fc2a"
+  },
+  {
+   "path": "research/002318-久立特材/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002318-久立特材/targets.json",
+   "size": 164,
+   "blob_sha": "435401a7fd776adb16359f293821dfe61dcb716e"
+  },
+  {
+   "path": "research/002318-久立特材/久立特材-深挖追问表-2026-12-25.md",
+   "size": 31138,
+   "blob_sha": "da353e4fda18365848066f316afd164d0391cec6"
+  },
+  {
+   "path": "research/002318-久立特材/久立特材-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13667,
+   "blob_sha": "5596ef25632ee1d1790635b1bbb711e6d27d91ba"
+  },
+  {
+   "path": "research/002371-北方华创/audit/audit_results.json",
+   "size": 3281,
+   "blob_sha": "73bbaa1cb2b50ea89508c66276125900c39dc492"
+  },
+  {
+   "path": "research/002371-北方华创/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "4750da1dfc307359b50a56ea28f59558eb241e15"
+  },
+  {
+   "path": "research/002371-北方华创/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "a59294f7265242bd393296581ae606ec57f04979"
+  },
+  {
+   "path": "research/002371-北方华创/db_metrics.json",
+   "size": 15036,
+   "blob_sha": "9199d8695c9fc15fde35a52d2b14cc3fa18f7b28"
+  },
+  {
+   "path": "research/002371-北方华创/derived_metrics.json",
+   "size": 877,
+   "blob_sha": "457eaac71b4579e7103da3f39173bf75619a7163"
+  },
+  {
+   "path": "research/002371-北方华创/evidence_ledger_draft.jsonl",
+   "size": 15490,
+   "blob_sha": "80d35431aeb1bd47875f9d19282e83ab20374a3d"
+  },
+  {
+   "path": "research/002371-北方华创/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002371-北方华创/targets.json",
+   "size": 164,
+   "blob_sha": "87cc5f80cb44dcbc315bb827fa748b221320406a"
+  },
+  {
+   "path": "research/002371-北方华创/北方华创-深挖追问表-2026-12-25.md",
+   "size": 30983,
+   "blob_sha": "4ff4cec9b03162e821f660daed129dae2d1b6ad1"
+  },
+  {
+   "path": "research/002371-北方华创/北方华创-第一份完整企业研究档案-2026-12-25.md",
+   "size": 14081,
+   "blob_sha": "d8570b45cbc02bad8efcd5307c4643a9d0ecac5d"
+  },
+  {
+   "path": "research/002372-伟星新材/audit/audit_results.json",
+   "size": 3108,
+   "blob_sha": "ebeed41f1eae8f97155ead400298c00e6496243d"
+  },
+  {
+   "path": "research/002372-伟星新材/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "c6f8d50d1ef2acdac5477fc08d4bea1ddd37da11"
+  },
+  {
+   "path": "research/002372-伟星新材/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "ccd4100f38488c7dc90b82a740bd084d074cbbae"
+  },
+  {
+   "path": "research/002372-伟星新材/db_metrics.json",
+   "size": 11925,
+   "blob_sha": "65c3b8e94482afa4ebdbdfe4fedd46634ae9d5d7"
+  },
+  {
+   "path": "research/002372-伟星新材/derived_metrics.json",
+   "size": 844,
+   "blob_sha": "df9946b104f53d5e490b44e2c3e76c427cc44b38"
+  },
+  {
+   "path": "research/002372-伟星新材/evidence_ledger_draft.jsonl",
+   "size": 14062,
+   "blob_sha": "289441988ea8c5304ed70e5d9582c5b374596b32"
+  },
+  {
+   "path": "research/002372-伟星新材/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002372-伟星新材/targets.json",
+   "size": 164,
+   "blob_sha": "e36144641a6d32b7c79d18db0707ef2f2c89e5f7"
+  },
+  {
+   "path": "research/002372-伟星新材/伟星新材-深挖追问表-2026-12-25.md",
+   "size": 31088,
+   "blob_sha": "42d8e63c9d693773b00dc1d29a37ba231970b332"
+  },
+  {
+   "path": "research/002372-伟星新材/伟星新材-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13375,
+   "blob_sha": "685602b0af35b083c3f0ea1d0f641d07ea9e7b60"
+  },
+  {
+   "path": "research/002415-海康威视/audit/audit_results.json",
+   "size": 3275,
+   "blob_sha": "62df21afd90cb68fe46058207a76f018ad3688fe"
+  },
+  {
+   "path": "research/002415-海康威视/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "ff5b727499648548f17f6287931e8a2cb5488165"
+  },
+  {
+   "path": "research/002415-海康威视/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "ade33f3833f4fed645ca0e5aec60af1048798267"
+  },
+  {
+   "path": "research/002415-海康威视/db_metrics.json",
+   "size": 15314,
+   "blob_sha": "50702ae28979b085a4357b221191eafdefd46d42"
+  },
+  {
+   "path": "research/002415-海康威视/derived_metrics.json",
+   "size": 849,
+   "blob_sha": "6a24c0b887d4aaacc87e552f79940779690b2e9d"
+  },
+  {
+   "path": "research/002415-海康威视/evidence_ledger_draft.jsonl",
+   "size": 15192,
+   "blob_sha": "fc5f8129e0508a70a72e54256aa5782c1a70081b"
+  },
+  {
+   "path": "research/002415-海康威视/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002415-海康威视/targets.json",
+   "size": 164,
+   "blob_sha": "a29d6f0128784fc442b3df4fbedd06a223c143e3"
+  },
+  {
+   "path": "research/002415-海康威视/海康威视-深挖追问表-2026-12-25.md",
+   "size": 30951,
+   "blob_sha": "b6919c08b0ccdc2c78c87fa53885f2ee135b4490"
+  },
+  {
+   "path": "research/002415-海康威视/海康威视-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13988,
+   "blob_sha": "bf4f8bb8d16806da5ce298eee7e08d88f0dd6758"
+  },
+  {
+   "path": "research/002463-沪电股份/audit/audit_results.json",
+   "size": 2904,
+   "blob_sha": "60d6a5885f1768dd4d106c3cac916075d8af6ee0"
+  },
+  {
+   "path": "research/002463-沪电股份/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "f257e713f90ce9aa7b2a60b5c5c1306e658a357c"
+  },
+  {
+   "path": "research/002463-沪电股份/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "2c97d065b12af23936ec392667e9cc72c662962a"
+  },
+  {
+   "path": "research/002463-沪电股份/db_metrics.json",
+   "size": 15026,
+   "blob_sha": "6a839d71ef9ef4e183617c0ee4050115e09a4b7c"
+  },
+  {
+   "path": "research/002463-沪电股份/derived_metrics.json",
+   "size": 847,
+   "blob_sha": "94e718ec6d8c3a76ed75cc3c40dea42b1da5f416"
+  },
+  {
+   "path": "research/002463-沪电股份/evidence_ledger_draft.jsonl",
+   "size": 13513,
+   "blob_sha": "122cfc8c66dfda83b8de479b617b79f45d7603e3"
+  },
+  {
+   "path": "research/002463-沪电股份/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002463-沪电股份/targets.json",
+   "size": 164,
+   "blob_sha": "3a2b0c1b66d95a38d7c6743a9a729c5ee3b4bf94"
+  },
+  {
+   "path": "research/002463-沪电股份/沪电股份-深挖追问表-2026-12-25.md",
+   "size": 31449,
+   "blob_sha": "9da916c25470e8fff603717323574f2d59a824a6"
+  },
+  {
+   "path": "research/002463-沪电股份/沪电股份-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13446,
+   "blob_sha": "6e436e0359c627878fabca65214ec1034cd53643"
+  },
+  {
+   "path": "research/002475-立讯精密/audit/audit_results.json",
+   "size": 3281,
+   "blob_sha": "7ee447669b63540ab983ca1b958d35760c735405"
+  },
+  {
+   "path": "research/002475-立讯精密/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "2c31d0e6a0b1af29380f87cff626e36afea384e4"
+  },
+  {
+   "path": "research/002475-立讯精密/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "735e40d6b88e9a646e63dc0ba51c2312a2b4754f"
+  },
+  {
+   "path": "research/002475-立讯精密/db_metrics.json",
+   "size": 15174,
+   "blob_sha": "0b5c08fd9e56716df5cda9837c8136adb50bdc90"
+  },
+  {
+   "path": "research/002475-立讯精密/derived_metrics.json",
+   "size": 867,
+   "blob_sha": "75dec08b092965b4b57bb299ad9d4c5e6d1a05e6"
+  },
+  {
+   "path": "research/002475-立讯精密/evidence_ledger_draft.jsonl",
+   "size": 15298,
+   "blob_sha": "b230457a15d3e12c069a51855a99ef4ff20d9c1c"
+  },
+  {
+   "path": "research/002475-立讯精密/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002475-立讯精密/targets.json",
+   "size": 164,
+   "blob_sha": "41d5abc7cb804b714f73d16d8a338ff4051dc582"
+  },
+  {
+   "path": "research/002475-立讯精密/立讯精密-深挖追问表-2026-12-25.md",
+   "size": 31456,
+   "blob_sha": "35c18c04456cb6f648d93f7abe649b7c1188fd2a"
+  },
+  {
+   "path": "research/002475-立讯精密/立讯精密-第一份完整企业研究档案-2026-12-25.md",
+   "size": 14020,
+   "blob_sha": "8cbf2c11ce1eb0fe59805b1a3b445d1c1570aacf"
+  },
+  {
+   "path": "research/002517-恺英网络/audit/audit_results.json",
+   "size": 3274,
+   "blob_sha": "0d8c658345f78c05c38822539173b9ec13d838b4"
+  },
+  {
+   "path": "research/002517-恺英网络/audit/ledger_check_report.json",
+   "size": 463,
+   "blob_sha": "f983a52105b2b0183fbda538222601e99fadef1d"
+  },
+  {
+   "path": "research/002517-恺英网络/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "00f5c404b6530c53b4cc7b353d0309732f6852fa"
+  },
+  {
+   "path": "research/002517-恺英网络/db_metrics.json",
+   "size": 15032,
+   "blob_sha": "8304200f101d373c0a9485a6a12582c517c408c1"
+  },
+  {
+   "path": "research/002517-恺英网络/derived_metrics.json",
+   "size": 857,
+   "blob_sha": "f71e4a5853741fec3245e3f6277fda8ebf4935be"
+  },
+  {
+   "path": "research/002517-恺英网络/evidence_ledger_draft.jsonl",
+   "size": 14919,
+   "blob_sha": "d465efed47fa0eea1a856db7f9c053297f4bc941"
+  },
+  {
+   "path": "research/002517-恺英网络/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002517-恺英网络/targets.json",
+   "size": 164,
+   "blob_sha": "501f6ef1543e7ca234282cbc1aef3d3aa56716f8"
+  },
+  {
+   "path": "research/002517-恺英网络/恺英网络-深挖追问表-2026-12-25.md",
+   "size": 31290,
+   "blob_sha": "1da20e58d726a9e063449733215bbb4689b968f9"
+  },
+  {
+   "path": "research/002517-恺英网络/恺英网络-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13907,
+   "blob_sha": "61f8429c0ac92d1134e9e620191a69a522975900"
+  },
+  {
+   "path": "research/002555-三七互娱/audit/audit_results.json",
+   "size": 3275,
+   "blob_sha": "03f1f33eae76e2120ef94624ca38998e3114d70c"
+  },
+  {
+   "path": "research/002555-三七互娱/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "0824895328b27d985f1750ee710953374b9d72df"
+  },
+  {
+   "path": "research/002555-三七互娱/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "4b81e01cba39c8443a416d88c031cfab00dad144"
+  },
+  {
+   "path": "research/002555-三七互娱/db_metrics.json",
+   "size": 14988,
+   "blob_sha": "6cb0438d0a53bad93a829cac7a3e81fccdd8de94"
+  },
+  {
+   "path": "research/002555-三七互娱/derived_metrics.json",
+   "size": 853,
+   "blob_sha": "f74f4ee553607a3f522bbeb73b8cac87f5c7a2d2"
+  },
+  {
+   "path": "research/002555-三七互娱/evidence_ledger_draft.jsonl",
+   "size": 14771,
+   "blob_sha": "fa5a24d7a8b30a15be1c1b2d21cf084718724805"
+  },
+  {
+   "path": "research/002555-三七互娱/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002555-三七互娱/targets.json",
+   "size": 164,
+   "blob_sha": "b2e3274887c49db27ec5ff293474eb015ab536d1"
+  },
+  {
+   "path": "research/002555-三七互娱/三七互娱-深挖追问表-2026-12-25.md",
+   "size": 30885,
+   "blob_sha": "3e899035b46bf216748f56e1c66b7b4bd50294a2"
+  },
+  {
+   "path": "research/002555-三七互娱/三七互娱-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13704,
+   "blob_sha": "e1bb0bd73a1bd4bbe90cbf3e394c540f803cab06"
+  },
+  {
+   "path": "research/002594-比亚迪/audit/audit_results.json",
+   "size": 3279,
+   "blob_sha": "f1303ad002e084ed704bf4cf9ec92708977facdb"
+  },
+  {
+   "path": "research/002594-比亚迪/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "52ae968dc3713e3c0c74c8329b5158a18353eb93"
+  },
+  {
+   "path": "research/002594-比亚迪/audit/审计说明-2026-12-25.md",
+   "size": 1199,
+   "blob_sha": "edc0dd02e284e0eac09cbd1fa6f032205b9b1d3b"
+  },
+  {
+   "path": "research/002594-比亚迪/db_metrics.json",
+   "size": 14886,
+   "blob_sha": "a378308a687a3d6619410fe5c31c8b35281093a2"
+  },
+  {
+   "path": "research/002594-比亚迪/derived_metrics.json",
+   "size": 852,
+   "blob_sha": "f4f9d804f76f61cfe69949b3145698ba8b7ecc16"
+  },
+  {
+   "path": "research/002594-比亚迪/evidence_ledger_draft.jsonl",
+   "size": 15216,
+   "blob_sha": "00c000aab9b3b3412ff852fc0ff674f6f81dfe62"
+  },
+  {
+   "path": "research/002594-比亚迪/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002594-比亚迪/targets.json",
+   "size": 161,
+   "blob_sha": "573a090b4f4b8bf06cb9824bc09d6140a6f78184"
+  },
+  {
+   "path": "research/002594-比亚迪/比亚迪-深挖追问表-2026-12-25.md",
+   "size": 30720,
+   "blob_sha": "1d4797b748bde0d5531cafeb179b4e7e6129cae9"
+  },
+  {
+   "path": "research/002594-比亚迪/比亚迪-第一份完整企业研究档案-2026-12-25.md",
+   "size": 14134,
+   "blob_sha": "45a9f396141283a6ea0caafe02ea092bfd271657"
+  },
+  {
+   "path": "research/002690-美亚光电/audit/audit_results.json",
+   "size": 3271,
+   "blob_sha": "5df1e7f2fa98ca17d7f9ac59678ada6f67ad630b"
+  },
+  {
+   "path": "research/002690-美亚光电/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "4094f5c439330e5e036f0df4be7d23c5f688d757"
+  },
+  {
+   "path": "research/002690-美亚光电/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "5f8b0acc9be1ed1198714beab15fa997ba2bd742"
+  },
+  {
+   "path": "research/002690-美亚光电/db_metrics.json",
+   "size": 14971,
+   "blob_sha": "4cfe41d182992c710d2796e36459720e782d15ef"
+  },
+  {
+   "path": "research/002690-美亚光电/derived_metrics.json",
+   "size": 842,
+   "blob_sha": "aed118db2c37592589cd22ff2e467e51b8b551a9"
+  },
+  {
+   "path": "research/002690-美亚光电/evidence_ledger_draft.jsonl",
+   "size": 14793,
+   "blob_sha": "02c1eed0405aaf3affb087af1b5cd091d80ead6f"
+  },
+  {
+   "path": "research/002690-美亚光电/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002690-美亚光电/targets.json",
+   "size": 164,
+   "blob_sha": "e45c521c1a85ad657e90c28fee828dc969bf2bd3"
+  },
+  {
+   "path": "research/002690-美亚光电/美亚光电-深挖追问表-2026-12-25.md",
+   "size": 30962,
+   "blob_sha": "3d77bb4d1babe0eff218eaba7ef2438bf4c9e765"
+  },
+  {
+   "path": "research/002690-美亚光电/美亚光电-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13706,
+   "blob_sha": "ef21931428a8669bf27b39e5381d999559f9738e"
+  },
+  {
+   "path": "research/002833-弘亚数控/audit/audit_results.json",
+   "size": 3096,
+   "blob_sha": "40426b38cff4a702416c4595625f255b30394e1b"
+  },
+  {
+   "path": "research/002833-弘亚数控/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "bab57900b15e905383357209646e927ea05d9b74"
+  },
+  {
+   "path": "research/002833-弘亚数控/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "cb7abf173148fba1d48318ac7b11dbf404689c72"
+  },
+  {
+   "path": "research/002833-弘亚数控/db_metrics.json",
+   "size": 11931,
+   "blob_sha": "40ba030ef8649926e6490326f05e09c8b586b08e"
+  },
+  {
+   "path": "research/002833-弘亚数控/derived_metrics.json",
+   "size": 837,
+   "blob_sha": "76eb85b8a780da014e6c85a1e259d5642ea647e9"
+  },
+  {
+   "path": "research/002833-弘亚数控/evidence_ledger_draft.jsonl",
+   "size": 13869,
+   "blob_sha": "05346ca421c8d41741193b6d8a475b8481585463"
+  },
+  {
+   "path": "research/002833-弘亚数控/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002833-弘亚数控/targets.json",
+   "size": 164,
+   "blob_sha": "19e7da139d3396235d726ab524bd55be42fc694a"
+  },
+  {
+   "path": "research/002833-弘亚数控/弘亚数控-深挖追问表-2026-12-25.md",
+   "size": 31148,
+   "blob_sha": "639ac46a28e9aeb3512ee28c27893c3a3aead5c9"
+  },
+  {
+   "path": "research/002833-弘亚数控/弘亚数控-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13707,
+   "blob_sha": "6b902d4741c7c55840f3cc536f79d126248c0a01"
+  },
+  {
+   "path": "research/002847-盐津铺子/audit/audit_results.json",
+   "size": 3279,
+   "blob_sha": "f85459bb57e81544e63c50dfe88adad9d5898cf8"
+  },
+  {
+   "path": "research/002847-盐津铺子/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "ace1c7ee07077c8caf5e0ab1c6036d27dd9ce0a0"
+  },
+  {
+   "path": "research/002847-盐津铺子/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "ca33ca0fdf58bd925ed11d0b31ef8b492dc52b10"
+  },
+  {
+   "path": "research/002847-盐津铺子/db_metrics.json",
+   "size": 15059,
+   "blob_sha": "7f0ab508c477530e62e8fc9bef986a62842bc8ff"
+  },
+  {
+   "path": "research/002847-盐津铺子/derived_metrics.json",
+   "size": 861,
+   "blob_sha": "b88be4cb75626954a8caa9efe57240ffd821eb7f"
+  },
+  {
+   "path": "research/002847-盐津铺子/evidence_ledger_draft.jsonl",
+   "size": 15191,
+   "blob_sha": "e4ec597d0035ec0e32153b3f8c266a3d091a567b"
+  },
+  {
+   "path": "research/002847-盐津铺子/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002847-盐津铺子/targets.json",
+   "size": 164,
+   "blob_sha": "43feb1cb74fa82d324bef54bb3e998e2a6723ca7"
+  },
+  {
+   "path": "research/002847-盐津铺子/盐津铺子-深挖追问表-2026-12-25.md",
+   "size": 31373,
+   "blob_sha": "19095f9b76d38f3d8af9cc468967c55f7c63679f"
+  },
+  {
+   "path": "research/002847-盐津铺子/盐津铺子-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13645,
+   "blob_sha": "30a5f3bcbd0a47b0c39d001a2a884e6f0d67f026"
+  },
+  {
+   "path": "research/002884-凌霄泵业/audit/audit_results.json",
+   "size": 3098,
+   "blob_sha": "24a29ce84d917b3d9c8eb141f845a1e0156e7f21"
+  },
+  {
+   "path": "research/002884-凌霄泵业/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "4d5a4de3b33cba54dc09426b9e495957b03e3ae0"
+  },
+  {
+   "path": "research/002884-凌霄泵业/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "5efbce9051e610ac49f55b1e4982c347fbd2d536"
+  },
+  {
+   "path": "research/002884-凌霄泵业/db_metrics.json",
+   "size": 14633,
+   "blob_sha": "2e12f89d72497b40cc8a7451cfd836212d6882d7"
+  },
+  {
+   "path": "research/002884-凌霄泵业/derived_metrics.json",
+   "size": 708,
+   "blob_sha": "532f35ce8c5a9edc72b9f8350f0f155d40dc1fd6"
+  },
+  {
+   "path": "research/002884-凌霄泵业/evidence_ledger_draft.jsonl",
+   "size": 13908,
+   "blob_sha": "f04fc07948e2fc27225458e7c6b7ba1d423c3b7a"
+  },
+  {
+   "path": "research/002884-凌霄泵业/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002884-凌霄泵业/targets.json",
+   "size": 164,
+   "blob_sha": "b2dcbe246fbfd6f173181a01f9fa24eca2474045"
+  },
+  {
+   "path": "research/002884-凌霄泵业/凌霄泵业-深挖追问表-2026-12-25.md",
+   "size": 30929,
+   "blob_sha": "ff6a85bc7154da236d4e0605c99b7498bb40cb77"
+  },
+  {
+   "path": "research/002884-凌霄泵业/凌霄泵业-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13392,
+   "blob_sha": "8ed74470e89e20bc9f941513e820613453c907b4"
+  },
+  {
+   "path": "research/002911-佛燃能源/audit/audit_results.json",
+   "size": 3092,
+   "blob_sha": "aeb3e270b963011b553d5015c05b084589863fcb"
+  },
+  {
+   "path": "research/002911-佛燃能源/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "afb7f90609627012a49d11632c85e6b102ebf0aa"
+  },
+  {
+   "path": "research/002911-佛燃能源/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "34bb66562d6d82a1f65d2b88fcad7d71d2ba34cb"
+  },
+  {
+   "path": "research/002911-佛燃能源/db_metrics.json",
+   "size": 11854,
+   "blob_sha": "9eb6a5423b4510a61eff9f408cd13ee6ee0b3cdf"
+  },
+  {
+   "path": "research/002911-佛燃能源/derived_metrics.json",
+   "size": 845,
+   "blob_sha": "b5ab1356bb40b01163cd4ab3bb73204e8b29f437"
+  },
+  {
+   "path": "research/002911-佛燃能源/evidence_ledger_draft.jsonl",
+   "size": 13935,
+   "blob_sha": "4170e544e799a059872a157ad0d49b73e2fd01ec"
+  },
+  {
+   "path": "research/002911-佛燃能源/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/002911-佛燃能源/targets.json",
+   "size": 164,
+   "blob_sha": "3e83c505ddb72592e57343cefb82f1829b226a09"
+  },
+  {
+   "path": "research/002911-佛燃能源/佛燃能源-深挖追问表-2026-12-25.md",
+   "size": 31133,
+   "blob_sha": "bfa4dfc42acd4f8214e4fef2fddcfd0a022b38d8"
+  },
+  {
+   "path": "research/002911-佛燃能源/佛燃能源-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13511,
+   "blob_sha": "8e0ee57f4d7882698d68266e9a0f44e39ae30ef5"
+  },
+  {
+   "path": "research/003006-百亚股份/audit/audit_results.json",
+   "size": 3092,
+   "blob_sha": "eab7787efcc6eccbb53c53e3473b65464db0913b"
+  },
+  {
+   "path": "research/003006-百亚股份/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "0ffb669c8dc068318a14b30665728f79c58e485d"
+  },
+  {
+   "path": "research/003006-百亚股份/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "abbcb497a4ee98aeba92a399d3a4222e5d874e35"
+  },
+  {
+   "path": "research/003006-百亚股份/db_metrics.json",
+   "size": 11868,
+   "blob_sha": "d92fc9b99e3f3d7842e2635345dff8d9e66f653b"
+  },
+  {
+   "path": "research/003006-百亚股份/derived_metrics.json",
+   "size": 833,
+   "blob_sha": "ab445fed236912491d3ae674493e6dab9ec8a545"
+  },
+  {
+   "path": "research/003006-百亚股份/evidence_ledger_draft.jsonl",
+   "size": 13936,
+   "blob_sha": "fb635294edee6418ca606d31ba12c398b288b078"
+  },
+  {
+   "path": "research/003006-百亚股份/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/003006-百亚股份/targets.json",
+   "size": 164,
+   "blob_sha": "9ec0651a786b6f0965cd847960bf98af600171c4"
+  },
+  {
+   "path": "research/003006-百亚股份/百亚股份-深挖追问表-2026-12-25.md",
+   "size": 31175,
+   "blob_sha": "a9f5dd95fa46f597a02e830859348b05b227b2de"
+  },
+  {
+   "path": "research/003006-百亚股份/百亚股份-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13556,
+   "blob_sha": "76a59346e708d30e925e3037da8dcc8727294c64"
+  },
+  {
+   "path": "research/003816-中国广核/audit/audit_results.json",
+   "size": 3270,
+   "blob_sha": "4938b9e3933a39ff54fbd9ebade4d9f3ada062c4"
+  },
+  {
+   "path": "research/003816-中国广核/audit/ledger_check_report.json",
+   "size": 463,
+   "blob_sha": "74f188a39e5d9259ce3725620b1c7a1c1a2b267e"
+  },
+  {
+   "path": "research/003816-中国广核/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "8759de6627aa71f1c026b5d7d9247828d0503593"
+  },
+  {
+   "path": "research/003816-中国广核/db_metrics.json",
+   "size": 15125,
+   "blob_sha": "2079a0b040fd7b113c35d052bfd82d2a701c001c"
+  },
+  {
+   "path": "research/003816-中国广核/derived_metrics.json",
+   "size": 839,
+   "blob_sha": "9cb3c47476aecd02a88682bb02f7254ed9bb3d97"
+  },
+  {
+   "path": "research/003816-中国广核/evidence_ledger_draft.jsonl",
+   "size": 15070,
+   "blob_sha": "4012118dd45b6684cedfe15c534c3c1d35292d16"
+  },
+  {
+   "path": "research/003816-中国广核/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/003816-中国广核/targets.json",
+   "size": 164,
+   "blob_sha": "83691920db55ef9429fda7103874014447c31475"
+  },
+  {
+   "path": "research/003816-中国广核/中国广核-深挖追问表-2026-12-25.md",
+   "size": 30868,
+   "blob_sha": "d7ac9256be7145990f2f903197223b79edf50894"
+  },
+  {
+   "path": "research/003816-中国广核/中国广核-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13856,
+   "blob_sha": "49c29a756a8ee000ecf0a5ed49686eff00226d60"
+  },
+  {
+   "path": "research/300012-华测检测/audit/audit_results.json",
+   "size": 3098,
+   "blob_sha": "937221c38a376eae98934f69022000d750f24533"
+  },
+  {
+   "path": "research/300012-华测检测/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "b305fb5f2426ff23082ef1d16d8cb734e1aab890"
+  },
+  {
+   "path": "research/300012-华测检测/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "ee7a4fa1319140b951f59ca39ba7409585d2d471"
+  },
+  {
+   "path": "research/300012-华测检测/db_metrics.json",
+   "size": 11906,
+   "blob_sha": "53d14c53f11b6f6079214223e73dcb5284750e40"
+  },
+  {
+   "path": "research/300012-华测检测/derived_metrics.json",
+   "size": 833,
+   "blob_sha": "ae937b7ad300dc78f4454d34d63ec2a5f1dbdf1f"
+  },
+  {
+   "path": "research/300012-华测检测/evidence_ledger_draft.jsonl",
+   "size": 13861,
+   "blob_sha": "e7052e3012916e72a2926d5a5979748a21c766b4"
+  },
+  {
+   "path": "research/300012-华测检测/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/300012-华测检测/targets.json",
+   "size": 164,
+   "blob_sha": "db16346456165b555d03bf7547bae7010061036a"
+  },
+  {
+   "path": "research/300012-华测检测/华测检测-深挖追问表-2026-12-25.md",
+   "size": 31209,
+   "blob_sha": "174ca1be768ac272fdf4f1c941e2eeaa00d64e75"
+  },
+  {
+   "path": "research/300012-华测检测/华测检测-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13694,
+   "blob_sha": "b153bb3a586824619ef9af3f189de111c7a1d4f3"
+  },
+  {
+   "path": "research/300015-爱尔眼科/audit/audit_results.json",
+   "size": 3106,
+   "blob_sha": "c6c081eaf9649524efdc200c3cbf3bd7f82ccaec"
+  },
+  {
+   "path": "research/300015-爱尔眼科/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "65dcaa6dc0628d802ed4be0893e584e0c534aee4"
+  },
+  {
+   "path": "research/300015-爱尔眼科/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "01e87286fc1cb416fe87a2401000fa8daed0c2f6"
+  },
+  {
+   "path": "research/300015-爱尔眼科/db_metrics.json",
+   "size": 11893,
+   "blob_sha": "46cf7430ddf1664eed698dd5b1f2ec2daae0779a"
+  },
+  {
+   "path": "research/300015-爱尔眼科/derived_metrics.json",
+   "size": 850,
+   "blob_sha": "c251b2e61b7140fa53a535d65dd52495dfca1ac8"
+  },
+  {
+   "path": "research/300015-爱尔眼科/evidence_ledger_draft.jsonl",
+   "size": 13876,
+   "blob_sha": "08806e2ad0fc64bc1946cbe5b439e7598513ed59"
+  },
+  {
+   "path": "research/300015-爱尔眼科/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/300015-爱尔眼科/targets.json",
+   "size": 164,
+   "blob_sha": "99cbbbf68af5a8e09dbc2219e058abb626c5b182"
+  },
+  {
+   "path": "research/300015-爱尔眼科/爱尔眼科-深挖追问表-2026-12-25.md",
+   "size": 31185,
+   "blob_sha": "80bffbff8df7770648a87bcf003e29ed0e513186"
+  },
+  {
+   "path": "research/300015-爱尔眼科/爱尔眼科-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13719,
+   "blob_sha": "c685759eadd513eb03d160a282e6a44133c750c6"
+  },
+  {
+   "path": "research/300033-同花顺/audit/audit_results.json",
+   "size": 3271,
+   "blob_sha": "e980828fc7ef11974da2564da1edce959852ce67"
+  },
+  {
+   "path": "research/300033-同花顺/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "d65a13e1b7a9c010f1060bb8da3025c6a938da9f"
+  },
+  {
+   "path": "research/300033-同花顺/audit/审计说明-2026-12-25.md",
+   "size": 1199,
+   "blob_sha": "e94760defccf513819db3b085cee4387aa4058cb"
+  },
+  {
+   "path": "research/300033-同花顺/db_metrics.json",
+   "size": 14764,
+   "blob_sha": "adfa986c32f57aef0137c16fbf36350b52085d33"
+  },
+  {
+   "path": "research/300033-同花顺/derived_metrics.json",
+   "size": 836,
+   "blob_sha": "1b75edec02d421235e78e4e0616c442d52faa9f4"
+  },
+  {
+   "path": "research/300033-同花顺/evidence_ledger_draft.jsonl",
+   "size": 14740,
+   "blob_sha": "ed4d490830eda05648190829f805c104e0977479"
+  },
+  {
+   "path": "research/300033-同花顺/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/300033-同花顺/targets.json",
+   "size": 161,
+   "blob_sha": "54c6c600b2b10685d7d7bd07de5a4dd6a47e43ed"
+  },
+  {
+   "path": "research/300033-同花顺/同花顺-深挖追问表-2026-12-25.md",
+   "size": 30799,
+   "blob_sha": "9b8cc2c8c14afd3c35a3f97509060d7a71b467cc"
+  },
+  {
+   "path": "research/300033-同花顺/同花顺-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13700,
+   "blob_sha": "0583ce7717012f5b9400492d8040a62ee3518fe1"
+  },
+  {
+   "path": "research/300124-汇川技术/audit/audit_results.json",
+   "size": 3281,
+   "blob_sha": "6c9dc339e36d64d6c1358e0588de85ccd48cb6e3"
+  },
+  {
+   "path": "research/300124-汇川技术/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "c4eadd5b37af5fd03cefb269eadc490f8a364173"
+  },
+  {
+   "path": "research/300124-汇川技术/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "b9bbd70578c88aa0ccb9a471b40929b8674aa838"
+  },
+  {
+   "path": "research/300124-汇川技术/db_metrics.json",
+   "size": 15270,
+   "blob_sha": "c5cd7bdc5223d4c2e7c78e24cfa5494eb5ef66fd"
+  },
+  {
+   "path": "research/300124-汇川技术/derived_metrics.json",
+   "size": 862,
+   "blob_sha": "0802312c89ffe1a701d8da172ba460a5d4c1a68b"
+  },
+  {
+   "path": "research/300124-汇川技术/evidence_ledger_draft.jsonl",
+   "size": 15005,
+   "blob_sha": "6a27e3d291ce19d8f7ec56939f30d02635b14c6f"
+  },
+  {
+   "path": "research/300124-汇川技术/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/300124-汇川技术/targets.json",
+   "size": 164,
+   "blob_sha": "c61e038971706918d20506ab9d0ec383e6872428"
+  },
+  {
+   "path": "research/300124-汇川技术/汇川技术-深挖追问表-2026-12-25.md",
+   "size": 31441,
+   "blob_sha": "02757369f6e4fbc5f519ecfbd940e3cdf811efba"
+  },
+  {
+   "path": "research/300124-汇川技术/汇川技术-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13977,
+   "blob_sha": "72e48592ef3877d7c5eec56b2868bda7bc77f9c6"
+  },
+  {
+   "path": "research/300453-三鑫医疗/audit/audit_results.json",
+   "size": 2921,
+   "blob_sha": "31325a5033b71725f0de88581c2fdacb023e4227"
+  },
+  {
+   "path": "research/300453-三鑫医疗/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "70d4e65f4ee014d9485fda27089389700dbc4e39"
+  },
+  {
+   "path": "research/300453-三鑫医疗/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "674fa54cdeaabc22efafe7a45ae1b6452133f878"
+  },
+  {
+   "path": "research/300453-三鑫医疗/db_metrics.json",
+   "size": 11872,
+   "blob_sha": "e708fdb47a7cece1264209639430d693c26c598f"
+  },
+  {
+   "path": "research/300453-三鑫医疗/derived_metrics.json",
+   "size": 808,
+   "blob_sha": "43ebd418499e5fa3ff0cb466faed80beabcaab9d"
+  },
+  {
+   "path": "research/300453-三鑫医疗/evidence_ledger_draft.jsonl",
+   "size": 13146,
+   "blob_sha": "20567da7e9c81158621af3fdc1f74dc4c3654615"
+  },
+  {
+   "path": "research/300453-三鑫医疗/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/300453-三鑫医疗/targets.json",
+   "size": 164,
+   "blob_sha": "d278af6a34794da4c24c90ba9c1a5a33c44294bb"
+  },
+  {
+   "path": "research/300453-三鑫医疗/三鑫医疗-深挖追问表-2026-12-25.md",
+   "size": 31172,
+   "blob_sha": "df0adb22847b14e77063468cbf47cf3aa85c2f87"
+  },
+  {
+   "path": "research/300453-三鑫医疗/三鑫医疗-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13374,
+   "blob_sha": "bdac5787fb9ccefbb726d4255975f177407fa676"
+  },
+  {
+   "path": "research/300487-蓝晓科技/audit/audit_results.json",
+   "size": 3098,
+   "blob_sha": "64846c8f902da152d453cc4d7cc0a138b594b8d5"
+  },
+  {
+   "path": "research/300487-蓝晓科技/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "20e668af82205ff9db78bdc8049601b799876bf3"
+  },
+  {
+   "path": "research/300487-蓝晓科技/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "9ec018c27c2cfeed4cd68fe18d544bb522770348"
+  },
+  {
+   "path": "research/300487-蓝晓科技/db_metrics.json",
+   "size": 11868,
+   "blob_sha": "4bddf2286796e23a739a37ca7b6fa70109787c68"
+  },
+  {
+   "path": "research/300487-蓝晓科技/derived_metrics.json",
+   "size": 839,
+   "blob_sha": "55acdc26918c1a083f2acb9f9b01dd75178334b7"
+  },
+  {
+   "path": "research/300487-蓝晓科技/evidence_ledger_draft.jsonl",
+   "size": 13712,
+   "blob_sha": "db063930bcf09530bd9ebeb72c9fb90ddf80e59a"
+  },
+  {
+   "path": "research/300487-蓝晓科技/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/300487-蓝晓科技/targets.json",
+   "size": 164,
+   "blob_sha": "6c679bf9e93e0c1da39eebd3b9413722f63fbbf4"
+  },
+  {
+   "path": "research/300487-蓝晓科技/蓝晓科技-深挖追问表-2026-12-25.md",
+   "size": 31191,
+   "blob_sha": "b3b09dbbdf319b8d1d20daa3a9b3c2133c413e74"
+  },
+  {
+   "path": "research/300487-蓝晓科技/蓝晓科技-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13440,
+   "blob_sha": "b844bb8054b977f2742ed34a0bfa7dd16168549c"
+  },
+  {
+   "path": "research/300573-兴齐眼药/audit/audit_results.json",
+   "size": 3281,
+   "blob_sha": "7a96b3cd4e031ef31670cae11279a30cd0f4d75d"
+  },
+  {
+   "path": "research/300573-兴齐眼药/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "fc5819fc54a5426536be999e7de762a92982c9a1"
+  },
+  {
+   "path": "research/300573-兴齐眼药/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "4293b511a3de0bcbe5d4aa131112643a9fefbc7a"
+  },
+  {
+   "path": "research/300573-兴齐眼药/db_metrics.json",
+   "size": 15043,
+   "blob_sha": "df0a527a152c8328ad11846bc395b36cda1f9765"
+  },
+  {
+   "path": "research/300573-兴齐眼药/derived_metrics.json",
+   "size": 850,
+   "blob_sha": "3b08b46976e3d4a86b9f4ec2288e63104ed08f34"
+  },
+  {
+   "path": "research/300573-兴齐眼药/evidence_ledger_draft.jsonl",
+   "size": 15105,
+   "blob_sha": "d9bb31fe6f027c9e0e008b0d6c85a0a091cea154"
+  },
+  {
+   "path": "research/300573-兴齐眼药/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/300573-兴齐眼药/targets.json",
+   "size": 164,
+   "blob_sha": "8fb1d584bbde24a9dfd680ac9e3218624d673f4f"
+  },
+  {
+   "path": "research/300573-兴齐眼药/兴齐眼药-深挖追问表-2026-12-25.md",
+   "size": 31441,
+   "blob_sha": "41ec708096735f680d993ea3aff433028318f8d9"
+  },
+  {
+   "path": "research/300573-兴齐眼药/兴齐眼药-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13576,
+   "blob_sha": "9bf913c943dcf1c2135f5cb0d0dfc7866b6ef87e"
+  },
+  {
+   "path": "research/300627-华测导航/audit/audit_results.json",
+   "size": 3283,
+   "blob_sha": "345d2e02dc1886549d82eed456db98e275156f2d"
+  },
+  {
+   "path": "research/300627-华测导航/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "9a8d195991febff536891e40b629ae9c614eafda"
+  },
+  {
+   "path": "research/300627-华测导航/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "9a3e566ffb218c3c35df040eed75cf597b0b84f1"
+  },
+  {
+   "path": "research/300627-华测导航/db_metrics.json",
+   "size": 15126,
+   "blob_sha": "861cc16b55590cc5e9b8a84c69318e7ab0d55840"
+  },
+  {
+   "path": "research/300627-华测导航/derived_metrics.json",
+   "size": 848,
+   "blob_sha": "dd52a7258bfa5790e0085f669472b0a947e34fad"
+  },
+  {
+   "path": "research/300627-华测导航/evidence_ledger_draft.jsonl",
+   "size": 14881,
+   "blob_sha": "2f89c7041c3a99f51a0ad4b0c902621a98d5c3bb"
+  },
+  {
+   "path": "research/300627-华测导航/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/300627-华测导航/targets.json",
+   "size": 164,
+   "blob_sha": "925d5cdf74896be981a661ee9df4b50e48cf2c1f"
+  },
+  {
+   "path": "research/300627-华测导航/华测导航-深挖追问表-2026-12-25.md",
+   "size": 30925,
+   "blob_sha": "6d948ea4991b8bee5a154a78b0844fdc5b865e93"
+  },
+  {
+   "path": "research/300627-华测导航/华测导航-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13761,
+   "blob_sha": "e0efc94caa1a4148ad6c599b536dc41096f88a5b"
+  },
+  {
+   "path": "research/300628-亿联网络/audit/audit_results.json",
+   "size": 3096,
+   "blob_sha": "f69f498208f605a3d170bc4c9e1bcd1ccbd40a1b"
+  },
+  {
+   "path": "research/300628-亿联网络/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "f06c579e66699d33d9eb252eb2d95123bcb7ef9c"
+  },
+  {
+   "path": "research/300628-亿联网络/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "86240ec29db28228a75a309e61d7547e1ee83a53"
+  },
+  {
+   "path": "research/300628-亿联网络/db_metrics.json",
+   "size": 11861,
+   "blob_sha": "f50fbb8d792c7858cf2c298469df367a7253f990"
+  },
+  {
+   "path": "research/300628-亿联网络/derived_metrics.json",
+   "size": 841,
+   "blob_sha": "501e8bcebf20b515ca2fcc4f516c4b1d7583c20b"
+  },
+  {
+   "path": "research/300628-亿联网络/evidence_ledger_draft.jsonl",
+   "size": 13728,
+   "blob_sha": "340424f655568bc955494f7faa206f055092b6e2"
+  },
+  {
+   "path": "research/300628-亿联网络/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/300628-亿联网络/targets.json",
+   "size": 164,
+   "blob_sha": "9b9b325c7ce8ad576a58f7884443b9a6c6c8c2ad"
+  },
+  {
+   "path": "research/300628-亿联网络/亿联网络-深挖追问表-2026-12-25.md",
+   "size": 31190,
+   "blob_sha": "77d9d809a21c88ad6fccdea893d8fe4cf594fce4"
+  },
+  {
+   "path": "research/300628-亿联网络/亿联网络-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13506,
+   "blob_sha": "04c767307d5ae7a17827e05aa006aa673f487a5b"
+  },
+  {
+   "path": "research/300693-盛弘股份/README.md",
+   "size": 1021,
+   "blob_sha": "4a48e52f5bad5c5b466f3daead6051bce2b4049d"
+  },
+  {
+   "path": "research/300693-盛弘股份/audit/audit_results.json",
+   "size": 3644,
+   "blob_sha": "b3811ef8e7ceb869a2822df4d1150bf71b198ee0"
+  },
+  {
+   "path": "research/300693-盛弘股份/audit/审计说明-2026-12-24.md",
+   "size": 1803,
+   "blob_sha": "9c8ca7c2286b893cb168ae4662dfa8dcb05e7e00"
+  },
+  {
+   "path": "research/300693-盛弘股份/audit_check.py",
+   "size": 4346,
+   "blob_sha": "108ca73fecf870edea6069c2dbfe9eaf3789c1a2"
+  },
+  {
+   "path": "research/300693-盛弘股份/build_ledger.py",
+   "size": 10997,
+   "blob_sha": "d0a5ea8a67797e448871247f9505a3830e56d636"
+  },
+  {
+   "path": "research/300693-盛弘股份/compute_metrics.py",
+   "size": 4615,
+   "blob_sha": "bd0aad522427d7f3b016cde570e03d3aee2526f1"
+  },
+  {
+   "path": "research/300693-盛弘股份/derived_metrics.json",
+   "size": 3038,
+   "blob_sha": "8764629a9c9f2ae60f543dc8a721c2fab705538c"
+  },
+  {
+   "path": "research/300693-盛弘股份/evidence_ledger_draft.jsonl",
+   "size": 20698,
+   "blob_sha": "1a6965e3a3d3b37bd78f180e2d7145904546d279"
+  },
+  {
+   "path": "research/300693-盛弘股份/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/300693-盛弘股份/targets.json",
+   "size": 424,
+   "blob_sha": "6f05101139c1ac5ba2397ad60a959356fe724550"
+  },
+  {
+   "path": "research/300693-盛弘股份/盛弘股份-深挖追问表-2026-12-25.md",
+   "size": 31759,
+   "blob_sha": "2dcc858590da66bd6fd6aaab80d0fc4f5d8e746c"
+  },
+  {
+   "path": "research/300693-盛弘股份/盛弘股份-第一份完整企业研究档案-2026-12-24.md",
+   "size": 16081,
+   "blob_sha": "da12cf104ab1c89cbe8e342e3f5e14cd8b57a916"
+  },
+  {
+   "path": "research/300705-九典制药/audit/audit_results.json",
+   "size": 2923,
+   "blob_sha": "3d2a4270df231cabdb5bedd210aa938608a0e174"
+  },
+  {
+   "path": "research/300705-九典制药/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "04ece09caab5f634da1b27850382178bbe8f873f"
+  },
+  {
+   "path": "research/300705-九典制药/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "0f9c3d62f9d8e978bac8ca2c64e9444690a5a889"
+  },
+  {
+   "path": "research/300705-九典制药/db_metrics.json",
+   "size": 11868,
+   "blob_sha": "c1d9916f1727ac7231fea87895186ceb8a4fa657"
+  },
+  {
+   "path": "research/300705-九典制药/derived_metrics.json",
+   "size": 791,
+   "blob_sha": "1f71300d1120dd3a0b06ae902e70ddf43f8eca8c"
+  },
+  {
+   "path": "research/300705-九典制药/evidence_ledger_draft.jsonl",
+   "size": 12965,
+   "blob_sha": "637f14d244e63e6fed06bdd68bec7c2e83d5e587"
+  },
+  {
+   "path": "research/300705-九典制药/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/300705-九典制药/targets.json",
+   "size": 164,
+   "blob_sha": "6ce7547db6dc714d60d2d6be7160c07f807dc853"
+  },
+  {
+   "path": "research/300705-九典制药/九典制药-深挖追问表-2026-12-25.md",
+   "size": 31154,
+   "blob_sha": "3ca3bf87e66829559c51d602bb6e0c8799d4b2c2"
+  },
+  {
+   "path": "research/300705-九典制药/九典制药-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13244,
+   "blob_sha": "0606e14181b608416dfa69a0a7838e1df3b4d5e9"
+  },
+  {
+   "path": "research/300750-宁德时代/README.md",
+   "size": 4407,
+   "blob_sha": "e71cfb0c530f4f012d69087349f026b782fe6a45"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/audit_results.json",
+   "size": 31317,
+   "blob_sha": "bbfa4d62b518703299eae3f2d806e0b6f8992df7"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/build_audit.py",
+   "size": 28060,
+   "blob_sha": "52901a7dde52f1155a023a99d157acb9468ea34d"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/extract.py",
+   "size": 1116,
+   "blob_sha": "61fd60d143002b7703a7dbfd6a5a9375e24ddef0"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/extract_summary.json",
+   "size": 2831,
+   "blob_sha": "3b163519675df0487252b34da6f0bc4f2d84729d"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/grep.py",
+   "size": 916,
+   "blob_sha": "d60d7e1efc4f8db7f4d24ef9079882b062a03dea"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/grep_25_prov.txt",
+   "size": 18317,
+   "blob_sha": "acbfa268d79b9fc6200384bb8a042649733a8bd6"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/grep_gwh.txt",
+   "size": 14535,
+   "blob_sha": "865221fe5b2c5302ce11654043f1d9b75113caca"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/pages.py",
+   "size": 841,
+   "blob_sha": "80e4587467b8b0ddbd73cf92877bdac03f410b24"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/recompute.json",
+   "size": 4404,
+   "blob_sha": "208f23d7501c90c03abcbf2756941e0a498662e3"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/recompute.py",
+   "size": 6521,
+   "blob_sha": "df5ca7835b0c44811fc43cd0ea54a037f0a70b17"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/snap.py",
+   "size": 1070,
+   "blob_sha": "a399f6f0cb6049515bfd31071b5ffa3ff32e0f09"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/snap2.py",
+   "size": 1805,
+   "blob_sha": "45c95a3293cec5f7e85f9960c133a92fe4a62262"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/snap3.py",
+   "size": 645,
+   "blob_sha": "79c0b8a3128b11de0767fa18ed424c09583c3751"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/snapshot_compact.json",
+   "size": 768221,
+   "blob_sha": "b4aff6418325c14122fe61830361435c134cd0ad"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/verify.py",
+   "size": 1196,
+   "blob_sha": "1cbe96cd608e3319cc7e59783e1dc06d2dfa9db7"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/view_002074-国轩高科-2026.txt",
+   "size": 4561,
+   "blob_sha": "351995711c75cf614f89ae1c5c473d226dd10e2a"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/view_002594-比亚迪-2026.txt",
+   "size": 3169,
+   "blob_sha": "40c4c58fb48976e02aab8dc93287cab6f0eab899"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/view_25_notes.txt",
+   "size": 4025,
+   "blob_sha": "c051d3fcd31f1487ade4ed3bf6b50ed385500028"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/view_25_p11.txt",
+   "size": 4442,
+   "blob_sha": "c76fb0c9a78e6dec48817174450a163b85e6e06e"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/view_25a.txt",
+   "size": 32571,
+   "blob_sha": "e5db9e0c644c484bf3a01bc291b94dffdd19daee"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/view_25b.txt",
+   "size": 19510,
+   "blob_sha": "b134edbddbcd06098ea77a392547e2678947c69e"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/view_25c.txt",
+   "size": 9237,
+   "blob_sha": "a14ae56af1ed0e0f2a86f53fcf7777f1c72732d1"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/view_26h_a.txt",
+   "size": 10572,
+   "blob_sha": "aae44f5ee7e6a2a750a71c35e44343d6f7b5945e"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/view_26h_b.txt",
+   "size": 10197,
+   "blob_sha": "0679b6ea858f31ce7a3f81ab08e915b12c68a81a"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/view_300014-亿纬锂能-2026.txt",
+   "size": 5057,
+   "blob_sha": "67d0252c0eea9feeb740fe6b51b32c3fe0331a46"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/view_300207-欣旺达-2026.txt",
+   "size": 2915,
+   "blob_sha": "9b916d23f31fe348866d5c02393aed3a4919eade"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/view_BYD25.txt",
+   "size": 8973,
+   "blob_sha": "2ddfcdb8db42829f0c44828a765031f59b243e7f"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/view_EVE25.txt",
+   "size": 6998,
+   "blob_sha": "9cb3454b5e2ad3ad7f172993935681acc1f52c61"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/view_GX25.txt",
+   "size": 6511,
+   "blob_sha": "6c16c11b831b85f42e6c05657973ca1d8679f33b"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/view_SWD25.txt",
+   "size": 6129,
+   "blob_sha": "8bd0cdf4e24332ad4a6d26427d821837723d9013"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/勘误回写记录-2026-12-24.md",
+   "size": 3765,
+   "blob_sha": "1c685e94226fdf1de6629f960a6788d4e43cc458"
+  },
+  {
+   "path": "research/300750-宁德时代/audit/独立证据审计报告-2026-12-24.md",
+   "size": 14668,
+   "blob_sha": "c8f98a343d8e495dea40efa034577aa80d289640"
+  },
+  {
+   "path": "research/300750-宁德时代/build_ledger.py",
+   "size": 17575,
+   "blob_sha": "0075312b19d5b7ef538aa145fdde080a52f0bb33"
+  },
+  {
+   "path": "research/300750-宁德时代/compute_metrics.py",
+   "size": 5687,
+   "blob_sha": "2df012cca81e29bc5c0af382e46eeb627118f56f"
+  },
+  {
+   "path": "research/300750-宁德时代/derived_metrics.json",
+   "size": 3065,
+   "blob_sha": "8a67b29f0b0fdd7b1a7bb28eec2bf500b71a2091"
+  },
+  {
+   "path": "research/300750-宁德时代/dump_pages.py",
+   "size": 1216,
+   "blob_sha": "06ede9c1e4b0924c09196b425bf1d2c111abf8d1"
+  },
+  {
+   "path": "research/300750-宁德时代/evidence_ledger_draft.jsonl",
+   "size": 52840,
+   "blob_sha": "73cdbdacd39658f24e8f548cb0205062bc6dfcc6"
+  },
+  {
+   "path": "research/300750-宁德时代/fetch_sources.py",
+   "size": 5852,
+   "blob_sha": "8ed32daa1b5a6ad87949f3a2abf34a86d3d98b2c"
+  },
+  {
+   "path": "research/300750-宁德时代/inspect.py",
+   "size": 1296,
+   "blob_sha": "0a45794c825298ebac2c4e6aeff4b49aafdfada9"
+  },
+  {
+   "path": "research/300750-宁德时代/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/300750-宁德时代/peer_extract.py",
+   "size": 1510,
+   "blob_sha": "e87c9558b38e1fd51c5ddaffe1cf8e3f05d58e71"
+  },
+  {
+   "path": "research/300750-宁德时代/sources.md",
+   "size": 4224,
+   "blob_sha": "b9e87523c0dc34464201662113016bff44bf348e"
+  },
+  {
+   "path": "research/300750-宁德时代/write_sources.py",
+   "size": 2446,
+   "blob_sha": "554ae61512648e099a52cad7b81344152a95ea80"
+  },
+  {
+   "path": "research/300750-宁德时代/宁德时代-深挖追问表-2026-12-25.md",
+   "size": 31491,
+   "blob_sha": "091b576038e7e57a8a415d3c7b58f0acccbafa03"
+  },
+  {
+   "path": "research/300750-宁德时代/宁德时代-第一份完整企业研究档案-2026-12-24.md",
+   "size": 31550,
+   "blob_sha": "4dce191da57ae30c80b92e11ef398bfa6e095e6c"
+  },
+  {
+   "path": "research/300760-迈瑞医疗/audit/audit_results.json",
+   "size": 3283,
+   "blob_sha": "b9566eb5d41216279e1926199acbad691457839f"
+  },
+  {
+   "path": "research/300760-迈瑞医疗/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "2f9cbfe9b270af46660aa27e727f6b78da19bd75"
+  },
+  {
+   "path": "research/300760-迈瑞医疗/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "8ce8a0cbf6bbbbe242b334bcf82b49e94ca35bf4"
+  },
+  {
+   "path": "research/300760-迈瑞医疗/db_metrics.json",
+   "size": 14762,
+   "blob_sha": "578de1d08fe52f0f45816c33545c74ea73c622d7"
+  },
+  {
+   "path": "research/300760-迈瑞医疗/derived_metrics.json",
+   "size": 831,
+   "blob_sha": "e1cc201d1411749fba272a0f376945b603978bb5"
+  },
+  {
+   "path": "research/300760-迈瑞医疗/evidence_ledger_draft.jsonl",
+   "size": 15110,
+   "blob_sha": "76397342eac402d1e9ebacf6c52c342b65a378bc"
+  },
+  {
+   "path": "research/300760-迈瑞医疗/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/300760-迈瑞医疗/targets.json",
+   "size": 164,
+   "blob_sha": "7ecef814256ea7442ed4bae1149c30f2770721c8"
+  },
+  {
+   "path": "research/300760-迈瑞医疗/迈瑞医疗-深挖追问表-2026-12-25.md",
+   "size": 30956,
+   "blob_sha": "b3c4667d71d2f11ccefffb46e91b216a48664ddb"
+  },
+  {
+   "path": "research/300760-迈瑞医疗/迈瑞医疗-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13656,
+   "blob_sha": "25fcbb5882e9ea413d82387e7fe9041f352b4d9b"
+  },
+  {
+   "path": "research/300770-新媒股份/audit/audit_results.json",
+   "size": 3100,
+   "blob_sha": "77399cf8e116ea3e4de5efac161af4133610ce90"
+  },
+  {
+   "path": "research/300770-新媒股份/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "4ae22fd90a8749952d0e8d969dbdaba164d3623d"
+  },
+  {
+   "path": "research/300770-新媒股份/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "b057ddba460df8868a573ea689554fa55faa46d3"
+  },
+  {
+   "path": "research/300770-新媒股份/db_metrics.json",
+   "size": 15212,
+   "blob_sha": "324f27bb74d92d7264e7c793898535d1fff94773"
+  },
+  {
+   "path": "research/300770-新媒股份/derived_metrics.json",
+   "size": 778,
+   "blob_sha": "50a1d7cb338531f91d8c21f7d3848733d8e7f2c4"
+  },
+  {
+   "path": "research/300770-新媒股份/evidence_ledger_draft.jsonl",
+   "size": 14130,
+   "blob_sha": "c42a2cc6feb0d4e34b0bbdedf5509c49bd14e041"
+  },
+  {
+   "path": "research/300770-新媒股份/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/300770-新媒股份/targets.json",
+   "size": 164,
+   "blob_sha": "86fbb8c3c420130528eb99fc933fe273847f02f4"
+  },
+  {
+   "path": "research/300770-新媒股份/新媒股份-深挖追问表-2026-12-25.md",
+   "size": 30918,
+   "blob_sha": "790ea559aa3ef5a41e645c25f7febb774292a25f"
+  },
+  {
+   "path": "research/300770-新媒股份/新媒股份-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13309,
+   "blob_sha": "293c690c42f9680a2d5536765350159f2e2c66da"
+  },
+  {
+   "path": "research/300832-新产业/audit/audit_results.json",
+   "size": 3092,
+   "blob_sha": "e0b8ba3cb56c741e63580947670e2e544b7f63c3"
+  },
+  {
+   "path": "research/300832-新产业/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "3d7b3d17b98ba57e427698eb59f2c3c44502a9f3"
+  },
+  {
+   "path": "research/300832-新产业/audit/审计说明-2026-12-25.md",
+   "size": 1199,
+   "blob_sha": "158f1c61d8d5fc1d24445a2f4cd1239be85a2c30"
+  },
+  {
+   "path": "research/300832-新产业/db_metrics.json",
+   "size": 11908,
+   "blob_sha": "b4f416468f7f64116c8945f9bd641ee24b791dde"
+  },
+  {
+   "path": "research/300832-新产业/derived_metrics.json",
+   "size": 858,
+   "blob_sha": "50f912f8717abd22d2eedb34f186ac48b9659cce"
+  },
+  {
+   "path": "research/300832-新产业/evidence_ledger_draft.jsonl",
+   "size": 14065,
+   "blob_sha": "8ab439d07824c02e39302c5875f39e393753005b"
+  },
+  {
+   "path": "research/300832-新产业/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/300832-新产业/targets.json",
+   "size": 161,
+   "blob_sha": "5a2cb044b312860d50e32760b0ffb8a28e04eb2f"
+  },
+  {
+   "path": "research/300832-新产业/新产业-深挖追问表-2026-12-25.md",
+   "size": 31545,
+   "blob_sha": "7dab687d20b4cc5eacb0988a84d7dc13782c682e"
+  },
+  {
+   "path": "research/300832-新产业/新产业-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13656,
+   "blob_sha": "cf7fa28c225c45fdf0a692f77bba0856d4200893"
+  },
+  {
+   "path": "research/300896-爱美客/audit/audit_results.json",
+   "size": 3092,
+   "blob_sha": "c548f677e046ae06949f294355bce42126b277cd"
+  },
+  {
+   "path": "research/300896-爱美客/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "f2ade972c3ec7092289a2462ed792d9ce792b3c9"
+  },
+  {
+   "path": "research/300896-爱美客/audit/审计说明-2026-12-25.md",
+   "size": 1199,
+   "blob_sha": "94409f8c957e059b01124477c012b3d99e6003e9"
+  },
+  {
+   "path": "research/300896-爱美客/db_metrics.json",
+   "size": 11950,
+   "blob_sha": "5c9f67ee6c2873c099a75a2325c04952909641f3"
+  },
+  {
+   "path": "research/300896-爱美客/derived_metrics.json",
+   "size": 847,
+   "blob_sha": "36d4412b918d5023ef70466addff36b048c3f47e"
+  },
+  {
+   "path": "research/300896-爱美客/evidence_ledger_draft.jsonl",
+   "size": 13825,
+   "blob_sha": "25efc1e0106bb674d731406790972936d98e78f4"
+  },
+  {
+   "path": "research/300896-爱美客/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/300896-爱美客/targets.json",
+   "size": 161,
+   "blob_sha": "6bb7146da227ae0a9a43768a0102642dbfd12f18"
+  },
+  {
+   "path": "research/300896-爱美客/爱美客-深挖追问表-2026-12-25.md",
+   "size": 30974,
+   "blob_sha": "3fcf026b7438e67fc935f2ce6001ca39815d2a5f"
+  },
+  {
+   "path": "research/300896-爱美客/爱美客-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13624,
+   "blob_sha": "f04cea194d4e3b38e73d795f12f87c9a823c6e37"
+  },
+  {
+   "path": "research/300979-华利集团/audit/audit_results.json",
+   "size": 3279,
+   "blob_sha": "901bdb2549c3f59ed26efd4a2ff4b4db2b817e29"
+  },
+  {
+   "path": "research/300979-华利集团/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "33fccbc645140a0912767f740b8360d34d8125c1"
+  },
+  {
+   "path": "research/300979-华利集团/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "083d27a1a40d505441d29695a8d4bf9652f9af2d"
+  },
+  {
+   "path": "research/300979-华利集团/db_metrics.json",
+   "size": 14792,
+   "blob_sha": "dc0289815018a821f2e3abe1cc1706edf42a5bad"
+  },
+  {
+   "path": "research/300979-华利集团/derived_metrics.json",
+   "size": 851,
+   "blob_sha": "2ac46286664761c93638720fc335c4d956caefab"
+  },
+  {
+   "path": "research/300979-华利集团/evidence_ledger_draft.jsonl",
+   "size": 15183,
+   "blob_sha": "d0917894d3985524df144c35a49de4bc0e42c907"
+  },
+  {
+   "path": "research/300979-华利集团/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/300979-华利集团/targets.json",
+   "size": 164,
+   "blob_sha": "ca05cf9bafad5ddb7b43827e2dde6cf67b99398e"
+  },
+  {
+   "path": "research/300979-华利集团/华利集团-深挖追问表-2026-12-25.md",
+   "size": 30891,
+   "blob_sha": "494ed9a3e7fcb6b862eab4933a54e1c593010817"
+  },
+  {
+   "path": "research/300979-华利集团/华利集团-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13834,
+   "blob_sha": "c1140602651dcc364e4a2ede527189b14f9e24c5"
+  },
+  {
+   "path": "research/301004-嘉益股份/audit/audit_results.json",
+   "size": 3104,
+   "blob_sha": "9dc1dacd1f08c1db6eff25adcd888f7bc4f7d9ae"
+  },
+  {
+   "path": "research/301004-嘉益股份/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "51601ce44b8b300497ba452fe321933d7adc7421"
+  },
+  {
+   "path": "research/301004-嘉益股份/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "ae04d8c317ccba7edf94da8d9572e8d983d38182"
+  },
+  {
+   "path": "research/301004-嘉益股份/db_metrics.json",
+   "size": 11885,
+   "blob_sha": "391c4dff1b86ec0112de6fb143a151def91ea45d"
+  },
+  {
+   "path": "research/301004-嘉益股份/derived_metrics.json",
+   "size": 844,
+   "blob_sha": "3eebacc02b3088bc4b9bad36439c6ff7e625d0de"
+  },
+  {
+   "path": "research/301004-嘉益股份/evidence_ledger_draft.jsonl",
+   "size": 14102,
+   "blob_sha": "18d3b3c21533d3dda6e5109ca01ec13f7b03605b"
+  },
+  {
+   "path": "research/301004-嘉益股份/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/301004-嘉益股份/targets.json",
+   "size": 164,
+   "blob_sha": "343fcae7962b3bd3c6bb6724251c1baa44babb0d"
+  },
+  {
+   "path": "research/301004-嘉益股份/嘉益股份-深挖追问表-2026-12-25.md",
+   "size": 31124,
+   "blob_sha": "2dd529ff7b432e0ed5f0e248a1e41c09068cd196"
+  },
+  {
+   "path": "research/301004-嘉益股份/嘉益股份-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13486,
+   "blob_sha": "a1dd970c2c922ad88b78ad36cae71c2df3f31492"
+  },
+  {
+   "path": "research/600012-皖通高速/audit/audit_results.json",
+   "size": 2729,
+   "blob_sha": "1a9778abfc953866195b1f97c4ae551dea552835"
+  },
+  {
+   "path": "research/600012-皖通高速/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "08060d54f6adc0bfdc2944e1e9af67b898ef209d"
+  },
+  {
+   "path": "research/600012-皖通高速/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "a596a323dec750b16badb80973e63d70fe1c3aa0"
+  },
+  {
+   "path": "research/600012-皖通高速/db_metrics.json",
+   "size": 14683,
+   "blob_sha": "2fd62cd8de779f0a7f95fb86d7013e780fd9c82f"
+  },
+  {
+   "path": "research/600012-皖通高速/derived_metrics.json",
+   "size": 853,
+   "blob_sha": "17afd8d4d8a6f29930bbfd156b2d9586cfa2882d"
+  },
+  {
+   "path": "research/600012-皖通高速/evidence_ledger_draft.jsonl",
+   "size": 12727,
+   "blob_sha": "b40c7590c25d2e443a1025aa0c0d197aca73e0ec"
+  },
+  {
+   "path": "research/600012-皖通高速/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600012-皖通高速/targets.json",
+   "size": 164,
+   "blob_sha": "69cae11e175204013657e9aa8b2a08942663722a"
+  },
+  {
+   "path": "research/600012-皖通高速/皖通高速-深挖追问表-2026-12-25.md",
+   "size": 30930,
+   "blob_sha": "96e3801e94eb88ac50eb4c1ac78b9c86fe7a8132"
+  },
+  {
+   "path": "research/600012-皖通高速/皖通高速-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13749,
+   "blob_sha": "ce93097ab4992f658b2f3a1679a33dcc83401674"
+  },
+  {
+   "path": "research/600025-华能水电/audit/audit_results.json",
+   "size": 2907,
+   "blob_sha": "8f09102bb7ba42c825e68d1619ee94641c6938ea"
+  },
+  {
+   "path": "research/600025-华能水电/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "e38df98e0fc181559eeeb9abef6d9f0113b93e0c"
+  },
+  {
+   "path": "research/600025-华能水电/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "5fb9f101252a5d0a067d685a400633e80c46a603"
+  },
+  {
+   "path": "research/600025-华能水电/db_metrics.json",
+   "size": 14882,
+   "blob_sha": "76c12d4f857718f46b196a2848be4cdae76c9ac6"
+  },
+  {
+   "path": "research/600025-华能水电/derived_metrics.json",
+   "size": 840,
+   "blob_sha": "1cae954411be5108008d310b718c43355d2bd0fa"
+  },
+  {
+   "path": "research/600025-华能水电/evidence_ledger_draft.jsonl",
+   "size": 13558,
+   "blob_sha": "dc53b1e0c790457589204576eddaf18f812d86d8"
+  },
+  {
+   "path": "research/600025-华能水电/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600025-华能水电/targets.json",
+   "size": 164,
+   "blob_sha": "e38c3f39385c03026224fe3e3bf9134c4181d296"
+  },
+  {
+   "path": "research/600025-华能水电/华能水电-深挖追问表-2026-12-25.md",
+   "size": 30883,
+   "blob_sha": "8bec52634e201d409fd8a95d202edc22ed3fbe6a"
+  },
+  {
+   "path": "research/600025-华能水电/华能水电-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13834,
+   "blob_sha": "55f646b0ca0173ccfd8b6761296983f970a3b47c"
+  },
+  {
+   "path": "research/600036-招商银行/audit/audit_results.json",
+   "size": 2170,
+   "blob_sha": "27923e1a6a4107844eb995e58f8d81898aa62858"
+  },
+  {
+   "path": "research/600036-招商银行/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "51d6697ac039c8439801345b716dd6a3020ce365"
+  },
+  {
+   "path": "research/600036-招商银行/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "5241baec86ff9655d695b7b0fe2b5a80d564cdc8"
+  },
+  {
+   "path": "research/600036-招商银行/db_metrics.json",
+   "size": 14678,
+   "blob_sha": "1ab65775b438c49f0add2291b7a2f3857f91126d"
+  },
+  {
+   "path": "research/600036-招商银行/derived_metrics.json",
+   "size": 773,
+   "blob_sha": "f1dd700c1816607b8eca1777da5b57ce1aa24a3a"
+  },
+  {
+   "path": "research/600036-招商银行/evidence_ledger_draft.jsonl",
+   "size": 9855,
+   "blob_sha": "b723c4c076392b623655c806511e05446f467596"
+  },
+  {
+   "path": "research/600036-招商银行/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600036-招商银行/targets.json",
+   "size": 164,
+   "blob_sha": "ad234cf11fd67ce69b00165aaf2e431f88e93da0"
+  },
+  {
+   "path": "research/600036-招商银行/招商银行-深挖追问表-2026-12-25.md",
+   "size": 30306,
+   "blob_sha": "4c8b0c27a93de8557e873765a79ae588beb60920"
+  },
+  {
+   "path": "research/600036-招商银行/招商银行-第一份完整企业研究档案-2026-12-25.md",
+   "size": 12000,
+   "blob_sha": "f0ae8580eb2e139c60a8b8d47a978f11360b850a"
+  },
+  {
+   "path": "research/600132-重庆啤酒/audit/audit_results.json",
+   "size": 2908,
+   "blob_sha": "f404038f89a9b2cc6f6c30d0fc3f8f299e627821"
+  },
+  {
+   "path": "research/600132-重庆啤酒/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "71901315120c78f468b9b7ced4de1bcbe1d3738b"
+  },
+  {
+   "path": "research/600132-重庆啤酒/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "ea165f5e95f68fce37abd7308fe05192df8285c0"
+  },
+  {
+   "path": "research/600132-重庆啤酒/db_metrics.json",
+   "size": 14699,
+   "blob_sha": "a1a4802af8d69bf5cd361e93f0b5c1cc146fafa8"
+  },
+  {
+   "path": "research/600132-重庆啤酒/derived_metrics.json",
+   "size": 851,
+   "blob_sha": "9f1ba9b8aad15818618d318333f1d8b114d74b3f"
+  },
+  {
+   "path": "research/600132-重庆啤酒/evidence_ledger_draft.jsonl",
+   "size": 13506,
+   "blob_sha": "30f51d0755e9b8ca8b44d3ac6d2c9c184d48ef80"
+  },
+  {
+   "path": "research/600132-重庆啤酒/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600132-重庆啤酒/targets.json",
+   "size": 164,
+   "blob_sha": "034d5de9027a03031db0167816d40d30ae602990"
+  },
+  {
+   "path": "research/600132-重庆啤酒/重庆啤酒-深挖追问表-2026-12-25.md",
+   "size": 30838,
+   "blob_sha": "aa6efd1f3d28c5a1e9d8a04e2ec545ee9ce7e961"
+  },
+  {
+   "path": "research/600132-重庆啤酒/重庆啤酒-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13646,
+   "blob_sha": "9ac226326c81e0acdfb281efcb796e0b4f69a62b"
+  },
+  {
+   "path": "research/600236-桂冠电力/audit/audit_results.json",
+   "size": 2903,
+   "blob_sha": "fc468ad6d7f966e5d686ccbe94eb4f9350f4166c"
+  },
+  {
+   "path": "research/600236-桂冠电力/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "31012aa977bb45912397f0b8de042bddb5b4b2d5"
+  },
+  {
+   "path": "research/600236-桂冠电力/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "6b5d3828bab9949e1614abbe11499c8fdda8edb5"
+  },
+  {
+   "path": "research/600236-桂冠电力/db_metrics.json",
+   "size": 14764,
+   "blob_sha": "0000c8da0d78075c0efe7f44f35e1e8220eb1aa2"
+  },
+  {
+   "path": "research/600236-桂冠电力/derived_metrics.json",
+   "size": 839,
+   "blob_sha": "4d1e5b71248fb1794086b2182ab95d8071d5dca8"
+  },
+  {
+   "path": "research/600236-桂冠电力/evidence_ledger_draft.jsonl",
+   "size": 13544,
+   "blob_sha": "a5ff3128617a1e4dae6712b0d216ed879ded02d0"
+  },
+  {
+   "path": "research/600236-桂冠电力/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600236-桂冠电力/targets.json",
+   "size": 164,
+   "blob_sha": "46a4bd6ce0493aacd594362d329e531c5b302ace"
+  },
+  {
+   "path": "research/600236-桂冠电力/桂冠电力-深挖追问表-2026-12-25.md",
+   "size": 30881,
+   "blob_sha": "6e0a6c07f1515fd1f34abad084b12f52d6d55ff3"
+  },
+  {
+   "path": "research/600236-桂冠电力/桂冠电力-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13671,
+   "blob_sha": "69c1e607ce603854d71bc2237cd35d533c5fd6de"
+  },
+  {
+   "path": "research/600276-恒瑞医药/audit/audit_results.json",
+   "size": 2905,
+   "blob_sha": "a9a37c2f8f27b98bfeb47d550278d3a3ce60a656"
+  },
+  {
+   "path": "research/600276-恒瑞医药/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "fa51d0557073fdb0c5f6f57e13c4beb4b1987073"
+  },
+  {
+   "path": "research/600276-恒瑞医药/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "87b28b1297868f7d3bc1983a73c8016fa142b683"
+  },
+  {
+   "path": "research/600276-恒瑞医药/db_metrics.json",
+   "size": 15264,
+   "blob_sha": "d31354fb8c233ae584aea662835400f192db509c"
+  },
+  {
+   "path": "research/600276-恒瑞医药/derived_metrics.json",
+   "size": 869,
+   "blob_sha": "e13758990856def8859687f99ffe9935604219d3"
+  },
+  {
+   "path": "research/600276-恒瑞医药/evidence_ledger_draft.jsonl",
+   "size": 13893,
+   "blob_sha": "8a928d2338eccdc82f6eb772ac3e5053a665f853"
+  },
+  {
+   "path": "research/600276-恒瑞医药/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600276-恒瑞医药/targets.json",
+   "size": 164,
+   "blob_sha": "cec06bbe75ecff90168eba0ed7cb65ce3fecaae3"
+  },
+  {
+   "path": "research/600276-恒瑞医药/恒瑞医药-深挖追问表-2026-12-25.md",
+   "size": 30966,
+   "blob_sha": "4df88d98ea4033c64c72ba6f30348739dcb161aa"
+  },
+  {
+   "path": "research/600276-恒瑞医药/恒瑞医药-第一份完整企业研究档案-2026-12-25.md",
+   "size": 14293,
+   "blob_sha": "bcb4b9f7e1142938ffbfc105f3fefc8d20bb0d32"
+  },
+  {
+   "path": "research/600285-羚锐制药/audit/audit_results.json",
+   "size": 3094,
+   "blob_sha": "6f6b6307c1e6b1d5b7bf987a40cf55815281eeb6"
+  },
+  {
+   "path": "research/600285-羚锐制药/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "5b70f93c3e6ac117935e81d0c0c27e4a9feeb7b3"
+  },
+  {
+   "path": "research/600285-羚锐制药/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "f5fb46fb5abb48833d6d94814db9da755bdf1c72"
+  },
+  {
+   "path": "research/600285-羚锐制药/db_metrics.json",
+   "size": 15106,
+   "blob_sha": "6e367d617478023d044674912888cc98ba24ee64"
+  },
+  {
+   "path": "research/600285-羚锐制药/derived_metrics.json",
+   "size": 843,
+   "blob_sha": "0362f425a7ab824bc1da43fe3d1159d09c93df4a"
+  },
+  {
+   "path": "research/600285-羚锐制药/evidence_ledger_draft.jsonl",
+   "size": 14411,
+   "blob_sha": "fe762b2c4cf7c0ea82b184aa2eaac9a1a966708d"
+  },
+  {
+   "path": "research/600285-羚锐制药/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600285-羚锐制药/targets.json",
+   "size": 164,
+   "blob_sha": "3b25829d317c7d5ad4e77cf0652cdb531abf671e"
+  },
+  {
+   "path": "research/600285-羚锐制药/羚锐制药-深挖追问表-2026-12-25.md",
+   "size": 30955,
+   "blob_sha": "f7dc37be5f6109ff40b353120a321b08d6724b35"
+  },
+  {
+   "path": "research/600285-羚锐制药/羚锐制药-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13962,
+   "blob_sha": "58c878fed822179e72446d7b18373350e918638e"
+  },
+  {
+   "path": "research/600309-万华化学/audit/audit_results.json",
+   "size": 2903,
+   "blob_sha": "425ffd2df2094f74f226c9f1cc360a06c34811f4"
+  },
+  {
+   "path": "research/600309-万华化学/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "a2fd333a31ca78532f394e995a1c3e0a7c7fc8df"
+  },
+  {
+   "path": "research/600309-万华化学/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "8f5e12b66c6ac0fa3d1d861b9821afcedc42fa94"
+  },
+  {
+   "path": "research/600309-万华化学/db_metrics.json",
+   "size": 15252,
+   "blob_sha": "634d3158eade43b926905733e09f0e1362dc49d8"
+  },
+  {
+   "path": "research/600309-万华化学/derived_metrics.json",
+   "size": 870,
+   "blob_sha": "e0781f9b192acae7bd0a4140c63d8d1d9f93bb79"
+  },
+  {
+   "path": "research/600309-万华化学/evidence_ledger_draft.jsonl",
+   "size": 13593,
+   "blob_sha": "cdd6271d65cf5656f461aceadf9a59eddce90375"
+  },
+  {
+   "path": "research/600309-万华化学/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600309-万华化学/targets.json",
+   "size": 164,
+   "blob_sha": "bb927b4f714523a1cb95f947114c74e553e1fcf4"
+  },
+  {
+   "path": "research/600309-万华化学/万华化学-深挖追问表-2026-12-25.md",
+   "size": 30836,
+   "blob_sha": "4b9527c3fd919ae3be7690e5ea3bc7db082cb637"
+  },
+  {
+   "path": "research/600309-万华化学/万华化学-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13776,
+   "blob_sha": "a4c7a366b35f1c8cec6362cd057e2a86a716dbe3"
+  },
+  {
+   "path": "research/600377-宁沪高速/audit/audit_results.json",
+   "size": 2727,
+   "blob_sha": "8ef5b022cd0f6eb05f387a5c4a2f06641a178073"
+  },
+  {
+   "path": "research/600377-宁沪高速/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "ede01def5c6f8496787b2004d8585c7cdac7cf13"
+  },
+  {
+   "path": "research/600377-宁沪高速/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "441ba17b53a9bccd409525df664b2ff1b786a39a"
+  },
+  {
+   "path": "research/600377-宁沪高速/db_metrics.json",
+   "size": 14870,
+   "blob_sha": "a4ff3e43a5267b0e9a0b1887e390a0e338d441cf"
+  },
+  {
+   "path": "research/600377-宁沪高速/derived_metrics.json",
+   "size": 839,
+   "blob_sha": "75b40c4a73aa6400e65e561cfa6da7e48854c5b2"
+  },
+  {
+   "path": "research/600377-宁沪高速/evidence_ledger_draft.jsonl",
+   "size": 12787,
+   "blob_sha": "3eee94b499e13915b061773141f4b38e2a95a210"
+  },
+  {
+   "path": "research/600377-宁沪高速/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600377-宁沪高速/targets.json",
+   "size": 164,
+   "blob_sha": "d3a6f8d27351c37afa8d8c668217600b961ab65c"
+  },
+  {
+   "path": "research/600377-宁沪高速/宁沪高速-深挖追问表-2026-12-25.md",
+   "size": 30861,
+   "blob_sha": "1b35662687a7ac71f9e7fdabb4bcad1452799958"
+  },
+  {
+   "path": "research/600377-宁沪高速/宁沪高速-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13784,
+   "blob_sha": "97be9c0134cd3b6607ff6aeb6c114a5adc0e67c8"
+  },
+  {
+   "path": "research/600406-国电南瑞/audit/audit_results.json",
+   "size": 2914,
+   "blob_sha": "44439d9aba2a11e974460d816f8e5297f3de85c2"
+  },
+  {
+   "path": "research/600406-国电南瑞/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "1df9719f6fd642ca54490aea4763234a32bbdef3"
+  },
+  {
+   "path": "research/600406-国电南瑞/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "e2498a9db6a7a56992e3848fd41be60c63e211f9"
+  },
+  {
+   "path": "research/600406-国电南瑞/db_metrics.json",
+   "size": 15142,
+   "blob_sha": "db89b48e1a69486c954f4203b1fafb93d5edfa64"
+  },
+  {
+   "path": "research/600406-国电南瑞/derived_metrics.json",
+   "size": 857,
+   "blob_sha": "75bb0717e33012030d6f5c8065c81487da685759"
+  },
+  {
+   "path": "research/600406-国电南瑞/evidence_ledger_draft.jsonl",
+   "size": 13512,
+   "blob_sha": "9fe2fd175600666ffd4442a84e167bd2dcef60da"
+  },
+  {
+   "path": "research/600406-国电南瑞/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600406-国电南瑞/targets.json",
+   "size": 164,
+   "blob_sha": "7411e50e22a16de0a32d3e052ae871abcf0bb61b"
+  },
+  {
+   "path": "research/600406-国电南瑞/国电南瑞-深挖追问表-2026-12-25.md",
+   "size": 31454,
+   "blob_sha": "66bf4889e4d8dc8c2c89a24d4ab4ff8943f99dff"
+  },
+  {
+   "path": "research/600406-国电南瑞/国电南瑞-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13866,
+   "blob_sha": "96b7664c7b0fc8c0e1bbe8f6ba262cfe657ddb6f"
+  },
+  {
+   "path": "research/600563-法拉电子/audit/audit_results.json",
+   "size": 3091,
+   "blob_sha": "9026923129e1cd1c9eb1003c53ba16b00d2c5c02"
+  },
+  {
+   "path": "research/600563-法拉电子/audit/ledger_check_report.json",
+   "size": 440,
+   "blob_sha": "01e8fe114befe5a1669b97eedf087bfbec5672bc"
+  },
+  {
+   "path": "research/600563-法拉电子/audit/审计说明-2026-12-25.md",
+   "size": 1205,
+   "blob_sha": "be6d4431b77dbd58baddaa59f09c324ab9f2961a"
+  },
+  {
+   "path": "research/600563-法拉电子/db_metrics.json",
+   "size": 14819,
+   "blob_sha": "3204077cb3cc577428818b1904c6daa9d2493caf"
+  },
+  {
+   "path": "research/600563-法拉电子/derived_metrics.json",
+   "size": 857,
+   "blob_sha": "526876b4d427236115a79b7bf106709388fef59f"
+  },
+  {
+   "path": "research/600563-法拉电子/evidence_ledger_draft.jsonl",
+   "size": 14258,
+   "blob_sha": "9bb344fa9725a9cdbc5236fdb112e4eed177ded8"
+  },
+  {
+   "path": "research/600563-法拉电子/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600563-法拉电子/targets.json",
+   "size": 164,
+   "blob_sha": "1183950ed4ef940587f55eeea56563bbe77eb76c"
+  },
+  {
+   "path": "research/600563-法拉电子/法拉电子-深挖追问表-2026-12-25.md",
+   "size": 31445,
+   "blob_sha": "c37b83d3b2578858af8cec07fe0ad9e479a57d07"
+  },
+  {
+   "path": "research/600563-法拉电子/法拉电子-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13666,
+   "blob_sha": "3d2c4cc9d71682531663ada49155e0c5fa5bc419"
+  },
+  {
+   "path": "research/600600-青岛啤酒/audit/audit_results.json",
+   "size": 2549,
+   "blob_sha": "ea5176fc9e34039aa1dd3078f2ec49d92bae7460"
+  },
+  {
+   "path": "research/600600-青岛啤酒/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "588bf53387fd869ab10eb09162dc35dca227fa25"
+  },
+  {
+   "path": "research/600600-青岛啤酒/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "767a0feafd5df406b385dc2697c49ed16b010a63"
+  },
+  {
+   "path": "research/600600-青岛啤酒/db_metrics.json",
+   "size": 14990,
+   "blob_sha": "52f1c5a0389b998c7a60adc3b6a946a2cc6c937b"
+  },
+  {
+   "path": "research/600600-青岛啤酒/derived_metrics.json",
+   "size": 828,
+   "blob_sha": "5f478406c43e252797bf44588120cb49b35f89bd"
+  },
+  {
+   "path": "research/600600-青岛啤酒/evidence_ledger_draft.jsonl",
+   "size": 11785,
+   "blob_sha": "87f2b2307a997715b42d8f53271f77b2251ea7ce"
+  },
+  {
+   "path": "research/600600-青岛啤酒/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600600-青岛啤酒/targets.json",
+   "size": 164,
+   "blob_sha": "7748c7923908363d16e18aa9c6f17e7790530fd2"
+  },
+  {
+   "path": "research/600600-青岛啤酒/青岛啤酒-深挖追问表-2026-12-25.md",
+   "size": 30919,
+   "blob_sha": "2903efec6b3ab345d0420033d924efd8a063df8b"
+  },
+  {
+   "path": "research/600600-青岛啤酒/青岛啤酒-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13042,
+   "blob_sha": "15f4c8613273dc05f59fa669f1cd470de62bf76d"
+  },
+  {
+   "path": "research/600660-福耀玻璃/audit/audit_results.json",
+   "size": 2549,
+   "blob_sha": "64c0c6ee6e2ab9238c430c56c202f0d58920cde9"
+  },
+  {
+   "path": "research/600660-福耀玻璃/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "ae00a5198a2182d82f462b0d115354c249073fb8"
+  },
+  {
+   "path": "research/600660-福耀玻璃/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "23d2a9ead8a34f8b6f4d7aa86848d596995b9eb3"
+  },
+  {
+   "path": "research/600660-福耀玻璃/db_metrics.json",
+   "size": 14895,
+   "blob_sha": "3e0bc8a90254a7286e12efa415e16dbe97b780e4"
+  },
+  {
+   "path": "research/600660-福耀玻璃/derived_metrics.json",
+   "size": 861,
+   "blob_sha": "86c7e6bfeb77098b01f3ed2d9bf4b698b646f8ea"
+  },
+  {
+   "path": "research/600660-福耀玻璃/evidence_ledger_draft.jsonl",
+   "size": 12138,
+   "blob_sha": "d831f1719f6c70518d4814eb6e53874eba46a239"
+  },
+  {
+   "path": "research/600660-福耀玻璃/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600660-福耀玻璃/targets.json",
+   "size": 164,
+   "blob_sha": "aaa3728957300807c6c85dabdc6aeb1ab078b710"
+  },
+  {
+   "path": "research/600660-福耀玻璃/福耀玻璃-深挖追问表-2026-12-25.md",
+   "size": 30951,
+   "blob_sha": "eec68b1685bf94f1af3724aaf4b31aa1eb2ec954"
+  },
+  {
+   "path": "research/600660-福耀玻璃/福耀玻璃-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13651,
+   "blob_sha": "b8489534ca1e6abf7251823337fe09b48c2a74a5"
+  },
+  {
+   "path": "research/600690-海尔智家/audit/audit_results.json",
+   "size": 2733,
+   "blob_sha": "e22a8d3c4ad4c7de972ae51be6c563844875c987"
+  },
+  {
+   "path": "research/600690-海尔智家/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "65adf37657a8a1a08dec0b61f8e60e500be93931"
+  },
+  {
+   "path": "research/600690-海尔智家/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "e93611e24e454f199bc8a9033dc2d9dc59083f4a"
+  },
+  {
+   "path": "research/600690-海尔智家/db_metrics.json",
+   "size": 15341,
+   "blob_sha": "d52bcb5c8e2a88362890cdcda9ab5cef4c340a5e"
+  },
+  {
+   "path": "research/600690-海尔智家/derived_metrics.json",
+   "size": 858,
+   "blob_sha": "0cecef6ee43a2e572efcc5b107475e1af2e7da49"
+  },
+  {
+   "path": "research/600690-海尔智家/evidence_ledger_draft.jsonl",
+   "size": 12854,
+   "blob_sha": "f61ad1ff63fb1787caef00bb04449c9b54853eba"
+  },
+  {
+   "path": "research/600690-海尔智家/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600690-海尔智家/targets.json",
+   "size": 164,
+   "blob_sha": "9c2169bb0397ae6561e6aec55d90213508f09872"
+  },
+  {
+   "path": "research/600690-海尔智家/海尔智家-深挖追问表-2026-12-25.md",
+   "size": 30930,
+   "blob_sha": "2f5c1ea1f0ba5297deb2be17f32344e47fee7262"
+  },
+  {
+   "path": "research/600690-海尔智家/海尔智家-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13859,
+   "blob_sha": "a7557f7655adde23d201f00dce9750deab1f7502"
+  },
+  {
+   "path": "research/600803-新奥股份/audit/audit_results.json",
+   "size": 2354,
+   "blob_sha": "216fdab069ad6deb6088d71abf721f52babab97f"
+  },
+  {
+   "path": "research/600803-新奥股份/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "7e3ab37cda29f87144bf881a742c19c922f1c584"
+  },
+  {
+   "path": "research/600803-新奥股份/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "1a69d13b69114333ec1b93756aa6aec3ab04df83"
+  },
+  {
+   "path": "research/600803-新奥股份/db_metrics.json",
+   "size": 15252,
+   "blob_sha": "8f4d7a9cc851b1cb6ec4b2b382d7e0f1747b571c"
+  },
+  {
+   "path": "research/600803-新奥股份/derived_metrics.json",
+   "size": 825,
+   "blob_sha": "980c14324759eb1207348f991a70bdc77de65dc2"
+  },
+  {
+   "path": "research/600803-新奥股份/evidence_ledger_draft.jsonl",
+   "size": 10874,
+   "blob_sha": "747b181d31209616d19f959c557f86a7e7ddf900"
+  },
+  {
+   "path": "research/600803-新奥股份/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600803-新奥股份/targets.json",
+   "size": 164,
+   "blob_sha": "9a0799557b1a6cc10438dab28e6d638a2a74db2f"
+  },
+  {
+   "path": "research/600803-新奥股份/新奥股份-深挖追问表-2026-12-25.md",
+   "size": 30837,
+   "blob_sha": "8026fedc22c8d242b1633b7761e99a0dd02d564e"
+  },
+  {
+   "path": "research/600803-新奥股份/新奥股份-第一份完整企业研究档案-2026-12-25.md",
+   "size": 12864,
+   "blob_sha": "3ca0265acbef4e5d3f4fe118135fd46cde059e84"
+  },
+  {
+   "path": "research/600809-山西汾酒/audit/audit_results.json",
+   "size": 2908,
+   "blob_sha": "9ca9253dde31502adfd3413a2ea0df574a799ebd"
+  },
+  {
+   "path": "research/600809-山西汾酒/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "6b26e9fb57a59e6136549a679dde1d42262e9814"
+  },
+  {
+   "path": "research/600809-山西汾酒/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "c8a0ba89b28f9492d6378442753e95cbb191461f"
+  },
+  {
+   "path": "research/600809-山西汾酒/db_metrics.json",
+   "size": 15119,
+   "blob_sha": "6de2e1704097a7ad5a7a783cc3b5b6fc7dee3158"
+  },
+  {
+   "path": "research/600809-山西汾酒/derived_metrics.json",
+   "size": 863,
+   "blob_sha": "e39dce3c0a2bf0d8eef2df85964cb31c11c1360f"
+  },
+  {
+   "path": "research/600809-山西汾酒/evidence_ledger_draft.jsonl",
+   "size": 13593,
+   "blob_sha": "3d8db9a4fef030e3e6a12b34a59aa9651d8a7c62"
+  },
+  {
+   "path": "research/600809-山西汾酒/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600809-山西汾酒/targets.json",
+   "size": 164,
+   "blob_sha": "bb9be23c7447ae10da663a108a89a569a38a9fb1"
+  },
+  {
+   "path": "research/600809-山西汾酒/山西汾酒-深挖追问表-2026-12-25.md",
+   "size": 30899,
+   "blob_sha": "053209461f1fc05d448184226f0a05804c3a36d7"
+  },
+  {
+   "path": "research/600809-山西汾酒/山西汾酒-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13664,
+   "blob_sha": "522862b9a5f4265b76cf0a27242874a6a84cbab6"
+  },
+  {
+   "path": "research/600885-宏发股份/audit/audit_results.json",
+   "size": 2903,
+   "blob_sha": "9ff935234cd9fb756a4f472efa8efc3b9f36f963"
+  },
+  {
+   "path": "research/600885-宏发股份/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "667d329b2d2552c6558107ddbef93f0447817d51"
+  },
+  {
+   "path": "research/600885-宏发股份/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "56cca5c66ed714893e408321dbc1ccc1f767d402"
+  },
+  {
+   "path": "research/600885-宏发股份/db_metrics.json",
+   "size": 14799,
+   "blob_sha": "803914ea916e32be47db5ae9ede31c771d6e8c1c"
+  },
+  {
+   "path": "research/600885-宏发股份/derived_metrics.json",
+   "size": 839,
+   "blob_sha": "0de39722388887f85891042e79f242ba742c7e1a"
+  },
+  {
+   "path": "research/600885-宏发股份/evidence_ledger_draft.jsonl",
+   "size": 13540,
+   "blob_sha": "5c303b50a74afde387f2f1dce5052af7354fafdd"
+  },
+  {
+   "path": "research/600885-宏发股份/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600885-宏发股份/targets.json",
+   "size": 164,
+   "blob_sha": "7a0d47ad7edce3401985ca668817a4c39a2aa320"
+  },
+  {
+   "path": "research/600885-宏发股份/宏发股份-深挖追问表-2026-12-25.md",
+   "size": 30946,
+   "blob_sha": "54eaaf06c5da7905124819fb111318eec2045b84"
+  },
+  {
+   "path": "research/600885-宏发股份/宏发股份-第一份完整企业研究档案-2026-12-25.md",
+   "size": 14005,
+   "blob_sha": "c718e69da2d6bc11a8a62615398ac43a5724de4f"
+  },
+  {
+   "path": "research/600886-国投电力/audit/audit_results.json",
+   "size": 2903,
+   "blob_sha": "750e22f20c4906d1ad00c7b8b6b52d9d72206954"
+  },
+  {
+   "path": "research/600886-国投电力/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "248438f6276330df3c140961b5612598f5618c8f"
+  },
+  {
+   "path": "research/600886-国投电力/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "fd47465e545b31e73576cce84bc3bea9e1fc287d"
+  },
+  {
+   "path": "research/600886-国投电力/db_metrics.json",
+   "size": 14781,
+   "blob_sha": "be38109d00f00ba02814eb7dd29c88ba1f91542e"
+  },
+  {
+   "path": "research/600886-国投电力/derived_metrics.json",
+   "size": 832,
+   "blob_sha": "5887ee93972178c51de7ae7738a0e3dcb91c9241"
+  },
+  {
+   "path": "research/600886-国投电力/evidence_ledger_draft.jsonl",
+   "size": 13610,
+   "blob_sha": "31a86a3070ee54f84eecc25163a4fd9d303acc39"
+  },
+  {
+   "path": "research/600886-国投电力/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600886-国投电力/targets.json",
+   "size": 164,
+   "blob_sha": "5dd1d28539e8732990bbe379dea3dc99b5e33cc1"
+  },
+  {
+   "path": "research/600886-国投电力/国投电力-深挖追问表-2026-12-25.md",
+   "size": 30842,
+   "blob_sha": "bdab1040af56df23375ae7411085e15abf5dcac9"
+  },
+  {
+   "path": "research/600886-国投电力/国投电力-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13766,
+   "blob_sha": "ba6c733172bb0d74eb7a35645dfdb4f7c7ffe56b"
+  },
+  {
+   "path": "research/600887-伊利股份/audit/audit_results.json",
+   "size": 2908,
+   "blob_sha": "6150d03c803bb1109196945dbab96b02811ec426"
+  },
+  {
+   "path": "research/600887-伊利股份/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "d16be7adf12a67550d324c41ddcdaf3a2802cfb3"
+  },
+  {
+   "path": "research/600887-伊利股份/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "062a2f5a3337f06a05d127ccb8be145898898989"
+  },
+  {
+   "path": "research/600887-伊利股份/db_metrics.json",
+   "size": 15218,
+   "blob_sha": "eb9d498e91a2ce29707ed718a10a7271b6625803"
+  },
+  {
+   "path": "research/600887-伊利股份/derived_metrics.json",
+   "size": 854,
+   "blob_sha": "4ea0340c972cce8109a0735fcb728d88dc1c5cb4"
+  },
+  {
+   "path": "research/600887-伊利股份/evidence_ledger_draft.jsonl",
+   "size": 13707,
+   "blob_sha": "6271614ac774f90f966a5f964ea0fe15fbd974ef"
+  },
+  {
+   "path": "research/600887-伊利股份/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600887-伊利股份/targets.json",
+   "size": 164,
+   "blob_sha": "d9ca4592a8ac8e6341c3b4d6f67ab51260cd81b4"
+  },
+  {
+   "path": "research/600887-伊利股份/伊利股份-深挖追问表-2026-12-25.md",
+   "size": 30838,
+   "blob_sha": "dab3390d58ca45c6947a78a0afd5ff8ded25b592"
+  },
+  {
+   "path": "research/600887-伊利股份/伊利股份-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13695,
+   "blob_sha": "e9295975089d91e4e16295a6514506befb5ee6bc"
+  },
+  {
+   "path": "research/600900-长江电力/audit/audit_results.json",
+   "size": 2908,
+   "blob_sha": "0a9799d8067e12b854d0d45db3dc74ef55e05b68"
+  },
+  {
+   "path": "research/600900-长江电力/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "92c677665cf6a5067e993f0603b1bc604227a225"
+  },
+  {
+   "path": "research/600900-长江电力/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "e6b49a51fa5cc80faaeed3c7ea35f7612a75fb32"
+  },
+  {
+   "path": "research/600900-长江电力/db_metrics.json",
+   "size": 14835,
+   "blob_sha": "6aa5a4fb9f5b21179452219d6234ceaad944a55a"
+  },
+  {
+   "path": "research/600900-长江电力/derived_metrics.json",
+   "size": 840,
+   "blob_sha": "a846f153f1d2f554fa56ea0ffe1b1ac19c463daa"
+  },
+  {
+   "path": "research/600900-长江电力/evidence_ledger_draft.jsonl",
+   "size": 13630,
+   "blob_sha": "42c4c132dd4e89031272fc3d2f6935477a812aff"
+  },
+  {
+   "path": "research/600900-长江电力/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600900-长江电力/targets.json",
+   "size": 164,
+   "blob_sha": "dce2d3a39eed002cf26f65708de06d03a363105c"
+  },
+  {
+   "path": "research/600900-长江电力/长江电力-深挖追问表-2026-12-25.md",
+   "size": 30887,
+   "blob_sha": "b14367f4c9a5e117f95f9c72fd4af0fad5acacba"
+  },
+  {
+   "path": "research/600900-长江电力/长江电力-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13737,
+   "blob_sha": "6a6156a6e32eee14a9c9b108f088cd22ac90e1f8"
+  },
+  {
+   "path": "research/600919-江苏银行/audit/audit_results.json",
+   "size": 2167,
+   "blob_sha": "507f5565b5d1e21904b75c3de368371cdfa956ee"
+  },
+  {
+   "path": "research/600919-江苏银行/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "30b5f3242d54e35b1faa85ac37f517eec3dc129c"
+  },
+  {
+   "path": "research/600919-江苏银行/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "8a61d26caf48a79e416aed0b5337e11f41bd6fa0"
+  },
+  {
+   "path": "research/600919-江苏银行/db_metrics.json",
+   "size": 14736,
+   "blob_sha": "647dd694f1119deefc0c70211150d7c643de76bf"
+  },
+  {
+   "path": "research/600919-江苏银行/derived_metrics.json",
+   "size": 782,
+   "blob_sha": "4e241ec91d012b6b019618f7238dac2ab4d3589d"
+  },
+  {
+   "path": "research/600919-江苏银行/evidence_ledger_draft.jsonl",
+   "size": 9552,
+   "blob_sha": "a908968ff918153e9babd859a23bc37b91c3e458"
+  },
+  {
+   "path": "research/600919-江苏银行/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600919-江苏银行/targets.json",
+   "size": 164,
+   "blob_sha": "718049038e008744b822fa00810231201199c6f2"
+  },
+  {
+   "path": "research/600919-江苏银行/江苏银行-深挖追问表-2026-12-25.md",
+   "size": 30310,
+   "blob_sha": "a55bda5292edf90a8926225aaffd18e5604ca83f"
+  },
+  {
+   "path": "research/600919-江苏银行/江苏银行-第一份完整企业研究档案-2026-12-25.md",
+   "size": 12069,
+   "blob_sha": "eaf45d088d7187829f1a11b6244e76aa97d6962c"
+  },
+  {
+   "path": "research/600926-杭州银行/audit/audit_results.json",
+   "size": 1989,
+   "blob_sha": "139e303556677c9ec56400863f720bba62bf0b4a"
+  },
+  {
+   "path": "research/600926-杭州银行/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "1cc5c2fa1e853a0b77ca02a52cbc6674590a19bc"
+  },
+  {
+   "path": "research/600926-杭州银行/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "a3a8526123866ec3073c3b4c83a6f1645c9002e2"
+  },
+  {
+   "path": "research/600926-杭州银行/db_metrics.json",
+   "size": 14472,
+   "blob_sha": "ba47713f246d4e7c395cbfab49f5c9dd5a06d585"
+  },
+  {
+   "path": "research/600926-杭州银行/derived_metrics.json",
+   "size": 780,
+   "blob_sha": "34ecb1879f3bff731ceced95754be2568e86de8d"
+  },
+  {
+   "path": "research/600926-杭州银行/evidence_ledger_draft.jsonl",
+   "size": 8881,
+   "blob_sha": "ac3cf742307b1ca19d5b18118757f299c3575c95"
+  },
+  {
+   "path": "research/600926-杭州银行/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600926-杭州银行/targets.json",
+   "size": 164,
+   "blob_sha": "b2e598328020163fb34cf3f84b3d7a1aaf8edd1d"
+  },
+  {
+   "path": "research/600926-杭州银行/杭州银行-深挖追问表-2026-12-25.md",
+   "size": 30308,
+   "blob_sha": "82c3e6ec045c6bee6180e02a6723447b5bb9378f"
+  },
+  {
+   "path": "research/600926-杭州银行/杭州银行-第一份完整企业研究档案-2026-12-25.md",
+   "size": 12100,
+   "blob_sha": "6c5dddca9865a8f88f419f0d539826c093b6ffab"
+  },
+  {
+   "path": "research/600938-中国海油/audit/audit_results.json",
+   "size": 2167,
+   "blob_sha": "981e5416aa49cf309d6d55722e77f894b1c6882b"
+  },
+  {
+   "path": "research/600938-中国海油/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "4503fc22337b39b1bb189fec6947fe2e6d6daccb"
+  },
+  {
+   "path": "research/600938-中国海油/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "2b5139bddeca54834ffc1409d8338db7ba3a0e6a"
+  },
+  {
+   "path": "research/600938-中国海油/db_metrics.json",
+   "size": 15097,
+   "blob_sha": "7b76aec1ac439e43af3c6ac43cbfb9084f57efa4"
+  },
+  {
+   "path": "research/600938-中国海油/derived_metrics.json",
+   "size": 812,
+   "blob_sha": "9a482e5a5612dcdbb2d59cbbab7e0f24e98353d3"
+  },
+  {
+   "path": "research/600938-中国海油/evidence_ledger_draft.jsonl",
+   "size": 10085,
+   "blob_sha": "5e548ac1da4b9848b5cbf38487275df6a1002d4c"
+  },
+  {
+   "path": "research/600938-中国海油/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600938-中国海油/targets.json",
+   "size": 164,
+   "blob_sha": "6a414e8e0b47157b096c2535cc503d8614899204"
+  },
+  {
+   "path": "research/600938-中国海油/中国海油-深挖追问表-2026-12-25.md",
+   "size": 30913,
+   "blob_sha": "6e4d6fc77473b49af5507db567031210490b9157"
+  },
+  {
+   "path": "research/600938-中国海油/中国海油-第一份完整企业研究档案-2026-12-25.md",
+   "size": 12855,
+   "blob_sha": "cb50aeee0f1738a0ed8c5577bd04de88673c2d89"
+  },
+  {
+   "path": "research/600941-中国移动/-第一份完整企业研究档案-2026-12-25.md",
+   "size": 12065,
+   "blob_sha": "e48fc10bcf38b230039de4ba1893001f7ac4f133"
+  },
+  {
+   "path": "research/600941-中国移动/audit/audit_results.json",
+   "size": 2318,
+   "blob_sha": "6595d4ed4c61eb7afc3bbabcc55ec15f19ab1cab"
+  },
+  {
+   "path": "research/600941-中国移动/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "b21ff1539ef35af7861bbc5cbf3f2501da60a1b4"
+  },
+  {
+   "path": "research/600941-中国移动/audit/审计说明-2026-12-25.md",
+   "size": 1179,
+   "blob_sha": "1e9b010b606539a6773c79a534f7c437108f22c2"
+  },
+  {
+   "path": "research/600941-中国移动/db_metrics.json",
+   "size": 11596,
+   "blob_sha": "04d7f7b316212d8bce677ed9bf6150a9f9ebb3e0"
+  },
+  {
+   "path": "research/600941-中国移动/derived_metrics.json",
+   "size": 502,
+   "blob_sha": "985a9e163a554262b7bcfd87c8c8ce2563d66989"
+  },
+  {
+   "path": "research/600941-中国移动/evidence_ledger_draft.jsonl",
+   "size": 10981,
+   "blob_sha": "39938f38e5357aa2b729d16961d8e935050a87f7"
+  },
+  {
+   "path": "research/600941-中国移动/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600941-中国移动/targets.json",
+   "size": 164,
+   "blob_sha": "927228e4d71fc5bf8f8169f3f19c0931364a4c5a"
+  },
+  {
+   "path": "research/600941-中国移动/中国移动-深挖追问表-2026-12-25.md",
+   "size": 30464,
+   "blob_sha": "0728b3af8ee0168ba25422ab8d11d588ea241dc3"
+  },
+  {
+   "path": "research/600989-宝丰能源/audit/audit_results.json",
+   "size": 2904,
+   "blob_sha": "7cbd739763bd2949118c145b36ff5038c756fe6b"
+  },
+  {
+   "path": "research/600989-宝丰能源/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "0f3c742091f00f477a147ff208631e1b1f4723de"
+  },
+  {
+   "path": "research/600989-宝丰能源/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "90d8f170aa4233be5cbaa2dbc0be6c9bd61e8ea8"
+  },
+  {
+   "path": "research/600989-宝丰能源/db_metrics.json",
+   "size": 15356,
+   "blob_sha": "5747673a8119edd38fe30cb64f7645f5051b3af6"
+  },
+  {
+   "path": "research/600989-宝丰能源/derived_metrics.json",
+   "size": 858,
+   "blob_sha": "a65684960b99d14e990accf5cfaf7f5e354dfcbc"
+  },
+  {
+   "path": "research/600989-宝丰能源/evidence_ledger_draft.jsonl",
+   "size": 13581,
+   "blob_sha": "21c2123e473f33fddd835044b8498805edb1352c"
+  },
+  {
+   "path": "research/600989-宝丰能源/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/600989-宝丰能源/targets.json",
+   "size": 164,
+   "blob_sha": "72f98dff963ac55ee954903410a8a570459753cb"
+  },
+  {
+   "path": "research/600989-宝丰能源/宝丰能源-深挖追问表-2026-12-25.md",
+   "size": 31340,
+   "blob_sha": "2d4283a45609b7ad957a26ac36bdcf0794a83868"
+  },
+  {
+   "path": "research/600989-宝丰能源/宝丰能源-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13630,
+   "blob_sha": "5b639090eadc447d8defe2fa6627669e82dc0cbe"
+  },
+  {
+   "path": "research/601006-大秦铁路/audit/audit_results.json",
+   "size": 2544,
+   "blob_sha": "fd946096728b38d5584972c1261e6813b8833a69"
+  },
+  {
+   "path": "research/601006-大秦铁路/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "f668e4fafdf99fad4e63be090c8a208bed00be78"
+  },
+  {
+   "path": "research/601006-大秦铁路/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "4ebafde3b323fd52935e27b2966632502ff9127b"
+  },
+  {
+   "path": "research/601006-大秦铁路/db_metrics.json",
+   "size": 11995,
+   "blob_sha": "b3b7e822a6cf7a674302ec3a4f80023fa61898cf"
+  },
+  {
+   "path": "research/601006-大秦铁路/derived_metrics.json",
+   "size": 848,
+   "blob_sha": "c4ddb3d39de12074eb2f07a086be73263c4248f2"
+  },
+  {
+   "path": "research/601006-大秦铁路/evidence_ledger_draft.jsonl",
+   "size": 11859,
+   "blob_sha": "117546bba38a14c20dbbda2d3b4166a8afe28d1d"
+  },
+  {
+   "path": "research/601006-大秦铁路/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/601006-大秦铁路/targets.json",
+   "size": 164,
+   "blob_sha": "4fa415fbf191a1b93df8ebed2cb39ce6181fcb95"
+  },
+  {
+   "path": "research/601006-大秦铁路/大秦铁路-深挖追问表-2026-12-25.md",
+   "size": 31119,
+   "blob_sha": "c48c259f18cb0e02f3b22d8975833009deb6c5eb"
+  },
+  {
+   "path": "research/601006-大秦铁路/大秦铁路-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13466,
+   "blob_sha": "b392d632459571c53b7def5936fb4da527a3bff0"
+  },
+  {
+   "path": "research/601009-南京银行/audit/audit_results.json",
+   "size": 2355,
+   "blob_sha": "915c2467f5514bfa08b60b089dc7eeed8def44a1"
+  },
+  {
+   "path": "research/601009-南京银行/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "1d818cbe4ff2885df756eb224b36336be06c1def"
+  },
+  {
+   "path": "research/601009-南京银行/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "a25d91d2cbc21001370fc96cb4778c4280a27304"
+  },
+  {
+   "path": "research/601009-南京银行/db_metrics.json",
+   "size": 14647,
+   "blob_sha": "1783ba7ef5d1d5383fc21b01ba24a39da3563667"
+  },
+  {
+   "path": "research/601009-南京银行/derived_metrics.json",
+   "size": 783,
+   "blob_sha": "0bea34775698d5764e0982a66fbe6aee1a47a1c7"
+  },
+  {
+   "path": "research/601009-南京银行/evidence_ledger_draft.jsonl",
+   "size": 10538,
+   "blob_sha": "a73e55bf227ebe7f49cfeb598f51690f17a5b95e"
+  },
+  {
+   "path": "research/601009-南京银行/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/601009-南京银行/targets.json",
+   "size": 164,
+   "blob_sha": "599e066d2b656c8686b16f7b8fcd5dd0dd8b1221"
+  },
+  {
+   "path": "research/601009-南京银行/南京银行-深挖追问表-2026-12-25.md",
+   "size": 30302,
+   "blob_sha": "53662bf2d8ef6656d3bac64a602003bd95e4ecd2"
+  },
+  {
+   "path": "research/601009-南京银行/南京银行-第一份完整企业研究档案-2026-12-25.md",
+   "size": 12272,
+   "blob_sha": "3e64371be68ef59aec9c03045c4bea1d2a3d6c02"
+  },
+  {
+   "path": "research/601088-中国神华/audit/audit_results.json",
+   "size": 1989,
+   "blob_sha": "9363a803dcafb5c91166b0f9324b370b0def5a4f"
+  },
+  {
+   "path": "research/601088-中国神华/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "37ebc5c250c809e25af5da4e0ef8cec56c130af0"
+  },
+  {
+   "path": "research/601088-中国神华/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "b30884309b22f7855a2596c009d58db7534379bd"
+  },
+  {
+   "path": "research/601088-中国神华/db_metrics.json",
+   "size": 14975,
+   "blob_sha": "560c1f5037ec936a24452076135215ae59118dfd"
+  },
+  {
+   "path": "research/601088-中国神华/derived_metrics.json",
+   "size": 820,
+   "blob_sha": "25590bbecd904cb71292d90e5b048369e6e011d2"
+  },
+  {
+   "path": "research/601088-中国神华/evidence_ledger_draft.jsonl",
+   "size": 8872,
+   "blob_sha": "bf2e375947946272c062258ffd8a52e948a7735f"
+  },
+  {
+   "path": "research/601088-中国神华/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/601088-中国神华/targets.json",
+   "size": 164,
+   "blob_sha": "09f7177ed7c041ce8e84b42c0a371c4861286057"
+  },
+  {
+   "path": "research/601088-中国神华/中国神华-深挖追问表-2026-12-25.md",
+   "size": 30874,
+   "blob_sha": "b8fc3ddaa17175bbe84c301e8bdd20c084dbe082"
+  },
+  {
+   "path": "research/601088-中国神华/中国神华-第一份完整企业研究档案-2026-12-25.md",
+   "size": 12141,
+   "blob_sha": "d5908cca5334be522ed6165fe2612961d5746199"
+  },
+  {
+   "path": "research/601100-恒立液压/audit/audit_results.json",
+   "size": 2725,
+   "blob_sha": "ec5e40d1875bf4f052154a69fb937ca095f7cba4"
+  },
+  {
+   "path": "research/601100-恒立液压/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "85bf621a84be77ac47350455b76c8e99c8c41c91"
+  },
+  {
+   "path": "research/601100-恒立液压/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "472dee2a0adaccc2fcd7350c4a3e4f78e6a4879c"
+  },
+  {
+   "path": "research/601100-恒立液压/db_metrics.json",
+   "size": 13124,
+   "blob_sha": "713139fe361db10c989deef6a0f2816ed7a8c389"
+  },
+  {
+   "path": "research/601100-恒立液压/derived_metrics.json",
+   "size": 856,
+   "blob_sha": "011a608ef64f467ba58245326b7a29f83c2b2a45"
+  },
+  {
+   "path": "research/601100-恒立液压/evidence_ledger_draft.jsonl",
+   "size": 12709,
+   "blob_sha": "4c24d1dd2b85110b696479babb999e9780fdb6a5"
+  },
+  {
+   "path": "research/601100-恒立液压/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/601100-恒立液压/targets.json",
+   "size": 164,
+   "blob_sha": "73aaf595a46b10567806d37441eaff9056e4737e"
+  },
+  {
+   "path": "research/601100-恒立液压/恒立液压-深挖追问表-2026-12-25.md",
+   "size": 30949,
+   "blob_sha": "6f2f652801b3c8725d07f64e935ad9c410fca9b6"
+  },
+  {
+   "path": "research/601100-恒立液压/恒立液压-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13431,
+   "blob_sha": "bbe80f40010cf3c933757f63e6eb434de30627d5"
+  },
+  {
+   "path": "research/601128-常熟银行/audit/audit_results.json",
+   "size": 2169,
+   "blob_sha": "7578d092bc4aad2994895c3828e833253154d296"
+  },
+  {
+   "path": "research/601128-常熟银行/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "48718e9d92845f0999e594f03abb0ba58d58a10b"
+  },
+  {
+   "path": "research/601128-常熟银行/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "0eea87cd04fb5f7dc73e7f2dc6f4d2703cb144c6"
+  },
+  {
+   "path": "research/601128-常熟银行/db_metrics.json",
+   "size": 14453,
+   "blob_sha": "2775a067c1187be22136b5cf88b94dfbad263925"
+  },
+  {
+   "path": "research/601128-常熟银行/derived_metrics.json",
+   "size": 792,
+   "blob_sha": "a786d6d703e457f6c25735bf59e4b3eabad4b53a"
+  },
+  {
+   "path": "research/601128-常熟银行/evidence_ledger_draft.jsonl",
+   "size": 9559,
+   "blob_sha": "0e8f33d618de60a726c0befab6d28d3b230db17f"
+  },
+  {
+   "path": "research/601128-常熟银行/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/601128-常熟银行/targets.json",
+   "size": 164,
+   "blob_sha": "98344457b1cb3408d8880534925f425bce4c29f3"
+  },
+  {
+   "path": "research/601128-常熟银行/常熟银行-深挖追问表-2026-12-25.md",
+   "size": 30908,
+   "blob_sha": "0bd1eebac2e6f255c77d6104284f0f6e6f3a1b75"
+  },
+  {
+   "path": "research/601128-常熟银行/常熟银行-第一份完整企业研究档案-2026-12-25.md",
+   "size": 12066,
+   "blob_sha": "f06d083e8a67dd3d59c02e691ea850ec452a567f"
+  },
+  {
+   "path": "research/601225-陕西煤业/audit/audit_results.json",
+   "size": 2561,
+   "blob_sha": "a9e557e7f0d80b45fbfc0704f76578e7f7ee04e0"
+  },
+  {
+   "path": "research/601225-陕西煤业/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "74d2f37be1c134b3fe09ebcfaa5c40aa1c4e8f14"
+  },
+  {
+   "path": "research/601225-陕西煤业/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "cd62a122469cac4453ab9a7f14f40afb763b24cd"
+  },
+  {
+   "path": "research/601225-陕西煤业/db_metrics.json",
+   "size": 14953,
+   "blob_sha": "61a3faed010abd30053255a26e32fb2ec4f14b2d"
+  },
+  {
+   "path": "research/601225-陕西煤业/derived_metrics.json",
+   "size": 845,
+   "blob_sha": "69d3266237045d5e104d3f1a50516d182ce4c69b"
+  },
+  {
+   "path": "research/601225-陕西煤业/evidence_ledger_draft.jsonl",
+   "size": 11894,
+   "blob_sha": "0507e076461ced5088bb8694cb6b34d2341e6cf5"
+  },
+  {
+   "path": "research/601225-陕西煤业/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/601225-陕西煤业/targets.json",
+   "size": 164,
+   "blob_sha": "e2324a3408ecf3a374b174b2ad1d0298e568a869"
+  },
+  {
+   "path": "research/601225-陕西煤业/陕西煤业-深挖追问表-2026-12-25.md",
+   "size": 30910,
+   "blob_sha": "eab409f7b9fb3382a0b98633ab0bf6c961793a90"
+  },
+  {
+   "path": "research/601225-陕西煤业/陕西煤业-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13435,
+   "blob_sha": "bdc6e424544ed634496354e669d3ea91983b4c4f"
+  },
+  {
+   "path": "research/601298-青岛港/audit/audit_results.json",
+   "size": 2357,
+   "blob_sha": "61d8e26afc80ca5060974bfc1f978d9402c1a203"
+  },
+  {
+   "path": "research/601298-青岛港/audit/ledger_check_report.json",
+   "size": 457,
+   "blob_sha": "b8445960b194694ec557156e4f59cec19b2d2ccc"
+  },
+  {
+   "path": "research/601298-青岛港/audit/审计说明-2026-12-25.md",
+   "size": 1197,
+   "blob_sha": "8770baf8c993de103e4a8e7e455b1a52dc734918"
+  },
+  {
+   "path": "research/601298-青岛港/db_metrics.json",
+   "size": 14889,
+   "blob_sha": "2735db50f44378d8b64823bd619ae966c2013ddf"
+  },
+  {
+   "path": "research/601298-青岛港/derived_metrics.json",
+   "size": 829,
+   "blob_sha": "6d75738dca8914e5cb6abfea7440b684d9d9aee9"
+  },
+  {
+   "path": "research/601298-青岛港/evidence_ledger_draft.jsonl",
+   "size": 10855,
+   "blob_sha": "0ec1f1770a9b9a4c3b478ffce1cba9829e267074"
+  },
+  {
+   "path": "research/601298-青岛港/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/601298-青岛港/targets.json",
+   "size": 161,
+   "blob_sha": "c9f99ea17f2d36c1e68c6e90862f42db51c2ed09"
+  },
+  {
+   "path": "research/601298-青岛港/青岛港-深挖追问表-2026-12-25.md",
+   "size": 30759,
+   "blob_sha": "89da419c2537a0dd8f05dbdd69dcb13728af4381"
+  },
+  {
+   "path": "research/601298-青岛港/青岛港-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13109,
+   "blob_sha": "a0418a4f140165c6fe2fac920497fecf93f049c7"
+  },
+  {
+   "path": "research/601319-中国人保/audit/audit_results.json",
+   "size": 2167,
+   "blob_sha": "fd1faf079f14c700249962c81fbf90d57308cd4b"
+  },
+  {
+   "path": "research/601319-中国人保/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "d3e164eb332c995d3e43e0fd26afba7cf2ebf064"
+  },
+  {
+   "path": "research/601319-中国人保/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "57bd74f3c952d48c3afcbc54adb7c8b30bec4a1f"
+  },
+  {
+   "path": "research/601319-中国人保/db_metrics.json",
+   "size": 14548,
+   "blob_sha": "d3a53f2e2dd646711cdf5ca41c8e533b050e2d17"
+  },
+  {
+   "path": "research/601319-中国人保/derived_metrics.json",
+   "size": 779,
+   "blob_sha": "0295a80611fd298cba6f07dba7042270d61c2731"
+  },
+  {
+   "path": "research/601319-中国人保/evidence_ledger_draft.jsonl",
+   "size": 9841,
+   "blob_sha": "f8efb669a3752d0ed01ce8d096c873d12d8f8cba"
+  },
+  {
+   "path": "research/601319-中国人保/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/601319-中国人保/targets.json",
+   "size": 164,
+   "blob_sha": "b35ae870de06ee289a3f256ad18625d54c3ad398"
+  },
+  {
+   "path": "research/601319-中国人保/中国人保-深挖追问表-2026-12-25.md",
+   "size": 30300,
+   "blob_sha": "21a7b74e281b359c111c669e9021a425b5be8acf"
+  },
+  {
+   "path": "research/601319-中国人保/中国人保-第一份完整企业研究档案-2026-12-25.md",
+   "size": 12078,
+   "blob_sha": "84933be3069c96f264a1485b103f0fe731802bc4"
+  },
+  {
+   "path": "research/601601-中国太保/audit/audit_results.json",
+   "size": 2353,
+   "blob_sha": "18a69fadd6fbecf29cc66a1e68dcbc65f8db37bb"
+  },
+  {
+   "path": "research/601601-中国太保/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "7b15e90f5376a798db48df8fbdf4ac245ecab8f3"
+  },
+  {
+   "path": "research/601601-中国太保/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "e06394570f380b3412e239f0bc2b4cc20ff380b1"
+  },
+  {
+   "path": "research/601601-中国太保/db_metrics.json",
+   "size": 14873,
+   "blob_sha": "57a6389df3c3615073dba119296d305218542d95"
+  },
+  {
+   "path": "research/601601-中国太保/derived_metrics.json",
+   "size": 780,
+   "blob_sha": "c06b4ca4bf4f0e82f035b63f95951f97ca0c2eb7"
+  },
+  {
+   "path": "research/601601-中国太保/evidence_ledger_draft.jsonl",
+   "size": 10694,
+   "blob_sha": "6da22c61a8b632f007e6f50bccd16858f311caaf"
+  },
+  {
+   "path": "research/601601-中国太保/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/601601-中国太保/targets.json",
+   "size": 164,
+   "blob_sha": "37d8e65e32c1e2b23ace3b244196462a44e92191"
+  },
+  {
+   "path": "research/601601-中国太保/中国太保-深挖追问表-2026-12-25.md",
+   "size": 30290,
+   "blob_sha": "cb908b4bc7f9a537cd080ee702793e1f2a067e90"
+  },
+  {
+   "path": "research/601601-中国太保/中国太保-第一份完整企业研究档案-2026-12-25.md",
+   "size": 12746,
+   "blob_sha": "c9446b21f47278bfeffce008e840be116f3f8d7a"
+  },
+  {
+   "path": "research/601628-中国人寿/audit/audit_results.json",
+   "size": 2172,
+   "blob_sha": "11a50bbd90de9d7e0d0ea6d9499d9567c7e7632e"
+  },
+  {
+   "path": "research/601628-中国人寿/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "6cb44919e4f277015f4dac1c4da1fccf6b1c38c2"
+  },
+  {
+   "path": "research/601628-中国人寿/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "8a027c73b45761c92ef0a169ee34872853e1465d"
+  },
+  {
+   "path": "research/601628-中国人寿/db_metrics.json",
+   "size": 14594,
+   "blob_sha": "a9a2cfad75b0a348f1cf41d7e184c0d50a18e499"
+  },
+  {
+   "path": "research/601628-中国人寿/derived_metrics.json",
+   "size": 781,
+   "blob_sha": "a673831e0135490ed4f380ea3c2b559bef99395f"
+  },
+  {
+   "path": "research/601628-中国人寿/evidence_ledger_draft.jsonl",
+   "size": 9902,
+   "blob_sha": "f7d9ea9a8f7b0bd38af419cb01ad2c25d1a254a8"
+  },
+  {
+   "path": "research/601628-中国人寿/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/601628-中国人寿/targets.json",
+   "size": 164,
+   "blob_sha": "41b2bdb181605a1083e524162c34d5f641a9a28d"
+  },
+  {
+   "path": "research/601628-中国人寿/中国人寿-深挖追问表-2026-12-25.md",
+   "size": 30348,
+   "blob_sha": "b828bec3aadefc2e88dab74265ab9e5f45f4e467"
+  },
+  {
+   "path": "research/601628-中国人寿/中国人寿-第一份完整企业研究档案-2026-12-25.md",
+   "size": 12096,
+   "blob_sha": "46496cda0d67326e7fc17f93a0a67aee2304e774"
+  },
+  {
+   "path": "research/601728-中国电信/-第一份完整企业研究档案-2026-12-25.md",
+   "size": 12569,
+   "blob_sha": "dc9045caa1dd447a3e7176cdb37b038405e8760a"
+  },
+  {
+   "path": "research/601728-中国电信/audit/audit_results.json",
+   "size": 2510,
+   "blob_sha": "3bf9344840baa5d27c51875f1bf42793cb7f2558"
+  },
+  {
+   "path": "research/601728-中国电信/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "97803db01edc3458d15927e6b04477dc41b2a8fb"
+  },
+  {
+   "path": "research/601728-中国电信/audit/审计说明-2026-12-25.md",
+   "size": 1179,
+   "blob_sha": "84df0f2820900fe5f64aa462b33ee7a5c79a6dd2"
+  },
+  {
+   "path": "research/601728-中国电信/db_metrics.json",
+   "size": 11744,
+   "blob_sha": "bd402f2d5b8b5895a64bff6d2ac4f7c933e622b6"
+  },
+  {
+   "path": "research/601728-中国电信/derived_metrics.json",
+   "size": 506,
+   "blob_sha": "11fbc0c6c099d4c000a448f80403bfbab2ea0dfb"
+  },
+  {
+   "path": "research/601728-中国电信/evidence_ledger_draft.jsonl",
+   "size": 11682,
+   "blob_sha": "5e396b736ab2e837ca6ce62daf45ed80e5def5cc"
+  },
+  {
+   "path": "research/601728-中国电信/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/601728-中国电信/targets.json",
+   "size": 164,
+   "blob_sha": "53d783b4f16ecaa9ac2bbea87377ac582b0307c5"
+  },
+  {
+   "path": "research/601728-中国电信/中国电信-深挖追问表-2026-12-25.md",
+   "size": 30591,
+   "blob_sha": "a31cc0155e1de5d44daf193a7e78a38887d156ce"
+  },
+  {
+   "path": "research/601838-成都银行/audit/audit_results.json",
+   "size": 2355,
+   "blob_sha": "b57ba648546df8aadcad266b9d72cd84d7e77405"
+  },
+  {
+   "path": "research/601838-成都银行/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "e2076ffbfe7b4870a896a3e7ca1ad27627458a42"
+  },
+  {
+   "path": "research/601838-成都银行/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "f61f73a496cedc280f47691a4af3f4fd0453e0db"
+  },
+  {
+   "path": "research/601838-成都银行/db_metrics.json",
+   "size": 14686,
+   "blob_sha": "a9c1ba6ce1e77804a14874cf7fc4d7d817b3113f"
+  },
+  {
+   "path": "research/601838-成都银行/derived_metrics.json",
+   "size": 779,
+   "blob_sha": "6fa4e790df925a6f0b16547ef000442bf6e94c15"
+  },
+  {
+   "path": "research/601838-成都银行/evidence_ledger_draft.jsonl",
+   "size": 10528,
+   "blob_sha": "a429166cc29fdc7f5ee14d7bf10dd99a0ec1ddd7"
+  },
+  {
+   "path": "research/601838-成都银行/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/601838-成都银行/targets.json",
+   "size": 164,
+   "blob_sha": "0adbd69921119640f44a0b5df38c77be9ebc12a4"
+  },
+  {
+   "path": "research/601838-成都银行/成都银行-深挖追问表-2026-12-25.md",
+   "size": 30307,
+   "blob_sha": "e1f1b971c0f65765fc3675886883fdbe8b2d66a1"
+  },
+  {
+   "path": "research/601838-成都银行/成都银行-第一份完整企业研究档案-2026-12-25.md",
+   "size": 12401,
+   "blob_sha": "394033db35f4c6e06861ca02cb64c222046fe9fd"
+  },
+  {
+   "path": "research/601882-海天精工/audit/audit_results.json",
+   "size": 2908,
+   "blob_sha": "ec0b76c9578dd0ae38472617444a7b705281b0c0"
+  },
+  {
+   "path": "research/601882-海天精工/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "055a29986450224f5d11ec5478285e4521727564"
+  },
+  {
+   "path": "research/601882-海天精工/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "1f9a1605c2585e583b6873dc1eb439ae352acb29"
+  },
+  {
+   "path": "research/601882-海天精工/db_metrics.json",
+   "size": 14742,
+   "blob_sha": "91df9cd69367ad78850ab3972c1eecc1e1e490fa"
+  },
+  {
+   "path": "research/601882-海天精工/derived_metrics.json",
+   "size": 831,
+   "blob_sha": "a9d8fc3e690ffb29cef5f9910e844a042072fe3f"
+  },
+  {
+   "path": "research/601882-海天精工/evidence_ledger_draft.jsonl",
+   "size": 13591,
+   "blob_sha": "8585b5ac50ed4e99ae01f5eaa5f6b3ad24cf766d"
+  },
+  {
+   "path": "research/601882-海天精工/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/601882-海天精工/targets.json",
+   "size": 164,
+   "blob_sha": "949f2c145a01bdd46b24af22a511de91fba0efad"
+  },
+  {
+   "path": "research/601882-海天精工/海天精工-深挖追问表-2026-12-25.md",
+   "size": 30932,
+   "blob_sha": "99918c1942391123ec3f617567f4dea4f68d7d07"
+  },
+  {
+   "path": "research/601882-海天精工/海天精工-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13870,
+   "blob_sha": "e8e053d6c5c7dc500899ad0af6c53bbd77cab92c"
+  },
+  {
+   "path": "research/601899-紫金矿业/audit/audit_results.json",
+   "size": 2551,
+   "blob_sha": "841b43b48f1a9842a398ed5906e1ebfcc1a21503"
+  },
+  {
+   "path": "research/601899-紫金矿业/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "14da8cac1e17015619a3d0337d56f56479dba277"
+  },
+  {
+   "path": "research/601899-紫金矿业/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "838fac3cd63132e8ccfc3c549aa2946895c4e5c1"
+  },
+  {
+   "path": "research/601899-紫金矿业/db_metrics.json",
+   "size": 15449,
+   "blob_sha": "1cbd1fb31d6bd46e1a2bba0d31e0e1382d52cf5d"
+  },
+  {
+   "path": "research/601899-紫金矿业/derived_metrics.json",
+   "size": 862,
+   "blob_sha": "1242193280c00f072291313a7dcd10a8791bb4f3"
+  },
+  {
+   "path": "research/601899-紫金矿业/evidence_ledger_draft.jsonl",
+   "size": 12014,
+   "blob_sha": "9ac8089ab09c05d826eaec0b0c98e60644bbddde"
+  },
+  {
+   "path": "research/601899-紫金矿业/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/601899-紫金矿业/targets.json",
+   "size": 164,
+   "blob_sha": "5c54961886b6c2e45d0528df0069348cdc7880ad"
+  },
+  {
+   "path": "research/601899-紫金矿业/紫金矿业-深挖追问表-2026-12-25.md",
+   "size": 30961,
+   "blob_sha": "8f39790bccba7b1124c1c36a4844516e25db0101"
+  },
+  {
+   "path": "research/601899-紫金矿业/紫金矿业-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13212,
+   "blob_sha": "1ca527814af524a2fc1fdd4dac2332acfc1a4784"
+  },
+  {
+   "path": "research/601919-中远海控/audit/audit_results.json",
+   "size": 2914,
+   "blob_sha": "741acbd042b0de73edd7916d9ac6250e044442db"
+  },
+  {
+   "path": "research/601919-中远海控/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "bc14733997b8d87f2b8acdf53145370948465d2f"
+  },
+  {
+   "path": "research/601919-中远海控/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "63ea4add38649992d05d1c2115913523dcd73445"
+  },
+  {
+   "path": "research/601919-中远海控/db_metrics.json",
+   "size": 15377,
+   "blob_sha": "d2a024422feb91644f8f09ea68178860bb42967d"
+  },
+  {
+   "path": "research/601919-中远海控/derived_metrics.json",
+   "size": 871,
+   "blob_sha": "c34264129b2fb50d7ba560c22a31007f8c4a82dd"
+  },
+  {
+   "path": "research/601919-中远海控/evidence_ledger_draft.jsonl",
+   "size": 13523,
+   "blob_sha": "8e4e3407940ffe4148b798796ea177341e8e590b"
+  },
+  {
+   "path": "research/601919-中远海控/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/601919-中远海控/targets.json",
+   "size": 164,
+   "blob_sha": "6f2c1d1646e7807fe64b5934091b7d4ea280cb28"
+  },
+  {
+   "path": "research/601919-中远海控/中远海控-深挖追问表-2026-12-25.md",
+   "size": 30843,
+   "blob_sha": "cfed2bec2493a08c59ab31425c935d1cea6dbd87"
+  },
+  {
+   "path": "research/601919-中远海控/中远海控-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13939,
+   "blob_sha": "f3ebfb6a00d6d1286f1765c10277bf4e6f00648d"
+  },
+  {
+   "path": "research/601985-中国核电/audit/audit_results.json",
+   "size": 2725,
+   "blob_sha": "057a20221ffaeafc41b31dbbf6d824795ff747b5"
+  },
+  {
+   "path": "research/601985-中国核电/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "ca5b974c70eafea538a060311be546fbf66ed1e7"
+  },
+  {
+   "path": "research/601985-中国核电/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "67ddcde2d02cb4cefdcccf38458bed13f5db3f7f"
+  },
+  {
+   "path": "research/601985-中国核电/db_metrics.json",
+   "size": 15170,
+   "blob_sha": "5cb6fb331ad7ec2a241d743ae37e8831c3ed4567"
+  },
+  {
+   "path": "research/601985-中国核电/derived_metrics.json",
+   "size": 850,
+   "blob_sha": "d779e19143153059da39e1f454c94cfc60fd2044"
+  },
+  {
+   "path": "research/601985-中国核电/evidence_ledger_draft.jsonl",
+   "size": 12721,
+   "blob_sha": "0bd2fd7a049224dda7cd493701618e83fcc2a6fd"
+  },
+  {
+   "path": "research/601985-中国核电/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/601985-中国核电/targets.json",
+   "size": 164,
+   "blob_sha": "fa32b4e0d9b5dae97ad03b9a1f9b33e83a9e4855"
+  },
+  {
+   "path": "research/601985-中国核电/中国核电-深挖追问表-2026-12-25.md",
+   "size": 30872,
+   "blob_sha": "0e15666f062300a3bbb1a5cdc0d21e79aeaba771"
+  },
+  {
+   "path": "research/601985-中国核电/中国核电-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13737,
+   "blob_sha": "161d2b98155e23a7f24f5c913b05f782a2f02c82"
+  },
+  {
+   "path": "research/603040-新坐标/audit/audit_results.json",
+   "size": 2731,
+   "blob_sha": "a674872cddd78ce4ca56c8b894c51f4ab9e6b0ce"
+  },
+  {
+   "path": "research/603040-新坐标/audit/ledger_check_report.json",
+   "size": 434,
+   "blob_sha": "14d5e67ae588e9d56c834f3b8333293b85b2053b"
+  },
+  {
+   "path": "research/603040-新坐标/audit/审计说明-2026-12-25.md",
+   "size": 1197,
+   "blob_sha": "76e9fc8871d3fafc3ab0bf52558fa659288b7af9"
+  },
+  {
+   "path": "research/603040-新坐标/db_metrics.json",
+   "size": 12043,
+   "blob_sha": "c0ebbb8beeb9d93681b877c044103008f5fd0041"
+  },
+  {
+   "path": "research/603040-新坐标/derived_metrics.json",
+   "size": 789,
+   "blob_sha": "e6c057c1e2f91d0bd59a21f5733403dc62f88233"
+  },
+  {
+   "path": "research/603040-新坐标/evidence_ledger_draft.jsonl",
+   "size": 12275,
+   "blob_sha": "61a7b8c141f9e4b154a089e519e4b690eed678a9"
+  },
+  {
+   "path": "research/603040-新坐标/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/603040-新坐标/targets.json",
+   "size": 161,
+   "blob_sha": "2c1771726ad02fa29d01450ac7b04907351a305b"
+  },
+  {
+   "path": "research/603040-新坐标/新坐标-深挖追问表-2026-12-25.md",
+   "size": 31000,
+   "blob_sha": "bf243e7552dbd3c5d56600f52b459c584a56211a"
+  },
+  {
+   "path": "research/603040-新坐标/新坐标-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13012,
+   "blob_sha": "be28bec5b94793f03004e3efe5a9c9baaeb8236a"
+  },
+  {
+   "path": "research/603129-春风动力/audit/audit_results.json",
+   "size": 2731,
+   "blob_sha": "6f441cf52a1fccb08e7c25949ae93cc05b19c5af"
+  },
+  {
+   "path": "research/603129-春风动力/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "06a02210b53f8f9bfd0426faa6cda52d6d53a1a7"
+  },
+  {
+   "path": "research/603129-春风动力/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "c2f68a2cb2260c2e2e35f3e7f4b68f3fffd01296"
+  },
+  {
+   "path": "research/603129-春风动力/db_metrics.json",
+   "size": 11957,
+   "blob_sha": "111cd4859b9c8ad078024b24de47cfdcb031b386"
+  },
+  {
+   "path": "research/603129-春风动力/derived_metrics.json",
+   "size": 847,
+   "blob_sha": "1949dfd74f88a8f95080f7707a5af723d79c8817"
+  },
+  {
+   "path": "research/603129-春风动力/evidence_ledger_draft.jsonl",
+   "size": 12506,
+   "blob_sha": "df26ef9ac169ed194642487ff7c90505c5aa7cba"
+  },
+  {
+   "path": "research/603129-春风动力/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/603129-春风动力/targets.json",
+   "size": 164,
+   "blob_sha": "2e6dff97d2a7516e2cf62dba60ab5dcedb018aef"
+  },
+  {
+   "path": "research/603129-春风动力/春风动力-深挖追问表-2026-12-25.md",
+   "size": 31189,
+   "blob_sha": "11aeacd3411f4336ce641b8e9b194ad313473145"
+  },
+  {
+   "path": "research/603129-春风动力/春风动力-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13647,
+   "blob_sha": "bc3609352df4d208ef8bfa09b878d0e069c347fa"
+  },
+  {
+   "path": "research/603195-公牛集团/audit/audit_results.json",
+   "size": 2903,
+   "blob_sha": "f2e0da2ea9d5ae22bc4f442f29103f518f50c2f7"
+  },
+  {
+   "path": "research/603195-公牛集团/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "2dc1eadae5f157a5f5a14ce51f4069207f6417b0"
+  },
+  {
+   "path": "research/603195-公牛集团/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "e86558da2259686c3597097aba5aa4259f5b5eae"
+  },
+  {
+   "path": "research/603195-公牛集团/db_metrics.json",
+   "size": 15129,
+   "blob_sha": "f4b6064235ac460822b2b302312f5d39d698c1bc"
+  },
+  {
+   "path": "research/603195-公牛集团/derived_metrics.json",
+   "size": 855,
+   "blob_sha": "d74a990ec900a2cc51a509af599bbe55f503a261"
+  },
+  {
+   "path": "research/603195-公牛集团/evidence_ledger_draft.jsonl",
+   "size": 13645,
+   "blob_sha": "228ae4cdfc576a94a02073c35a8a50521f766aca"
+  },
+  {
+   "path": "research/603195-公牛集团/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/603195-公牛集团/targets.json",
+   "size": 164,
+   "blob_sha": "4d581459a8028a9cf90c1973ef8a48cad7faf35f"
+  },
+  {
+   "path": "research/603195-公牛集团/公牛集团-深挖追问表-2026-12-25.md",
+   "size": 31404,
+   "blob_sha": "92a693da25f6b1f7b225df0b4d2e96041351c467"
+  },
+  {
+   "path": "research/603195-公牛集团/公牛集团-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13962,
+   "blob_sha": "b163272a61a458ddff89f78b3ef20011178dff8e"
+  },
+  {
+   "path": "research/603288-海天味业/audit/audit_results.json",
+   "size": 2907,
+   "blob_sha": "ffc7a877551e9b1bda89dbeb9a85bc1a91d7d8be"
+  },
+  {
+   "path": "research/603288-海天味业/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "acd07c5ed496dbdb7c69b7a26ccde06dc4a26b2a"
+  },
+  {
+   "path": "research/603288-海天味业/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "320603ea61661eeab829f36d226bdfe8688c1d84"
+  },
+  {
+   "path": "research/603288-海天味业/db_metrics.json",
+   "size": 15170,
+   "blob_sha": "cf20a79c1d5a59cc05eecece9e636989d441b8ed"
+  },
+  {
+   "path": "research/603288-海天味业/derived_metrics.json",
+   "size": 838,
+   "blob_sha": "49b6e24b27a04e41fb03996fd3899baf0074be8d"
+  },
+  {
+   "path": "research/603288-海天味业/evidence_ledger_draft.jsonl",
+   "size": 13573,
+   "blob_sha": "6952e5ef39701693d5aa5e250a52b83f9719d317"
+  },
+  {
+   "path": "research/603288-海天味业/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/603288-海天味业/targets.json",
+   "size": 164,
+   "blob_sha": "8d628ad3815a2969f034cc8756045217b32f4696"
+  },
+  {
+   "path": "research/603288-海天味业/海天味业-深挖追问表-2026-12-25.md",
+   "size": 30945,
+   "blob_sha": "8956332a2d4ea6bedeabca3eb8cc5f3e92062123"
+  },
+  {
+   "path": "research/603288-海天味业/海天味业-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13566,
+   "blob_sha": "99776ab6c7b22b9cb7156bd59eadc6e46326affd"
+  },
+  {
+   "path": "research/603338-浙江鼎力/audit/audit_results.json",
+   "size": 2720,
+   "blob_sha": "fef68b1600b12c5bb45625babd600a42db7a6d84"
+  },
+  {
+   "path": "research/603338-浙江鼎力/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "0c19748cb5b2a38fd477e1795a41a519f4cc9528"
+  },
+  {
+   "path": "research/603338-浙江鼎力/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "0e3b100b957dd38e7b795cb68b1ed233ff0fd4c5"
+  },
+  {
+   "path": "research/603338-浙江鼎力/db_metrics.json",
+   "size": 11926,
+   "blob_sha": "409f9d1ff1d0b656ac641b187ae9c38bfde8e60e"
+  },
+  {
+   "path": "research/603338-浙江鼎力/derived_metrics.json",
+   "size": 838,
+   "blob_sha": "eb02eb1e59205f743706ed099fa0a5df2f65b6c6"
+  },
+  {
+   "path": "research/603338-浙江鼎力/evidence_ledger_draft.jsonl",
+   "size": 12644,
+   "blob_sha": "92e4d8a29de351585b9106f6df7417b34a365e6a"
+  },
+  {
+   "path": "research/603338-浙江鼎力/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/603338-浙江鼎力/targets.json",
+   "size": 164,
+   "blob_sha": "2905b8db59795aaefb4b09c071fa693a98a23f5c"
+  },
+  {
+   "path": "research/603338-浙江鼎力/浙江鼎力-深挖追问表-2026-12-25.md",
+   "size": 31185,
+   "blob_sha": "b72865e361b67050e252088925caa551be4a2337"
+  },
+  {
+   "path": "research/603338-浙江鼎力/浙江鼎力-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13712,
+   "blob_sha": "a58660d32bdb72f1e88b8dc27ab5912eb1c21f83"
+  },
+  {
+   "path": "research/603444-吉比特/audit/audit_results.json",
+   "size": 3094,
+   "blob_sha": "af03cf320cf8d90103e6e94c79f75b5f0dea2858"
+  },
+  {
+   "path": "research/603444-吉比特/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "5f033ccef08e038432712436369ff976d845ff40"
+  },
+  {
+   "path": "research/603444-吉比特/audit/审计说明-2026-12-25.md",
+   "size": 1199,
+   "blob_sha": "5ec2169c739c64b00472a5cb814219e55cfb9918"
+  },
+  {
+   "path": "research/603444-吉比特/db_metrics.json",
+   "size": 15101,
+   "blob_sha": "7c025592b8f91aed0e39b74deab6ad60d29091ff"
+  },
+  {
+   "path": "research/603444-吉比特/derived_metrics.json",
+   "size": 857,
+   "blob_sha": "67d17389cb1609724231627df81a17334dcb0eed"
+  },
+  {
+   "path": "research/603444-吉比特/evidence_ledger_draft.jsonl",
+   "size": 14374,
+   "blob_sha": "fdf13cc0f7bfe39bf91380d21104f2812cc1a585"
+  },
+  {
+   "path": "research/603444-吉比特/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/603444-吉比特/targets.json",
+   "size": 161,
+   "blob_sha": "d2bc02aa2015fcd64168512dca77d604c832511a"
+  },
+  {
+   "path": "research/603444-吉比特/吉比特-深挖追问表-2026-12-25.md",
+   "size": 31203,
+   "blob_sha": "0c7d071dd9bb6bba8cf073cd87ed52c4c53d87fc"
+  },
+  {
+   "path": "research/603444-吉比特/吉比特-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13998,
+   "blob_sha": "ae09d702ea7c0de8447afebc39de9d358f81fedd"
+  },
+  {
+   "path": "research/603568-伟明环保/audit/audit_results.json",
+   "size": 2914,
+   "blob_sha": "2450bc3cc76a5608cd0bf4bb0bb2410b78311ec7"
+  },
+  {
+   "path": "research/603568-伟明环保/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "708a7dfd6ef3f33cf9d9f75aceb8080e9203c4ad"
+  },
+  {
+   "path": "research/603568-伟明环保/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "63bc1e239d42b12eacde6305202b699630bc8a1c"
+  },
+  {
+   "path": "research/603568-伟明环保/db_metrics.json",
+   "size": 15141,
+   "blob_sha": "89e7a793096d3014d838c4fd015fd7bcfc685cad"
+  },
+  {
+   "path": "research/603568-伟明环保/derived_metrics.json",
+   "size": 847,
+   "blob_sha": "80aa7dabfae776d3ca37cc583456d1d0f5f4eaf0"
+  },
+  {
+   "path": "research/603568-伟明环保/evidence_ledger_draft.jsonl",
+   "size": 13617,
+   "blob_sha": "5ddda4d22c1d2fe3b3668d0a93110c0793752014"
+  },
+  {
+   "path": "research/603568-伟明环保/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/603568-伟明环保/targets.json",
+   "size": 164,
+   "blob_sha": "4ba13b9b6ea6284abbc4a4aaa0923355fddad339"
+  },
+  {
+   "path": "research/603568-伟明环保/伟明环保-深挖追问表-2026-12-25.md",
+   "size": 30918,
+   "blob_sha": "bbd909df4289b98b215d2f0a67f141c32e51da89"
+  },
+  {
+   "path": "research/603568-伟明环保/伟明环保-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13581,
+   "blob_sha": "4a35847652bf3ab44a670585ea370f3e388a5716"
+  },
+  {
+   "path": "research/603605-珀莱雅/audit/audit_results.json",
+   "size": 2903,
+   "blob_sha": "1703b9408db1e12271f2e7924913350f408ab337"
+  },
+  {
+   "path": "research/603605-珀莱雅/audit/ledger_check_report.json",
+   "size": 457,
+   "blob_sha": "2bc2b3476fbb6475715cb74ca7c69e178bc12d06"
+  },
+  {
+   "path": "research/603605-珀莱雅/audit/审计说明-2026-12-25.md",
+   "size": 1197,
+   "blob_sha": "e06f7b7efb0f4f3878fc5bd7f5d36bb789a87ea2"
+  },
+  {
+   "path": "research/603605-珀莱雅/db_metrics.json",
+   "size": 15142,
+   "blob_sha": "295dafc02a19d89d57f06cece64f879a2917ef48"
+  },
+  {
+   "path": "research/603605-珀莱雅/derived_metrics.json",
+   "size": 853,
+   "blob_sha": "a8ed934572f8b0570170771e49fe6c9ec792232b"
+  },
+  {
+   "path": "research/603605-珀莱雅/evidence_ledger_draft.jsonl",
+   "size": 13478,
+   "blob_sha": "47bddf3b5a8e7cbf34691e6cb51eed464cc1bb07"
+  },
+  {
+   "path": "research/603605-珀莱雅/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/603605-珀莱雅/targets.json",
+   "size": 161,
+   "blob_sha": "12559b4b7308adef3a5015dca24a7c88879286ee"
+  },
+  {
+   "path": "research/603605-珀莱雅/珀莱雅-深挖追问表-2026-12-25.md",
+   "size": 30748,
+   "blob_sha": "e61323258029f062f5828f13a5af04cc7f31ded8"
+  },
+  {
+   "path": "research/603605-珀莱雅/珀莱雅-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13717,
+   "blob_sha": "56df39df2b3c937090550230814e6fae729c98b1"
+  },
+  {
+   "path": "research/603816-顾家家居/audit/audit_results.json",
+   "size": 2909,
+   "blob_sha": "eccc61970826dced728b2fc85a463d2019148c20"
+  },
+  {
+   "path": "research/603816-顾家家居/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "8c567e87a6c6195f7e06ec05731897fb80856221"
+  },
+  {
+   "path": "research/603816-顾家家居/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "fc3d31259fd48a425e50eaa6bccc896cf1194d1d"
+  },
+  {
+   "path": "research/603816-顾家家居/db_metrics.json",
+   "size": 15128,
+   "blob_sha": "bafb7b1c6b81e4fb9f777ad5f6631a6009787add"
+  },
+  {
+   "path": "research/603816-顾家家居/derived_metrics.json",
+   "size": 851,
+   "blob_sha": "98e847e084d028adbd6bb8153e80639c14c75a3f"
+  },
+  {
+   "path": "research/603816-顾家家居/evidence_ledger_draft.jsonl",
+   "size": 13563,
+   "blob_sha": "5fb802c763e3a55ca9102c1bee9168d4fd157c1b"
+  },
+  {
+   "path": "research/603816-顾家家居/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/603816-顾家家居/targets.json",
+   "size": 164,
+   "blob_sha": "0a632794febbf2b831a389440c662b2b2e18a669"
+  },
+  {
+   "path": "research/603816-顾家家居/顾家家居-深挖追问表-2026-12-25.md",
+   "size": 30919,
+   "blob_sha": "6719169348f9f759dc701bbe1e4670e2b8d22567"
+  },
+  {
+   "path": "research/603816-顾家家居/顾家家居-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13812,
+   "blob_sha": "eb88a92ff7706698b843d6feb8092fc9c0257681"
+  },
+  {
+   "path": "research/603855-华荣股份/audit/audit_results.json",
+   "size": 2903,
+   "blob_sha": "56ed311b762900f6d6d5bf52055442b8c979d69a"
+  },
+  {
+   "path": "research/603855-华荣股份/audit/ledger_check_report.json",
+   "size": 460,
+   "blob_sha": "fca89b055604b25e523aefdcecfd9fde377cd69c"
+  },
+  {
+   "path": "research/603855-华荣股份/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "7a423efddd8d11f424fd4f94f87ed91af07129fd"
+  },
+  {
+   "path": "research/603855-华荣股份/db_metrics.json",
+   "size": 15273,
+   "blob_sha": "52aab386e7763c485197744f0674def8dcb008d1"
+  },
+  {
+   "path": "research/603855-华荣股份/derived_metrics.json",
+   "size": 845,
+   "blob_sha": "ad6b94003d2faf1ac7fd304c64e997f9f625cf85"
+  },
+  {
+   "path": "research/603855-华荣股份/evidence_ledger_draft.jsonl",
+   "size": 13542,
+   "blob_sha": "29de38a28a4168e30194d1bcac3ecf6176c0bbe9"
+  },
+  {
+   "path": "research/603855-华荣股份/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/603855-华荣股份/targets.json",
+   "size": 164,
+   "blob_sha": "201247802f17bd882193dfdc0dd9bb1fca540f1d"
+  },
+  {
+   "path": "research/603855-华荣股份/华荣股份-深挖追问表-2026-12-25.md",
+   "size": 30926,
+   "blob_sha": "3819207af305ca7ec780957e198486f6553e9166"
+  },
+  {
+   "path": "research/603855-华荣股份/华荣股份-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13583,
+   "blob_sha": "2c2b7ee954523aef461e445a58c0e5932ac7c90e"
+  },
+  {
+   "path": "research/603868-飞科电器/audit/audit_results.json",
+   "size": 2725,
+   "blob_sha": "51b5b3c5059926252ae2707ca37b709a659d1ab6"
+  },
+  {
+   "path": "research/603868-飞科电器/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "99ab034e40b1e1a4515af7faaa50a380d0b1078e"
+  },
+  {
+   "path": "research/603868-飞科电器/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "51fed9450d98d6da16306abaf4c02109f698bb52"
+  },
+  {
+   "path": "research/603868-飞科电器/db_metrics.json",
+   "size": 11887,
+   "blob_sha": "82ed018b0471851a08b3ba90a1c3b3911f543d8b"
+  },
+  {
+   "path": "research/603868-飞科电器/derived_metrics.json",
+   "size": 831,
+   "blob_sha": "297e375d2d714a2e922ee124828693e440057a0e"
+  },
+  {
+   "path": "research/603868-飞科电器/evidence_ledger_draft.jsonl",
+   "size": 12439,
+   "blob_sha": "9643ce3510ec5647f7e9001dd91eed36111d62cd"
+  },
+  {
+   "path": "research/603868-飞科电器/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/603868-飞科电器/targets.json",
+   "size": 164,
+   "blob_sha": "12815218ce00b7cc8c66321ed89a7d20f50d5bf0"
+  },
+  {
+   "path": "research/603868-飞科电器/飞科电器-深挖追问表-2026-12-25.md",
+   "size": 31142,
+   "blob_sha": "2b3fbf5522b2b4b50961b2d8a1c8429452e42078"
+  },
+  {
+   "path": "research/603868-飞科电器/飞科电器-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13495,
+   "blob_sha": "dafc1b848d78f37aea2fd46207d2a75cc70e9e32"
+  },
+  {
+   "path": "research/605099-共创草坪/audit/audit_results.json",
+   "size": 2916,
+   "blob_sha": "f7819e1506e3f6d955ca95a06eaf9ca54497249a"
+  },
+  {
+   "path": "research/605099-共创草坪/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "3f2cc1385f2dd94ef5e5866bb84d40a84ca49ca9"
+  },
+  {
+   "path": "research/605099-共创草坪/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "19cc2275ed6332048ae654c96c6a5411cf418ec3"
+  },
+  {
+   "path": "research/605099-共创草坪/db_metrics.json",
+   "size": 15022,
+   "blob_sha": "c6a13b663cbb67947313de12d52eba34f90084cc"
+  },
+  {
+   "path": "research/605099-共创草坪/derived_metrics.json",
+   "size": 839,
+   "blob_sha": "78c08d6f0fd19120348c4612089b618f6bb28936"
+  },
+  {
+   "path": "research/605099-共创草坪/evidence_ledger_draft.jsonl",
+   "size": 13573,
+   "blob_sha": "72524c5de2047b8b8e12d72488ff7f71f49e1f53"
+  },
+  {
+   "path": "research/605099-共创草坪/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/605099-共创草坪/targets.json",
+   "size": 164,
+   "blob_sha": "e2949c6b91ee5694952d66752362285d22aaf7d7"
+  },
+  {
+   "path": "research/605099-共创草坪/共创草坪-深挖追问表-2026-12-25.md",
+   "size": 30948,
+   "blob_sha": "6eb974b2c3d8d8bffc1983c93f7478b16f098196"
+  },
+  {
+   "path": "research/605099-共创草坪/共创草坪-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13576,
+   "blob_sha": "f06b091ae60da2fba5c232570998de58642fb663"
+  },
+  {
+   "path": "research/605117-德业股份/README.md",
+   "size": 4393,
+   "blob_sha": "9e2f722a849abf973bafc9f55fd6cbf90486da6d"
+  },
+  {
+   "path": "research/605117-德业股份/audit/audit_facts.json",
+   "size": 5669,
+   "blob_sha": "c68222f96412b1e964898900fad1aefc887c49ba"
+  },
+  {
+   "path": "research/605117-德业股份/audit/audit_facts.py",
+   "size": 12952,
+   "blob_sha": "54f4702e0cdc794262b3db9a73351a109a9d627b"
+  },
+  {
+   "path": "research/605117-德业股份/audit/audit_results.json",
+   "size": 25671,
+   "blob_sha": "43c054cbd7150ad0681c254c8a9828dbb973d6a5"
+  },
+  {
+   "path": "research/605117-德业股份/audit/peer_comparison.json",
+   "size": 3768,
+   "blob_sha": "e63c2b714cffeaa010e29c6619f6aeb4dda32a9d"
+  },
+  {
+   "path": "research/605117-德业股份/audit/promotion_recommendation.json",
+   "size": 1376,
+   "blob_sha": "1b07ba1e40097c9e5d66dd357e4f7057b1b2c552"
+  },
+  {
+   "path": "research/605117-德业股份/audit/勘误回写记录-2026-12-24.md",
+   "size": 4908,
+   "blob_sha": "d074393f17a39a8a3bbfb890a8ea757a949019fa"
+  },
+  {
+   "path": "research/605117-德业股份/audit/独立证据审计报告-2026-12-24.md",
+   "size": 27109,
+   "blob_sha": "b7b2e1ed57640b69c3558cdb7f701d181988aa40"
+  },
+  {
+   "path": "research/605117-德业股份/build_ledger.py",
+   "size": 24238,
+   "blob_sha": "a53dc5199248747bef58610426b279fbcc672285"
+  },
+  {
+   "path": "research/605117-德业股份/derived_metrics.json",
+   "size": 1452,
+   "blob_sha": "3f65839f702abad2b365da27454bf01f9943670c"
+  },
+  {
+   "path": "research/605117-德业股份/evidence_ledger_draft.jsonl",
+   "size": 45863,
+   "blob_sha": "78806237a791e5a2696a77b88bcc782079781134"
+  },
+  {
+   "path": "research/605117-德业股份/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/605117-德业股份/sources.md",
+   "size": 4647,
+   "blob_sha": "e9b93efea9d7e1486eec91817198c1838653b254"
+  },
+  {
+   "path": "research/605117-德业股份/德业股份-深挖追问表-2026-12-25.md",
+   "size": 31547,
+   "blob_sha": "d67eb7a4561408c0285c87428c29e396b910bb39"
+  },
+  {
+   "path": "research/605117-德业股份/德业股份-第一份完整企业研究档案-2026-12-24.md",
+   "size": 50329,
+   "blob_sha": "b3cc0773b40ad9c2a6dbb827c55cc7da70ccf162"
+  },
+  {
+   "path": "research/605499-东鹏饮料/audit/audit_results.json",
+   "size": 2912,
+   "blob_sha": "229230372f4e73c62b19909e4a1455fdd89db808"
+  },
+  {
+   "path": "research/605499-东鹏饮料/audit/ledger_check_report.json",
+   "size": 437,
+   "blob_sha": "837ab1e81c5f0e04cd080a99c7f71e70a2016447"
+  },
+  {
+   "path": "research/605499-东鹏饮料/audit/审计说明-2026-12-25.md",
+   "size": 1203,
+   "blob_sha": "eba6d3965b60d9419cba5406942c1bcec1331345"
+  },
+  {
+   "path": "research/605499-东鹏饮料/db_metrics.json",
+   "size": 15156,
+   "blob_sha": "1839c77d14be6f8ccfcd1ff0232c4fcc5c925030"
+  },
+  {
+   "path": "research/605499-东鹏饮料/derived_metrics.json",
+   "size": 857,
+   "blob_sha": "8b83687e04d6c8380b94529c9b8895263fc14d8b"
+  },
+  {
+   "path": "research/605499-东鹏饮料/evidence_ledger_draft.jsonl",
+   "size": 13471,
+   "blob_sha": "d480069ec453c94aa8293c6eb5378afd0b7a68b4"
+  },
+  {
+   "path": "research/605499-东鹏饮料/pdf_todo.json",
+   "size": 8005,
+   "blob_sha": "6b3b2024acb67b4e5d402af29376a6005f07a8a5"
+  },
+  {
+   "path": "research/605499-东鹏饮料/targets.json",
+   "size": 164,
+   "blob_sha": "853435b090b06432a0a2472637b2f14569cbc624"
+  },
+  {
+   "path": "research/605499-东鹏饮料/东鹏饮料-深挖追问表-2026-12-25.md",
+   "size": 31378,
+   "blob_sha": "f48aebb300d1dd3bb071a3107b524b7cd3511884"
+  },
+  {
+   "path": "research/605499-东鹏饮料/东鹏饮料-第一份完整企业研究档案-2026-12-25.md",
+   "size": 13902,
+   "blob_sha": "8dae2f1161c1df2c66aa1f08d3b060b1bd3d114f"
+  },
+  {
+   "path": "scripts/audit_draft_batch.py",
+   "size": 3170,
+   "blob_sha": "d4128fd52c1e1a50b8364b84d60750b8cf176f5a"
+  },
+  {
+   "path": "scripts/batch_p1_draft.py",
+   "size": 55835,
+   "blob_sha": "cad4909a6609c596c11d1cc7706ab542490a8a3b"
+  },
+  {
+   "path": "scripts/batch_p1_stage.py",
+   "size": 5492,
+   "blob_sha": "d02f0f34a9095f5e54a1fa7d356bfd3800348062"
+  },
+  {
+   "path": "scripts/build_changes.py",
+   "size": 16447,
+   "blob_sha": "91f20e428dfb4bcd40703d491205baec491e0a2c"
+  },
+  {
+   "path": "scripts/build_classic_checks.py",
+   "size": 7706,
+   "blob_sha": "5bb83b3d5242bdf4ff4d25234df5bed553398185"
+  },
+  {
+   "path": "scripts/build_deep_dive_questions.py",
+   "size": 45365,
+   "blob_sha": "c8ce28f6b9575a3fe059905813bc5e4bf1219bf1"
+  },
+  {
+   "path": "scripts/build_entry_page.py",
+   "size": 13945,
+   "blob_sha": "b5c13bc0df5f6a5da8a2738501254fe54ed89c11"
+  },
+  {
+   "path": "scripts/build_omission_report.py",
+   "size": 22447,
+   "blob_sha": "c1fca8c343539e8eaf2ccbee22cf8413ad0d18e0"
+  },
+  {
+   "path": "scripts/build_p1_cards.py",
+   "size": 8095,
+   "blob_sha": "ec3fb3d0ad399f4f9b3feaa11d72bcaf6fc25381"
+  },
+  {
+   "path": "scripts/build_price_layer_page.py",
+   "size": 16007,
+   "blob_sha": "bc91ab1e5ae0d9f5c97ca04537ff094aa604cb37"
+  },
+  {
+   "path": "scripts/build_queue_workbench.py",
+   "size": 42987,
+   "blob_sha": "52d4a5b1f231d8ba2ea5ce2bb139b07772043e8e"
+  },
+  {
+   "path": "scripts/build_signoff_prototype.py",
+   "size": 38990,
+   "blob_sha": "d4bedf902cbf3b7361298361cfc45305e14b564a"
+  },
+  {
+   "path": "scripts/build_valuation_dashboard_v22.py",
+   "size": 11664,
+   "blob_sha": "86796c22e32eea2e57747faa8fb03e604ec0bc41"
+  },
+  {
+   "path": "scripts/capture_screenshots.py",
+   "size": 3446,
+   "blob_sha": "037b4533b542208c6634e061147d90c975c70c25"
+  },
+  {
+   "path": "scripts/dividend_review.py",
+   "size": 38364,
+   "blob_sha": "b363b8b8b414fc10f24078562819e29276da8561"
+  },
+  {
+   "path": "scripts/dividend_review_template.html",
+   "size": 20017,
+   "blob_sha": "84a3de2c1500551e4ff466fac8a1f603f2ccc9d5"
+  },
+  {
+   "path": "scripts/dsm_daily.py",
+   "size": 10561,
+   "blob_sha": "281feb900f9ab78d1816665bf206f8db5daa54e0"
+  },
+  {
+   "path": "scripts/full_market_scan.py",
+   "size": 10631,
+   "blob_sha": "6615df97b7c12834648e4ec45f4fabc3df4ed4c7"
+  },
+  {
+   "path": "scripts/full_market_screen.py",
+   "size": 33836,
+   "blob_sha": "6538cea067e95f240e07e45f4eb702cbe95bd59d"
+  },
+  {
+   "path": "scripts/market_review.py",
+   "size": 27426,
+   "blob_sha": "116ca9c84335a0d80be00756328411b5b040488b"
+  },
+  {
+   "path": "scripts/md_to_html.py",
+   "size": 5764,
+   "blob_sha": "71b7c6ae7d8f821972113e18b1a90e90470e9ccf"
+  },
+  {
+   "path": "scripts/periodic_review.py",
+   "size": 42366,
+   "blob_sha": "2e7f5c0fff606eb1367a43902b49c37a0825fd23"
+  },
+  {
+   "path": "scripts/quarterly_update.py",
+   "size": 9858,
+   "blob_sha": "06078217ad5fe403658cc031ad4cd35c2c4aedd0"
+  },
+  {
+   "path": "scripts/research_kit/api_expand.py",
+   "size": 9087,
+   "blob_sha": "4d93396bfe5788ae7b5007241ff0a88321fbea40"
+  },
+  {
+   "path": "scripts/research_kit/api_extras.py",
+   "size": 7300,
+   "blob_sha": "2e7a0bb120cc9de3affeb3e45e0a5588fc21f6b3"
+  },
+  {
+   "path": "scripts/research_kit/api_recheck.py",
+   "size": 39274,
+   "blob_sha": "ed268887dd98ced7e989e1692150ca1ac98e8157"
+  },
+  {
+   "path": "scripts/research_kit/classic_checks.json",
+   "size": 34804,
+   "blob_sha": "8473e458b5bbbbef5870453d6b9b73671a3e11c2"
+  },
+  {
+   "path": "scripts/research_kit/db_lookup.py",
+   "size": 16339,
+   "blob_sha": "11d891a226b8dd6480437dbef1b5effc28155bd8"
+  },
+  {
+   "path": "scripts/research_kit/ledger_check.py",
+   "size": 4247,
+   "blob_sha": "5d33ce598268579e4f876acb013aa535d724c675"
+  },
+  {
+   "path": "scripts/research_kit/pipeline.py",
+   "size": 12905,
+   "blob_sha": "0871e32f06fc862355cd87309b05b62db75b3e3d"
+  },
+  {
+   "path": "scripts/research_kit/pipeline_config.json",
+   "size": 1804,
+   "blob_sha": "c1dd920a29b76402d53c0437f99c00ece9c36813"
+  },
+  {
+   "path": "scripts/research_kit/pipeline_config.py",
+   "size": 2221,
+   "blob_sha": "413d36075ad1a88b8ebf49eddcb89998216e71ed"
+  },
+  {
+   "path": "scripts/research_kit/research_kit.py",
+   "size": 6076,
+   "blob_sha": "0b5fd40d9299a5063d9e9507b10dc6f8ba6d7c54"
+  },
+  {
+   "path": "scripts/research_kit/s1_fetch.py",
+   "size": 13021,
+   "blob_sha": "ed4e5713b6fcca191f48ae44c019733e17772982"
+  },
+  {
+   "path": "scripts/research_kit/s1_scan.py",
+   "size": 5162,
+   "blob_sha": "a2061eec101d84c050a6b5433db1939e020c1926"
+  },
+  {
+   "path": "scripts/research_kit/signoff.py",
+   "size": 19080,
+   "blob_sha": "e0b2a372b6d31d68de5ec7a54c0d11d7c2081d44"
+  },
+  {
+   "path": "scripts/scan_evidence_page_hits.py",
+   "size": 5285,
+   "blob_sha": "e77a5671f9ff7725abd54f951206c17de4f210b1"
+  },
+  {
+   "path": "src/brand_audit.py",
+   "size": 5898,
+   "blob_sha": "4b2f52e19d971b6ec08bf59823733bf19abd47e8"
+  },
+  {
+   "path": "src/cli.py",
+   "size": 7293,
+   "blob_sha": "8f08b8c57a86a47c386fb6225e2469bcbb203fb6"
+  },
+  {
+   "path": "src/dashboard.py",
+   "size": 17295,
+   "blob_sha": "18e30ad7a955dcceba7805179c6b10dfa5a62f89"
+  },
+  {
+   "path": "src/deltas.py",
+   "size": 4636,
+   "blob_sha": "d4a53af4765168ae56daf57a4cf0c58dfe97c97f"
+  },
+  {
+   "path": "src/evidence.py",
+   "size": 7449,
+   "blob_sha": "4734a3a294fa40378a85db2bbd5112b7c1025314"
+  },
+  {
+   "path": "src/fetch_anchors.py",
+   "size": 4612,
+   "blob_sha": "6fc0d08ccc640aa6a4e3ffda4239f41867e722e7"
+  },
+  {
+   "path": "src/p1_additions.py",
+   "size": 16541,
+   "blob_sha": "7fb472bdb97b3ebfe718e7a15a16c75be0d63cba"
+  },
+  {
+   "path": "src/periods.py",
+   "size": 3796,
+   "blob_sha": "9158afeab2f281244ac660b1774e1b9cda43fbb8"
+  },
+  {
+   "path": "src/quarterly_data.py",
+   "size": 9478,
+   "blob_sha": "dc93be21d92f23e8061140fcf58eb7e10d063fd8"
+  },
+  {
+   "path": "src/registry.py",
+   "size": 8440,
+   "blob_sha": "7f83df3cbb744aa5911df4da5a508228e5593ecf"
+  },
+  {
+   "path": "src/report_pages.py",
+   "size": 18481,
+   "blob_sha": "4dbf72a360cc633c638efe02294c5eb606adb00e"
+  },
+  {
+   "path": "src/reports.py",
+   "size": 12018,
+   "blob_sha": "04270470f8e8d21ddd4155557b8de4e51405996c"
+  },
+  {
+   "path": "src/research.py",
+   "size": 43561,
+   "blob_sha": "e03469eb80e2cf185f94c70ef9e941f4f5989d12"
+  },
+  {
+   "path": "src/research_queue.py",
+   "size": 19858,
+   "blob_sha": "76ade42d1334e0264e9cb8d4dfa95d4e55b60dc8"
+  },
+  {
+   "path": "src/rules.py",
+   "size": 15570,
+   "blob_sha": "09e01c3c96056900c7c7005a2e90f35026a1fd7f"
+  },
+  {
+   "path": "src/statistics_review.py",
+   "size": 9219,
+   "blob_sha": "c70a6af7ef2e74bd847d440d89017ff4b6fac9e0"
+  },
+  {
+   "path": "src/terminal.py",
+   "size": 129510,
+   "blob_sha": "81d907ee69f14bc2fb2c887e23624ae30c3e9ed5"
+  },
+  {
+   "path": "tests/test_api_recheck.py",
+   "size": 3916,
+   "blob_sha": "80a1d605fb925d8be61414af9d0551ee99918e0b"
+  },
+  {
+   "path": "tests/test_brand.py",
+   "size": 2871,
+   "blob_sha": "70d7b28400f15a14d06657d31c8bcc7d6ff1e2ac"
+  },
+  {
+   "path": "tests/test_deep_dive.py",
+   "size": 6027,
+   "blob_sha": "f79f5da6634f3f6e9b38ca5960dded9807bb6e6b"
+  },
+  {
+   "path": "tests/test_dividend_review.py",
+   "size": 34396,
+   "blob_sha": "17acda67a5a3bc3ee48be1d2aea9a2474dfadf9b"
+  },
+  {
+   "path": "tests/test_dsm_daily.py",
+   "size": 5966,
+   "blob_sha": "e071bbf1f09d4696fe7c60435d251a4392fa183e"
+  },
+  {
+   "path": "tests/test_market_review.py",
+   "size": 11391,
+   "blob_sha": "7f0fdb03e5406224732a6e5ae3a4aab044ad5355"
+  },
+  {
+   "path": "tests/test_p1_additions.py",
+   "size": 7956,
+   "blob_sha": "f096fb9d658d7f05f6e3bd3acaaf44264f75e2c2"
+  },
+  {
+   "path": "tests/test_periodic_review.py",
+   "size": 9870,
+   "blob_sha": "63bec76d6c69371e42da808c417e5efeee74a099"
+  },
+  {
+   "path": "tests/test_pipeline.py",
+   "size": 5190,
+   "blob_sha": "fa9ea3dbb864df1a6a94f0aa304c75c14eef94d3"
+  },
+  {
+   "path": "tests/test_quarterly_update.py",
+   "size": 6731,
+   "blob_sha": "2b1e6f3c3521b3e97b611fa2b38dd9bfd4bb9d61"
+  },
+  {
+   "path": "tests/test_research_queue.py",
+   "size": 10563,
+   "blob_sha": "bd814832798d7a2441a66afaddb4d47a7dd73026"
+  },
+  {
+   "path": "tests/test_signoff.py",
+   "size": 4718,
+   "blob_sha": "bcc6ad3eea3072a750341fa3048e97d7097a5c81"
+  },
+  {
+   "path": "tests/test_statistics.py",
+   "size": 11127,
+   "blob_sha": "6945aab57dd5d468951364f6a4d7de1104aad6a2"
+  },
+  {
+   "path": "tests/test_system.py",
+   "size": 15972,
+   "blob_sha": "f2270d8bbbc79e798cf3fdf32655b7fd4b40d739"
+  },
+  {
+   "path": "tests/test_valuation_dashboard_v22.py",
+   "size": 3928,
+   "blob_sha": "4b614f303d1d072650674f6fac908413795378de"
+  }
+ ]
+}

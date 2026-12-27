@@ -1,16 +1,16 @@
 # CURRENT_STATE — 当前真实状态快照（新 AI 开工第一份必读）
 
-> 最后核对时间：**2026-12-27 10:10（北京时间）**，核对基准：公开仓远端 `main` `ec47e273`（含本次 v2.6.4 交接建设前的状态）+ DSM 远端 `2e84283` + 私有仓远端 `ff1afe6` 与本地工作区实测。
+> 最后核对时间：**2026-12-27 10:35（北京时间）**，核对基准：公开仓 `v2.6.5`（交接建设 `v2.6.4` 之后补充私有仓同步与边界说明）+ DSM 远端 `2e84283` + **私有仓远端 `5911b60`（tag `v2.1.0-research-2026-12-27`，已完成同步）**。
 > **注意时效**：本文件描述的是写入时刻的状态。如果你看到的日期已晚于 2026-12-28，52 周回撤覆盖数等每日指标请以 `data/company_cards.json` 实测和 `registry.json` 最新条目为准，并顺手更新本节。
 
 ## 1. 一句话现状
-公开仓已是「观企 · 公司卡片目录」工作台（v2.6.3 已上线，本次交接建设升为 **v2.6.4**）：178 家卡片 + 观企偏好分 + FCF/资产负债 + 利息保障/减值/SBC/52周回撤派生 + 高股息 A/B1/B2/C/D 介入复核（规则 v1.2.0），数据由 DSM 每交易日 16:35 采集后自动推送构建并部署 GitHub Pages。老的 v2.1.1 估值雷达仓库结构保留在 tag `v2.1.1`（`f95f65a`）。
+公开仓已是「观企 · 公司卡片目录」工作台（当前版本 **v2.6.5**，上一业务版本 v2.6.3 引入 income/SBC/52周派生，v2.6.4 建 AI_HANDOFF 交接体系）：178 家卡片 + 观企偏好分 + FCF/资产负债 + 利息保障/减值/SBC/52周回撤派生 + 高股息 A/B1/B2/C/D 介入复核（规则 v1.2.0），数据由 DSM 每交易日 16:35 采集后自动推送构建并部署 GitHub Pages。**私有研究仓 `guanqi-research` 已于 2026-12-27 完成补同步**（远端 commit `5911b60`，tag `v2.1.0-research-2026-12-27`），两仓分工与哪些内容不进 GitHub 见公开仓 `README.md`「## 0.」节与 `REPO_MAP.md`。老的 v2.1.1 估值雷达仓库结构保留在 tag `v2.1.1`（`f95f65a`）。
 
 ## 2. 版本与规则一览（改规则必须同步这里与测试）
 
 | 项目 | 当前版本 / 配置 | 关键口径与基线数字 | 校验位置 |
 |---|---|---|---|
-| 观企仓库版本（CHANGELOG） | **v2.6.4**（2026-12-27） | 上一业务版本 v2.6.3（income/SBC/52周卡片派生） | `CHANGELOG.md` |
+| 观企仓库版本（CHANGELOG） | **v2.6.5**（2026-12-27） | v2.6.4 建交接体系；v2.6.5 私有仓补同步并在公开仓写明两仓边界；业务最新 v2.6.3 | `CHANGELOG.md` |
 | 观企偏好分 | 质量 40 / 估值 25 / 股东回报 15 / 成长 10 / 季报健康 10（%） | 178 家内百分位加权，缺失 50 中性，**J 不进分** | `pref_meta` / `test_05` |
 | 价格层规则 `market_review_rules.json` | **v2.0.0** | KDJ(9,3,3)、`min_bars=120`；日 J<20 超卖 / J<0 共振新低 / J>80 超买；无月线周线红黄绿 | `test_01` / `test_02` |
 | 季报三色规则 `review_rules.json` | **v1.0.0**（本次已补入公开仓 `pipeline/research-system/config/`） | 红：ST/累计归母≤-30%/单季亏损/单季同比≤-50%；黄：累计归母≤-10% 等 8 项 | `output/periodic_review/季报复核-2026Q3.json` |
@@ -37,7 +37,7 @@
 |---|---|---|---|
 | `logic77lhl/china-quality-equity-research` | Public | 审计起点 `ec47e273`（CI daily delivery）；v2.6.3 业务提交 `7594a7f9` | tag `v2.1.1` = `f95f65a`（旧雷达审计基线） |
 | `logic77lhl/daily-stock-metrics` | Public | `2e84283`（CI 纳入 test_fundamentals）；`baca1ff`（sbc.csv）、`6d4f372`（income+52周） | tag `pre-simplify` = `4858c323`；工作日北京 16:35 外部 cron dispatch 为主触发，3 档 schedule 兜底 |
-| `logic77lhl/guanqi-research` | **Private** | 远端 `ff1afe6`（tag `v2.0.1-research-2026-12-24`） | **重要**：本地 `research-system/` 是它的 clone，但有 **158 行未提交/未跟踪变更**自 12-24 后一直没推私有仓（含 `research_kit/`、A–H 草稿、105 项 pytest 对应的新代码） |
+| `logic77lhl/guanqi-research` | **Private** | 远端 **`5911b600f2f99d2aef08b39cd5f00d4116a3c156`**（tag **`v2.1.0-research-2026-12-27`**） | **已同步**：本地 `research-system/`（即该仓 clone）含 1,180 个跟踪文件、0 未提交积压（此前停在 12-24 `ff1afe6`）。`raw/` PDF、`output/` 等仍只在本地不入 GitHub。无私有权限设备可看 `private_repo_manifest.json` 目录清单 |
 
 ## 6. 进行中任务登记（正在做但还没写完 handoff 的活；开工前先扫这里避免撞车）
 > 格式：`开始时间 | ai_tool/model | device_label | 正在改的文件/范围`
@@ -45,5 +45,5 @@
 
 ## 7. 已知下一步事项（优先级从高到低）
 1. **2026-12-28（周一，下一交易日）52 周回撤自动落地上线复核**（无需手动触发）：DSM 16:35 采集 → 写 `output/2026-12-28/DONE` → 自动 dispatch 观企 `daily-delivery.yml`（`as_of=2026-12-28`）→ `metrics_2026-12-28.csv` 含 `52周最高/52周最低/距52周高%` → 卡片 `drawdown52.available=true`、去掉「待更新」提示。预期 178 家均可算（预演中位回撤 -24.57%、回撤 >30% 为 72 家）。周二后做一次线上验收即可，完成后更新 `CURRENT_STATE.md`。
-2. **本地私有仓 `research-system` 的 158 项变更是否同步到私有仓 `guanqi-research`**：需用户明确拍板（先做 token/敏感信息扫描，再按 `.gitignore` 排除 `raw/`、`output/`、PDF 提取件提交推送）。**换电脑用户在私有仓同步前，只能从原电脑拷贝本地目录才能拿到 12-25 之后的产线进展。**
+2. **私有仓后续同步纪律（本次历史欠账已补齐，以后别攒着）**：以后在私有仓 `guanqi-research`（本地 `research-system/`）做的实质改动，完成并测试后应及时推私有远端（若攒了未推改动，在此节写明）；写公开仓 `AI_HANDOFF/` 条目时只写摘要与私有 commit SHA（不要贴私有正文），并跑 `python AI_HANDOFF/update_private_manifest.py --repo-dir <本地 research-system 路径> --tag <tag>` 更新目录清单。注意：**原始 PDF / `raw/` / `output/` 永远不进 GitHub**，换电脑仍需重采或拷贝；没有私有仓权限的外部 AI（如未授权网页版 ChatGPT）只能看公开仓和 manifest，不要对它谎称读到了私有文件正文。
 3. **未启动的高股息 v1.3.0 候选方向**（需先出「仅测算不改规则」的差异清单给用户确认）：利息保障阈值、52 周深回撤价值陷阱、减值/归母偏高、SBC/归母偏高红旗；特别分红标记（`dividends.csv` 目前无特别分红标记字段）；行业中性化阈值。

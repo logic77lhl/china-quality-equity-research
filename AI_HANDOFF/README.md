@@ -19,6 +19,7 @@
 | 4 | `HANDOFF_LOG.md` + `registry.json` | 查历史：某个功能是谁、什么时候、按什么思路做的（`registry.json` 是机器可读版） |
 | 5 | `entries/*.md` | 单次任务的完整过程细节（含踩坑、试错、被否决的方案） |
 | 参考 | `AUDIT_2026-12-27.md` | 2026-12-27 对三个相关仓库做的全量复核报告（含发现的问题与处理状态） |
+| 参考 | `private_repo_manifest.json` + `update_private_manifest.py` | 私有仓 `guanqi-research` 的已跟踪文件目录清单（只有路径/大小/blob sha 与 commit/tag，**不含正文**），供无私有仓权限的外部 AI 查看结构与同步版本；同步私有仓后用脚本刷新 |
 | 模板 | `TEMPLATE.md` | 写新记录时复制它，**禁止只写两三句流水账** |
 
 ## 给下一位 AI 的启动提示词（直接复制发给它）

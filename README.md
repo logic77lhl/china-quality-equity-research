@@ -5,9 +5,27 @@
 > **多电脑 / 多手机 / 多 AI 交接与过程记录（新增）：**
 > - 在线可读总览页（手机直接点）：[本期交付/AI协作与交接记录.html](https://logic77lhl.github.io/china-quality-equity-research/本期交付/AI协作与交接记录.html)
 > - 仓库目录与规则 Markdown：[`AI_HANDOFF/`](https://github.com/logic77lhl/china-quality-equity-research/tree/main/AI_HANDOFF)（新接手 AI 先读 `AI_HANDOFF/CURRENT_STATE.md`、`PROTOCOL.md`、`REPO_MAP.md`、`HANDOFF_LOG.md`）
-> - 相关仓：`logic77lhl/daily-stock-metrics`（Public，数据采集 DSM）、`logic77lhl/guanqi-research`（**Private**，研究执行工作台私有仓；公开仓不包含完整深研草稿与产线代码）
+> - 相关仓：`logic77lhl/daily-stock-metrics`（Public，数据采集 DSM）、`logic77lhl/guanqi-research`（**Private**，研究执行工作台私有仓，已于 2026-12-27 同步至 `5911b60` / tag `v2.1.0-research-2026-12-27`；公开仓与私有仓分工详见下方「## 0.」节）
 
 一页看清「这个名单一共有哪些公司」，点任意一家打开统一公司卡片：优势与核心指标、近 5/10 年营收与利润、最近季度、分红、护城河/首要验证点、最新季报与 KDJ-J 价格信号。首页顶部「延伸页面」可进入 **高股息介入观察**（178 家 A/B1/B2/C/D 研究介入等级与条件化观察阈值）。
+
+## 0. 公开仓与私有研究仓的分工与同步状态（换电脑 / 换 AI 必读）
+
+本项目有两个放研究代码与数据的仓库，可见性完全不同。**没有权限的设备或外部 AI（例如未登录 GitHub 授权的 ChatGPT 网页）打不开私有仓，只能看公开仓。**
+
+| 对比项 | 本公开仓 `china-quality-equity-research`（Public） | 私有研究仓 `guanqi-research`（**Private**） |
+|---|---|---|
+| 地址 | https://github.com/logic77lhl/china-quality-equity-research | https://github.com/logic77lhl/guanqi-research （未授权访问会 404） |
+| 定位 | **交付面与在线工作台**：Pages 在线页面、178 家公司汇总卡片、规则配置、每日自动流水线 | **研究执行工作台**：A–H 深研产线源码、公司档案与草稿台账、季度复核计算脚本 |
+| 放什么 | `index.html` 与 `data/company_cards.json`（178 家汇总卡片）；`config/*.json`（价格层/高股息/季报规则）；`pipeline/` 精简产线（含 `dividend_review.py`、`market_review.py` 等）；`本期交付/` 快照；`AI_HANDOFF/` 交接记录与 `private_repo_manifest.json`（私有仓文件目录清单，不含正文） | `src/`、`tests/`（105 项 pytest）；`scripts/` 完整产线（含 `periodic_review.py` 季报计算、`research_kit/`、`batch_p1_draft.py` 等）；`config/`；`research/<代码>-<名称>/` **104 家公司** A–H 研究档案、`evidence_ledger_draft.jsonl` 草稿台账（`verified=0`）与审计脚本；研究设计与验收 `docs/*.md` |
+| 不放什么 | **故意不放** 104 家完整深研底稿/草稿台账正文、`research_kit` 与 `periodic_review.py` 源码、任何原始 PDF / PDF 全文文本、任何密钥 | **故意不放**（`.gitignore` 强制排除）`research/**/raw/` 原始 PDF 与接口缓存、`research/**/audit/text/` 全文提取、`output/` 本地产物与留档、`docs/screenshots/`、`.venv/`、`.env*` |
+| 当前同步状态（2026-12-27） | 远端 `main` 持续由流水线/AI 提交更新，最新见 `git log -1` | **已于 2026-12-27 完成补同步**：commit **`5911b600f2f99d2aef08b39cd5f00d4116a3c156`**，标签 **`v2.1.0-research-2026-12-27`**（共 **1,180** 个跟踪文件；本次补推 1,138 个文本文件前经密钥扫描 0 命中、`pytest` **105 passed**）。此前远端停在 12-24 `ff1afe6`。 |
+
+**换电脑 / 换设备怎么拿全：**
+1. 只克隆本公开仓 → 得到在线工作台与全部规则/快照/交接记录，日常卡片使用与规则测算足够；本地跑公开仓单测：`python -m unittest discover -s tests -v`（纯标准库，9 项）。
+2. 若授权并有权限克隆**私有仓**（建议目录名 `research-system`）→ 得到完整深研代码、105 项测试与 104 家公司研究档案/草稿台账。**但原始 PDF、`raw/` 接口缓存与 `output/` 不在 GitHub**，需要在新机重新运行采集脚本或从原机拷贝；旧雷达快照相关脚本还依赖同级 `github_repo/china-quality-equity-research`（需 `v2.1.1` tag）与 `config.json` / venv 路径配置（详见私有仓 README「2026-12-27 多设备全量同步说明」与 `AI_HANDOFF/REPO_MAP.md`）。
+3. 若使用的是**没有私有仓权限的外部 AI 或手机网页** → 它仍能读公开仓 `AI_HANDOFF/` 与 [`AI_HANDOFF/private_repo_manifest.json`](AI_HANDOFF/private_repo_manifest.json)（列出私有仓已跟踪文件的路径/大小/blob sha 及对应 commit/tag，**不含私有正文**），从而知道私有仓里有什么、版本对不对；要让它读私有文件正文，必须在有私有仓访问权限的环境（本机或已授权连接器的客户端）中运行。
+4. **严禁反向搬运**：不要把私有仓的研究草稿正文、草稿台账或 PDF 原文复制/推送到本公开仓，也不要把私有仓改成 Public（涉及第三方数据许可与版权，且违背草稿隔离设计）。
 
 ## 1. 数据怎么来（采集在 DSM，推过来）
 

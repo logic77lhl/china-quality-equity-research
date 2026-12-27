@@ -516,6 +516,24 @@ class DsmPipelineTest(unittest.TestCase):
                 self.assertIsNone(secret_pat.search(p.read_text(encoding="utf-8", errors="ignore")),
                                   f"疑似密钥内容: {p.name}")
 
+        # 私有仓目录清单（给无私有权限的 AI 看）：存在、计数自洽、无私有正文路径（PDF/raw/text）
+        mf_path = hd / "private_repo_manifest.json"
+        self.assertTrue(mf_path.is_file(), "缺少 private_repo_manifest.json")
+        mf = json.loads(mf_path.read_text(encoding="utf-8"))
+        self.assertEqual(mf.get("visibility"), "private")
+        self.assertEqual(mf.get("repo"), "logic77lhl/guanqi-research")
+        self.assertRegex(mf.get("commit", ""), r"^[0-9a-f]{40}$")
+        self.assertIsInstance(mf.get("files"), list)
+        self.assertEqual(mf.get("file_count"), len(mf["files"]))
+        self.assertGreater(len(mf["files"]), 0)
+        for f in mf["files"]:
+            low = f["path"].lower()
+            self.assertFalse(low.endswith(".pdf") or "/raw/" in f"/{low}" or "/audit/text/" in f"/{low}",
+                             f["path"])
+        self.assertIn(mf["commit"][:8], (hd / "CURRENT_STATE.md").read_text(encoding="utf-8"),
+                      "CURRENT_STATE 私有仓 HEAD 与 manifest commit 不一致")
+        self.assertIn("update_private_manifest.py", (hd / "PROTOCOL.md").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

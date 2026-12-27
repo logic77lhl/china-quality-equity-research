@@ -57,6 +57,11 @@ AI_HANDOFF/entries/YYYY-MM-DD_<ai-tool>-<model-short>_<任务slug>.md
    ```
    （若改了高股息或本地私有产线，还要跑本地私有仓 `research-system` 的 `pytest tests -q`，并在记录里写清在哪台机器哪个目录跑的、结果多少。）
 
+### 私有仓改动的额外同步纪律（防止多机断档）
+- 如果你在本地 `research-system/`（私有仓 `logic77lhl/guanqi-research` 的 clone）改了代码、测试、配置或新增研究档案，**提交并测试通过后应同时推送到私有仓 `main`**（不要像 12-24～12-27 那样在本地积压 1000+ 文件却不推）。推前照例做密钥扫描并检查 `.gitignore`（PDF、`raw/`、`audit/text/`、`output/`、截图绝不入库）。
+- 推完私有仓后，回到公开仓更新交接记录时：**entry 里只写摘要、文件路径计数和私有 commit SHA，不复制私有草稿正文/台账内容到公开仓**；并运行 `python AI_HANDOFF/update_private_manifest.py --repo-dir <私有仓本地路径> --tag <同步tag>` 刷新公开仓的 `private_repo_manifest.json`（这样无私有权限的外部 AI 也能看到私有仓目录结构已更新）。
+- 诚实原则：你所在环境若打不开私有仓（`github.com/logic77lhl/guanqi-research` 返回 404），说明没有私有仓权限。这时只能引用公开仓的摘要与 manifest，**禁止编造私有仓里的具体数值**。
+
 ## 5. 提交、推送与多机并发（极易踩坑）
 
 1. **远端 `main` 会被 GitHub Actions 自动提交**：每次 `daily-delivery.yml` 成功都会以 `github-actions[bot]` 提交 `daily delivery ...`。

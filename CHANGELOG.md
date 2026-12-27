@@ -1,5 +1,13 @@
 # 变更记录
 
+## v2.6.5 — 2026-12-27
+
+- **私有研究仓 `guanqi-research` 完成补同步，并在公开仓写明公开/私有边界**（仅文档与清单脚本，未改任何规则与卡片业务数据）：
+  - 私有仓 `main` 从 `ff1afe6` 推进到 **`5911b600f2f99d2aef08b39cd5f00d4116a3c156`**，新增标签 `v2.1.0-research-2026-12-27`；本次补推 12-25～12-27 积压的 **1,138 个文本文件**（完整产线脚本/`research_kit/`/`periodic_review.py`、配置、测试、104 家公司 A–H 研究档案与草稿台账、设计/审计文档），推送前密钥扫描 **0 命中**、`pytest tests -q` **105 passed**、正式 `data/evidence.jsonl` 仍为 10 条 `verified=0`。私有仓远端可见性复核为 **private**，本地工作树已干净（0 未提交积压）。原始 PDF / `raw/` 缓存 / `audit/text/` 全文 / `output/` / 截图按 `.gitignore` 继续不入库。
+  - **公开仓写明白边界**：`README.md` 顶部新增「## 0. 公开仓与私有研究仓的分工与同步状态（换电脑 / 换 AI 必读）」对照表（两仓各放什么/不放什么、换电脑三种角色怎么拿全、无权限外部 AI 限制、严禁把私有正文搬入公开仓）。
+  - **无私有权限 AI 也能查私有仓目录**：新增 `AI_HANDOFF/private_repo_manifest.json`（由新脚本 `AI_HANDOFF/update_private_manifest.py` 生成，含 1,180 个已跟踪文件的路径/大小/blob sha 与 commit/tag，**不含正文**）与持续同步纪律（写进 `PROTOCOL.md`）。
+  - 同步更新 `CURRENT_STATE.md`、`REPO_MAP.md`、`AUDIT_2026-12-27.md`（P5 处理状态注记）、`HANDOFF_LOG.md`、`registry.json` 与 1 篇新任务条目（共 13 篇），手机在线交接页由 `build_html.py` 刷新。`test_09` 追加 manifest 契约检查；仓库单测仍为 **9 项 OK**。
+
 ## v2.6.4 — 2026-12-27
 
 - **新增 `AI_HANDOFF/` 多电脑 / 多手机 / 多 AI 交接体系**：面向跨设备与跨模型接手，统一记录「哪个 AI（工具/模型/设备）做了什么、怎么做的、改到哪个 commit、跑了哪些测试、遗留什么」。
