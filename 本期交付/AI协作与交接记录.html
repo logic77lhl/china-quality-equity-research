@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>观企 · AI 协作与交接记录</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1d2939;--sub:#667085;--line:#e4e7ec;--brand:#1d5fd6;--soft:#eef4ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+header.top{background:linear-gradient(135deg,#173b8f,#1d5fd6);color:#fff;border-radius:14px;padding:20px 18px;margin-bottom:14px}
+header.top h1{margin:0 0 6px;font-size:22px}header.top p{margin:4px 0;font-size:13px;opacity:.92}
+header.top a{color:#fff;text-decoration:underline}
+.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px}
+.toolbar input{width:100%;padding:11px 13px;border:1px solid #cfd8e3;border-radius:10px;font-size:15px;background:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.nav a{background:var(--soft);color:var(--brand);text-decoration:none;font-size:12px;padding:4px 9px;border-radius:999px}
+.nav a.home{background:#e8f6ef;color:#067647}
+h2.sec{font-size:18px;margin:22px 0 10px}
+.doc-card,.entry{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.doc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;font-size:15px}
+.doc-head a,.ghlink a{color:var(--brand);font-size:12px;text-decoration:none;word-break:break-all}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.doc-card details summary{padding:0 14px 12px;color:var(--sub);font-size:13px}
+.entry details summary{padding:12px 14px}
+.entry details[open] summary{border-bottom:1px solid var(--line);background:#fafbff}
+.etitle{display:block;font-weight:600;font-size:15px}
+.emet{display:block;color:var(--sub);font-size:12px;margin-top:3px}
+.ebody,.doc-card details .md{padding:12px 14px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.badges span{background:var(--soft);color:#344054;border-radius:6px;padding:3px 8px;font-size:12px;word-break:break-all}
+.summary{font-weight:500;color:#243b64}
+.md h2{font-size:17px;margin:16px 0 8px}.md h3{font-size:15px;margin:14px 0 6px}.md h4{font-size:14px;margin:12px 0 4px}
+.md p{margin:6px 0}.md ul{margin:6px 0;padding-left:20px}.md li{margin:3px 0}
+.md blockquote{margin:8px 0;padding:6px 10px;border-left:3px solid var(--brand);background:#f8faff;color:#344054}
+.md pre{background:#101828;color:#e4e7ec;padding:12px;border-radius:8px;overflow-x:auto;font-size:12.5px;line-height:1.5}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:#f2f4f7;padding:1px 4px;border-radius:4px;word-break:break-word}
+pre code{background:transparent;padding:0;color:inherit}
+.twrap{overflow-x:auto;margin:8px 0}table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:480px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f9fafb}
+.count{font-size:12px;color:var(--sub);margin:8px 2px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>观企 · AI 协作与交接记录</h1>
+  <p>记录每个 AI（工具/模型/设备）在这个项目上做了什么、怎么做的、改到哪个 commit。适用于多电脑、多手机、多 AI 接手。</p>
+  <p>本页生成时间：2026-12-27 10:10 ｜ 共收录 <b id="n-entry">12</b> 篇任务记录 ｜ <a href="https://logic77lhl.github.io/china-quality-equity-research/">返回公司卡片首页</a> ｜ <a href="https://github.com/logic77lhl/china-quality-equity-research/tree/main/AI_HANDOFF" target="_blank" rel="noopener">GitHub 交接目录 ↗</a></p>
+</header>
+<div class="toolbar">
+  <input id="q" type="search" placeholder="搜索：AI 名称（如 WorkBuddy / ChatGPT）、公司代码（如 600036 / 300693）、任务关键词（SBC / 52周 / v1.2.0）…" oninput="filterAll()">
+  <div class="nav"><a href="#sec-state">当前状态快照</a><a href="#sec-handoff">时间线索引</a><a href="#sec-protocol">协作规范与红线</a><a href="#sec-repomap">仓库地图与易误读点</a><a href="#sec-audit">2026-12-27 整仓复核报告</a><a href="#sec-readme">目录说明</a><a class="home" href="#entries">任务条目明细</a></div>
+  <div class="count" id="cnt"></div>
+</div>
+<section class="doc-card" id="sec-state" data-search="当前状态快照（current_state）# current_state — 当前真实状态快照（新 ai 开工第一份必读）
+
+&gt; 最后核对时间：**2026-12-27 10:10（北京时间）**，核对基准：公开仓远端 `main` `ec47e273`（含本次 v2.6.4 交接建设前的状态）+ dsm 远端 `2e84283` + 私有仓远端 `ff1afe6` 与本地工作区实测。
+&gt; **注意时效**：本文件描述的是写入时刻的状态。如果你看到的日期已晚于 2026-12-28，52 周回撤覆盖数等每日指标请以 `data/company_cards.json` 实测和 `registry.json` 最新条目为准，并顺手更新本节。
+
+## 1. 一句话现状
+公开仓已是「观企 · 公司卡片目录」工作台（v2.6.3 已上线，本次交接建设升为 **v2.6.4**）：178 家卡片 + 观企偏好分 + fcf/资产负债 + 利息保障/减值/sbc/52周回撤派生 + 高股息 a/b1/b2/c/d 介入复核（规则 v1.2.0），数据由 dsm 每交易日 16:35 采集后自动推送构建并部署 github pages。老的 v2.1.1 估值雷达仓库结构保留在 tag `v2.1.1`（`f95f65a`）。
+
+## 2. 版本与规则一览（改规则必须同步这里与测试）
+
+| 项目 | 当前版本 / 配置 | 关键口径与基线数字 | 校验位置 |
+|---|---|---|---|
+| 观企仓库版本（changelog） | **v2.6.4**（2026-12-27） | 上一业务版本 v2.6.3（income/sbc/52周卡片派生） | `changelog.md` |
+| 观企偏好分 | 质量 40 / 估值 25 / 股东回报 15 / 成长 10 / 季报健康 10（%） | 178 家内百分位加权，缺失 50 中性，**j 不进分** | `pref_meta` / `test_05` |
+| 价格层规则 `market_review_rules.json` | **v2.0.0** | kdj(9,3,3)、`min_bars=120`；日 j&lt;20 超卖 / j&lt;0 共振新低 / j&gt;80 超买；无月线周线红黄绿 | `test_01` / `test_02` |
+| 季报三色规则 `review_rules.json` | **v1.0.0**（本次已补入公开仓 `pipeline/research-system/config/`） | 红：st/累计归母≤-30%/单季亏损/单季同比≤-50%；黄：累计归母≤-10% 等 8 项 | `output/periodic_review/季报复核-2026q3.json` |
+| 高股息规则 `dividend_review_rules.json` | **v1.2.0** | **a 0 / b1 23（near 4 / far 19）/ b2 113（near 16）/ c 13 / d 29**；`ocf_basis={&quot;actual&quot;:168}`；`implied_below_req=82`；v1=2（688213、301200） | `test_06` / `dividend_review.py` |
+
+## 3. 冻结红线实测（2026-12-27 在干净克隆上核对）
+- 证据台账 `pipeline/research-system/data/evidence.jsonl`：**10 行，verified 全为 0**；`evidence_signoff.jsonl` **不存在**。
+- 任务队列 `pipeline/research-system/output/research_queue.json`：`total=146`、`combined_total=205`（146 初筛 + 59 p1）。
+- 公司卡片 `data/company_cards.json`：`total=178`，`as_of=&quot;2026-12-25&quot;`、`price_as_of=&quot;2026-12-25&quot;`；`research_status` = 163 家「未研究」+ 15 家「已入总单」；德业股份 605117 带草稿 dossier。
+- 测试基线（本次核对实跑）：
+  - 公开仓 `python -m unittest discover -s tests -v`：**9 项 ok**（原 8 项 + 本次新增 `test_09_ai_handoff_contract`）。
+  - 本地私有仓工作区 `research-system` 的 `pytest tests -q`：**105 passed**（注意：这套测试在私有/本地 `research-system`，不在公开仓）。
+  - dsm 本地 clone `tests/test_fundamentals.py`：**69 项通过**；dsm `daily.yml` ci 回归测试步骤共跑 **11 个测试脚本**（原 10 个 + 本次新纳入的 `test_fundamentals.py`）。
+
+## 4. 卡片数据覆盖（2026-12-27 快照，`risk_meta` / `fcf_meta`）
+- fcf / 资产负债：`fcf_meta.coverage` = cashflow 178 / balance 178 / fcf 适用 168 / 金融 10；适用中非负 fcf&gt;0 为 **152** 家、负 fcf **16** 家；净现金 &gt;0 **124** 家；`debt_zero_assumed` **5** 家（300033 同花顺、002690 美亚光电、002884 凌霄泵业、603173 福斯达、688336 三生国健）。
+- 利润表 / 股份支付 / 52 周（`risk_meta.coverage`）：
+  - income **178**、ebit/利息保障 **161**（金融 10 不适用；另 7 家非金融利息缺失或 ≤0：300033/002690/002884/688692/600066 缺失，601138/603092 为负）、减值 **178**。
+  - sbc：`sbc_found=92` / `sbc_none=84`（年报披露不适用，记 0）/ `sbc_unparsed=1`（920982 锦波生物）/ `sbc_missing=1`（001232 嘉立创）。
+  - 52 周回撤：当前 `drawdown52_cards=0`（线上 `metrics_2026-12-25.csv` 还没有 52 周三列，卡片提示「待 dsm 下一交易日更新」）。
+
+## 5. 相关仓库与最新提交
+| 仓库 | 可见性 | 远端 head / 关键提交 | 说明 |
+|---|---|---|---|
+| `logic77lhl/china-quality-equity-research` | public | 审计起点 `ec47e273`（ci daily delivery）；v2.6.3 业务提交 `7594a7f9` | tag `v2.1.1` = `f95f65a`（旧雷达审计基线） |
+| `logic77lhl/daily-stock-metrics` | public | `2e84283`（ci 纳入 test_fundamentals）；`baca1ff`（sbc.csv）、`6d4f372`（income+52周） | tag `pre-simplify` = `4858c323`；工作日北京 16:35 外部 cron dispatch 为主触发，3 档 schedule 兜底 |
+| `logic77lhl/guanqi-research` | **private** | 远端 `ff1afe6`（tag `v2.0.1-research-2026-12-24`） | **重要**：本地 `research-system/` 是它的 clone，但有 **158 行未提交/未跟踪变更**自 12-24 后一直没推私有仓（含 `research_kit/`、a–h 草稿、105 项 pytest 对应的新代码） |
+
+## 6. 进行中任务登记（正在做但还没写完 handoff 的活；开工前先扫这里避免撞车）
+&gt; 格式：`开始时间 | ai_tool/model | device_label | 正在改的文件/范围`
+- 暂无（2026-12-27 10:10 核对）。
+
+## 7. 已知下一步事项（优先级从高到低）
+1. **2026-12-28（周一，下一交易日）52 周回撤自动落地上线复核**（无需手动触发）：dsm 16:35 采集 → 写 `output/2026-12-28/done` → 自动 dispatch 观企 `daily-delivery.yml`（`as_of=2026-12-28`）→ `metrics_2026-12-28.csv` 含 `52周最高/52周最低/距52周高%` → 卡片 `drawdown52.available=true`、去掉「待更新」提示。预期 178 家均可算（预演中位回撤 -24.57%、回撤 &gt;30% 为 72 家）。周二后做一次线上验收即可，完成后更新 `current_state.md`。
+2. **本地私有仓 `research-system` 的 158 项变更是否同步到私有仓 `guanqi-research`**：需用户明确拍板（先做 token/敏感信息扫描，再按 `.gitignore` 排除 `raw/`、`output/`、pdf 提取件提交推送）。**换电脑用户在私有仓同步前，只能从原电脑拷贝本地目录才能拿到 12-25 之后的产线进展。**
+3. **未启动的高股息 v1.3.0 候选方向**（需先出「仅测算不改规则」的差异清单给用户确认）：利息保障阈值、52 周深回撤价值陷阱、减值/归母偏高、sbc/归母偏高红旗；特别分红标记（`dividends.csv` 目前无特别分红标记字段）；行业中性化阈值。
+"><div class="doc-head"><b>当前状态快照（CURRENT_STATE）</b><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/CURRENT_STATE.md" target="_blank" rel="noopener">GitHub 原文 ↗</a></div><details><summary>展开阅读</summary><div class="md"><h2>CURRENT_STATE — 当前真实状态快照（新 AI 开工第一份必读）</h2>
+<blockquote>最后核对时间：<strong>2026-12-27 10:10（北京时间）</strong>，核对基准：公开仓远端 <code>main</code> <code>ec47e273</code>（含本次 v2.6.4 交接建设前的状态）+ DSM 远端 <code>2e84283</code> + 私有仓远端 <code>ff1afe6</code> 与本地工作区实测。</blockquote>
+<blockquote><strong>注意时效</strong>：本文件描述的是写入时刻的状态。如果你看到的日期已晚于 2026-12-28，52 周回撤覆盖数等每日指标请以 <code>data/company_cards.json</code> 实测和 <code>registry.json</code> 最新条目为准，并顺手更新本节。</blockquote>
+<h3>1. 一句话现状</h3>
+<p>公开仓已是「观企 · 公司卡片目录」工作台（v2.6.3 已上线，本次交接建设升为 <strong>v2.6.4</strong>）：178 家卡片 + 观企偏好分 + FCF/资产负债 + 利息保障/减值/SBC/52周回撤派生 + 高股息 A/B1/B2/C/D 介入复核（规则 v1.2.0），数据由 DSM 每交易日 16:35 采集后自动推送构建并部署 GitHub Pages。老的 v2.1.1 估值雷达仓库结构保留在 tag <code>v2.1.1</code>（<code>f95f65a</code>）。</p>
+<h3>2. 版本与规则一览（改规则必须同步这里与测试）</h3>
+<div class="twrap"><table><thead><tr><th>项目</th><th>当前版本 / 配置</th><th>关键口径与基线数字</th><th>校验位置</th></tr></thead><tbody><tr><td>观企仓库版本（CHANGELOG）</td><td><strong>v2.6.4</strong>（2026-12-27）</td><td>上一业务版本 v2.6.3（income/SBC/52周卡片派生）</td><td><code>CHANGELOG.md</code></td></tr><tr><td>观企偏好分</td><td>质量 40 / 估值 25 / 股东回报 15 / 成长 10 / 季报健康 10（%）</td><td>178 家内百分位加权，缺失 50 中性，<strong>J 不进分</strong></td><td><code>pref_meta</code> / <code>test_05</code></td></tr><tr><td>价格层规则 <code>market_review_rules.json</code></td><td><strong>v2.0.0</strong></td><td>KDJ(9,3,3)、<code>min_bars=120</code>；日 J&lt;20 超卖 / J&lt;0 共振新低 / J&gt;80 超买；无月线周线红黄绿</td><td><code>test_01</code> / <code>test_02</code></td></tr><tr><td>季报三色规则 <code>review_rules.json</code></td><td><strong>v1.0.0</strong>（本次已补入公开仓 <code>pipeline/research-system/config/</code>）</td><td>红：ST/累计归母≤-30%/单季亏损/单季同比≤-50%；黄：累计归母≤-10% 等 8 项</td><td><code>output/periodic_review/季报复核-2026Q3.json</code></td></tr><tr><td>高股息规则 <code>dividend_review_rules.json</code></td><td><strong>v1.2.0</strong></td><td><strong>A 0 / B1 23（near 4 / far 19）/ B2 113（near 16）/ C 13 / D 29</strong>；<code>ocf_basis={&quot;actual&quot;:168}</code>；<code>implied_below_req=82</code>；V1=2（688213、301200）</td><td><code>test_06</code> / <code>dividend_review.py</code></td></tr></tbody></table></div>
+<h3>3. 冻结红线实测（2026-12-27 在干净克隆上核对）</h3>
+<ul><li>证据台账 <code>pipeline/research-system/data/evidence.jsonl</code>：<strong>10 行，verified 全为 0</strong>；<code>evidence_signoff.jsonl</code> <strong>不存在</strong>。</li><li>任务队列 <code>pipeline/research-system/output/research_queue.json</code>：<code>total=146</code>、<code>combined_total=205</code>（146 初筛 + 59 P1）。</li><li>公司卡片 <code>data/company_cards.json</code>：<code>total=178</code>，<code>as_of=&quot;2026-12-25&quot;</code>、<code>price_as_of=&quot;2026-12-25&quot;</code>；<code>research_status</code> = 163 家「未研究」+ 15 家「已入总单」；德业股份 605117 带草稿 dossier。</li><li>测试基线（本次核对实跑）：</li><li>公开仓 <code>python -m unittest discover -s tests -v</code>：<strong>9 项 OK</strong>（原 8 项 + 本次新增 <code>test_09_ai_handoff_contract</code>）。</li><li>本地私有仓工作区 <code>research-system</code> 的 <code>pytest tests -q</code>：<strong>105 passed</strong>（注意：这套测试在私有/本地 <code>research-system</code>，不在公开仓）。</li><li>DSM 本地 clone <code>tests/test_fundamentals.py</code>：<strong>69 项通过</strong>；DSM <code>daily.yml</code> CI 回归测试步骤共跑 <strong>11 个测试脚本</strong>（原 10 个 + 本次新纳入的 <code>test_fundamentals.py</code>）。</li></ul>
+<h3>4. 卡片数据覆盖（2026-12-27 快照，<code>risk_meta</code> / <code>fcf_meta</code>）</h3>
+<ul><li>FCF / 资产负债：<code>fcf_meta.coverage</code> = cashflow 178 / balance 178 / FCF 适用 168 / 金融 10；适用中非负 FCF&gt;0 为 <strong>152</strong> 家、负 FCF <strong>16</strong> 家；净现金 &gt;0 <strong>124</strong> 家；<code>debt_zero_assumed</code> <strong>5</strong> 家（300033 同花顺、002690 美亚光电、002884 凌霄泵业、603173 福斯达、688336 三生国健）。</li><li>利润表 / 股份支付 / 52 周（<code>risk_meta.coverage</code>）：</li><li>income <strong>178</strong>、EBIT/利息保障 <strong>161</strong>（金融 10 不适用；另 7 家非金融利息缺失或 ≤0：300033/002690/002884/688692/600066 缺失，601138/603092 为负）、减值 <strong>178</strong>。</li><li>SBC：<code>sbc_found=92</code> / <code>sbc_none=84</code>（年报披露不适用，记 0）/ <code>sbc_unparsed=1</code>（920982 锦波生物）/ <code>sbc_missing=1</code>（001232 嘉立创）。</li><li>52 周回撤：当前 <code>drawdown52_cards=0</code>（线上 <code>metrics_2026-12-25.csv</code> 还没有 52 周三列，卡片提示「待 DSM 下一交易日更新」）。</li></ul>
+<h3>5. 相关仓库与最新提交</h3>
+<div class="twrap"><table><thead><tr><th>仓库</th><th>可见性</th><th>远端 HEAD / 关键提交</th><th>说明</th></tr></thead><tbody><tr><td><code>logic77lhl/china-quality-equity-research</code></td><td>Public</td><td>审计起点 <code>ec47e273</code>（CI daily delivery）；v2.6.3 业务提交 <code>7594a7f9</code></td><td>tag <code>v2.1.1</code> = <code>f95f65a</code>（旧雷达审计基线）</td></tr><tr><td><code>logic77lhl/daily-stock-metrics</code></td><td>Public</td><td><code>2e84283</code>（CI 纳入 test_fundamentals）；<code>baca1ff</code>（sbc.csv）、<code>6d4f372</code>（income+52周）</td><td>tag <code>pre-simplify</code> = <code>4858c323</code>；工作日北京 16:35 外部 cron dispatch 为主触发，3 档 schedule 兜底</td></tr><tr><td><code>logic77lhl/guanqi-research</code></td><td><strong>Private</strong></td><td>远端 <code>ff1afe6</code>（tag <code>v2.0.1-research-2026-12-24</code>）</td><td><strong>重要</strong>：本地 <code>research-system/</code> 是它的 clone，但有 <strong>158 行未提交/未跟踪变更</strong>自 12-24 后一直没推私有仓（含 <code>research_kit/</code>、A–H 草稿、105 项 pytest 对应的新代码）</td></tr></tbody></table></div>
+<h3>6. 进行中任务登记（正在做但还没写完 handoff 的活；开工前先扫这里避免撞车）</h3>
+<blockquote>格式：<code>开始时间 | ai_tool/model | device_label | 正在改的文件/范围</code></blockquote>
+<ul><li>暂无（2026-12-27 10:10 核对）。</li></ul>
+<h3>7. 已知下一步事项（优先级从高到低）</h3>
+<p>1. <strong>2026-12-28（周一，下一交易日）52 周回撤自动落地上线复核</strong>（无需手动触发）：DSM 16:35 采集 → 写 <code>output/2026-12-28/DONE</code> → 自动 dispatch 观企 <code>daily-delivery.yml</code>（<code>as_of=2026-12-28</code>）→ <code>metrics_2026-12-28.csv</code> 含 <code>52周最高/52周最低/距52周高%</code> → 卡片 <code>drawdown52.available=true</code>、去掉「待更新」提示。预期 178 家均可算（预演中位回撤 -24.57%、回撤 &gt;30% 为 72 家）。周二后做一次线上验收即可，完成后更新 <code>CURRENT_STATE.md</code>。</p>
+<p>2. <strong>本地私有仓 <code>research-system</code> 的 158 项变更是否同步到私有仓 <code>guanqi-research</code></strong>：需用户明确拍板（先做 token/敏感信息扫描，再按 <code>.gitignore</code> 排除 <code>raw/</code>、<code>output/</code>、PDF 提取件提交推送）。<strong>换电脑用户在私有仓同步前，只能从原电脑拷贝本地目录才能拿到 12-25 之后的产线进展。</strong></p>
+<p>3. <strong>未启动的高股息 v1.3.0 候选方向</strong>（需先出「仅测算不改规则」的差异清单给用户确认）：利息保障阈值、52 周深回撤价值陷阱、减值/归母偏高、SBC/归母偏高红旗；特别分红标记（<code>dividends.csv</code> 目前无特别分红标记字段）；行业中性化阈值。</p></div></details></section><section class="doc-card" id="sec-handoff" data-search="时间线索引（handoff_log）# handoff_log — 任务交接时间线总索引
+
+&gt; 排序：**最新在前**（追加顺序的机器可读版见同目录 `registry.json`，`entries` 数组末尾即最新）。
+&gt; 点击「详情」列的相对路径可看完整过程（在 github 仓库里链接可点；在线渲染版请看 [本期交付/ai协作与交接记录.html](https://logic77lhl.github.io/china-quality-equity-research/本期交付/ai协作与交接记录.html)）。
+
+## 历史 ai 参与谱系（基于可考证据，不做猜测）
+
+| 参与者身份 | 可考证据 | 参与范围 |
+|---|---|---|
+| **chatgpt**（具体模型未记录） | `memory/2026-12-23.md` 明写「用户提供的 chatgpt 资源清单」 | 2026-12-23 初始研究资源清单（后经 workbuddy 实测纠错，发现混淆仓与许可问题） |
+| **另一 ai**（工具与模型均未记录，本机日志原话叫「另一 ai」） | `memory/2026-12-24.md` 18:07 进度盘点段 | 2026-12-24 p1 第 3 家盛弘股份 300693 的 a–h 档案、25 条草稿台账与 `research_kit/` 产线初建 |
+| **外部未署名来源**（可能含其他 ai 或人工文章，用户粘贴，无法区分） | 用户对话中粘贴的 12 节《高股息标的介入时机分析提示词》、外部「高股息参考」文本等 | 高股息规则 v1.0 / v1.2 的外部参考思路来源；落地代码均由 workbuddy 写 |
+| **workbuddy（本机 ai 助手）**（早期模型未逐笔记录，2026-12-27 本轮记录为 **kimi-k3.2-flash**） | git author `hailong`（本机 git 配置）、changelog、本机 memory 逐日日志 | 绝大部分本地与远端设计、代码、数据抽取、测试、推送；推送前由 workbuddy 调 git data api 或 git push |
+| **github actions 机器人**（非 ai） | commit author `github-actions[bot]` | 每次 `daily-delivery.yml` 成功后自动提交 `daily delivery ...`，不可误判为某个 ai 的工作 |
+
+## 全部条目（倒序）
+
+| 时间（北京时间） | ai 工具 / 模型 | 设备标签 | 任务与核心结果 | 状态 | 提交 / 依据 | 详情 |
+|---|---|---|---|---|---|---|
+| 2026-12-27 10:00 ～ 10:40 | workbuddy（kimi-k3.2-flash） | pc-windows-workbuddy | 整仓全量复核与建立 ai_handoff 多设备/多 ai 交接体系（v2.6.4）：整仓复核发现 review_rules.json 漏拷、研究状态文字不准、历史审计底稿路径属于旧 tag、git 署名全是 hailong 掩盖 ai 身份、私有仓远端停在 12-24（本地 158 项未推）等；建 ai_handoff 全套规范、12 篇回溯条目、registry.json、手机可读 html 页与 test_09 自动检查。 | 已完成（推送后 dispatch daily-delivery 部署） | china-quality-equity-research: same-as-entry-commit（本记录与 v2.6.4 同一笔提交，git log -1 即得） | [`2026-12-27_workbuddy-kimi_repo-audit-ai-handoff-v264.md`](entries/2026-12-27_workbuddy-kimi_repo-audit-ai-handoff-v264.md) |
+| 2026-12-27 ～ 09:40 | workbuddy（kimi-k3.2-flash） | pc-windows-workbuddy | 卡片派生 ebit/利息保障、减值、sbc 与 52 周回撤（v2.6.3）+ dsm ci 测试纳入（2e84283）：dsm 入 income.csv（448 码 9598 行）与尾 250 根 52 周回撤；sbc 年报 pdf 抽取 v5→v7 收敛到 found 92/none 84/unparsed 1(920982)/missing 1(001232)（负数冲回、权益+现金、单位多级推断）；观企 178 卡 riskhtml 派生不进偏好分。收尾把 test_fundamentals 补进 dsm ci 回归（共 11 脚本）。 | 已上线（52 周数值等 12-28 交易日 metrics 自动补齐） | daily-stock-metrics: 6d4f372(income+52w) / baca1ff(sbc.csv) / 2e84283(ci纳入test_fundamentals)&lt;br&gt;china-quality-equity-research: 7594a7f9(v2.6.3) → ci ec47e273(run 52036720682) | [`2026-12-27_workbuddy-kimi_income-sbc-52w-v263.md`](entries/2026-12-27_workbuddy-kimi_income-sbc-52w-v263.md) |
+| 2026-12-27 08:31 | workbuddy（参考用户外部高股息参考文本）（未逐笔记录/unknown） | pc-windows-workbuddy | 高股息规则 v1.2.0：7 个红旗待解项（只落 b2）与隐含要求回报率：加 7 个红旗全部落 b2 不新增否决不改阈值（82 家至少 1 旗），隐含要求回报率只作对照（82 家低于 r_req，非目标价）；分布变 a0/b1 23/b2 113/c 13/d 29，海澜之家 a→b2 等 22 家变化；附单旗禁用敏感度。 | 已完成并上线（现行高股息规则） | china-quality-equity-research: 6f17e39b → ci 9bef08b0(run 52031930996) | [`2026-12-27_workbuddy-dividend-v120-redflags.md`](entries/2026-12-27_workbuddy-dividend-v120-redflags.md) |
+| 2026-12-26 23:23 ～ 23:31 | workbuddy（未逐笔记录/unknown） | pc-windows-workbuddy | fcf 与资产负债卡片派生（v2.6.0）+ 高股息 v1.1.0 实际 ocf：fcf/净现金派生进 178 卡片（金融 10 不适用、debt_zero_assumed 5 家，独立筛选 fcf&gt;0 152/净现金&gt;0 124，不进偏好分）；高股息 5 年 ocf 覆盖换实际 netcash_operate，仅强瑞技术 1 家 d→b2（a1/b1 44/b2 91/c 13/d 29）。修 _gh_push_files 同内容副本漏写 tree 的 bug。 | 已完成并上线 | china-quality-equity-research: 7b5a5a6f(v2.6.0) / 841a84b4+5992b9aa(v1.1.0)&lt;br&gt;daily-stock-metrics: fetch_cashflow 接入 run_all | [`2026-12-26_workbuddy-fcf-balance-ocf-v110.md`](entries/2026-12-26_workbuddy-fcf-balance-ocf-v110.md) |
+| 2026-12-26 22:47 | workbuddy（参考用户粘贴的外部 12 节提示词，原始来源未标注）（未逐笔记录/unknown） | pc-windows-workbuddy | 高股息 / 股东回报介入复核规则 v1.0.0（参考外部提示词自建逻辑）：把外部 12 节高股息提示词转为确定性 a/b1/b2/c/d 代码规则（否决 v0/v1/v3/v4/v6、缺项封顶 c、主锚 dps÷6% 观察阈值非目标价、j 不参与）；修 b1 near/far 汇总误计 bug，接入每日流水线与 test_06。 | 已完成并上线（规则后升 v1.1/v1.2） | china-quality-equity-research: 64abc7d2 | [`2026-12-26_workbuddy-dividend-review-v100.md`](entries/2026-12-26_workbuddy-dividend-review-v100.md) |
+| 2026-12-26 21:57 | workbuddy（未逐笔记录/unknown） | pc-windows-workbuddy | 观企偏好分 v2.4.1（用户拍板 40/25/15/10/10，j 不进分）与配色分离：用户通过选项确认偏好权重质量40/估值25/回报15/成长10/季报健康10 与 j 不进分只做独立筛选；季报绿黄红与 j 蓝紫橙灰分色加图例；补齐 14 家 roe 文本解析。 | 已完成并上线 | china-quality-equity-research: 3cb1eaef | [`2026-12-26_workbuddy-pref-score-v241-colors.md`](entries/2026-12-26_workbuddy-pref-score-v241-colors.md) |
+| 2026-12-26 19:33 ～ 21:47 | workbuddy（未逐笔记录/unknown） | pc-windows-workbuddy | 公开仓改组观企交付面 v2.2 → pages 自包含流水线 v2.3.0 → 公司卡片目录 v2.4.0：v2.2 把工作树替换为季度交付面（旧版存 tag v2.1.1）；v2.3.0 上 pages、178 家全入 dsm 观察池、北交所 920 新浪 k 线兜底、pipeline 纯标准库；v2.4.0 改 178 公司卡片目录并由 dsm 写 done 后 dispatch 推送，修 raw cdn 旧缓存改走 contents api。 | 已完成并上线 | china-quality-equity-research: 544da2c1(v2.2) / 2beff882(v2.3.0) / c17a528f(v2.4.0) / 8ba29a5b, da62316f(缓存修复) | [`2026-12-26_workbuddy-v22-surface-and-v23-v24-cards.md`](entries/2026-12-26_workbuddy-v22-surface-and-v23-v24-cards.md) |
+| 2026-12-25 ～ 2026-12-26 | workbuddy（未逐笔记录/unknown） | pc-windows-workbuddy | kdj-j 极简版 v2.0.0、季度/年度复核标准 v1.0 与交付就绪评估：用户拍板撤月线/周线红黄绿：价格层 v2.0.0 只看 kdj(9,3,3) j 值、min_bars 120；定季报红黄绿规则 review_rules v1.0.0 与 146+59=205 任务卡；确立数据先走接口、pdf 只补接口没有项的原则。 | 已完成并汇入公开仓 | market_review_rules.json v2.0.0 + review_rules.json v1.0.0 + 第三方视角评估 md | [`2026-12-26_workbuddy-kdj-j-v200-and-thirdparty-ready.md`](entries/2026-12-26_workbuddy-kdj-j-v200-and-thirdparty-ready.md) |
+| 2026-12-25 | workbuddy（未逐笔记录/unknown） | pc-windows-workbuddy | 纳入《聪明的投资者》《证券分析》视角与人工复核交互原型：把两本经典著作视角映射到 a–h 问题（classic_checks.json），书中阈值只作问句与反方；做人工复核交互调研与 300573 原型，正式签认台账保持 0 未建。 | 已完成本地产出（未推送私有远端） | 本地 docs/scripts + memory 2026-12-25 | [`2026-12-25_workbuddy-classic-value-and-signoff-proto.md`](entries/2026-12-25_workbuddy-classic-value-and-signoff-proto.md) |
+| 2026-12-24 | workbuddy + 另一未署名 ai（日志原话）（均 unknown（未记录）） | pc-windows-同一工作区 | research-system v2 终端、私有仓首推与另一 ai 并行完成盛弘股份+research_kit：v2 八维终端与移动端适配（31 tests），推私有仓 44 文件并做 token 扫描；另一未署名 ai 并行完成盛弘股份 300693 档案与 25 条草稿台账（18/18 核验）及 research_kit 产线；后续 104 家 a–h 草稿批量跑通。 | 已完成本地与私有仓首版（此后私有远端未再更新） | guanqi-research: 6905b03 / ff1afe6(tag v2.0.1-research-2026-12-24) | [`2026-12-24_workbuddy-multi-ai-v2-terminal-p1-pipeline.md`](entries/2026-12-24_workbuddy-multi-ai-v2-terminal-p1-pipeline.md) |
+| 2026-12-23 深夜 ～ 2026-12-24 09:55 | workbuddy（未逐笔记录/unknown） | pc-windows-workbuddy | 估值提醒 v2.0→v2.1.1 与第三方审计说明书（tag v2.1.1）：建估值-基本面-机构预期提醒 v2.0，修正前瞻 pe 与 m 层 r_req 7.5%，v2.1.1 中性标签 105 条/14 测试，写 526 行第三方审计说明书并打 tag v2.1.1（后被 v2.2 替换工作树）。 | 已完成并推送打 tag（历史保留于 v2.1.1） | china-quality-equity-research: 43c498a / f5b5758 / 28263d1 / f95f65a(tag v2.1.1) | [`2026-12-24_workbuddy-early-v20-v211-valuation-audit.md`](entries/2026-12-24_workbuddy-early-v20-v211-valuation-audit.md) |
+| 2026-12-23 | chatgpt（上游清单）+ workbuddy（实测纠错）（未显示/unknown（chatgpt 版本未记）） | pc-windows-workbuddy | 上游 chatgpt 资源清单实测纠错与企业研究候选名单初建：用户提供 chatgpt 出的资源清单，workbuddy 用 github api/license/网页逐项实测，揪出 ai-berkshire 0 star 混淆仓等，产出资源地图与 20 个精选资源，随后转向非市值 top n 优秀公司名单。 | 已完成（本地交付） | 本机 .workbuddy/memory/2026-12-23.md 日志 | [`2026-12-23_chatgpt-list_workbuddy-verified_resource-map.md`](entries/2026-12-23_chatgpt-list_workbuddy-verified_resource-map.md) |
+"><div class="doc-head"><b>时间线索引（HANDOFF_LOG）</b><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/HANDOFF_LOG.md" target="_blank" rel="noopener">GitHub 原文 ↗</a></div><details><summary>展开阅读</summary><div class="md"><h2>HANDOFF_LOG — 任务交接时间线总索引</h2>
+<blockquote>排序：<strong>最新在前</strong>（追加顺序的机器可读版见同目录 <code>registry.json</code>，<code>entries</code> 数组末尾即最新）。</blockquote>
+<blockquote>点击「详情」列的相对路径可看完整过程（在 GitHub 仓库里链接可点；在线渲染版请看 <a href="https://logic77lhl.github.io/china-quality-equity-research/本期交付/AI协作与交接记录.html" target="_blank" rel="noopener">本期交付/AI协作与交接记录.html</a>）。</blockquote>
+<h3>历史 AI 参与谱系（基于可考证据，不做猜测）</h3>
+<div class="twrap"><table><thead><tr><th>参与者身份</th><th>可考证据</th><th>参与范围</th></tr></thead><tbody><tr><td><strong>ChatGPT</strong>（具体模型未记录）</td><td><code>memory/2026-12-23.md</code> 明写「用户提供的 ChatGPT 资源清单」</td><td>2026-12-23 初始研究资源清单（后经 WorkBuddy 实测纠错，发现混淆仓与许可问题）</td></tr><tr><td><strong>另一 AI</strong>（工具与模型均未记录，本机日志原话叫「另一 AI」）</td><td><code>memory/2026-12-24.md</code> 18:07 进度盘点段</td><td>2026-12-24 P1 第 3 家盛弘股份 300693 的 A–H 档案、25 条草稿台账与 <code>research_kit/</code> 产线初建</td></tr><tr><td><strong>外部未署名来源</strong>（可能含其他 AI 或人工文章，用户粘贴，无法区分）</td><td>用户对话中粘贴的 12 节《高股息标的介入时机分析提示词》、外部「高股息参考」文本等</td><td>高股息规则 v1.0 / v1.2 的外部参考思路来源；落地代码均由 WorkBuddy 写</td></tr><tr><td><strong>WorkBuddy（本机 AI 助手）</strong>（早期模型未逐笔记录，2026-12-27 本轮记录为 <strong>Kimi-K3.2-Flash</strong>）</td><td>git author <code>Hailong</code>（本机 git 配置）、CHANGELOG、本机 memory 逐日日志</td><td>绝大部分本地与远端设计、代码、数据抽取、测试、推送；推送前由 WorkBuddy 调 Git Data API 或 git push</td></tr><tr><td><strong>GitHub Actions 机器人</strong>（非 AI）</td><td>commit author <code>github-actions[bot]</code></td><td>每次 <code>daily-delivery.yml</code> 成功后自动提交 <code>daily delivery ...</code>，不可误判为某个 AI 的工作</td></tr></tbody></table></div>
+<h3>全部条目（倒序）</h3>
+<div class="twrap"><table><thead><tr><th>时间（北京时间）</th><th>AI 工具 / 模型</th><th>设备标签</th><th>任务与核心结果</th><th>状态</th><th>提交 / 依据</th><th>详情</th></tr></thead><tbody><tr><td>2026-12-27 10:00 ～ 10:40</td><td>WorkBuddy（Kimi-K3.2-Flash）</td><td>PC-Windows-WorkBuddy</td><td>整仓全量复核与建立 AI_HANDOFF 多设备/多 AI 交接体系（v2.6.4）：整仓复核发现 review_rules.json 漏拷、研究状态文字不准、历史审计底稿路径属于旧 tag、git 署名全是 Hailong 掩盖 AI 身份、私有仓远端停在 12-24（本地 158 项未推）等；建 AI_HANDOFF 全套规范、12 篇回溯条目、registry.json、手机可读 HTML 页与 test_09 自动检查。</td><td>已完成（推送后 dispatch daily-delivery 部署）</td><td>china-quality-equity-research: same-as-entry-commit（本记录与 v2.6.4 同一笔提交，git log -1 即得）</td><td><code>2026-12-27_workbuddy-kimi_repo-audit-ai-handoff-v264.md</code></td></tr><tr><td>2026-12-27 ～ 09:40</td><td>WorkBuddy（Kimi-K3.2-Flash）</td><td>PC-Windows-WorkBuddy</td><td>卡片派生 EBIT/利息保障、减值、SBC 与 52 周回撤（v2.6.3）+ DSM CI 测试纳入（2e84283）：DSM 入 income.csv（448 码 9598 行）与尾 250 根 52 周回撤；SBC 年报 PDF 抽取 v5→v7 收敛到 found 92/none 84/unparsed 1(920982)/missing 1(001232)（负数冲回、权益+现金、单位多级推断）；观企 178 卡 riskHtml 派生不进偏好分。收尾把 test_fundamentals 补进 DSM CI 回归（共 11 脚本）。</td><td>已上线（52 周数值等 12-28 交易日 metrics 自动补齐）</td><td>daily-stock-metrics: 6d4f372(income+52w) / baca1ff(sbc.csv) / 2e84283(CI纳入test_fundamentals)&lt;br&gt;china-quality-equity-research: 7594a7f9(v2.6.3) → CI ec47e273(run 52036720682)</td><td><code>2026-12-27_workbuddy-kimi_income-sbc-52w-v263.md</code></td></tr><tr><td>2026-12-27 08:31</td><td>WorkBuddy（参考用户外部高股息参考文本）（未逐笔记录/unknown）</td><td>PC-Windows-WorkBuddy</td><td>高股息规则 v1.2.0：7 个红旗待解项（只落 B2）与隐含要求回报率：加 7 个红旗全部落 B2 不新增否决不改阈值（82 家至少 1 旗），隐含要求回报率只作对照（82 家低于 r_req，非目标价）；分布变 A0/B1 23/B2 113/C 13/D 29，海澜之家 A→B2 等 22 家变化；附单旗禁用敏感度。</td><td>已完成并上线（现行高股息规则）</td><td>china-quality-equity-research: 6f17e39b → CI 9bef08b0(run 52031930996)</td><td><code>2026-12-27_workbuddy-dividend-v120-redflags.md</code></td></tr><tr><td>2026-12-26 23:23 ～ 23:31</td><td>WorkBuddy（未逐笔记录/unknown）</td><td>PC-Windows-WorkBuddy</td><td>FCF 与资产负债卡片派生（v2.6.0）+ 高股息 v1.1.0 实际 OCF：FCF/净现金派生进 178 卡片（金融 10 不适用、debt_zero_assumed 5 家，独立筛选 FCF&gt;0 152/净现金&gt;0 124，不进偏好分）；高股息 5 年 OCF 覆盖换实际 NETCASH_OPERATE，仅强瑞技术 1 家 D→B2（A1/B1 44/B2 91/C 13/D 29）。修 _gh_push_files 同内容副本漏写 tree 的 bug。</td><td>已完成并上线</td><td>china-quality-equity-research: 7b5a5a6f(v2.6.0) / 841a84b4+5992b9aa(v1.1.0)&lt;br&gt;daily-stock-metrics: fetch_cashflow 接入 run_all</td><td><code>2026-12-26_workbuddy-fcf-balance-ocf-v110.md</code></td></tr><tr><td>2026-12-26 22:47</td><td>WorkBuddy（参考用户粘贴的外部 12 节提示词，原始来源未标注）（未逐笔记录/unknown）</td><td>PC-Windows-WorkBuddy</td><td>高股息 / 股东回报介入复核规则 v1.0.0（参考外部提示词自建逻辑）：把外部 12 节高股息提示词转为确定性 A/B1/B2/C/D 代码规则（否决 V0/V1/V3/V4/V6、缺项封顶 C、主锚 DPS÷6% 观察阈值非目标价、J 不参与）；修 B1 near/far 汇总误计 bug，接入每日流水线与 test_06。</td><td>已完成并上线（规则后升 v1.1/v1.2）</td><td>china-quality-equity-research: 64abc7d2</td><td><code>2026-12-26_workbuddy-dividend-review-v100.md</code></td></tr><tr><td>2026-12-26 21:57</td><td>WorkBuddy（未逐笔记录/unknown）</td><td>PC-Windows-WorkBuddy</td><td>观企偏好分 v2.4.1（用户拍板 40/25/15/10/10，J 不进分）与配色分离：用户通过选项确认偏好权重质量40/估值25/回报15/成长10/季报健康10 与 J 不进分只做独立筛选；季报绿黄红与 J 蓝紫橙灰分色加图例；补齐 14 家 ROE 文本解析。</td><td>已完成并上线</td><td>china-quality-equity-research: 3cb1eaef</td><td><code>2026-12-26_workbuddy-pref-score-v241-colors.md</code></td></tr><tr><td>2026-12-26 19:33 ～ 21:47</td><td>WorkBuddy（未逐笔记录/unknown）</td><td>PC-Windows-WorkBuddy</td><td>公开仓改组观企交付面 v2.2 → Pages 自包含流水线 v2.3.0 → 公司卡片目录 v2.4.0：v2.2 把工作树替换为季度交付面（旧版存 tag v2.1.1）；v2.3.0 上 Pages、178 家全入 DSM 观察池、北交所 920 新浪 K 线兜底、pipeline 纯标准库；v2.4.0 改 178 公司卡片目录并由 DSM 写 DONE 后 dispatch 推送，修 raw CDN 旧缓存改走 Contents API。</td><td>已完成并上线</td><td>china-quality-equity-research: 544da2c1(v2.2) / 2beff882(v2.3.0) / c17a528f(v2.4.0) / 8ba29a5b, da62316f(缓存修复)</td><td><code>2026-12-26_workbuddy-v22-surface-and-v23-v24-cards.md</code></td></tr><tr><td>2026-12-25 ～ 2026-12-26</td><td>WorkBuddy（未逐笔记录/unknown）</td><td>PC-Windows-WorkBuddy</td><td>KDJ-J 极简版 v2.0.0、季度/年度复核标准 v1.0 与交付就绪评估：用户拍板撤月线/周线红黄绿：价格层 v2.0.0 只看 KDJ(9,3,3) J 值、min_bars 120；定季报红黄绿规则 review_rules v1.0.0 与 146+59=205 任务卡；确立数据先走接口、PDF 只补接口没有项的原则。</td><td>已完成并汇入公开仓</td><td>market_review_rules.json v2.0.0 + review_rules.json v1.0.0 + 第三方视角评估 md</td><td><code>2026-12-26_workbuddy-kdj-j-v200-and-thirdparty-ready.md</code></td></tr><tr><td>2026-12-25</td><td>WorkBuddy（未逐笔记录/unknown）</td><td>PC-Windows-WorkBuddy</td><td>纳入《聪明的投资者》《证券分析》视角与人工复核交互原型：把两本经典著作视角映射到 A–H 问题（classic_checks.json），书中阈值只作问句与反方；做人工复核交互调研与 300573 原型，正式签认台账保持 0 未建。</td><td>已完成本地产出（未推送私有远端）</td><td>本地 docs/scripts + memory 2026-12-25</td><td><code>2026-12-25_workbuddy-classic-value-and-signoff-proto.md</code></td></tr><tr><td>2026-12-24</td><td>WorkBuddy + 另一未署名 AI（日志原话）（均 unknown（未记录））</td><td>PC-Windows-同一工作区</td><td>research-system V2 终端、私有仓首推与另一 AI 并行完成盛弘股份+research_kit：V2 八维终端与移动端适配（31 tests），推私有仓 44 文件并做 token 扫描；另一未署名 AI 并行完成盛弘股份 300693 档案与 25 条草稿台账（18/18 核验）及 research_kit 产线；后续 104 家 A–H 草稿批量跑通。</td><td>已完成本地与私有仓首版（此后私有远端未再更新）</td><td>guanqi-research: 6905b03 / ff1afe6(tag v2.0.1-research-2026-12-24)</td><td><code>2026-12-24_workbuddy-multi-ai-v2-terminal-p1-pipeline.md</code></td></tr><tr><td>2026-12-23 深夜 ～ 2026-12-24 09:55</td><td>WorkBuddy（未逐笔记录/unknown）</td><td>PC-Windows-WorkBuddy</td><td>估值提醒 v2.0→v2.1.1 与第三方审计说明书（tag v2.1.1）：建估值-基本面-机构预期提醒 v2.0，修正前瞻 PE 与 M 层 r_req 7.5%，v2.1.1 中性标签 105 条/14 测试，写 526 行第三方审计说明书并打 tag v2.1.1（后被 v2.2 替换工作树）。</td><td>已完成并推送打 tag（历史保留于 v2.1.1）</td><td>china-quality-equity-research: 43c498a / f5b5758 / 28263d1 / f95f65a(tag v2.1.1)</td><td><code>2026-12-24_workbuddy-early-v20-v211-valuation-audit.md</code></td></tr><tr><td>2026-12-23</td><td>ChatGPT（上游清单）+ WorkBuddy（实测纠错）（未显示/unknown（ChatGPT 版本未记））</td><td>PC-Windows-WorkBuddy</td><td>上游 ChatGPT 资源清单实测纠错与企业研究候选名单初建：用户提供 ChatGPT 出的资源清单，WorkBuddy 用 GitHub API/LICENSE/网页逐项实测，揪出 ai-berkshire 0 Star 混淆仓等，产出资源地图与 20 个精选资源，随后转向非市值 Top N 优秀公司名单。</td><td>已完成（本地交付）</td><td>本机 .workbuddy/memory/2026-12-23.md 日志</td><td><code>2026-12-23_chatgpt-list_workbuddy-verified_resource-map.md</code></td></tr></tbody></table></div></div></details></section><section class="doc-card" id="sec-protocol" data-search="协作规范与红线（protocol）# protocol — 多 ai / 多设备协作规范（动手改项目者必守）
+
+## 0. 适用范围
+
+本规范适用于在本项目相关仓库上做任何代码、规则、配置、数据、文档改动的 ai（workbuddy、claude code、opencode、chatgpt/codex、cursor、gemini cli、deepseek 等）和人类。纯只读问答可以不写 `entries/`，但如果产出了新结论或纠错，建议也留一条记录。
+
+## 1. 三个仓库先认清（防止推错地方）
+
+| 仓库 | 可见性 | 用途 | 严禁行为 |
+|---|---|---|---|
+| `logic77lhl/china-quality-equity-research` | **public 公开** | 当前主交付仓（观企公司卡片工作台 v2.x、github pages 在线站点） | 推私有底稿、草稿台账、pdf 原文、未脱敏路径配置、任何密钥 |
+| `logic77lhl/daily-stock-metrics` | **public 公开** | dsm 行情/财务采集仓（metrics、fundamentals、cashflow、balance、income、sbc），写好 done 后自动触发观企 | 乱改触发链、删 done 防重、把测试写成依赖内网/本地盘路径 |
+| `logic77lhl/guanqi-research` | **private 私有** | 观企研究执行工作台（a–h 深研、草稿台账、`research_kit/` 产线、`periodic_review.py` 季度复核） | 推原始 pdf（`raw/`）、全文提取件、截图、token；未做安全扫描就 push |
+
+注意：github 上 `v2.1.1` 标签属于公开仓早期「估值提醒雷达」结构（指向 `f95f65a`），当前 `main` 已在 v2.2（`544da2c`）被替换为观企季度交付面，后续演进为 v2.4.0 公司卡片目录。`本期交付/第三方审计说明书-china-quality-equity-research-v2.1.1.md` 里的 `data/snapshots/`、`docs/03-valuation-alert/` 等路径**属于 tag `v2.1.1`，不属于当前 main**。dsm 仓另有 tag `pre-simplify`（`4858c323`）。
+
+## 2. 绝对红线（改任何一条都必须先问用户，且须升版本、改测试、出差异说明）
+
+1. **证据台账**：`pipeline/research-system/data/evidence.jsonl` 固定 **10 条、`verified=0`**；**绝不创建** `evidence_signoff.jsonl`（`total_signed=0`）。网页待办勾选只写浏览器 `localstorage`，绝不回写台账。
+2. **任务卡与公司卡片口径区分**：
+   - 研究任务卡：初筛 `total=146` + 增补 p1 `59` = **`combined_total=205`**（见 `pipeline/research-system/output/research_queue.json` 与 `test_03`）。
+   - 公司卡片：**178 家**（`data/company_cards.json` `total=178`，`research_status` 当前为 163 家「未研究」+ 15 家「已入总单」，自动流水线不改写它）。
+   - dsm 抓取缓存：`income.csv`、`balance.csv` 等抓的是 **448 个代码**（含扩展观察池），映射到公开仓 178 张卡时只取交集。**178 ≠ 205 ≠ 448**。
+3. **观企偏好分**（`pref_meta` / `pref_weights`）：质量 **40%** / 估值 **25%** / 股东回报 **15%** / 成长 **10%** / 季报健康 **10%**；各子项为 178 家内百分位，缺失记 50 中性；**j 信号不进偏好分**。任何新派生指标（fcf、净现金、ebit、减值、sbc、52 周回撤）默认只做展示，**不进偏好分、不改高股息等级**。
+4. **价格层 j 信号**：`market_review_rules.json` **v2.0.0**，kdj(9,3,3)、`min_bars=120`，只看日/周/月 j（日线 j&lt;20 超卖、三周期共振新低 j&lt;0、日 j&gt;80 超买），月线/周线红黄绿已撤销。蓝=超卖观察、紫=共振新低、橙=超买、灰=中性/数据不足，与季报红/黄/绿两套色系不混用。**j 超卖 ≠ 买点**，财报层与价格层并列、不叠加为单一分数。
+5. **边界表述**：全仓不输出买卖建议、目标价、仓位指令（注意 `test_04` 禁用词：`目标价：`、`目标价为`、`买入目标` 等；写说明文字时用「不输出买卖建议、目标价」整体表述会被豁免）。高股息页的「条件化观察阈值 = 主锚 dps ÷ 6%」「隐含要求回报率」均不是目标价。
+6. **高股息规则版本纪律**：当前 `dividend_review_rules.json` **v1.2.0**，基线分布 **a 0 / b1 23（near 4 / far 19）/ b2 113（near 16）/ c 13 / d 29**、`ocf_basis={&quot;actual&quot;:168}`、`implied_below_req=82`。改动阈值、否决项或增删红旗必须升版本（如 v1.3.0）+ 重算全部四件套产物（json/csv/md/html，并同步 `本期交付/`）+ 更新 `test_06` 与本地 `research-system/tests/test_dividend_review.py` + 写差异清单（放 `pipeline/research-system/docs/`）。只加展示列不动判定可参照 v2.6.3（不升规则版本，但要写 changelog 与 handoff 记录）。
+7. **缺失值语义**：缺失一律显示「—」（none），**不当 0**。唯一例外：sbc 的 `status=&quot;none&quot;`（2025 年报附注明示「不适用/无」或相关影响披露不适用）记 `0.0`；`unparsed`（有提及未识别，如 920982）与 `missing`（无 2025 年报，如 001232）必须留空。金融业 10 家（7 银行 601838/600036/002142/600926/600919/601009/601128 + 3 保险 601628/601601/601319，资产负债表模板 b/i/s）ebit/利息保障、fcf、净现金、流动比率不适用（none），但减值/ocf/总资产/净资产照常展示。
+8. **首页与产物生成纪律**：`index.html` 与 `data/company_cards.json` 由 `pipeline/card_system/build_cards.py` + `template.html` 生成，**不要手改完模板不同步**。`index.html` 不得出现任何 `href=&quot;...md&quot;` 直链（`test_04` 强校验）；链接到 github 目录请用 `https://github.com/.../tree/main/ai_handoff`，链接到在线可读页请用 `本期交付/ai协作与交接记录.html`。
+
+## 3. 身份与设备署名规范（本目录存在的核心理由）
+
+每条记录必须写明以下字段（写在 entry 文件头表格和 `registry.json` 里）：
+
+- `ai_tool`：客户端/工具名，例如 `workbuddy`、`claude code`、`opencode`、`chatgpt`、`cursor`、`kimi`、`deepseek`；确实不知道写 `&quot;unknown&quot;`。
+- `model`：底层模型，例如 `kimi-k3.2-flash`、`claude sonnet 4.5`、`gpt-5`；界面没显示就写 `&quot;未显示/unknown&quot;`，**不要猜**。
+- `device_label`：用户给设备起的别名（如 `pc-windows-主机`、`laptop-mac`、`phone-iphone-浏览器`）。不要写含用户名/公司信息的私密路径，不要写硬件序列号。
+- `os_env`：操作系统与关键运行环境一句话（如 `windows 11 / python 3.13 venv / git + gh cli`）。
+- `evidence_basis`：本条记录的依据（如「本次会话实际操作」「本机 `.workbuddy/memory/2026-12-24.md` 日志 + commit `xxx`」）。**区分「我亲自做的」和「我从日志看到另一个 ai 做的」**。
+
+## 4. 记录命名与四步登记法
+
+### 文件名规范（全 ascii，小写）
+```
+ai_handoff/entries/yyyy-mm-dd_&lt;ai-tool&gt;-&lt;model-short&gt;_&lt;任务slug&gt;.md
+```
+示例：`2026-12-28_workbuddy-kimi_drawdown52-live-check.md`、`2026-12-29_claude-sonnet_div-v130-draft.md`。同一天同一工具多篇加 `-02` 或 `-hhmm`。文件内容用中文 utf-8。
+
+### 四步登记（漏一步 `test_09` 会报错）
+1. 复制 `template.md` 到 `entries/&lt;新文件名&gt;.md`，填全各节（无内容的小节写「无」，不要删掉模板结构）。
+2. 在 `handoff_log.md` 表格**最上方（倒序）**插入一行，并在 `registry.json` 的 `entries` 数组追加一个对象（字段与现有条目保持一致，`entry_file` 为相对 `ai_handoff/` 的路径如 `entries/xxx.md`）。
+3. 若规则版本、测试数、覆盖率、最新 commit、下一步事项发生变化，同步更新 `current_state.md`；若协作中正在做长任务，先在 `current_state.md` 的「进行中任务登记」写一行（开始时间、设备、ai、改什么），完成后移除。
+4. 运行以下两条命令并确认通过：
+   ```bash
+   python ai_handoff/build_html.py
+   python -m unittest discover -s tests -v
+   ```
+   （若改了高股息或本地私有产线，还要跑本地私有仓 `research-system` 的 `pytest tests -q`，并在记录里写清在哪台机器哪个目录跑的、结果多少。）
+
+## 5. 提交、推送与多机并发（极易踩坑）
+
+1. **远端 `main` 会被 github actions 自动提交**：每次 `daily-delivery.yml` 成功都会以 `github-actions[bot]` 提交 `daily delivery ...`。
+   - 用普通 git：`git pull --rebase origin main` 后再 `git push`；**禁止 `--force` 覆盖 main，禁止 `--amend` 已推送提交，禁止破坏性 `reset --hard` 丢远端提交**。
+   - 用本项目的 git data api 推送脚本 `_gh_push_files.py`（在工作区根目录，不入库）：它会比较远端 `main` 的 tree 只提交有差异的文件并处理竞态重试；清单文件只放真正改过的文件路径，**不要全量覆盖整个 `data/` 或 `本期交付/`**，以免把别的机器刚推的新产物用旧本地副本盖掉。
+2. **推荐「两笔提交法」方便追溯业务 commit sha**：
+   - 第一笔推业务改动（代码/规则/数据/首页模板等），记下业务 commit sha。
+   - 写 `ai_handoff/` 记录（把刚拿到的业务 commit sha、workflow run url、线上验收结果写进去），再推第二笔 `docs(handoff): &lt;日期&gt; &lt;任务&gt;（&lt;ai工具/模型&gt;）`。
+   - 若业务与记录放在同一笔提交，entry 里 `commit_sha` 写 `&quot;见本文件所在提交（git log 查询）&quot;`，**不要瞎编 sha**；下次接手者也不要去 rewrite 历史补它。
+3. **ci 自动联动**：改完推 `main` 后，如影响线上页面或数据，手动触发一次 `daily-delivery.yml` 并看结果：
+   ```bash
+   gh workflow run daily-delivery.yml --repo logic77lhl/china-quality-equity-research --ref main
+   gh run list --repo logic77lhl/china-quality-equity-research --workflow daily-delivery.yml --limit 1
+   ```
+   验收线上时用带时间戳参数的 `urllib`/curl 请求，避免 cdn 缓存误判（`build_cards.py` 拉 dsm csv 也是优先走 contents api 而非 raw cdn，原因见 commit `8ba29a5`）。
+4. **手机端 / 无 python 环境设备的边界**：纯手机浏览器 ai 适合做只读审阅、写 markdown 记录、通过 github api 提小改动并触发 actions；**不要在没有跑测试的环境里声称「测试已通过」**。可以在记录里写「未在本地跑测试（手机端），交由 github actions `daily-delivery.yml` 的 unittest 步骤验证」，并等 ci 绿了再关闭事项。
+
+## 6. 本机 windows 环境备注（仅适用于原工作机 `d:\workbuddy\2026-12-23-14-26-56`，其他电脑不要照搬）
+
+以下为该台 windows 机器实测环境约束（来自用户长期记忆，换电脑后未必成立）：
+- python 虚拟环境：工作区 `./.venv/scripts/python.exe`（含 pandas/pymupdf/pytest/requests）；托管 python `c:\users\user\.workbuddy\binaries\python\versions\3.13.12\python.exe`。
+- 装包用 `c:\users\user\.local\bin\uv.exe` + 清华镜像，裸 `pip install` 曾静默失败；装完必须实际 import 验证。
+- 本机 bash 缺部分 coreutils，powershell 直接调用 stdout 捕获可能为空；含中文 `.ps1` 必须带 utf-8 bom。新电脑应先实测再套用。
+"><div class="doc-head"><b>协作规范与红线（PROTOCOL）</b><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/PROTOCOL.md" target="_blank" rel="noopener">GitHub 原文 ↗</a></div><details><summary>展开阅读</summary><div class="md"><h2>PROTOCOL — 多 AI / 多设备协作规范（动手改项目者必守）</h2>
+<h3>0. 适用范围</h3>
+<p>本规范适用于在本项目相关仓库上做任何代码、规则、配置、数据、文档改动的 AI（WorkBuddy、Claude Code、OpenCode、ChatGPT/Codex、Cursor、Gemini CLI、DeepSeek 等）和人类。纯只读问答可以不写 <code>entries/</code>，但如果产出了新结论或纠错，建议也留一条记录。</p>
+<h3>1. 三个仓库先认清（防止推错地方）</h3>
+<div class="twrap"><table><thead><tr><th>仓库</th><th>可见性</th><th>用途</th><th>严禁行为</th></tr></thead><tbody><tr><td><code>logic77lhl/china-quality-equity-research</code></td><td><strong>PUBLIC 公开</strong></td><td>当前主交付仓（观企公司卡片工作台 v2.x、GitHub Pages 在线站点）</td><td>推私有底稿、草稿台账、PDF 原文、未脱敏路径配置、任何密钥</td></tr><tr><td><code>logic77lhl/daily-stock-metrics</code></td><td><strong>PUBLIC 公开</strong></td><td>DSM 行情/财务采集仓（metrics、fundamentals、cashflow、balance、income、sbc），写好 DONE 后自动触发观企</td><td>乱改触发链、删 DONE 防重、把测试写成依赖内网/本地盘路径</td></tr><tr><td><code>logic77lhl/guanqi-research</code></td><td><strong>PRIVATE 私有</strong></td><td>观企研究执行工作台（A–H 深研、草稿台账、<code>research_kit/</code> 产线、<code>periodic_review.py</code> 季度复核）</td><td>推原始 PDF（<code>raw/</code>）、全文提取件、截图、token；未做安全扫描就 push</td></tr></tbody></table></div>
+<p>注意：GitHub 上 <code>v2.1.1</code> 标签属于公开仓早期「估值提醒雷达」结构（指向 <code>f95f65a</code>），当前 <code>main</code> 已在 v2.2（<code>544da2c</code>）被替换为观企季度交付面，后续演进为 v2.4.0 公司卡片目录。<code>本期交付/第三方审计说明书-china-quality-equity-research-v2.1.1.md</code> 里的 <code>data/snapshots/</code>、<code>docs/03-valuation-alert/</code> 等路径<strong>属于 tag <code>v2.1.1</code>，不属于当前 main</strong>。DSM 仓另有 tag <code>pre-simplify</code>（<code>4858c323</code>）。</p>
+<h3>2. 绝对红线（改任何一条都必须先问用户，且须升版本、改测试、出差异说明）</h3>
+<p>1. <strong>证据台账</strong>：<code>pipeline/research-system/data/evidence.jsonl</code> 固定 <strong>10 条、<code>verified=0</code></strong>；<strong>绝不创建</strong> <code>evidence_signoff.jsonl</code>（<code>total_signed=0</code>）。网页待办勾选只写浏览器 <code>localStorage</code>，绝不回写台账。</p>
+<p>2. <strong>任务卡与公司卡片口径区分</strong>：</p>
+<ul><li>研究任务卡：初筛 <code>total=146</code> + 增补 P1 <code>59</code> = <strong><code>combined_total=205</code></strong>（见 <code>pipeline/research-system/output/research_queue.json</code> 与 <code>test_03</code>）。</li><li>公司卡片：<strong>178 家</strong>（<code>data/company_cards.json</code> <code>total=178</code>，<code>research_status</code> 当前为 163 家「未研究」+ 15 家「已入总单」，自动流水线不改写它）。</li><li>DSM 抓取缓存：<code>income.csv</code>、<code>balance.csv</code> 等抓的是 <strong>448 个代码</strong>（含扩展观察池），映射到公开仓 178 张卡时只取交集。<strong>178 ≠ 205 ≠ 448</strong>。</li></ul>
+<p>3. <strong>观企偏好分</strong>（<code>pref_meta</code> / <code>PREF_WEIGHTS</code>）：质量 <strong>40%</strong> / 估值 <strong>25%</strong> / 股东回报 <strong>15%</strong> / 成长 <strong>10%</strong> / 季报健康 <strong>10%</strong>；各子项为 178 家内百分位，缺失记 50 中性；<strong>J 信号不进偏好分</strong>。任何新派生指标（FCF、净现金、EBIT、减值、SBC、52 周回撤）默认只做展示，<strong>不进偏好分、不改高股息等级</strong>。</p>
+<p>4. <strong>价格层 J 信号</strong>：<code>market_review_rules.json</code> <strong>v2.0.0</strong>，KDJ(9,3,3)、<code>min_bars=120</code>，只看日/周/月 J（日线 J&lt;20 超卖、三周期共振新低 J&lt;0、日 J&gt;80 超买），月线/周线红黄绿已撤销。蓝=超卖观察、紫=共振新低、橙=超买、灰=中性/数据不足，与季报红/黄/绿两套色系不混用。<strong>J 超卖 ≠ 买点</strong>，财报层与价格层并列、不叠加为单一分数。</p>
+<p>5. <strong>边界表述</strong>：全仓不输出买卖建议、目标价、仓位指令（注意 <code>test_04</code> 禁用词：<code>目标价：</code>、<code>目标价为</code>、<code>买入目标</code> 等；写说明文字时用「不输出买卖建议、目标价」整体表述会被豁免）。高股息页的「条件化观察阈值 = 主锚 DPS ÷ 6%」「隐含要求回报率」均不是目标价。</p>
+<p>6. <strong>高股息规则版本纪律</strong>：当前 <code>dividend_review_rules.json</code> <strong>v1.2.0</strong>，基线分布 <strong>A 0 / B1 23（near 4 / far 19）/ B2 113（near 16）/ C 13 / D 29</strong>、<code>ocf_basis={&quot;actual&quot;:168}</code>、<code>implied_below_req=82</code>。改动阈值、否决项或增删红旗必须升版本（如 v1.3.0）+ 重算全部四件套产物（JSON/CSV/MD/HTML，并同步 <code>本期交付/</code>）+ 更新 <code>test_06</code> 与本地 <code>research-system/tests/test_dividend_review.py</code> + 写差异清单（放 <code>pipeline/research-system/docs/</code>）。只加展示列不动判定可参照 v2.6.3（不升规则版本，但要写 CHANGELOG 与 handoff 记录）。</p>
+<p>7. <strong>缺失值语义</strong>：缺失一律显示「—」（None），<strong>不当 0</strong>。唯一例外：SBC 的 <code>status=&quot;none&quot;</code>（2025 年报附注明示「不适用/无」或相关影响披露不适用）记 <code>0.0</code>；<code>unparsed</code>（有提及未识别，如 920982）与 <code>missing</code>（无 2025 年报，如 001232）必须留空。金融业 10 家（7 银行 601838/600036/002142/600926/600919/601009/601128 + 3 保险 601628/601601/601319，资产负债表模板 B/I/S）EBIT/利息保障、FCF、净现金、流动比率不适用（None），但减值/OCF/总资产/净资产照常展示。</p>
+<p>8. <strong>首页与产物生成纪律</strong>：<code>index.html</code> 与 <code>data/company_cards.json</code> 由 <code>pipeline/card_system/build_cards.py</code> + <code>template.html</code> 生成，<strong>不要手改完模板不同步</strong>。<code>index.html</code> 不得出现任何 <code>href=&quot;...md&quot;</code> 直链（<code>test_04</code> 强校验）；链接到 GitHub 目录请用 <code>https://github.com/.../tree/main/AI_HANDOFF</code>，链接到在线可读页请用 <code>本期交付/AI协作与交接记录.html</code>。</p>
+<h3>3. 身份与设备署名规范（本目录存在的核心理由）</h3>
+<p>每条记录必须写明以下字段（写在 entry 文件头表格和 <code>registry.json</code> 里）：</p>
+<ul><li><code>ai_tool</code>：客户端/工具名，例如 <code>WorkBuddy</code>、<code>Claude Code</code>、<code>OpenCode</code>、<code>ChatGPT</code>、<code>Cursor</code>、<code>Kimi</code>、<code>DeepSeek</code>；确实不知道写 <code>&quot;unknown&quot;</code>。</li><li><code>model</code>：底层模型，例如 <code>Kimi-K3.2-Flash</code>、<code>Claude Sonnet 4.5</code>、<code>GPT-5</code>；界面没显示就写 <code>&quot;未显示/unknown&quot;</code>，<strong>不要猜</strong>。</li><li><code>device_label</code>：用户给设备起的别名（如 <code>PC-Windows-主机</code>、<code>Laptop-Mac</code>、<code>Phone-iPhone-浏览器</code>）。不要写含用户名/公司信息的私密路径，不要写硬件序列号。</li><li><code>os_env</code>：操作系统与关键运行环境一句话（如 <code>Windows 11 / Python 3.13 venv / git + gh CLI</code>）。</li><li><code>evidence_basis</code>：本条记录的依据（如「本次会话实际操作」「本机 <code>.workbuddy/memory/2026-12-24.md</code> 日志 + commit <code>xxx</code>」）。<strong>区分「我亲自做的」和「我从日志看到另一个 AI 做的」</strong>。</li></ul>
+<h3>4. 记录命名与四步登记法</h3>
+<h4>文件名规范（全 ASCII，小写）</h4>
+<pre><code>AI_HANDOFF/entries/YYYY-MM-DD_&lt;ai-tool&gt;-&lt;model-short&gt;_&lt;任务slug&gt;.md</code></pre>
+<p>示例：<code>2026-12-28_workbuddy-kimi_drawdown52-live-check.md</code>、<code>2026-12-29_claude-sonnet_div-v130-draft.md</code>。同一天同一工具多篇加 <code>-02</code> 或 <code>-HHMM</code>。文件内容用中文 UTF-8。</p>
+<h4>四步登记（漏一步 <code>test_09</code> 会报错）</h4>
+<p>1. 复制 <code>TEMPLATE.md</code> 到 <code>entries/&lt;新文件名&gt;.md</code>，填全各节（无内容的小节写「无」，不要删掉模板结构）。</p>
+<p>2. 在 <code>HANDOFF_LOG.md</code> 表格<strong>最上方（倒序）</strong>插入一行，并在 <code>registry.json</code> 的 <code>entries</code> 数组追加一个对象（字段与现有条目保持一致，<code>entry_file</code> 为相对 <code>AI_HANDOFF/</code> 的路径如 <code>entries/xxx.md</code>）。</p>
+<p>3. 若规则版本、测试数、覆盖率、最新 commit、下一步事项发生变化，同步更新 <code>CURRENT_STATE.md</code>；若协作中正在做长任务，先在 <code>CURRENT_STATE.md</code> 的「进行中任务登记」写一行（开始时间、设备、AI、改什么），完成后移除。</p>
+<p>4. 运行以下两条命令并确认通过：</p>
+<p>   ```bash</p>
+<p>   python AI_HANDOFF/build_html.py</p>
+<p>   python -m unittest discover -s tests -v</p>
+<p>   ```</p>
+<p>   （若改了高股息或本地私有产线，还要跑本地私有仓 <code>research-system</code> 的 <code>pytest tests -q</code>，并在记录里写清在哪台机器哪个目录跑的、结果多少。）</p>
+<h3>5. 提交、推送与多机并发（极易踩坑）</h3>
+<p>1. <strong>远端 <code>main</code> 会被 GitHub Actions 自动提交</strong>：每次 <code>daily-delivery.yml</code> 成功都会以 <code>github-actions[bot]</code> 提交 <code>daily delivery ...</code>。</p>
+<ul><li>用普通 git：<code>git pull --rebase origin main</code> 后再 <code>git push</code>；<strong>禁止 <code>--force</code> 覆盖 main，禁止 <code>--amend</code> 已推送提交，禁止破坏性 <code>reset --hard</code> 丢远端提交</strong>。</li><li>用本项目的 Git Data API 推送脚本 <code>_gh_push_files.py</code>（在工作区根目录，不入库）：它会比较远端 <code>main</code> 的 tree 只提交有差异的文件并处理竞态重试；清单文件只放真正改过的文件路径，<strong>不要全量覆盖整个 <code>data/</code> 或 <code>本期交付/</code></strong>，以免把别的机器刚推的新产物用旧本地副本盖掉。</li></ul>
+<p>2. <strong>推荐「两笔提交法」方便追溯业务 commit SHA</strong>：</p>
+<ul><li>第一笔推业务改动（代码/规则/数据/首页模板等），记下业务 commit SHA。</li><li>写 <code>AI_HANDOFF/</code> 记录（把刚拿到的业务 commit SHA、workflow run URL、线上验收结果写进去），再推第二笔 <code>docs(handoff): &lt;日期&gt; &lt;任务&gt;（&lt;AI工具/模型&gt;）</code>。</li><li>若业务与记录放在同一笔提交，entry 里 <code>commit_sha</code> 写 <code>&quot;见本文件所在提交（git log 查询）&quot;</code>，<strong>不要瞎编 SHA</strong>；下次接手者也不要去 rewrite 历史补它。</li></ul>
+<p>3. <strong>CI 自动联动</strong>：改完推 <code>main</code> 后，如影响线上页面或数据，手动触发一次 <code>daily-delivery.yml</code> 并看结果：</p>
+<p>   ```bash</p>
+<p>   gh workflow run daily-delivery.yml --repo logic77lhl/china-quality-equity-research --ref main</p>
+<p>   gh run list --repo logic77lhl/china-quality-equity-research --workflow daily-delivery.yml --limit 1</p>
+<p>   ```</p>
+<p>   验收线上时用带时间戳参数的 <code>urllib</code>/curl 请求，避免 CDN 缓存误判（<code>build_cards.py</code> 拉 DSM CSV 也是优先走 Contents API 而非 raw CDN，原因见 commit <code>8ba29a5</code>）。</p>
+<p>4. <strong>手机端 / 无 Python 环境设备的边界</strong>：纯手机浏览器 AI 适合做只读审阅、写 Markdown 记录、通过 GitHub API 提小改动并触发 Actions；<strong>不要在没有跑测试的环境里声称「测试已通过」</strong>。可以在记录里写「未在本地跑测试（手机端），交由 GitHub Actions <code>daily-delivery.yml</code> 的 unittest 步骤验证」，并等 CI 绿了再关闭事项。</p>
+<h3>6. 本机 Windows 环境备注（仅适用于原工作机 <code>D:\workbuddy\2026-12-23-14-26-56</code>，其他电脑不要照搬）</h3>
+<p>以下为该台 Windows 机器实测环境约束（来自用户长期记忆，换电脑后未必成立）：</p>
+<ul><li>Python 虚拟环境：工作区 <code>./.venv/Scripts/python.exe</code>（含 pandas/pymupdf/pytest/requests）；托管 Python <code>C:\Users\user\.workbuddy\binaries\python\versions\3.13.12\python.exe</code>。</li><li>装包用 <code>C:\Users\user\.local\bin\uv.exe</code> + 清华镜像，裸 <code>pip install</code> 曾静默失败；装完必须实际 import 验证。</li><li>本机 Bash 缺部分 coreutils，PowerShell 直接调用 stdout 捕获可能为空；含中文 <code>.ps1</code> 必须带 UTF-8 BOM。新电脑应先实测再套用。</li></ul></div></details></section><section class="doc-card" id="sec-repomap" data-search="仓库地图与易误读点（repo_map）# repo_map — 仓库地图、目录职责与「别手改自动生成物」清单
+
+## 1. 三仓与本机目录的对应关系
+
+```text
+┌─ logic77lhl/daily-stock-metrics (public, dsm 采集仓) ────────────────┐
+│  每交易日北京 16:35 外部 cron workflow_dispatch（另有 3 档兜底 cron）  │
+│  run_all.py 分组采集 → metrics / cashflow / balance / income / 财报缓存 │
+│  写 output/yyyy-mm-dd/done → gh api dispatch 观企 daily-delivery.yml │
+└──────────────────────────────┬──────────────────────────────────────┘
+                               │ workflow_dispatch(as_of, dsm_run_id, dsm_sha)
+                               ▼
+┌─ logic77lhl/china-quality-equity-research (public, 本仓, 交付面) ──────┐
+│  daily-delivery.yml：run_daily.py → unittest(含 test_01~09) → git push │
+│  → github pages（只部署 index.html、本期交付/、data/company_cards.json）│
+└──────────────────────────────────────────────────────────────────────┘
+
+┌─ logic77lhl/guanqi-research (private, 研究执行工作台私有仓) ───────────┐
+│  远端停在 ff1afe6（2026-12-24）；原电脑本地 research-system/ 是它的    │
+│  clone，领先 158 项未提交/未跟踪变更（a–h 草稿、research_kit 等）。    │
+│  季度复核脚本 periodic_review.py 在这里（不在公开仓），跑出快照后       │
+│  公开仓只消费 output/periodic_review/ 快照与 config/review_rules.json。│
+└──────────────────────────────────────────────────────────────────────┘
+```
+
+### 原工作机本地目录映射（`d:\workbuddy\2026-12-23-14-26-56\`）
+
+| 本地目录 | 对应哪个远端 | 角色与注意点 |
+|---|---|---|
+| `research-system/` | `logic77lhl/guanqi-research`（private）的 clone | **权威研究产线与本地全量代码所在地**（`scripts/research_kit/`、`scripts/periodic_review.py`、`scripts/quarterly_update.py`、`src/`、`tests/`（105 项 pytest）、`research/&lt;代码&gt;-&lt;名称&gt;/` 各公司底稿与草稿台账）。本地有 158 项未同步到私有远端；`.venv` 在上一级工作区根目录 |
+| `_audit_cqer/`（本次新建）/ 以后直接 `git clone` 的目录 | `logic77lhl/china-quality-equity-research`（public） | **推荐以后各台电脑直接 clone 公开仓改**，改完 push / 推 pr；不要长期维护一个手工复制 `_stage2` |
+| `_stage2/` | 同上（早期手工暂存目录） | v2.6.x 过程中用于拼 `_gh_push_files.py` 推送清单的镜像；内容与远端容易有时差，优先用正规 clone |
+| `_dsm_work/` | `logic77lhl/daily-stock-metrics`（public）的干净 clone | dsm 改代码/推 `income.csv`、`sbc.csv` 的地方（注意根目录另有一个旧 `github_repo/daily-stock-metrics` 有未提交污染，别用） |
+| 根目录 `card_system/` | 公开仓 `pipeline/card_system/` 的开发副本 | 与公开仓基本一致；**以公开仓 `pipeline/card_system/` 为准** |
+| `_archive/2026-12-27-wrapup/` | 不入库 | 本轮 sbc 抽取脚本、年报 pdf（约 251mb）与提取文本（约 87mb）中间产物归档（只移未删），以及 52 周预演 json |
+
+## 2. 本仓（公开仓）目录职责
+
+```text
+.github/workflows/daily-delivery.yml  # 唯一工作流：只接受 workflow_dispatch（dsm 推送 + 手动），跑流水线 + 单测 + 部署 pages
+pipeline/
+  run_daily.py                        # 流水线编排（标准库）：dsm_daily 价格层 → build_cards 卡片 → dividend_review → 同步本期交付 → ai_handoff html
+  card_system/
+    build_cards.py                    # 卡片/偏好分/fcf/risk 派生生成器（手写源文件）
+    template.html                     # 首页模板（手写源文件；含全部 css/js 与 riskhtml 等渲染函数）
+  research-system/
+    config/
+      market_review_rules.json        # 价格层 kdj-j 规则 v2.0.0（手写源文件）
+      dividend_review_rules.json      # 高股息规则 v1.2.0（手写源文件；改阈值须升版本）
+      review_rules.json               # 季报三色与年度/圈选规则 v1.0.0（v2.6.4 补入公开仓）
+      periods.json                    # 当前季度期次（如 2026q3）
+    data/
+      evidence.jsonl                  # 冻结证据台账 10 条 verified=0（严禁改）
+      scan_flags.csv                  # 估值提醒输入快照（供高股息 r_req 对照）
+    scripts/                          # market_review / dsm_daily / dividend_review / build_*_page 等（公开仓子集）
+    src/                              # periods.py / quarterly_data.py
+    output/
+      a股研究总单-2026版-2026-12-26.csv  # 178 家名单主表（卡片 roster 来源）
+      company_card_facts.json         # 卡片事实/核心指标/德业 dossier 快照
+      research_queue.json             # 任务队列计数（total=146, combined_total=205）
+      daily_status.json               # 最近一次价格层拉取状态（as_of、matched 等）
+      periodic_review/                # 季报三色快照（季报复核-2026q3.json、review_ledger.json）与年度快照目录
+      market_review/                  # 价格层复核产物与 ledger/base_bars
+      dividend_review/                # 高股息四件套（json/csv/md/html）
+      docs/ 实际位于 pipeline/research-system/docs/  # 高股息 v1.1 / v1.2 差异清单
+data/
+  company_cards.json                  # 178 卡数据（自动生成）
+  price_history/                      # 每日价格层 json 归档（目前仅保留最新一份）
+tests/
+  test_dsm_pipeline.py                # test_01 ~ test_09（ci 离线 unittest 入口）
+本期交付/                             # 页面入口与季度/年度快照产物；会整目录部署到 pages
+  高股息介入观察-2026-12-26.html       # 高股息在线页（入口文件名来自规则 config outputs）
+  价格层定期复核-2026-12-25.html 等    # 价格层 / 估值提醒 2.2 / 季度变化 / 季报复核 / 年度复核 / p1 深研卡
+  第三方审计说明书-china-quality-equity-research-v2.1.1.md # 【历史底稿】对应 tag v2.1.1，路径不适用于当前 main
+  项目全链路审计总结-2026-12-24.md      # 【历史底稿】对应 12-24 本地 research-system v2 早期结构
+  ai协作与交接记录.html                 # ai_handoff 的手机可读在线版（build_html.py 生成，随每日流水线刷新）
+ai_handoff/                           # 本目录：多 ai / 多设备交接记录（手写 markdown + registry.json + build_html.py）
+index.html                            # 首页「公司卡片目录」（自动生成，930kb 自包含单文件）
+readme.md / changelog.md              # 面向用户/使用者的说明与版本变更（ai 过程记录放 ai_handoff/，不要混写）
+```
+
+## 3. 哪些不要手改、哪些可以改
+
+- **不要手改（由脚本生成，下次流水线会覆盖或导致口径漂移）**：`index.html`、`data/company_cards.json`、`data/price_history/*.json`、`pipeline/research-system/output/daily_status.json`、`pipeline/research-system/output/market_review/*`（除理解后修改生成器）、`pipeline/research-system/output/dividend_review/*`、`本期交付/价格层*`、`本期交付/高股息介入*`、`本期交付/ai协作与交接记录.html`。
+- **改了要立刻重生成产物**：改 `template.html` / `build_cards.py` 后 → 跑 `python pipeline/run_daily.py`（在线模式，ci 里也是这么跑；本地没 `_dsm_cache` 时 `--offline` 会因缺 csv 报错）或推到 github 触发 `daily-delivery.yml`。改 `ai_handoff/*.md` 后 → 跑 `python ai_handoff/build_html.py`。
+- **手写源文件（放心改，但按规则升版本/写记录）**：`config/*.json`（规则，注意版本纪律）、`scripts/*.py`、`build_cards.py`、`template.html`、`tests/test_dsm_pipeline.py`、`readme.md`、`changelog.md`、`ai_handoff/*.md`（除自动生成的 html）。
+
+## 4. 新 ai 最容易误读的 8 个事实（已逐条在 2026-12-27 核实）
+
+1. **v1.0.0 → v1.1.0 → v1.2.0 高股息分布为什么有三个数字**：v1.0.0 是 `a1 / b1 44 / b2 90 / c 13 / d 30`（v2.5.0 changelog 记的就是这个）；v1.1.0 因 301128 强瑞技术 d→b2 far（ocf 覆盖 0.58→0.65）变成 `a1 / b1 44 / b2 91 / c 13 / d 29`；v1.2.0 红旗层才是现在的 `a0 / b1 23 / b2 113 / c 13 / d 29`。三组数字都没写错，只是对应版本不同。
+2. **产物文件名里的日期不等于交易日**：高股息产物固定叫 `高股息介入复核-2026-12-26.*` / `高股息介入观察-2026-12-26.html`（来自 `rules[&quot;outputs&quot;]` 配置名），但里面主锚价格快照日期是 `2026-12-25`（上一交易日），readme 写「2026-12-26 快照」指的是计算快照生成日口径。判断数据新旧看 json 内的 `snapshot` / `as_of` 字段，别看文件名猜。
+3. **178 vs 205 vs 448 vs 105**：
+   - 178 = 当前公司卡片名单（公开仓 roster）；
+   - 205 = 研究任务卡数（146 初筛 + 59 p1），见 `research_queue.json`；
+   - 448 = dsm `income.csv` / `balance.csv` 抓取代码数（含扩展池），观企只映射其中 178 家；
+   - 105 = 估值提醒名单（105 家，`r_req%` 对照用，高股息里只有 105 家可比 `implied_spread_pp`）。另 dsm 财务测试 69 项 / 本地私有 pytest 105 项也与家数无关。
+4. **金融 10 家不是用 `income.csv` 的 `template` 列判断的**：`attach_income_risk` 里 `is_fin` 取 `balance.is_fin`（balance 模板 b/i/s），因此会出现 600036 `income.template=&quot;g&quot;` 但 `income.is_fin=true` 的正常现象（利润表行来自 g 模板接口或合并缓存，但金融属性按资产负债/现金流口径判定）。
+5. **利息费用显示 0.0 亿但利息保障有值**：`interest_fy` 按亿元四舍五入保留 2 位，原始利息小于 50 万元（0.005 亿）时显示 `0.0`（如 300628、603868、920138），但 `interest_cover` 用未舍入原值计算。`interest_fy` 为负（如 601138 工业富联 -33.36 亿，利息收入大于支出）时利息保障记 none。
+6. **52 周高低是「盘中最高/最低价」不是收盘价**：dsm `drawdown_52w` 取日线尾 250 根 `high_max` / `low_min`（窗口上限 250、不足 60 根返回 none），`距52周高%` = `(最新 close ÷ high_max − 1)×100 ≤ 0`。预演抓 800 根只是为了保证上市够久的股票窗口充足。
+7. **pages 站点文件树 ≠ github 仓库文件树**：`daily-delivery.yml` 只把 `index.html`、`本期交付/`、`data/company_cards.json` 拷进 `_site` 发布。因此 `https://logic77lhl.github.io/.../ai_handoff/xxx.md` 会是 **404**（属于正常设计），要看在线 markdown 渲染页请去 `本期交付/ai协作与交接记录.html`，或在 `github.com` 仓库页面看 `ai_handoff/`。
+8. **本目录提交 author 都是 `hailong`**：历史 git 提交（除 `github-actions[bot]`）git 署名统一是 `hailong &lt;logic77lhl@users.noreply.github.com&gt;`，这是 git 配置身份，**不代表每次是用户本人手敲**——大部分由本机 workbuddy 会话代提交，另有 1 次记录在案的「另一 ai」并行工作（见 `entries/` 中 2026-12-24 盛弘股份条目）。
+"><div class="doc-head"><b>仓库地图与易误读点（REPO_MAP）</b><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/REPO_MAP.md" target="_blank" rel="noopener">GitHub 原文 ↗</a></div><details><summary>展开阅读</summary><div class="md"><h2>REPO_MAP — 仓库地图、目录职责与「别手改自动生成物」清单</h2>
+<h3>1. 三仓与本机目录的对应关系</h3>
+<pre><code>┌─ logic77lhl/daily-stock-metrics (PUBLIC, DSM 采集仓) ────────────────┐
+│  每交易日北京 16:35 外部 cron workflow_dispatch（另有 3 档兜底 cron）  │
+│  run_all.py 分组采集 → metrics / cashflow / balance / income / 财报缓存 │
+│  写 output/YYYY-MM-DD/DONE → gh api dispatch 观企 daily-delivery.yml │
+└──────────────────────────────┬──────────────────────────────────────┘
+                               │ workflow_dispatch(as_of, dsm_run_id, dsm_sha)
+                               ▼
+┌─ logic77lhl/china-quality-equity-research (PUBLIC, 本仓, 交付面) ──────┐
+│  daily-delivery.yml：run_daily.py → unittest(含 test_01~09) → git push │
+│  → GitHub Pages（只部署 index.html、本期交付/、data/company_cards.json）│
+└──────────────────────────────────────────────────────────────────────┘
+
+┌─ logic77lhl/guanqi-research (PRIVATE, 研究执行工作台私有仓) ───────────┐
+│  远端停在 ff1afe6（2026-12-24）；原电脑本地 research-system/ 是它的    │
+│  clone，领先 158 项未提交/未跟踪变更（A–H 草稿、research_kit 等）。    │
+│  季度复核脚本 periodic_review.py 在这里（不在公开仓），跑出快照后       │
+│  公开仓只消费 output/periodic_review/ 快照与 config/review_rules.json。│
+└──────────────────────────────────────────────────────────────────────┘</code></pre>
+<h4>原工作机本地目录映射（<code>D:\workbuddy\2026-12-23-14-26-56\</code>）</h4>
+<div class="twrap"><table><thead><tr><th>本地目录</th><th>对应哪个远端</th><th>角色与注意点</th></tr></thead><tbody><tr><td><code>research-system/</code></td><td><code>logic77lhl/guanqi-research</code>（Private）的 clone</td><td><strong>权威研究产线与本地全量代码所在地</strong>（<code>scripts/research_kit/</code>、<code>scripts/periodic_review.py</code>、<code>scripts/quarterly_update.py</code>、<code>src/</code>、<code>tests/</code>（105 项 pytest）、<code>research/&lt;代码&gt;-&lt;名称&gt;/</code> 各公司底稿与草稿台账）。本地有 158 项未同步到私有远端；<code>.venv</code> 在上一级工作区根目录</td></tr><tr><td><code>_audit_cqer/</code>（本次新建）/ 以后直接 <code>git clone</code> 的目录</td><td><code>logic77lhl/china-quality-equity-research</code>（Public）</td><td><strong>推荐以后各台电脑直接 clone 公开仓改</strong>，改完 push / 推 PR；不要长期维护一个手工复制 <code>_stage2</code></td></tr><tr><td><code>_stage2/</code></td><td>同上（早期手工暂存目录）</td><td>v2.6.x 过程中用于拼 <code>_gh_push_files.py</code> 推送清单的镜像；内容与远端容易有时差，优先用正规 clone</td></tr><tr><td><code>_dsm_work/</code></td><td><code>logic77lhl/daily-stock-metrics</code>（Public）的干净 clone</td><td>DSM 改代码/推 <code>income.csv</code>、<code>sbc.csv</code> 的地方（注意根目录另有一个旧 <code>github_repo/daily-stock-metrics</code> 有未提交污染，别用）</td></tr><tr><td>根目录 <code>card_system/</code></td><td>公开仓 <code>pipeline/card_system/</code> 的开发副本</td><td>与公开仓基本一致；<strong>以公开仓 <code>pipeline/card_system/</code> 为准</strong></td></tr><tr><td><code>_archive/2026-12-27-wrapup/</code></td><td>不入库</td><td>本轮 SBC 抽取脚本、年报 PDF（约 251MB）与提取文本（约 87MB）中间产物归档（只移未删），以及 52 周预演 JSON</td></tr></tbody></table></div>
+<h3>2. 本仓（公开仓）目录职责</h3>
+<pre><code>.github/workflows/daily-delivery.yml  # 唯一工作流：只接受 workflow_dispatch（DSM 推送 + 手动），跑流水线 + 单测 + 部署 Pages
+pipeline/
+  run_daily.py                        # 流水线编排（标准库）：dsm_daily 价格层 → build_cards 卡片 → dividend_review → 同步本期交付 → AI_HANDOFF HTML
+  card_system/
+    build_cards.py                    # 卡片/偏好分/FCF/risk 派生生成器（手写源文件）
+    template.html                     # 首页模板（手写源文件；含全部 CSS/JS 与 riskHtml 等渲染函数）
+  research-system/
+    config/
+      market_review_rules.json        # 价格层 KDJ-J 规则 v2.0.0（手写源文件）
+      dividend_review_rules.json      # 高股息规则 v1.2.0（手写源文件；改阈值须升版本）
+      review_rules.json               # 季报三色与年度/圈选规则 v1.0.0（v2.6.4 补入公开仓）
+      periods.json                    # 当前季度期次（如 2026Q3）
+    data/
+      evidence.jsonl                  # 冻结证据台账 10 条 verified=0（严禁改）
+      scan_flags.csv                  # 估值提醒输入快照（供高股息 r_req 对照）
+    scripts/                          # market_review / dsm_daily / dividend_review / build_*_page 等（公开仓子集）
+    src/                              # periods.py / quarterly_data.py
+    output/
+      A股研究总单-2026版-2026-12-26.csv  # 178 家名单主表（卡片 roster 来源）
+      company_card_facts.json         # 卡片事实/核心指标/德业 dossier 快照
+      research_queue.json             # 任务队列计数（total=146, combined_total=205）
+      daily_status.json               # 最近一次价格层拉取状态（as_of、matched 等）
+      periodic_review/                # 季报三色快照（季报复核-2026Q3.json、review_ledger.json）与年度快照目录
+      market_review/                  # 价格层复核产物与 ledger/base_bars
+      dividend_review/                # 高股息四件套（json/csv/md/html）
+      docs/ 实际位于 pipeline/research-system/docs/  # 高股息 v1.1 / v1.2 差异清单
+data/
+  company_cards.json                  # 178 卡数据（自动生成）
+  price_history/                      # 每日价格层 JSON 归档（目前仅保留最新一份）
+tests/
+  test_dsm_pipeline.py                # test_01 ~ test_09（CI 离线 unittest 入口）
+本期交付/                             # 页面入口与季度/年度快照产物；会整目录部署到 Pages
+  高股息介入观察-2026-12-26.html       # 高股息在线页（入口文件名来自规则 config outputs）
+  价格层定期复核-2026-12-25.html 等    # 价格层 / 估值提醒 2.2 / 季度变化 / 季报复核 / 年度复核 / P1 深研卡
+  第三方审计说明书-china-quality-equity-research-v2.1.1.md # 【历史底稿】对应 tag v2.1.1，路径不适用于当前 main
+  项目全链路审计总结-2026-12-24.md      # 【历史底稿】对应 12-24 本地 research-system V2 早期结构
+  AI协作与交接记录.html                 # AI_HANDOFF 的手机可读在线版（build_html.py 生成，随每日流水线刷新）
+AI_HANDOFF/                           # 本目录：多 AI / 多设备交接记录（手写 Markdown + registry.json + build_html.py）
+index.html                            # 首页「公司卡片目录」（自动生成，930KB 自包含单文件）
+README.md / CHANGELOG.md              # 面向用户/使用者的说明与版本变更（AI 过程记录放 AI_HANDOFF/，不要混写）</code></pre>
+<h3>3. 哪些不要手改、哪些可以改</h3>
+<ul><li><strong>不要手改（由脚本生成，下次流水线会覆盖或导致口径漂移）</strong>：<code>index.html</code>、<code>data/company_cards.json</code>、<code>data/price_history/*.json</code>、<code>pipeline/research-system/output/daily_status.json</code>、<code>pipeline/research-system/output/market_review/*</code>（除理解后修改生成器）、<code>pipeline/research-system/output/dividend_review/*</code>、<code>本期交付/价格层*</code>、<code>本期交付/高股息介入*</code>、<code>本期交付/AI协作与交接记录.html</code>。</li><li><strong>改了要立刻重生成产物</strong>：改 <code>template.html</code> / <code>build_cards.py</code> 后 → 跑 <code>python pipeline/run_daily.py</code>（在线模式，CI 里也是这么跑；本地没 <code>_dsm_cache</code> 时 <code>--offline</code> 会因缺 CSV 报错）或推到 GitHub 触发 <code>daily-delivery.yml</code>。改 <code>AI_HANDOFF/*.md</code> 后 → 跑 <code>python AI_HANDOFF/build_html.py</code>。</li><li><strong>手写源文件（放心改，但按规则升版本/写记录）</strong>：<code>config/*.json</code>（规则，注意版本纪律）、<code>scripts/*.py</code>、<code>build_cards.py</code>、<code>template.html</code>、<code>tests/test_dsm_pipeline.py</code>、<code>README.md</code>、<code>CHANGELOG.md</code>、<code>AI_HANDOFF/*.md</code>（除自动生成的 HTML）。</li></ul>
+<h3>4. 新 AI 最容易误读的 8 个事实（已逐条在 2026-12-27 核实）</h3>
+<p>1. <strong>v1.0.0 → v1.1.0 → v1.2.0 高股息分布为什么有三个数字</strong>：v1.0.0 是 <code>A1 / B1 44 / B2 90 / C 13 / D 30</code>（v2.5.0 CHANGELOG 记的就是这个）；v1.1.0 因 301128 强瑞技术 D→B2 far（OCF 覆盖 0.58→0.65）变成 <code>A1 / B1 44 / B2 91 / C 13 / D 29</code>；v1.2.0 红旗层才是现在的 <code>A0 / B1 23 / B2 113 / C 13 / D 29</code>。三组数字都没写错，只是对应版本不同。</p>
+<p>2. <strong>产物文件名里的日期不等于交易日</strong>：高股息产物固定叫 <code>高股息介入复核-2026-12-26.*</code> / <code>高股息介入观察-2026-12-26.html</code>（来自 <code>rules[&quot;outputs&quot;]</code> 配置名），但里面主锚价格快照日期是 <code>2026-12-25</code>（上一交易日），README 写「2026-12-26 快照」指的是计算快照生成日口径。判断数据新旧看 JSON 内的 <code>snapshot</code> / <code>as_of</code> 字段，别看文件名猜。</p>
+<p>3. <strong>178 vs 205 vs 448 vs 105</strong>：</p>
+<ul><li>178 = 当前公司卡片名单（公开仓 roster）；</li><li>205 = 研究任务卡数（146 初筛 + 59 P1），见 <code>research_queue.json</code>；</li><li>448 = DSM <code>income.csv</code> / <code>balance.csv</code> 抓取代码数（含扩展池），观企只映射其中 178 家；</li><li>105 = 估值提醒名单（105 家，<code>r_req%</code> 对照用，高股息里只有 105 家可比 <code>implied_spread_pp</code>）。另 DSM 财务测试 69 项 / 本地私有 pytest 105 项也与家数无关。</li></ul>
+<p>4. <strong>金融 10 家不是用 <code>income.csv</code> 的 <code>template</code> 列判断的</strong>：<code>attach_income_risk</code> 里 <code>is_fin</code> 取 <code>balance.is_fin</code>（balance 模板 B/I/S），因此会出现 600036 <code>income.template=&quot;G&quot;</code> 但 <code>income.is_fin=true</code> 的正常现象（利润表行来自 G 模板接口或合并缓存，但金融属性按资产负债/现金流口径判定）。</p>
+<p>5. <strong>利息费用显示 0.0 亿但利息保障有值</strong>：<code>interest_fy</code> 按亿元四舍五入保留 2 位，原始利息小于 50 万元（0.005 亿）时显示 <code>0.0</code>（如 300628、603868、920138），但 <code>interest_cover</code> 用未舍入原值计算。<code>interest_fy</code> 为负（如 601138 工业富联 -33.36 亿，利息收入大于支出）时利息保障记 None。</p>
+<p>6. <strong>52 周高低是「盘中最高/最低价」不是收盘价</strong>：DSM <code>drawdown_52w</code> 取日线尾 250 根 <code>high_max</code> / <code>low_min</code>（窗口上限 250、不足 60 根返回 None），<code>距52周高%</code> = <code>(最新 close ÷ high_max − 1)×100 ≤ 0</code>。预演抓 800 根只是为了保证上市够久的股票窗口充足。</p>
+<p>7. <strong>Pages 站点文件树 ≠ GitHub 仓库文件树</strong>：<code>daily-delivery.yml</code> 只把 <code>index.html</code>、<code>本期交付/</code>、<code>data/company_cards.json</code> 拷进 <code>_site</code> 发布。因此 <code>https://logic77lhl.github.io/.../AI_HANDOFF/xxx.md</code> 会是 <strong>404</strong>（属于正常设计），要看在线 Markdown 渲染页请去 <code>本期交付/AI协作与交接记录.html</code>，或在 <code>github.com</code> 仓库页面看 <code>AI_HANDOFF/</code>。</p>
+<p>8. <strong>本目录提交 author 都是 <code>Hailong</code></strong>：历史 git 提交（除 <code>github-actions[bot]</code>）Git 署名统一是 <code>Hailong &lt;logic77lhl@users.noreply.github.com&gt;</code>，这是 git 配置身份，<strong>不代表每次是用户本人手敲</strong>——大部分由本机 WorkBuddy 会话代提交，另有 1 次记录在案的「另一 AI」并行工作（见 <code>entries/</code> 中 2026-12-24 盛弘股份条目）。</p></div></details></section><section class="doc-card" id="sec-audit" data-search="2026-12-27 整仓复核报告# 整仓复核报告 — 2026-12-27（多电脑 / 多手机 / 多 ai 使用视角）
+
+| 项目 | 内容 |
+|---|---|
+| 复核人 | workbuddy（kimi-k3.2-flash），原工作机 windows |
+| 复核基准 | 公开仓 `logic77lhl/china-quality-equity-research` 远端 `main` **`ec47e273`**（`daily delivery 2026-12-27 price as_of=2026-12-25`） |
+| 交叉核查仓 | `logic77lhl/daily-stock-metrics`（远端 `2e84283`）、`logic77lhl/guanqi-research`（私有，远端 `ff1afe6`）+ 原工作机本地 `research-system/` |
+| 方法 | `git clone --depth 1` 干净克隆全树核查、跑仓库 unittest、gh api 查 commits/tags/可见性、与本地 memory 日志和私有仓 git status 交叉比对 |
+| 结论 | 线上主链路健康、红线与测试基线全部扎实；发现 **1 处打包漏文件、2 处 readme 表述不准、若干多 ai/多设备交接信息断层**，本次已在 v2.6.4 修复或显式登记。 |
+
+## 1. 仓库规模与文件分布（修复前 `ec47e273`）
+
+- 总文件 **76 个**，合计约 **7.48 mb**（纯文本与自包含 html，无二进制大文件入库）：
+  - 根目录 6 个：`index.html`（930,004 bytes，单文件自包含首页）、`readme.md`、`changelog.md`、`license`、`notice.md`、`.gitignore`；
+  - `.github/workflows/`：仅 1 个 `daily-delivery.yml`（只接受 `workflow_dispatch`，无 schedule 轮询）；
+  - `data/`：2 个文件（`company_cards.json` + `price_history/价格层复核-2026-12-25.json`）；
+  - `pipeline/`：39 个文件（卡片生成器 2 个、`run_daily.py` 1 个、精简版 `research-system/` 36 个）；
+  - `tests/`：1 个 `test_dsm_pipeline.py`（原 8 个测试）；
+  - `本期交付/`：27 个文件（约 3.24 mb，markdown/html/csv/json/cmd 快照）。
+- 干净克隆直接跑 `python -m unittest discover -s tests -v`：**ran 8 tests ok**（纯标准库零安装）。
+
+## 2. 核查通过的项（没问题，不要误改）
+
+1. **冻结红线真实成立**（不只是文档说说，是测试硬卡着）：
+   - `evidence.jsonl` 10 行，`verified` 全 0（字段里实际没有 `verified` 或为 0，测试 `x.get(&quot;verified&quot;,0)==0`），无 `evidence_signoff.jsonl`；
+   - `research_queue.json`：`total=146`、`combined_total=205`；`company_cards.json`：`total=178`；
+   - 偏好分权重 `0.40/0.25/0.15/0.10/0.10`（质量/估值/回报/成长/季报健康），j 不进分；
+   - 价格层规则 v2.0.0 无 monthly/weekly 红黄绿；`test_04` 卡首页 `.md` 直链与买卖建议禁用词。
+2. **高股息三代基线数字自洽**：v1.0.0 `1/44/90/13/30`（海澜之家 a 1）→ v1.1.0 `1/44/91/13/29`（强瑞技术 301128 唯一变级 d→b2 far，v1 3→2）→ v1.2.0 `0/23/113/13/29`（红旗层只落 b2）。changelog 中 90 与 91 的差不是笔误，是版本差异。
+3. **dsm → 观企自动链路与缓存处理正确**：
+   - dsm `daily.yml` 主触发是外部 cron 工作日北京 16:35 打 `workflow_dispatch`（另有 3 档兜底 schedule），完成后通过 `gh api .../dispatches` 推观企 `as_of`；
+   - 观企仓库 `pipeline/card_system/` 只入库 `build_cards.py` 与 `template.html`，不含 `_dsm_cache/`，所以 ci 每次从 github api 拉新 csv，不会被旧缓存挡住 52 周更新；
+   - `run_all.py` 中 `利润表`（fetch_income）非 critical 步骤，失败仅 warning 不阻塞 a 股部署；dsm ci 原有 10 个回归脚本本地实跑全部 rc=0，dsm `2e84283` 已把 `test_fundamentals.py` 纳入 ci 回归（共 11 个脚本）。
+4. **pages 部署与触发幂等**：`daily-delivery.yml` 只拷 `index.html`、`本期交付/`、`data/company_cards.json` 进 `_site`；若 ci 产物无差异会跳过空提交；若只有时间戳差异则正常提交一次。
+
+## 3. 本次发现并处理的问题
+
+| # | 严重度 | 问题描述 | 证据位置 | 本次处理 |
+|---|---|---|---|---|
+| p1 | 中（断引用） | 公开仓打包漏了 `config/review_rules.json`：readme 第 25 行、`build_changes.py` 两处、`build_entry_page.py` 一处都引用它，但公开仓 `config/` 原本只有 3 个 json | 对比本地 `research-system/config/review_rules.json`（v1.0.0）与公开仓目录树 | **已补拷**到 `pipeline/research-system/config/review_rules.json`（3.4kb，全相对路径，无隐私）；readme 写全公开仓相对路径 |
+| p2 | 中（口径误导） | readme 红线写「研究状态保持未研究」，实际 178 卡中 **163 家未研究、15 家已入总单** | `counter(c[&quot;research_status&quot;])` | **已修正 readme 文字**，数据不动（自动流水线确实不改写这些状态） |
+| p3 | 低（路径/描述过时） | readme 第 85 行差异清单路径漏 `pipeline/`；第 98 行 `company_cards.json` 说明没写 v2.6.3 新增的 `income/sbc/drawdown52/risk_meta` | readme | **已修正** |
+| p4 | 中（历史底稿误导） | `本期交付/` 里的《第三方审计说明书 v2.1.1》《项目全链路审计总结 2026-12-24》是历史快照审计底稿，里面路径（`data/snapshots/2026-12-24/`、`docs/03-valuation-alert/`、14 项测试等）在当前 main 不存在；v2.2 曾整体替换工作树 | commit `544da2c1`、tag `v2.1.1` = `f95f65a` | 不改历史底稿原文；在 readme、`repo_map.md`、本报告**显著标明需切到 tag `v2.1.1` 查看对应文件树** |
+| p5 | 高（多机数据断层） | **私有研究仓 `guanqi-research` 远端停在 2026-12-24（`ff1afe6`）**，本地 `research-system/` 有 **158 行未提交/未跟踪变更**没推送（含 12-25 后 `research_kit`、a–h 草稿、105 项 pytest 对应代码） | `gh repo list` pushedat + 本地 `git -c research-system status` | 本次**不擅自推私有仓**（涉及 158 项大量新增文件，需先敏感扫描与用户确认）；已在 `current_state.md` 顶部列为换电脑最大风险 |
+| p6 | 高（ai 身份不可追） | 近 50 笔 commit 除 `github-actions[bot]` 外 author 全部是 `hailong`，无法区分哪个 ai 做的；历史上确有 **chatgpt** 资源清单和一次**另一 ai** 并行产出（盛弘股份 + `research_kit`），但模型名均未记录；仓库无任何 ai 交接规范文件 | `gh api commits`、`memory/2026-12-23.md`、`memory/2026-12-24.md` 18:07 段 | **新建 `ai_handoff/` 全套规范与 12 篇回溯条目 + `registry.json` + `test_09` 强校验 + 手机可读 html 页**；历史无法确认的 ai/模型如实标 `unknown`，不再事后编造 |
+| p7 | 低（链接规则冲突隐患） | 首页禁止 `.md` 直链（`test_04`），且 pages 不发布 `ai_handoff/*.md`（直接链 github pages 上的 md 会 404） | `test_04` 第 75 行、`daily-delivery.yml` stage 步骤 | 首页链接指向 `本期交付/ai协作与交接记录.html`（随 pages 自动部署）；外部 github 目录链接放 readme（`https://` 外链 test_04 自动跳过本地检查） |
+| p8 | 低（文件名日期歧义） | 高股息四件套文件名固定 `2026-12-26`，但内部价格快照 `as_of=2026-12-25`（上一交易日），readme 也写「2026-12-26 快照」 | `rules[&quot;outputs&quot;]` 配置固定名 vs json 内 snapshot | 不改产物名（避免外部收藏链接失效）；在 `repo_map.md` 易误读第 2 条说明看 `snapshot`/`as_of` 字段判断时点 |
+
+## 4. 没有在本次强改的事项（及原因）
+
+- **未改 `scripts/periodic_review.py` 未进公开仓的结构**：季报三色计算脚本在私有/本地 `research-system/scripts/periodic_review.py`（依赖本地季报接口/缓存），公开仓日常只消费 `output/periodic_review/季报复核-2026q3.json` 快照与 `review_ledger.json`。补入 `config/review_rules.json` 后文档引用的规则文件已存在；季度重跑需在私有仓工作区执行，已在 `repo_map.md` 画清楚。`build_changes.py` / `build_entry_page.py` 页面文字写 `config/review_rules.json` 相对 `research-system/` 目录现在已成立，未去动这些生成脚本避免无意义重生成历史季度 html。
+- **未改高股息产物文件名日期与任何历史 changelog 数字**：保留可追溯性，只补解释。
+- **未把本地 `_stage2/` 镜像继续维护为权威**：在 `repo_map.md` 明确推荐各台设备直接 `git clone` 公开仓改（避免多一层手工拷贝导致漏文件，v2.6.3 就曾出现 `_stage2` 内脚本 md5 落后于本地 `card_system` 的情况）。
+- **未在 `ai_handoff/` 中收录含本机私密绝对路径以外的敏感信息**：文档中提及原工作机路径 `d:\workbuddy\...` 仅为定位既有本地目录，不含 token/账号密码；`test_09` 加了全目录密钥特征扫描防止未来 ai 误贴。
+
+## 5. 给三个不同使用角色的直接建议
+
+- **换一台新电脑（人）**：先克隆公开仓和 dsm（直接 `git clone`）；如果要继续本地 a–h 深研产线或跑 105 项 pytest，必须先解决 p5（让原电脑把 `research-system` 同步到私有仓 `guanqi-research`，或整目录拷贝过来），否则新电脑上只有公开仓的精简 `pipeline/research-system`。
+- **在手机上（人或 ai）**：直接打开 `https://logic77lhl.github.io/china-quality-equity-research/本期交付/ai协作与交接记录.html` 看全部交接记录和当前状态；在 github app / 网页里改 markdown 记录也能跑通 actions（ci 会替你跑单测和重生成 html）。
+- **任何一个新接手的 ai**：严格按 `ai_handoff/readme.md` 的启动提示词读 `current_state` → `protocol` → `repo_map` → `handoff_log`，写完按规范登记并跑测试。
+"><div class="doc-head"><b>2026-12-27 整仓复核报告</b><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/AUDIT_2026-12-27.md" target="_blank" rel="noopener">GitHub 原文 ↗</a></div><details><summary>展开阅读</summary><div class="md"><h2>整仓复核报告 — 2026-12-27（多电脑 / 多手机 / 多 AI 使用视角）</h2>
+<div class="twrap"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>复核人</td><td>WorkBuddy（Kimi-K3.2-Flash），原工作机 Windows</td></tr><tr><td>复核基准</td><td>公开仓 <code>logic77lhl/china-quality-equity-research</code> 远端 <code>main</code> <strong><code>ec47e273</code></strong>（<code>daily delivery 2026-12-27 price as_of=2026-12-25</code>）</td></tr><tr><td>交叉核查仓</td><td><code>logic77lhl/daily-stock-metrics</code>（远端 <code>2e84283</code>）、<code>logic77lhl/guanqi-research</code>（私有，远端 <code>ff1afe6</code>）+ 原工作机本地 <code>research-system/</code></td></tr><tr><td>方法</td><td><code>git clone --depth 1</code> 干净克隆全树核查、跑仓库 unittest、gh API 查 commits/tags/可见性、与本地 memory 日志和私有仓 git status 交叉比对</td></tr><tr><td>结论</td><td>线上主链路健康、红线与测试基线全部扎实；发现 <strong>1 处打包漏文件、2 处 README 表述不准、若干多 AI/多设备交接信息断层</strong>，本次已在 v2.6.4 修复或显式登记。</td></tr></tbody></table></div>
+<h3>1. 仓库规模与文件分布（修复前 <code>ec47e273</code>）</h3>
+<ul><li>总文件 <strong>76 个</strong>，合计约 <strong>7.48 MB</strong>（纯文本与自包含 HTML，无二进制大文件入库）：</li><li>根目录 6 个：<code>index.html</code>（930,004 bytes，单文件自包含首页）、<code>README.md</code>、<code>CHANGELOG.md</code>、<code>LICENSE</code>、<code>NOTICE.md</code>、<code>.gitignore</code>；</li><li><code>.github/workflows/</code>：仅 1 个 <code>daily-delivery.yml</code>（只接受 <code>workflow_dispatch</code>，无 schedule 轮询）；</li><li><code>data/</code>：2 个文件（<code>company_cards.json</code> + <code>price_history/价格层复核-2026-12-25.json</code>）；</li><li><code>pipeline/</code>：39 个文件（卡片生成器 2 个、<code>run_daily.py</code> 1 个、精简版 <code>research-system/</code> 36 个）；</li><li><code>tests/</code>：1 个 <code>test_dsm_pipeline.py</code>（原 8 个测试）；</li><li><code>本期交付/</code>：27 个文件（约 3.24 MB，Markdown/HTML/CSV/JSON/cmd 快照）。</li><li>干净克隆直接跑 <code>python -m unittest discover -s tests -v</code>：<strong>Ran 8 tests OK</strong>（纯标准库零安装）。</li></ul>
+<h3>2. 核查通过的项（没问题，不要误改）</h3>
+<p>1. <strong>冻结红线真实成立</strong>（不只是文档说说，是测试硬卡着）：</p>
+<ul><li><code>evidence.jsonl</code> 10 行，<code>verified</code> 全 0（字段里实际没有 <code>verified</code> 或为 0，测试 <code>x.get(&quot;verified&quot;,0)==0</code>），无 <code>evidence_signoff.jsonl</code>；</li><li><code>research_queue.json</code>：<code>total=146</code>、<code>combined_total=205</code>；<code>company_cards.json</code>：<code>total=178</code>；</li><li>偏好分权重 <code>0.40/0.25/0.15/0.10/0.10</code>（质量/估值/回报/成长/季报健康），J 不进分；</li><li>价格层规则 v2.0.0 无 monthly/weekly 红黄绿；<code>test_04</code> 卡首页 <code>.md</code> 直链与买卖建议禁用词。</li></ul>
+<p>2. <strong>高股息三代基线数字自洽</strong>：v1.0.0 <code>1/44/90/13/30</code>（海澜之家 A 1）→ v1.1.0 <code>1/44/91/13/29</code>（强瑞技术 301128 唯一变级 D→B2 far，V1 3→2）→ v1.2.0 <code>0/23/113/13/29</code>（红旗层只落 B2）。CHANGELOG 中 90 与 91 的差不是笔误，是版本差异。</p>
+<p>3. <strong>DSM → 观企自动链路与缓存处理正确</strong>：</p>
+<ul><li>DSM <code>daily.yml</code> 主触发是外部 cron 工作日北京 16:35 打 <code>workflow_dispatch</code>（另有 3 档兜底 schedule），完成后通过 <code>gh api .../dispatches</code> 推观企 <code>as_of</code>；</li><li>观企仓库 <code>pipeline/card_system/</code> 只入库 <code>build_cards.py</code> 与 <code>template.html</code>，不含 <code>_dsm_cache/</code>，所以 CI 每次从 GitHub API 拉新 CSV，不会被旧缓存挡住 52 周更新；</li><li><code>run_all.py</code> 中 <code>利润表</code>（fetch_income）非 CRITICAL 步骤，失败仅 warning 不阻塞 A 股部署；DSM CI 原有 10 个回归脚本本地实跑全部 rc=0，DSM <code>2e84283</code> 已把 <code>test_fundamentals.py</code> 纳入 CI 回归（共 11 个脚本）。</li></ul>
+<p>4. <strong>Pages 部署与触发幂等</strong>：<code>daily-delivery.yml</code> 只拷 <code>index.html</code>、<code>本期交付/</code>、<code>data/company_cards.json</code> 进 <code>_site</code>；若 CI 产物无差异会跳过空提交；若只有时间戳差异则正常提交一次。</p>
+<h3>3. 本次发现并处理的问题</h3>
+<div class="twrap"><table><thead><tr><th>#</th><th>严重度</th><th>问题描述</th><th>证据位置</th><th>本次处理</th></tr></thead><tbody><tr><td>P1</td><td>中（断引用）</td><td>公开仓打包漏了 <code>config/review_rules.json</code>：README 第 25 行、<code>build_changes.py</code> 两处、<code>build_entry_page.py</code> 一处都引用它，但公开仓 <code>config/</code> 原本只有 3 个 json</td><td>对比本地 <code>research-system/config/review_rules.json</code>（v1.0.0）与公开仓目录树</td><td><strong>已补拷</strong>到 <code>pipeline/research-system/config/review_rules.json</code>（3.4KB，全相对路径，无隐私）；README 写全公开仓相对路径</td></tr><tr><td>P2</td><td>中（口径误导）</td><td>README 红线写「研究状态保持未研究」，实际 178 卡中 <strong>163 家未研究、15 家已入总单</strong></td><td><code>Counter(c[&quot;research_status&quot;])</code></td><td><strong>已修正 README 文字</strong>，数据不动（自动流水线确实不改写这些状态）</td></tr><tr><td>P3</td><td>低（路径/描述过时）</td><td>README 第 85 行差异清单路径漏 <code>pipeline/</code>；第 98 行 <code>company_cards.json</code> 说明没写 v2.6.3 新增的 <code>income/sbc/drawdown52/risk_meta</code></td><td>README</td><td><strong>已修正</strong></td></tr><tr><td>P4</td><td>中（历史底稿误导）</td><td><code>本期交付/</code> 里的《第三方审计说明书 v2.1.1》《项目全链路审计总结 2026-12-24》是历史快照审计底稿，里面路径（<code>data/snapshots/2026-12-24/</code>、<code>docs/03-valuation-alert/</code>、14 项测试等）在当前 main 不存在；v2.2 曾整体替换工作树</td><td>commit <code>544da2c1</code>、tag <code>v2.1.1</code> = <code>f95f65a</code></td><td>不改历史底稿原文；在 README、<code>REPO_MAP.md</code>、本报告<strong>显著标明需切到 tag <code>v2.1.1</code> 查看对应文件树</strong></td></tr><tr><td>P5</td><td>高（多机数据断层）</td><td><strong>私有研究仓 <code>guanqi-research</code> 远端停在 2026-12-24（<code>ff1afe6</code>）</strong>，本地 <code>research-system/</code> 有 <strong>158 行未提交/未跟踪变更</strong>没推送（含 12-25 后 <code>research_kit</code>、A–H 草稿、105 项 pytest 对应代码）</td><td><code>gh repo list</code> pushedAt + 本地 <code>git -C research-system status</code></td><td>本次<strong>不擅自推私有仓</strong>（涉及 158 项大量新增文件，需先敏感扫描与用户确认）；已在 <code>CURRENT_STATE.md</code> 顶部列为换电脑最大风险</td></tr><tr><td>P6</td><td>高（AI 身份不可追）</td><td>近 50 笔 commit 除 <code>github-actions[bot]</code> 外 author 全部是 <code>Hailong</code>，无法区分哪个 AI 做的；历史上确有 <strong>ChatGPT</strong> 资源清单和一次<strong>另一 AI</strong> 并行产出（盛弘股份 + <code>research_kit</code>），但模型名均未记录；仓库无任何 AI 交接规范文件</td><td><code>gh api commits</code>、<code>memory/2026-12-23.md</code>、<code>memory/2026-12-24.md</code> 18:07 段</td><td><strong>新建 <code>AI_HANDOFF/</code> 全套规范与 12 篇回溯条目 + <code>registry.json</code> + <code>test_09</code> 强校验 + 手机可读 HTML 页</strong>；历史无法确认的 AI/模型如实标 <code>unknown</code>，不再事后编造</td></tr><tr><td>P7</td><td>低（链接规则冲突隐患）</td><td>首页禁止 <code>.md</code> 直链（<code>test_04</code>），且 Pages 不发布 <code>AI_HANDOFF/*.md</code>（直接链 GitHub Pages 上的 md 会 404）</td><td><code>test_04</code> 第 75 行、<code>daily-delivery.yml</code> Stage 步骤</td><td>首页链接指向 <code>本期交付/AI协作与交接记录.html</code>（随 Pages 自动部署）；外部 GitHub 目录链接放 README（<code>https://</code> 外链 test_04 自动跳过本地检查）</td></tr><tr><td>P8</td><td>低（文件名日期歧义）</td><td>高股息四件套文件名固定 <code>2026-12-26</code>，但内部价格快照 <code>as_of=2026-12-25</code>（上一交易日），README 也写「2026-12-26 快照」</td><td><code>rules[&quot;outputs&quot;]</code> 配置固定名 vs JSON 内 snapshot</td><td>不改产物名（避免外部收藏链接失效）；在 <code>REPO_MAP.md</code> 易误读第 2 条说明看 <code>snapshot</code>/<code>as_of</code> 字段判断时点</td></tr></tbody></table></div>
+<h3>4. 没有在本次强改的事项（及原因）</h3>
+<ul><li><strong>未改 <code>scripts/periodic_review.py</code> 未进公开仓的结构</strong>：季报三色计算脚本在私有/本地 <code>research-system/scripts/periodic_review.py</code>（依赖本地季报接口/缓存），公开仓日常只消费 <code>output/periodic_review/季报复核-2026Q3.json</code> 快照与 <code>review_ledger.json</code>。补入 <code>config/review_rules.json</code> 后文档引用的规则文件已存在；季度重跑需在私有仓工作区执行，已在 <code>REPO_MAP.md</code> 画清楚。<code>build_changes.py</code> / <code>build_entry_page.py</code> 页面文字写 <code>config/review_rules.json</code> 相对 <code>research-system/</code> 目录现在已成立，未去动这些生成脚本避免无意义重生成历史季度 HTML。</li><li><strong>未改高股息产物文件名日期与任何历史 CHANGELOG 数字</strong>：保留可追溯性，只补解释。</li><li><strong>未把本地 <code>_stage2/</code> 镜像继续维护为权威</strong>：在 <code>REPO_MAP.md</code> 明确推荐各台设备直接 <code>git clone</code> 公开仓改（避免多一层手工拷贝导致漏文件，v2.6.3 就曾出现 <code>_stage2</code> 内脚本 md5 落后于本地 <code>card_system</code> 的情况）。</li><li><strong>未在 <code>AI_HANDOFF/</code> 中收录含本机私密绝对路径以外的敏感信息</strong>：文档中提及原工作机路径 <code>D:\workbuddy\...</code> 仅为定位既有本地目录，不含 token/账号密码；<code>test_09</code> 加了全目录密钥特征扫描防止未来 AI 误贴。</li></ul>
+<h3>5. 给三个不同使用角色的直接建议</h3>
+<ul><li><strong>换一台新电脑（人）</strong>：先克隆公开仓和 DSM（直接 <code>git clone</code>）；如果要继续本地 A–H 深研产线或跑 105 项 pytest，必须先解决 P5（让原电脑把 <code>research-system</code> 同步到私有仓 <code>guanqi-research</code>，或整目录拷贝过来），否则新电脑上只有公开仓的精简 <code>pipeline/research-system</code>。</li><li><strong>在手机上（人或 AI）</strong>：直接打开 <code>https://logic77lhl.github.io/china-quality-equity-research/本期交付/AI协作与交接记录.html</code> 看全部交接记录和当前状态；在 GitHub App / 网页里改 Markdown 记录也能跑通 Actions（CI 会替你跑单测和重生成 HTML）。</li><li><strong>任何一个新接手的 AI</strong>：严格按 <code>AI_HANDOFF/README.md</code> 的启动提示词读 <code>CURRENT_STATE</code> → <code>PROTOCOL</code> → <code>REPO_MAP</code> → <code>HANDOFF_LOG</code>，写完按规范登记并跑测试。</li></ul></div></details></section><section class="doc-card" id="sec-readme" data-search="目录说明（readme）# ai_handoff — 多电脑 · 多手机 · 多 ai 协作与交接总目录
+
+&gt; **这个目录是干什么的**：记录「谁（哪个工具/模型，在哪台设备上）替这个项目做了什么、怎么做的、依据是什么、改到了哪个 commit、跑了哪些测试、还有什么没收尾」。让人和任何一个新接手的 ai，不用翻几小时的聊天记录，也能在 5 分钟内对齐现状。
+
+## 两种阅读方式
+
+1. **手机 / 电脑浏览器直接看（无需装环境）**：打开在线页面  
+   https://logic77lhl.github.io/china-quality-equity-research/本期交付/ai协作与交接记录.html  
+   （也可从首页顶部「延伸页面 → ai 协作与交接记录」点进去；页面由 `build_html.py` 自动生成，支持搜索。）
+2. **在 github 仓库里看（适合 ai 直接读文件）**：本目录全部为 markdown / json 纯文本，路径全 ascii，手机 github 网页也不会出现中文路径转码问题。
+
+## 文件导航（按阅读顺序）
+
+| 顺序 | 文件 | 给谁看 / 什么时候看 |
+|---|---|---|
+| 1 | `current_state.md` | **每个 ai 开工前必读**：当前规则版本、冻结数字、最新 commit、测试基线、正在进行的任务与下一步 |
+| 2 | `protocol.md` | **每个会动手改东西的 ai 必读**：红线、署名规范、写记录格式、提交与交接步骤、多机并发注意事项 |
+| 3 | `repo_map.md` | 搞不清「改哪个仓 / 改哪个文件 / 哪些文件是自动生成的不要手改」时看 |
+| 4 | `handoff_log.md` + `registry.json` | 查历史：某个功能是谁、什么时候、按什么思路做的（`registry.json` 是机器可读版） |
+| 5 | `entries/*.md` | 单次任务的完整过程细节（含踩坑、试错、被否决的方案） |
+| 参考 | `audit_2026-12-27.md` | 2026-12-27 对三个相关仓库做的全量复核报告（含发现的问题与处理状态） |
+| 模板 | `template.md` | 写新记录时复制它，**禁止只写两三句流水账** |
+
+## 给下一位 ai 的启动提示词（直接复制发给它）
+
+&gt; 你将接手 github 仓库 `logic77lhl/china-quality-equity-research`（公开仓；姊妹采集仓 `logic77lhl/daily-stock-metrics`；私有研究仓 `logic77lhl/guanqi-research`）。
+&gt; 先完整阅读仓库内这 4 个文件再动手：`ai_handoff/current_state.md`、`ai_handoff/protocol.md`、`ai_handoff/repo_map.md`、`ai_handoff/handoff_log.md`（也可先查 `ai_handoff/registry.json`）。
+&gt; 要求：
+&gt; 1) 严格遵守其中列出的冻结红线（证据台账 10 条 verified=0、不建签认台账、偏好分权重 40/25/15/10/10 且 j 不进分、不输出买卖建议/目标价、高股息改规则须升版本出差异清单）。
+&gt; 2) 不得把私有仓/本地草稿/pdf 原文或任何 token 密钥推到公开仓；推送前先拉取远端（ci 会自动提交 `daily delivery`）。
+&gt; 3) 完成实质改动后，按 `ai_handoff/template.md` 在 `ai_handoff/entries/` 写一篇记录（如实署名你的工具名与模型名、设备标签，未验证的事标 unknown/未验证），登记 `registry.json` 与 `handoff_log.md`，更新 `current_state.md`，运行 `python ai_handoff/build_html.py` 更新手机阅读页，再跑 `python -m unittest discover -s tests -v`（必须全过）。
+&gt; 4) 最终答复里给出：改了哪些文件、测试结果、commit sha、线上验收结果、未完成的遗留项。
+
+## 维护规则（一句话版）
+
+- 写记录三件套（缺一不可）：`entries/&lt;新文件&gt;.md` + `handoff_log.md` 加一行 + `registry.json` 加一条；有状态变化再同步 `current_state.md`。
+- 写完跑一次：`python ai_handoff/build_html.py &amp;&amp; python -m unittest discover -s tests -v`（ci 的 `test_09_ai_handoff_contract` 也会检查你有没有漏登记或把链接写断）。
+- 历史条目如果归属信息不全，**标 `unknown` / 「未署名」**，不要事后补一个猜的模型名。本目录里 2026-12-27 之前的历史条目是根据 git 提交、changelog、本地工作日志（`.workbuddy/memory/`）回填的，已在每篇注明证据来源。
+"><div class="doc-head"><b>目录说明（README）</b><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/README.md" target="_blank" rel="noopener">GitHub 原文 ↗</a></div><details><summary>展开阅读</summary><div class="md"><h2>AI_HANDOFF — 多电脑 · 多手机 · 多 AI 协作与交接总目录</h2>
+<blockquote><strong>这个目录是干什么的</strong>：记录「谁（哪个工具/模型，在哪台设备上）替这个项目做了什么、怎么做的、依据是什么、改到了哪个 commit、跑了哪些测试、还有什么没收尾」。让人和任何一个新接手的 AI，不用翻几小时的聊天记录，也能在 5 分钟内对齐现状。</blockquote>
+<h3>两种阅读方式</h3>
+<p>1. <strong>手机 / 电脑浏览器直接看（无需装环境）</strong>：打开在线页面  </p>
+<p>   https://logic77lhl.github.io/china-quality-equity-research/本期交付/AI协作与交接记录.html  </p>
+<p>   （也可从首页顶部「延伸页面 → AI 协作与交接记录」点进去；页面由 <code>build_html.py</code> 自动生成，支持搜索。）</p>
+<p>2. <strong>在 GitHub 仓库里看（适合 AI 直接读文件）</strong>：本目录全部为 Markdown / JSON 纯文本，路径全 ASCII，手机 GitHub 网页也不会出现中文路径转码问题。</p>
+<h3>文件导航（按阅读顺序）</h3>
+<div class="twrap"><table><thead><tr><th>顺序</th><th>文件</th><th>给谁看 / 什么时候看</th></tr></thead><tbody><tr><td>1</td><td><code>CURRENT_STATE.md</code></td><td><strong>每个 AI 开工前必读</strong>：当前规则版本、冻结数字、最新 commit、测试基线、正在进行的任务与下一步</td></tr><tr><td>2</td><td><code>PROTOCOL.md</code></td><td><strong>每个会动手改东西的 AI 必读</strong>：红线、署名规范、写记录格式、提交与交接步骤、多机并发注意事项</td></tr><tr><td>3</td><td><code>REPO_MAP.md</code></td><td>搞不清「改哪个仓 / 改哪个文件 / 哪些文件是自动生成的不要手改」时看</td></tr><tr><td>4</td><td><code>HANDOFF_LOG.md</code> + <code>registry.json</code></td><td>查历史：某个功能是谁、什么时候、按什么思路做的（<code>registry.json</code> 是机器可读版）</td></tr><tr><td>5</td><td><code>entries/*.md</code></td><td>单次任务的完整过程细节（含踩坑、试错、被否决的方案）</td></tr><tr><td>参考</td><td><code>AUDIT_2026-12-27.md</code></td><td>2026-12-27 对三个相关仓库做的全量复核报告（含发现的问题与处理状态）</td></tr><tr><td>模板</td><td><code>TEMPLATE.md</code></td><td>写新记录时复制它，<strong>禁止只写两三句流水账</strong></td></tr></tbody></table></div>
+<h3>给下一位 AI 的启动提示词（直接复制发给它）</h3>
+<blockquote>你将接手 GitHub 仓库 <code>logic77lhl/china-quality-equity-research</code>（公开仓；姊妹采集仓 <code>logic77lhl/daily-stock-metrics</code>；私有研究仓 <code>logic77lhl/guanqi-research</code>）。</blockquote>
+<blockquote>先完整阅读仓库内这 4 个文件再动手：<code>AI_HANDOFF/CURRENT_STATE.md</code>、<code>AI_HANDOFF/PROTOCOL.md</code>、<code>AI_HANDOFF/REPO_MAP.md</code>、<code>AI_HANDOFF/HANDOFF_LOG.md</code>（也可先查 <code>AI_HANDOFF/registry.json</code>）。</blockquote>
+<blockquote>要求：</blockquote>
+<blockquote>1) 严格遵守其中列出的冻结红线（证据台账 10 条 verified=0、不建签认台账、偏好分权重 40/25/15/10/10 且 J 不进分、不输出买卖建议/目标价、高股息改规则须升版本出差异清单）。</blockquote>
+<blockquote>2) 不得把私有仓/本地草稿/PDF 原文或任何 token 密钥推到公开仓；推送前先拉取远端（CI 会自动提交 <code>daily delivery</code>）。</blockquote>
+<blockquote>3) 完成实质改动后，按 <code>AI_HANDOFF/TEMPLATE.md</code> 在 <code>AI_HANDOFF/entries/</code> 写一篇记录（如实署名你的工具名与模型名、设备标签，未验证的事标 unknown/未验证），登记 <code>registry.json</code> 与 <code>HANDOFF_LOG.md</code>，更新 <code>CURRENT_STATE.md</code>，运行 <code>python AI_HANDOFF/build_html.py</code> 更新手机阅读页，再跑 <code>python -m unittest discover -s tests -v</code>（必须全过）。</blockquote>
+<blockquote>4) 最终答复里给出：改了哪些文件、测试结果、commit SHA、线上验收结果、未完成的遗留项。</blockquote>
+<h3>维护规则（一句话版）</h3>
+<ul><li>写记录三件套（缺一不可）：<code>entries/&lt;新文件&gt;.md</code> + <code>HANDOFF_LOG.md</code> 加一行 + <code>registry.json</code> 加一条；有状态变化再同步 <code>CURRENT_STATE.md</code>。</li><li>写完跑一次：<code>python AI_HANDOFF/build_html.py &amp;&amp; python -m unittest discover -s tests -v</code>（CI 的 <code>test_09_ai_handoff_contract</code> 也会检查你有没有漏登记或把链接写断）。</li><li>历史条目如果归属信息不全，<strong>标 <code>unknown</code> / 「未署名」</strong>，不要事后补一个猜的模型名。本目录里 2026-12-27 之前的历史条目是根据 git 提交、CHANGELOG、本地工作日志（<code>.workbuddy/memory/</code>）回填的，已在每篇注明证据来源。</li></ul></div></details></section>
+<h2 class="sec" id="entries">任务条目明细（最新在前，点击展开全文）</h2>
+<div id="elist"><article class="entry" id="entry-20261227-ai-handoff-audit" data-eid="20261227-ai-handoff-audit" data-search="# 整仓复核与建立 ai_handoff 多电脑/多手机/多 ai 交接体系（v2.6.4）
+
+| 字段 | 内容 |
+|---|---|
+| 记录 id | `20261227-ai-handoff-audit` |
+| 起止时间 | 2026-12-27 10:00 ～ 10:40（北京时间） |
+| ai 工具 / 客户端（`ai_tool`） | workbuddy（本机助手） |
+| 模型（`model`） | kimi-k3.2-flash |
+| 设备标签 / 环境（`device_label` / `os_env`） | 原工作机 `pc-windows-workbuddy` / windows + python venv + git + gh cli |
+| 证据依据 | 本次亲自操作（浅克隆远端 main `ec47e273` 全量核查、gh api 拉 commit/tags/repo visibility、本机 git status 与日志核对） |
+| 涉及仓库 | `china-quality-equity-research`（本次改动）；核查涉及 `daily-stock-metrics`、`guanqi-research`（只读核查，未推后两者之外的新代码） |
+| 任务状态 | 已完成（推送与线上验收结果见本文第 6 节） |
+| 关联前序记录 | 全部历史回溯条目 |
+
+## 1. 用户原始指令
+- 原话：「现在对整个仓库再过一遍，因为我可能会多个电脑、多个手机、多个 ai 去看它，所以我们需要有一个文件夹或者说一个目录，能够记录我们这个每个 ai 它是怎么做的，你懂吗？」
+- 核心诉求有两层：① 现在整仓体检一遍；② 建一个跨设备、跨 ai 都能看懂的固定目录，既**回溯过去每个 ai 怎么做的**，又**强制规范未来每个 ai 做完留痕**。
+
+## 2. 整仓复核是怎么做的
+- 全新浅克隆 `git clone --depth 1` 远端 `main`（当时 head `ec47e273`）到 `_audit_cqer`，对全树 76 个文件（约 7.48 mb）统计目录分布、读 readme/changelog/审计底稿、检查 config/data/output/scripts。
+- 跑基线测试：干净克隆上 `python -m unittest discover -s tests -v` **8 项 ok**（无需任何 pip 依赖，纯标准库）。
+- 交叉核对三仓：`gh repo list logic77lhl` 确认三个相关仓可见性（两个 public、一个 private）；`git ls-remote --tags` 核实 tag 指向；`gh api commits` 核实近 50 笔提交署名（全部为 `hailong` 或 `github-actions[bot]`）。
+- 核对本地私有仓状态：`research-system/` 的 `git remote -v` 指向 `guanqi-research`，head `ff1afe6`，`git status --short` 有 **158 行**变更/未跟踪项。
+- 检索历史 ai 参与证据：查 `.workbuddy/memory/` 与全仓文本（排除 css `cursor:pointer` 误命中）。证实历史上有 **chatgpt 资源清单**（12-23）和**另一未署名 ai 的并行工作**（12-24 盛弘股份 + `research_kit/`），但 git author 全部写成了 hailong，无法靠 git 作者区分 ai —— 因此目录规范把「ai 自报工具/模型 + 证据来源」列为必填。
+
+## 3. 体检发现与处理（详见 `audit_2026-12-27.md`）
+| 发现 | 处理 |
+|---|---|
+| `readme.md` 与 `build_changes.py` / `build_entry_page.py` 引用 `config/review_rules.json`，但公开仓打包时漏拷了它（只在私有/本地 `research-system/config/` 有） | 原样拷入公开仓 `pipeline/research-system/config/review_rules.json`（v1.0.0，纯阈值相对路径，无机器私密信息） |
+| readme 红线写「研究状态保持未研究」，实际卡片为 163 家「未研究」+ 15 家「已入总单」 | 修正 readme 表述为「自动流水线不改写研究状态（163 未研究 / 15 已入总单）」，不改数据 |
+| `readme.md` 中差异清单路径漏写 `pipeline/` 前缀；`data/company_cards.json` 字段说明漏写新 risk 字段；`review_rules.json` 路径说明不完整 | 已修正 readme |
+| 第三方审计说明书 v2.1.1 与全链路审计总结里的路径属于 tag `v2.1.1` / 旧本地结构，新 ai 容易当 main 文件找 | 在 readme 与 `repo_map.md` 显著说明对应 tag/历史快照，历史文档本身不改写 |
+| `git author` 全是 hailong，多 ai 身份不可分；公开仓无任何 ai 交接说明 | 建 `ai_handoff/`（readme / protocol / current_state / repo_map / template / handoff_log / registry.json / audit / entries/ + build_html.py） |
+| 手机浏览器上看 github 目录层级深，且 pages 不发布 `ai_handoff/*.md`（404） | 生成手机可读单文件页 `本期交付/ai协作与交接记录.html`（会被 `cp -r 本期交付` 自动部署到 pages）；首页「延伸页面」直接放它的链接（绕开 `test_04` 禁 `.md` 链接规则）；`run_daily.py` 每天自动刷新该 html |
+| 公开仓私有仓同步滞后（私有仓远端停在 12-24，本地领先 158 项） | 写入 `current_state.md` / `repo_map.md` / 审计报告风险提示，**未经用户确认不擅自推私有仓**（推前需敏感扫描） |
+
+## 4. 本次具体改动文件（均在公开仓）
+- 新增：`ai_handoff/`（readme、protocol、current_state、repo_map、template、handoff_log、audit_2026-12-27、registry.json、build_html.py、`entries/` 共 12 篇条目）。
+- 新增：`pipeline/research-system/config/review_rules.json`（补漏，v1.0.0 原样拷贝）、`本期交付/ai协作与交接记录.html`（生成物）。
+- 修改：`pipeline/card_system/template.html`（`extlinks` 行加 `本期交付/ai协作与交接记录.html` 链接）并同步重生成 `index.html`；`pipeline/run_daily.py`（流水线末尾调用 `ai_handoff/build_html.py` 自动刷新手机交接页）；`readme.md`、`changelog.md`（新增 **v2.6.4**）；`tests/test_dsm_pipeline.py`（新增 `test_09_ai_handoff_contract`）。
+
+## 5. 测试与红线验证（本地实测）
+- `python -m unittest discover -s tests -v` → **9 项 ok**（含新 `test_09`：检查 ai_handoff 文件齐全、文件名全 ascii、registry 与 entries 及 handoff_log 一一对应、current_state 含当前三个规则 json 的真实版本号、`index.html` 含交接页链接且目标 html 存在、html 内嵌条目数与 registry 一致、全目录无 token 密钥特征）。
+- 本地 `research-system` pytest 105 passed 未受本次改动影响（本次没动私有仓代码）；dsm 未改业务逻辑。
+- 红线核对：evidence 10 条 verified 0、无签认文件、`combined_total=205`、178 卡、偏好权重 40/25/15/10/10、j 不进分、高股息 v1.2.0 `0/23/113/13/29` 全部不变；首页无 `.md` 直链。
+
+## 6. 提交、工作流与线上验收
+- 业务与交接文件 commit sha：**与本文档同一笔 main 提交**（采用 `_gh_push_files.py` 一次性推送；该提交在 git log 中标题为 `docs(handoff): ...`，推送后查看 `git log -1 --format=%h` 即得；下文推送后在线上验收处记录运行结果）。注：为避免 rewrite 历史，未再 amend 补写 sha。
+- github actions `daily-delivery.yml` 触发后应成功跑完 `run_daily.py` + `unittest`（9 项）并部署 pages。
+- 线上验收点（供下一 ai 复核时对照）：
+  - `https://logic77lhl.github.io/china-quality-equity-research/` 200 且含「ai协作与交接记录.html」链接；
+  - `https://logic77lhl.github.io/china-quality-equity-research/本期交付/ai协作与交接记录.html` 200 且含条目卡片；
+  - github `ai_handoff/current_state.md` 存在、`config/review_rules.json` 远端存在。
+
+## 7. 遗留与下一步
+- 同 `current_state.md` 第 7 节：① 12-28（周一）dsm 采集后自动更新 52 周，之后做一次线上确认；② 私有仓本地 158 项是否推送私有远端等用户拍板；③ v1.3.0 红旗测算（未启动）。
+- 若以后换电脑克隆本仓，直接 `git clone https://github.com/logic77lhl/china-quality-equity-research.git` 就能拿到完整 `ai_handoff/`。
+ workbuddy kimi-k3.2-flash 20261227-ai-handoff-audit"><details><summary><span class="etitle">整仓全量复核与建立 AI_HANDOFF 多设备/多 AI 交接体系（v2.6.4）</span><span class="emet">2026-12-27 10:00 ～ 10:40 ｜ WorkBuddy ｜ 已完成（推送后 dispatch daily-delivery 部署）</span></summary><div class="ebody"><div class="badges"><span>AI：WorkBuddy</span><span>模型：Kimi-K3.2-Flash</span><span>设备：PC-Windows-WorkBuddy</span><span class="badge-wide">提交：china-quality-equity-research: same-as-entry-commit（本记录与 v2.6.4 同一笔提交，git log -1 即得）</span></div><p class="summary">整仓复核发现 review_rules.json 漏拷、研究状态文字不准、历史审计底稿路径属于旧 tag、git 署名全是 Hailong 掩盖 AI 身份、私有仓远端停在 12-24（本地 158 项未推）等；建 AI_HANDOFF 全套规范、12 篇回溯条目、registry.json、手机可读 HTML 页与 test_09 自动检查。</p><h2>整仓复核与建立 AI_HANDOFF 多电脑/多手机/多 AI 交接体系（v2.6.4）</h2>
+<div class="twrap"><table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td>记录 ID</td><td><code>20261227-ai-handoff-audit</code></td></tr><tr><td>起止时间</td><td>2026-12-27 10:00 ～ 10:40（北京时间）</td></tr><tr><td>AI 工具 / 客户端（<code>ai_tool</code>）</td><td>WorkBuddy（本机助手）</td></tr><tr><td>模型（<code>model</code>）</td><td>Kimi-K3.2-Flash</td></tr><tr><td>设备标签 / 环境（<code>device_label</code> / <code>os_env</code>）</td><td>原工作机 <code>PC-Windows-WorkBuddy</code> / Windows + Python venv + git + gh CLI</td></tr><tr><td>证据依据</td><td>本次亲自操作（浅克隆远端 main <code>ec47e273</code> 全量核查、gh api 拉 commit/tags/repo visibility、本机 git status 与日志核对）</td></tr><tr><td>涉及仓库</td><td><code>china-quality-equity-research</code>（本次改动）；核查涉及 <code>daily-stock-metrics</code>、<code>guanqi-research</code>（只读核查，未推后两者之外的新代码）</td></tr><tr><td>任务状态</td><td>已完成（推送与线上验收结果见本文第 6 节）</td></tr><tr><td>关联前序记录</td><td>全部历史回溯条目</td></tr></tbody></table></div>
+<h3>1. 用户原始指令</h3>
+<ul><li>原话：「现在对整个仓库再过一遍，因为我可能会多个电脑、多个手机、多个 AI 去看它，所以我们需要有一个文件夹或者说一个目录，能够记录我们这个每个 AI 它是怎么做的，你懂吗？」</li><li>核心诉求有两层：① 现在整仓体检一遍；② 建一个跨设备、跨 AI 都能看懂的固定目录，既<strong>回溯过去每个 AI 怎么做的</strong>，又<strong>强制规范未来每个 AI 做完留痕</strong>。</li></ul>
+<h3>2. 整仓复核是怎么做的</h3>
+<ul><li>全新浅克隆 <code>git clone --depth 1</code> 远端 <code>main</code>（当时 HEAD <code>ec47e273</code>）到 <code>_audit_cqer</code>，对全树 76 个文件（约 7.48 MB）统计目录分布、读 README/CHANGELOG/审计底稿、检查 config/data/output/scripts。</li><li>跑基线测试：干净克隆上 <code>python -m unittest discover -s tests -v</code> <strong>8 项 OK</strong>（无需任何 pip 依赖，纯标准库）。</li><li>交叉核对三仓：<code>gh repo list logic77lhl</code> 确认三个相关仓可见性（两个 Public、一个 Private）；<code>git ls-remote --tags</code> 核实 tag 指向；<code>gh api commits</code> 核实近 50 笔提交署名（全部为 <code>Hailong</code> 或 <code>github-actions[bot]</code>）。</li><li>核对本地私有仓状态：<code>research-system/</code> 的 <code>git remote -v</code> 指向 <code>guanqi-research</code>，HEAD <code>ff1afe6</code>，<code>git status --short</code> 有 <strong>158 行</strong>变更/未跟踪项。</li><li>检索历史 AI 参与证据：查 <code>.workbuddy/memory/</code> 与全仓文本（排除 CSS <code>cursor:pointer</code> 误命中）。证实历史上有 <strong>ChatGPT 资源清单</strong>（12-23）和<strong>另一未署名 AI 的并行工作</strong>（12-24 盛弘股份 + <code>research_kit/</code>），但 git author 全部写成了 Hailong，无法靠 git 作者区分 AI —— 因此目录规范把「AI 自报工具/模型 + 证据来源」列为必填。</li></ul>
+<h3>3. 体检发现与处理（详见 <code>AUDIT_2026-12-27.md</code>）</h3>
+<div class="twrap"><table><thead><tr><th>发现</th><th>处理</th></tr></thead><tbody><tr><td><code>README.md</code> 与 <code>build_changes.py</code> / <code>build_entry_page.py</code> 引用 <code>config/review_rules.json</code>，但公开仓打包时漏拷了它（只在私有/本地 <code>research-system/config/</code> 有）</td><td>原样拷入公开仓 <code>pipeline/research-system/config/review_rules.json</code>（v1.0.0，纯阈值相对路径，无机器私密信息）</td></tr><tr><td>README 红线写「研究状态保持未研究」，实际卡片为 163 家「未研究」+ 15 家「已入总单」</td><td>修正 README 表述为「自动流水线不改写研究状态（163 未研究 / 15 已入总单）」，不改数据</td></tr><tr><td><code>README.md</code> 中差异清单路径漏写 <code>pipeline/</code> 前缀；<code>data/company_cards.json</code> 字段说明漏写新 risk 字段；<code>review_rules.json</code> 路径说明不完整</td><td>已修正 README</td></tr><tr><td>第三方审计说明书 v2.1.1 与全链路审计总结里的路径属于 tag <code>v2.1.1</code> / 旧本地结构，新 AI 容易当 main 文件找</td><td>在 README 与 <code>REPO_MAP.md</code> 显著说明对应 tag/历史快照，历史文档本身不改写</td></tr><tr><td><code>git author</code> 全是 Hailong，多 AI 身份不可分；公开仓无任何 AI 交接说明</td><td>建 <code>AI_HANDOFF/</code>（README / PROTOCOL / CURRENT_STATE / REPO_MAP / TEMPLATE / HANDOFF_LOG / registry.json / AUDIT / entries/ + build_html.py）</td></tr><tr><td>手机浏览器上看 GitHub 目录层级深，且 Pages 不发布 <code>AI_HANDOFF/*.md</code>（404）</td><td>生成手机可读单文件页 <code>本期交付/AI协作与交接记录.html</code>（会被 <code>cp -r 本期交付</code> 自动部署到 Pages）；首页「延伸页面」直接放它的链接（绕开 <code>test_04</code> 禁 <code>.md</code> 链接规则）；<code>run_daily.py</code> 每天自动刷新该 HTML</td></tr><tr><td>公开仓私有仓同步滞后（私有仓远端停在 12-24，本地领先 158 项）</td><td>写入 <code>CURRENT_STATE.md</code> / <code>REPO_MAP.md</code> / 审计报告风险提示，<strong>未经用户确认不擅自推私有仓</strong>（推前需敏感扫描）</td></tr></tbody></table></div>
+<h3>4. 本次具体改动文件（均在公开仓）</h3>
+<ul><li>新增：<code>AI_HANDOFF/</code>（README、PROTOCOL、CURRENT_STATE、REPO_MAP、TEMPLATE、HANDOFF_LOG、AUDIT_2026-12-27、registry.json、build_html.py、<code>entries/</code> 共 12 篇条目）。</li><li>新增：<code>pipeline/research-system/config/review_rules.json</code>（补漏，v1.0.0 原样拷贝）、<code>本期交付/AI协作与交接记录.html</code>（生成物）。</li><li>修改：<code>pipeline/card_system/template.html</code>（<code>extlinks</code> 行加 <code>本期交付/AI协作与交接记录.html</code> 链接）并同步重生成 <code>index.html</code>；<code>pipeline/run_daily.py</code>（流水线末尾调用 <code>AI_HANDOFF/build_html.py</code> 自动刷新手机交接页）；<code>README.md</code>、<code>CHANGELOG.md</code>（新增 <strong>v2.6.4</strong>）；<code>tests/test_dsm_pipeline.py</code>（新增 <code>test_09_ai_handoff_contract</code>）。</li></ul>
+<h3>5. 测试与红线验证（本地实测）</h3>
+<ul><li><code>python -m unittest discover -s tests -v</code> → <strong>9 项 OK</strong>（含新 <code>test_09</code>：检查 AI_HANDOFF 文件齐全、文件名全 ASCII、registry 与 entries 及 HANDOFF_LOG 一一对应、CURRENT_STATE 含当前三个规则 JSON 的真实版本号、<code>index.html</code> 含交接页链接且目标 HTML 存在、HTML 内嵌条目数与 registry 一致、全目录无 token 密钥特征）。</li><li>本地 <code>research-system</code> pytest 105 passed 未受本次改动影响（本次没动私有仓代码）；DSM 未改业务逻辑。</li><li>红线核对：evidence 10 条 verified 0、无签认文件、<code>combined_total=205</code>、178 卡、偏好权重 40/25/15/10/10、J 不进分、高股息 v1.2.0 <code>0/23/113/13/29</code> 全部不变；首页无 <code>.md</code> 直链。</li></ul>
+<h3>6. 提交、工作流与线上验收</h3>
+<ul><li>业务与交接文件 commit SHA：<strong>与本文档同一笔 main 提交</strong>（采用 <code>_gh_push_files.py</code> 一次性推送；该提交在 git log 中标题为 <code>docs(handoff): ...</code>，推送后查看 <code>git log -1 --format=%H</code> 即得；下文推送后在线上验收处记录运行结果）。注：为避免 rewrite 历史，未再 amend 补写 SHA。</li><li>GitHub Actions <code>daily-delivery.yml</code> 触发后应成功跑完 <code>run_daily.py</code> + <code>unittest</code>（9 项）并部署 Pages。</li><li>线上验收点（供下一 AI 复核时对照）：</li><li><code>https://logic77lhl.github.io/china-quality-equity-research/</code> 200 且含「AI协作与交接记录.html」链接；</li><li><code>https://logic77lhl.github.io/china-quality-equity-research/本期交付/AI协作与交接记录.html</code> 200 且含条目卡片；</li><li>GitHub <code>AI_HANDOFF/CURRENT_STATE.md</code> 存在、<code>config/review_rules.json</code> 远端存在。</li></ul>
+<h3>7. 遗留与下一步</h3>
+<ul><li>同 <code>CURRENT_STATE.md</code> 第 7 节：① 12-28（周一）DSM 采集后自动更新 52 周，之后做一次线上确认；② 私有仓本地 158 项是否推送私有远端等用户拍板；③ v1.3.0 红旗测算（未启动）。</li><li>若以后换电脑克隆本仓，直接 <code>git clone https://github.com/logic77lhl/china-quality-equity-research.git</code> 就能拿到完整 <code>AI_HANDOFF/</code>。</li></ul><p class="ghlink"><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/entries/2026-12-27_workbuddy-kimi_repo-audit-ai-handoff-v264.md" target="_blank" rel="noopener">在 GitHub 查看本篇原文（entries/2026-12-27_workbuddy-kimi_repo-audit-ai-handoff-v264.md）↗</a></p></div></details></article><article class="entry" id="entry-20261227-income-sbc-52w" data-eid="20261227-income-sbc-52w" data-search="# 卡片接入 ebit/利息保障、减值、sbc（股份支付）与 52 周回撤（v2.6.3）+ ci 补漏（2e84283）
+
+| 字段 | 内容 |
+|---|---|
+| 记录 id | `20261227-income-sbc-52w` |
+| 起止时间 | 2026-12-27（北京时间，主体至 09:15 上线，09:35 前后完成收尾检查与 ci 补丁） |
+| ai 工具 / 客户端（`ai_tool`） | workbuddy（本机助手） |
+| 模型（`model`） | **kimi-k3.2-flash**（本助手确认身份；摘要压缩前同一会话早期模型未逐段区分，整体按 workbuddy / kimi 会话记录） |
+| 设备标签 / 环境（`device_label` / `os_env`） | 原工作机 `pc-windows-workbuddy` / windows + `./.venv/scripts/python.exe`（pymupdf/pandas/pytest/requests） |
+| 证据依据 | 本次会话实际操作与摘要上下文；commits 与 workflow run 记录；本机 memory `2026-12-26.md` 续10 |
+| 涉及仓库 | `logic77lhl/daily-stock-metrics`（public）与 `logic77lhl/china-quality-equity-research`（public） |
+| 任务状态 | 已完成并上线；52 周线上数据等下一交易日（2026-12-28）自动落列 |
+| 关联前序记录 | `20261226-fcf-ocf-v110`、`20261226-dividend-v100` |
+
+## 1. 用户原始指令与冻结边界
+- 用户指令：「继续做 ebit/利息保障、sbc、资产减值、52周回撤」。
+- 冻结边界：新指标**只做派生展示**，不进偏好分（权重 40/25/15/10/10 不变）、不改高股息 v1.2.0 分布；缺失不当 0；金融不适用项明确标不适用；不输出买卖建议与目标价。
+
+## 2. 数据源侧（dsm）怎么做的
+### income（利润表年报，`fetch_income.py` + `_fin_cache/income.csv`）
+- 东财 `rpt_f10_finance_{g,b,i,s}income` 模板按 g→b→i→s 探测；抓 9 个字段（`operate_profit`、`total_profit`、`finance_expense`、`interest_expense`、`fe_interest_expense`、资产/信用减值的 `*_loss` 与 `*_income`）。`income.csv` 共 **448/448 码、9,598 行、约 669kb**；`--refresh` 接入 `run_all.py` 第 3 组（同组串行写 `_fin_cache`，无事可做 0 请求，非 critical 步骤失败不阻塞部署）。
+- 减值单位约定：东财同一笔减值只填一套——`*_loss` 损失为正 / `*_income` 收益为正（损失时为负）。观企 `_impairment_part(loss, income)` = `loss` 优先，否则 `-income`；`减值 = 资产减值 + 信用减值`（损失为正）。
+- ebit 口径（非金融）：`ebit = total_profit + 利息费用`，利息费用优先 `fe_interest_expense`（财务费用—利息费用），缺失回退 `interest_expense`；`利息保障 = ebit ÷ 利息费用`（利息 ≤0 或缺失 → none）。`is_fin` 取 `balance.is_fin`（10 家）。
+
+### 52 周回撤（`fetch_metrics.py`）
+- 新增 `drawdown_52w(df, window=250, min_bars=60)`：返回 `(窗口内 high 最大值, low 最小值, (最新 close ÷ high_max − 1)×100)`；不足 60 根日线全 none。`fields` 末尾追加 `&quot;52周最高&quot;,&quot;52周最低&quot;,&quot;距52周高%&quot;`，`_process_one` 在 `len(daily_df)&gt;=2` 分支调用。
+- 实测预演（直接抓 800 根日线尾窗口计算，结果存本地 `_archive/2026-12-27-wrapup/_preview_52w.json`）：178/178 可算，距 52 周高中位数 **-24.57%**、最小 -80.88%、最大 -0.15%，回撤超 30% 72 家、超 20% 98 家、超 10% 122 家。
+
+### sbc（`sbc.csv`）——从 39 个 unparsed 收敛到只剩 1 个的 v5→v7 抽取
+- 来源：2025 年报 pdf 文本（`pymupdf` 提取，本地 `_sbc_txt/` 180 份），一次性正则抽取附注「股份支付」段落，固化为**静态缓存 `_fin_cache/sbc.csv`**（不随每日 ci 重算，列 `code,fiscal_year,status,sbc_yuan,source,confidence`）。最终 **found 92 / none 84 / unparsed 1 / missing 1**，found 合计约 **119.77 亿元**。
+- 命中模式（`source`）与典型样例：
+  - `note_table` 附注表格合计行（如 002594 比亚迪 9.12 亿）；
+  - `note_table_s` 两列（权益+现金结算）同时有值且表头校验通过时相加（如 002050 三花智控 `92,630,877.34 + 7,170,580.00 = 99,801,457.34` = 0.998 亿）；
+  - `note_total_2` 单行「以权益结算的股份支付确认的费用总额」（如 000651 格力电器 14.60 亿）；
+  - `note_row` 无合计行取人员行（如 601899 紫金矿业管理人员行 2.26 亿）；
+  - `sentence_unit` 正文「确认的费用总额/费用摊销为」紧跟单位词（如 000333 美的 8.73 亿、300760 迈瑞 0.05 亿）；
+  - `cash_settled` 现金结算股份支付人工成本（601728 中国电信 9.475 亿）；
+  - `expense_lines` 兜底：费用明细表「股份支付费用 xx」行去重相加（002555 三七互娱 **-1.19 亿**，confidence 标 `medium`；其余 found 均为 `high`）。
+- 单位换算（元）：紧跟数字的单位词 &gt; 局部单位声明 &gt; 文档级强声明（「报表的单位为/金额单位为/以 x 为单位/货币单位为」）&gt; 页眉独立行「人民币 x」（`u_stand`）&gt; 前 800 字符首个声明；支持元/千元/万元/百万元/亿元。
+- **负号是 v7 的关键修复**：早期 `合计` 后正则没写 `-?`，把 300750 宁德时代等 4 家负值跳过读到下一行 `39,738` 万；加 `-?` 后正确抽到 300750 **-0.825 亿**（卡片显示 -0.83 亿）、300628 -0.068 亿、603605 -0.072 亿、002847 -0.216 亿（负数=冲回，如实保留）。
+- 防错细节：合计数字循环遇到「、．」截断并剔除尾部「5」等章节编号（防「5、其他」章节号混成数字）；多列表格若 2025 列空只出现 2024 值则跳过；`note_total_2` 存在时优先于其他句子源，防 000651 14.597 vs 14.462 冲突。
+- `none`（`sbc_yuan=0`，年报明确无/不适用）的细分原因（`source`）：`impact_na`（扣除股份支付影响后净利润…不适用，如 601088 中国神华、600519 贵州茅台）、`note_na`（「十五、股份支付：不适用」，如 601100/600886）、`section_na`（整节不适用，如 600398）、`note_zero`、`disclosed_zero`（明确 0.00，如 300012 华测、003006 百亚）、`no_plan`（报告期无股权激励计划）、`grant_after_period`（301128 首次授予日 2026-01-16）、`no_mention`（6 家银行及 601628/601601/600938 等无「股份支付」字样）、`no_sbc_disclosure`（601319、000858、002648、600036 等）。分类顺序上 `impact_na` 放在确认有「股份支付」章节之后判定，避免误吞 000333/000651 等真 found。
+- 剩下的 2 家非 found/none：**`920982` 锦波生物 = `unparsed`（`plan_no_amount`，只披露激励计划未披露本期费用金额）**；**`001232` 嘉立创 = `missing`（2026 年上市，无 2025 年报）**。unparsed/missing 的 `sbc_yuan` 留空（观企显示 — 或「未识别」），**不当 0**。
+- 难下载的两家 pdf 手工补：`601088`（`art_code=an202603301820880234`）与 `600036`（`an202603271820811738`）因公告标题带公司名前缀没命中自动筛选，用东财公告 api 查列表拿 `art_code` 下载 pdf 补文本。
+
+## 3. 观企侧改动（commit `7594a7f9`）
+- `pipeline/card_system/build_cards.py`：新增 `_dsm_csv_opt`（可选缓存拉不到不阻塞构建）、`_impairment_part`、`attach_income_risk`，卡片挂 `income`、`sbc`、`drawdown52`（从 metrics csv 读 `52周最高/52周最低/距52周高%`），顶层 `risk_meta`（公式、金融说明、boundary、coverage）。
+- `pipeline/card_system/template.html`：新增 `riskhtml(c)` 插在 `fcfhtml(c)` 后（注意函数内引用外层 `d.risk_meta` 和 `esc`）；sbc 四态文案区分（found 附注抽取·负数冲回 / none 不适用记 0 / unparsed 未识别显示 — / missing 缺 2025 年报）；52 周 `available=false` 时注「52周回撤：最新 metrics 尚未含 52 周列（待 dsm 下一交易日更新）」；顶部图例加一行。
+- `risk_meta.coverage`（上线时实测）：`{income_cards:178, ebit_cards:161, impairment_cards:178, sbc_found:92, sbc_none:84, sbc_unparsed:1, sbc_missing:1, drawdown52_cards:0}`。
+  - ebit 161 = 178 − 金融 10 − 非金融利息缺失/≤0 共 7 家（缺失：300033/002690/002884/688692/600066；利息为负：601138 工业富联 -33.36 亿、603092 德力佳 -0.02 亿）。
+- 测试：新增 `test_08_income_sbc_risk_contract`（金样例 + 四态契约 + 与年报归母净利比率一致性 + 偏好权重不变 + 禁用词）。仓库 unittest **8 ok**；本地 `research-system` pytest **105 passed**。`node --check` 与 `riskhtml` smoke（含模拟 52 周有值渲染 `-24.35%`）均通过。
+- 文档：仓库 readme 数据源/卡片流程/新增风险派生小节、changelog **v2.6.3**。
+
+## 4. 提交、工作流与线上验收
+- dsm：
+  - `6d4f372`（income + 52 周）与 `baca1ff`（sbc.csv + `test_sbc_contract`，dsm 测试 **69 项通过**，readme/playbook）均已 git push。
+  - 收尾时发现 `daily.yml` 的 regression tests 步骤**没包含 `tests/test_fundamentals.py`**（新契约测试不会进 ci），已补上并推 **`2e84283`**（同时把 ci 原有 **10 个**测试脚本在本地跑过均 rc=0；加 `test_fundamentals.py` 后 ci 回归步骤共 **11 个**脚本）。本地测试曾把 `_fin_cache/_seen.txt` 的 `m` 日期标记改小，已 `git checkout` 还原未提交。
+- 观企：`_gh_push_files.py` 推 7 文件，`9bef08b0 → 7594a7f9`；手动 dispatch `daily-delivery.yml` run **`52036720682`** success → ci 自动提交 **`ec47e273`**。
+- 线上验收（带时间戳防 cdn 缓存）：`data/company_cards.json` 200（897,398 bytes，`risk_meta.coverage` 与上面一致；000333 保障 25.0/减值 15.12/sbc 8.73；600036 cover none/减值 395.86/sbc none 0）；`index.html` 200，含 `riskhtml`、「利息保障 · 减值 · 股份支付 · 52周回撤」、「待 dsm 下一交易日更新」。（注：pages 下载的 html 字节数与 git blob 不完全相同，可能与服务端传输处理有关，以内容关键字和 json 数据为准。）
+
+## 5. 遗留事项与回滚
+- **等 2026-12-28（周一）dsm 16:35 自动采集**：产出 `metrics_2026-12-28.csv` 后自动 dispatch 观企，`drawdown52_cards` 应从 0 变为约 178，`available=true`，「待更新」提示自动消失。需在周二做一次线上确认（未做的话新 ai 可接这项）。
+- 高股息 v1.3.0 候选红旗（利息保障阈值、52 周回撤价值陷阱、减值/归母、sbc/归母）**未实施**，若要加须按 protocol 升规则版本出差异清单。
+- 回滚：观企卡片派生只需 revert `7594a7f9`（不影响 v1.2.0 规则与高股息产物）；dsm `income.csv`/`sbc.csv` 为附加文件，不影响原 metrics 主链路。
+ workbuddy kimi-k3.2-flash 20261227-income-sbc-52w"><details><summary><span class="etitle">卡片派生 EBIT/利息保障、减值、SBC 与 52 周回撤（v2.6.3）+ DSM CI 测试纳入（2e84283）</span><span class="emet">2026-12-27 ～ 09:40 ｜ WorkBuddy ｜ 已上线（52 周数值等 12-28 交易日 metrics 自动补齐）</span></summary><div class="ebody"><div class="badges"><span>AI：WorkBuddy</span><span>模型：Kimi-K3.2-Flash</span><span>设备：PC-Windows-WorkBuddy</span><span class="badge-wide">提交：daily-stock-metrics: 6d4f372(income+52w) / baca1ff(sbc.csv) / 2e84283(CI纳入test_fundamentals), china-quality-equity-research: 7594a7f9(v2.6.3) → CI ec47e273(run 52036720682)</span></div><p class="summary">DSM 入 income.csv（448 码 9598 行）与尾 250 根 52 周回撤；SBC 年报 PDF 抽取 v5→v7 收敛到 found 92/none 84/unparsed 1(920982)/missing 1(001232)（负数冲回、权益+现金、单位多级推断）；观企 178 卡 riskHtml 派生不进偏好分。收尾把 test_fundamentals 补进 DSM CI 回归（共 11 脚本）。</p><h2>卡片接入 EBIT/利息保障、减值、SBC（股份支付）与 52 周回撤（v2.6.3）+ CI 补漏（2e84283）</h2>
+<div class="twrap"><table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td>记录 ID</td><td><code>20261227-income-sbc-52w</code></td></tr><tr><td>起止时间</td><td>2026-12-27（北京时间，主体至 09:15 上线，09:35 前后完成收尾检查与 CI 补丁）</td></tr><tr><td>AI 工具 / 客户端（<code>ai_tool</code>）</td><td>WorkBuddy（本机助手）</td></tr><tr><td>模型（<code>model</code>）</td><td><strong>Kimi-K3.2-Flash</strong>（本助手确认身份；摘要压缩前同一会话早期模型未逐段区分，整体按 WorkBuddy / Kimi 会话记录）</td></tr><tr><td>设备标签 / 环境（<code>device_label</code> / <code>os_env</code>）</td><td>原工作机 <code>PC-Windows-WorkBuddy</code> / Windows + <code>./.venv/Scripts/python.exe</code>（pymupdf/pandas/pytest/requests）</td></tr><tr><td>证据依据</td><td>本次会话实际操作与摘要上下文；commits 与 workflow run 记录；本机 memory <code>2026-12-26.md</code> 续10</td></tr><tr><td>涉及仓库</td><td><code>logic77lhl/daily-stock-metrics</code>（Public）与 <code>logic77lhl/china-quality-equity-research</code>（Public）</td></tr><tr><td>任务状态</td><td>已完成并上线；52 周线上数据等下一交易日（2026-12-28）自动落列</td></tr><tr><td>关联前序记录</td><td><code>20261226-fcf-ocf-v110</code>、<code>20261226-dividend-v100</code></td></tr></tbody></table></div>
+<h3>1. 用户原始指令与冻结边界</h3>
+<ul><li>用户指令：「继续做 EBIT/利息保障、SBC、资产减值、52周回撤」。</li><li>冻结边界：新指标<strong>只做派生展示</strong>，不进偏好分（权重 40/25/15/10/10 不变）、不改高股息 v1.2.0 分布；缺失不当 0；金融不适用项明确标不适用；不输出买卖建议与目标价。</li></ul>
+<h3>2. 数据源侧（DSM）怎么做的</h3>
+<h4>income（利润表年报，<code>fetch_income.py</code> + <code>_fin_cache/income.csv</code>）</h4>
+<ul><li>东财 <code>RPT_F10_FINANCE_{G,B,I,S}INCOME</code> 模板按 G→B→I→S 探测；抓 9 个字段（<code>OPERATE_PROFIT</code>、<code>TOTAL_PROFIT</code>、<code>FINANCE_EXPENSE</code>、<code>INTEREST_EXPENSE</code>、<code>FE_INTEREST_EXPENSE</code>、资产/信用减值的 <code>*_LOSS</code> 与 <code>*_INCOME</code>）。<code>income.csv</code> 共 <strong>448/448 码、9,598 行、约 669KB</strong>；<code>--refresh</code> 接入 <code>run_all.py</code> 第 3 组（同组串行写 <code>_fin_cache</code>，无事可做 0 请求，非 CRITICAL 步骤失败不阻塞部署）。</li><li>减值单位约定：东财同一笔减值只填一套——<code>*_LOSS</code> 损失为正 / <code>*_INCOME</code> 收益为正（损失时为负）。观企 <code>_impairment_part(loss, income)</code> = <code>loss</code> 优先，否则 <code>-income</code>；<code>减值 = 资产减值 + 信用减值</code>（损失为正）。</li><li>EBIT 口径（非金融）：<code>EBIT = TOTAL_PROFIT + 利息费用</code>，利息费用优先 <code>FE_INTEREST_EXPENSE</code>（财务费用—利息费用），缺失回退 <code>INTEREST_EXPENSE</code>；<code>利息保障 = EBIT ÷ 利息费用</code>（利息 ≤0 或缺失 → None）。<code>is_fin</code> 取 <code>balance.is_fin</code>（10 家）。</li></ul>
+<h4>52 周回撤（<code>fetch_metrics.py</code>）</h4>
+<ul><li>新增 <code>drawdown_52w(df, window=250, min_bars=60)</code>：返回 <code>(窗口内 high 最大值, low 最小值, (最新 close ÷ high_max − 1)×100)</code>；不足 60 根日线全 None。<code>FIELDS</code> 末尾追加 <code>&quot;52周最高&quot;,&quot;52周最低&quot;,&quot;距52周高%&quot;</code>，<code>_process_one</code> 在 <code>len(daily_df)&gt;=2</code> 分支调用。</li><li>实测预演（直接抓 800 根日线尾窗口计算，结果存本地 <code>_archive/2026-12-27-wrapup/_preview_52w.json</code>）：178/178 可算，距 52 周高中位数 <strong>-24.57%</strong>、最小 -80.88%、最大 -0.15%，回撤超 30% 72 家、超 20% 98 家、超 10% 122 家。</li></ul>
+<h4>SBC（<code>sbc.csv</code>）——从 39 个 unparsed 收敛到只剩 1 个的 v5→v7 抽取</h4>
+<ul><li>来源：2025 年报 PDF 文本（<code>pymupdf</code> 提取，本地 <code>_sbc_txt/</code> 180 份），一次性正则抽取附注「股份支付」段落，固化为<strong>静态缓存 <code>_fin_cache/sbc.csv</code></strong>（不随每日 CI 重算，列 <code>code,fiscal_year,status,sbc_yuan,source,confidence</code>）。最终 <strong>found 92 / none 84 / unparsed 1 / missing 1</strong>，found 合计约 <strong>119.77 亿元</strong>。</li><li>命中模式（<code>source</code>）与典型样例：</li><li><code>note_table</code> 附注表格合计行（如 002594 比亚迪 9.12 亿）；</li><li><code>note_table_s</code> 两列（权益+现金结算）同时有值且表头校验通过时相加（如 002050 三花智控 <code>92,630,877.34 + 7,170,580.00 = 99,801,457.34</code> = 0.998 亿）；</li><li><code>note_total_2</code> 单行「以权益结算的股份支付确认的费用总额」（如 000651 格力电器 14.60 亿）；</li><li><code>note_row</code> 无合计行取人员行（如 601899 紫金矿业管理人员行 2.26 亿）；</li><li><code>sentence_unit</code> 正文「确认的费用总额/费用摊销为」紧跟单位词（如 000333 美的 8.73 亿、300760 迈瑞 0.05 亿）；</li><li><code>cash_settled</code> 现金结算股份支付人工成本（601728 中国电信 9.475 亿）；</li><li><code>expense_lines</code> 兜底：费用明细表「股份支付费用 XX」行去重相加（002555 三七互娱 <strong>-1.19 亿</strong>，confidence 标 <code>medium</code>；其余 found 均为 <code>high</code>）。</li><li>单位换算（元）：紧跟数字的单位词 &gt; 局部单位声明 &gt; 文档级强声明（「报表的单位为/金额单位为/以 X 为单位/货币单位为」）&gt; 页眉独立行「人民币 X」（<code>U_STAND</code>）&gt; 前 800 字符首个声明；支持元/千元/万元/百万元/亿元。</li><li><strong>负号是 v7 的关键修复</strong>：早期 <code>合计</code> 后正则没写 <code>-?</code>，把 300750 宁德时代等 4 家负值跳过读到下一行 <code>39,738</code> 万；加 <code>-?</code> 后正确抽到 300750 <strong>-0.825 亿</strong>（卡片显示 -0.83 亿）、300628 -0.068 亿、603605 -0.072 亿、002847 -0.216 亿（负数=冲回，如实保留）。</li><li>防错细节：合计数字循环遇到「、．」截断并剔除尾部「5」等章节编号（防「5、其他」章节号混成数字）；多列表格若 2025 列空只出现 2024 值则跳过；<code>note_total_2</code> 存在时优先于其他句子源，防 000651 14.597 vs 14.462 冲突。</li><li><code>none</code>（<code>sbc_yuan=0</code>，年报明确无/不适用）的细分原因（<code>source</code>）：<code>impact_na</code>（扣除股份支付影响后净利润…不适用，如 601088 中国神华、600519 贵州茅台）、<code>note_na</code>（「十五、股份支付：不适用」，如 601100/600886）、<code>section_na</code>（整节不适用，如 600398）、<code>note_zero</code>、<code>disclosed_zero</code>（明确 0.00，如 300012 华测、003006 百亚）、<code>no_plan</code>（报告期无股权激励计划）、<code>grant_after_period</code>（301128 首次授予日 2026-01-16）、<code>no_mention</code>（6 家银行及 601628/601601/600938 等无「股份支付」字样）、<code>no_sbc_disclosure</code>（601319、000858、002648、600036 等）。分类顺序上 <code>impact_na</code> 放在确认有「股份支付」章节之后判定，避免误吞 000333/000651 等真 found。</li><li>剩下的 2 家非 found/none：<strong><code>920982</code> 锦波生物 = <code>unparsed</code>（<code>plan_no_amount</code>，只披露激励计划未披露本期费用金额）</strong>；<strong><code>001232</code> 嘉立创 = <code>missing</code>（2026 年上市，无 2025 年报）</strong>。unparsed/missing 的 <code>sbc_yuan</code> 留空（观企显示 — 或「未识别」），<strong>不当 0</strong>。</li><li>难下载的两家 PDF 手工补：<code>601088</code>（<code>art_code=AN202603301820880234</code>）与 <code>600036</code>（<code>AN202603271820811738</code>）因公告标题带公司名前缀没命中自动筛选，用东财公告 API 查列表拿 <code>art_code</code> 下载 PDF 补文本。</li></ul>
+<h3>3. 观企侧改动（commit <code>7594a7f9</code>）</h3>
+<ul><li><code>pipeline/card_system/build_cards.py</code>：新增 <code>_dsm_csv_opt</code>（可选缓存拉不到不阻塞构建）、<code>_impairment_part</code>、<code>attach_income_risk</code>，卡片挂 <code>income</code>、<code>sbc</code>、<code>drawdown52</code>（从 metrics CSV 读 <code>52周最高/52周最低/距52周高%</code>），顶层 <code>risk_meta</code>（公式、金融说明、boundary、coverage）。</li><li><code>pipeline/card_system/template.html</code>：新增 <code>riskHtml(c)</code> 插在 <code>fcfHtml(c)</code> 后（注意函数内引用外层 <code>D.risk_meta</code> 和 <code>esc</code>）；SBC 四态文案区分（found 附注抽取·负数冲回 / none 不适用记 0 / unparsed 未识别显示 — / missing 缺 2025 年报）；52 周 <code>available=false</code> 时注「52周回撤：最新 metrics 尚未含 52 周列（待 DSM 下一交易日更新）」；顶部图例加一行。</li><li><code>risk_meta.coverage</code>（上线时实测）：<code>{income_cards:178, ebit_cards:161, impairment_cards:178, sbc_found:92, sbc_none:84, sbc_unparsed:1, sbc_missing:1, drawdown52_cards:0}</code>。</li><li>EBIT 161 = 178 − 金融 10 − 非金融利息缺失/≤0 共 7 家（缺失：300033/002690/002884/688692/600066；利息为负：601138 工业富联 -33.36 亿、603092 德力佳 -0.02 亿）。</li><li>测试：新增 <code>test_08_income_sbc_risk_contract</code>（金样例 + 四态契约 + 与年报归母净利比率一致性 + 偏好权重不变 + 禁用词）。仓库 unittest <strong>8 OK</strong>；本地 <code>research-system</code> pytest <strong>105 passed</strong>。<code>node --check</code> 与 <code>riskHtml</code> smoke（含模拟 52 周有值渲染 <code>-24.35%</code>）均通过。</li><li>文档：仓库 README 数据源/卡片流程/新增风险派生小节、CHANGELOG <strong>v2.6.3</strong>。</li></ul>
+<h3>4. 提交、工作流与线上验收</h3>
+<ul><li>DSM：</li><li><code>6d4f372</code>（income + 52 周）与 <code>baca1ff</code>（sbc.csv + <code>test_sbc_contract</code>，DSM 测试 <strong>69 项通过</strong>，README/PLAYBOOK）均已 git push。</li><li>收尾时发现 <code>daily.yml</code> 的 Regression tests 步骤<strong>没包含 <code>tests/test_fundamentals.py</code></strong>（新契约测试不会进 CI），已补上并推 <strong><code>2e84283</code></strong>（同时把 CI 原有 <strong>10 个</strong>测试脚本在本地跑过均 rc=0；加 <code>test_fundamentals.py</code> 后 CI 回归步骤共 <strong>11 个</strong>脚本）。本地测试曾把 <code>_fin_cache/_seen.txt</code> 的 <code>M</code> 日期标记改小，已 <code>git checkout</code> 还原未提交。</li><li>观企：<code>_gh_push_files.py</code> 推 7 文件，<code>9bef08b0 → 7594a7f9</code>；手动 dispatch <code>daily-delivery.yml</code> run <strong><code>52036720682</code></strong> success → CI 自动提交 <strong><code>ec47e273</code></strong>。</li><li>线上验收（带时间戳防 CDN 缓存）：<code>data/company_cards.json</code> 200（897,398 bytes，<code>risk_meta.coverage</code> 与上面一致；000333 保障 25.0/减值 15.12/SBC 8.73；600036 cover None/减值 395.86/SBC none 0）；<code>index.html</code> 200，含 <code>riskHtml</code>、「利息保障 · 减值 · 股份支付 · 52周回撤」、「待 DSM 下一交易日更新」。（注：Pages 下载的 HTML 字节数与 git blob 不完全相同，可能与服务端传输处理有关，以内容关键字和 JSON 数据为准。）</li></ul>
+<h3>5. 遗留事项与回滚</h3>
+<ul><li><strong>等 2026-12-28（周一）DSM 16:35 自动采集</strong>：产出 <code>metrics_2026-12-28.csv</code> 后自动 dispatch 观企，<code>drawdown52_cards</code> 应从 0 变为约 178，<code>available=true</code>，「待更新」提示自动消失。需在周二做一次线上确认（未做的话新 AI 可接这项）。</li><li>高股息 v1.3.0 候选红旗（利息保障阈值、52 周回撤价值陷阱、减值/归母、SBC/归母）<strong>未实施</strong>，若要加须按 PROTOCOL 升规则版本出差异清单。</li><li>回滚：观企卡片派生只需 revert <code>7594a7f9</code>（不影响 v1.2.0 规则与高股息产物）；DSM <code>income.csv</code>/<code>sbc.csv</code> 为附加文件，不影响原 metrics 主链路。</li></ul><p class="ghlink"><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/entries/2026-12-27_workbuddy-kimi_income-sbc-52w-v263.md" target="_blank" rel="noopener">在 GitHub 查看本篇原文（entries/2026-12-27_workbuddy-kimi_income-sbc-52w-v263.md）↗</a></p></div></details></article><article class="entry" id="entry-20261227-dividend-v120" data-eid="20261227-dividend-v120" data-search="# 高股息规则 v1.2.0：7 个红旗待解项（只落 b2）与隐含要求回报率对照
+
+| 字段 | 内容 |
+|---|---|
+| 记录 id | `20261227-dividend-v120` |
+| 起止时间 | 2026-12-27 08:31（北京时间，utc 00:31 提交） |
+| ai 工具 / 客户端（`ai_tool`） | workbuddy（本机助手） |
+| 模型（`model`） | 该轮会话模型未逐笔记录（同日后续 09 点后新会话为 kimi-k3.2-flash） |
+| 设备标签 / 环境 | 原工作机 pc-windows |
+| 证据依据 | commit `6f17e39b`、ci `9bef08b0`、changelog v2.6.2、远端规则 json v1.2.0、`pipeline/research-system/docs/高股息规则v1.2-红旗层-差异清单-2026-12-27.md`、memory `2026-12-26.md` 续9 |
+| 涉及仓库 | `logic77lhl/china-quality-equity-research`（public） |
+| 任务状态 | 已完成并上线（当前线上生效的高股息规则版本） |
+
+## 1. 用户意图
+- 用户再贴一份外部「高股息参考」文本，要求参考别人思路补红旗层，但保持既有体系稳定、可解释、能逐项验证。执行原则：只加待解项红旗与派生/对照列，**不新增 d 否决、不改阈值/主锚/排序**，j 仍不参与。
+
+## 2. 规则改动（v1.1.0 → v1.2.0）
+- 新增 7 个 flags（全部落 b2 待解项，`main` 配置里每项可 `enabled=false` 单独禁用）：
+  - `payout_90_100` 分红率 90–100%（**13** 家，不与 `payout_over_100` 重叠）；
+  - `fcf_yield_below_div` 非金融 fcf 收益率 &lt; fy2025 股息率（**56** 家）；
+  - `ocf_below_div_latest` 非金融 2025 单年 ocf ÷ 当年分红 &lt; 1.0（**14** 家，与 `fcf_yield_below_div` 重叠的 14 家全部重叠）；
+  - `profit_negative` 2025 归母 ≤ 0（**0** 家）；
+  - `leverage_high` 有息负债/归母 &gt;100%（**9** 家）；
+  - `goodwill_high` 商誉/归母 &gt;30%（**4** 家）；
+  - `working_capital_high` (应收+存货)/营收 &gt;60%（**19** 家）；
+  - 金融 10 家不适用后四项与现金流项。
+- 新红旗覆盖 **82** 家（1 个 58 家 / 2 个 16 家 / ≥3 个 8 家）。
+- 新增派生列：`ocf_cover_fy`、`fcf_payout_fy_pct`、`dps_cv_5y`（175 非空）、`dps_cagr_5y_pct`（138 非空）、`net_debt_to_equity_pct`、`g_used_pct`、`implied_return_pct`、`implied_spread_pp`；csv 同步加 8 列中文表头。
+- 隐含要求回报率：`r = 主锚股息率 ×(1+g) + g`，`g = clamp(5 年实施 dps cagr, 0, 3%)`、强周期 `g=0`；只与估值提醒 `r_req%`（核心 6.5 / 其他 7.5，105 家）对照：176 家可算、105 家可比、**82 家** `implied_below_req`。**明确标注不是目标价。**
+
+## 3. 影响分布与敏感度（已核）
+- 分布从 `1/44/91/13/29` 变为 **`a 0 / b1 23（near 4 / far 19）/ b2 113（near 16）/ c 13 / d 29`**；`ocf_basis` 仍 `actual 168`，v1/v3/v4/v0 计数不变，主锚 ≥6% 仍 12 家（9 家 b2 near、3 家 d：000568、002555、920029）。
+- 22 家等级变化：`600398` 海澜之家 `a → b2 near`（分红率 90.9% 单旗 `payout_90_100`），21 家 `b1 → b2`（含 000895 双汇发展、603855 华荣股份两家 b1 near）；b1 near 从 6 降到 4（华域汽车 5.98、吉比特 5.81、洪城环境 5.07、中国国贸 5.04）。
+- 单旗禁用敏感度（用于证明每个旗都在按设计工作）：全禁回 `1/44/91/13/29`；禁 `payout_90_100` → `1/24/111/13/29`；禁 `fcf_yield_below_div` → `0/28/108/13/29`；禁 `leverage_high` → `0/26/110/13/29`；禁 `working_capital_high` → `0/25/111/13/29`。
+- b2 ≥3 个红旗的 8 家：三全食品、大族数控、宇通客车、片仔癀、中国核电、华荣股份（4 个）、思特威、纽威数控。
+
+## 4. 测试、推送与线上验收
+- 本地 `research-system/tests/test_dividend_review.py` 14 项（新增 `test_07c_red_flags_derived_implied`），全套 pytest **105 passed**；仓库 `test_06` 升 v1.2.0，仓库 **7 tests ok**。
+- 推 15 文件（`_gh_push_files.py`）`e79d57d8 → 6f17e39b`（含 `pipeline/research-system/docs/` 差异清单、规则/引擎/模板、四件套与本期交付副本、测试、readme/changelog、根 readme）；dispatch `daily-delivery.yml` run `52031930996` success → ci `9bef08b0`。
+- 线上验收：index 200、`本期交付/高股息介入观察-2026-12-26.html` 200（rule 1.2.0、178 行、分布 0/23/113/13/29）、csv 200（85,539 bytes，179 行含表头）、远端规则 json 1.2.0。
+- 产物留档：本地 v1.0.0 留档 `research-system/output/dividend_review_v100/`、v1.1.0 留档 `_v110/`（只在本地，未推公开仓）。
+ workbuddy（参考用户外部高股息参考文本） 未逐笔记录/unknown 20261227-dividend-v120"><details><summary><span class="etitle">高股息规则 v1.2.0：7 个红旗待解项（只落 B2）与隐含要求回报率</span><span class="emet">2026-12-27 08:31 ｜ WorkBuddy（参考用户外部高股息参考文本） ｜ 已完成并上线（现行高股息规则）</span></summary><div class="ebody"><div class="badges"><span>AI：WorkBuddy（参考用户外部高股息参考文本）</span><span>模型：未逐笔记录/unknown</span><span>设备：PC-Windows-WorkBuddy</span><span class="badge-wide">提交：china-quality-equity-research: 6f17e39b → CI 9bef08b0(run 52031930996)</span></div><p class="summary">加 7 个红旗全部落 B2 不新增否决不改阈值（82 家至少 1 旗），隐含要求回报率只作对照（82 家低于 r_req，非目标价）；分布变 A0/B1 23/B2 113/C 13/D 29，海澜之家 A→B2 等 22 家变化；附单旗禁用敏感度。</p><h2>高股息规则 v1.2.0：7 个红旗待解项（只落 B2）与隐含要求回报率对照</h2>
+<div class="twrap"><table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td>记录 ID</td><td><code>20261227-dividend-v120</code></td></tr><tr><td>起止时间</td><td>2026-12-27 08:31（北京时间，UTC 00:31 提交）</td></tr><tr><td>AI 工具 / 客户端（<code>ai_tool</code>）</td><td>WorkBuddy（本机助手）</td></tr><tr><td>模型（<code>model</code>）</td><td>该轮会话模型未逐笔记录（同日后续 09 点后新会话为 Kimi-K3.2-Flash）</td></tr><tr><td>设备标签 / 环境</td><td>原工作机 PC-Windows</td></tr><tr><td>证据依据</td><td>commit <code>6f17e39b</code>、CI <code>9bef08b0</code>、CHANGELOG v2.6.2、远端规则 JSON v1.2.0、<code>pipeline/research-system/docs/高股息规则v1.2-红旗层-差异清单-2026-12-27.md</code>、memory <code>2026-12-26.md</code> 续9</td></tr><tr><td>涉及仓库</td><td><code>logic77lhl/china-quality-equity-research</code>（Public）</td></tr><tr><td>任务状态</td><td>已完成并上线（当前线上生效的高股息规则版本）</td></tr></tbody></table></div>
+<h3>1. 用户意图</h3>
+<ul><li>用户再贴一份外部「高股息参考」文本，要求参考别人思路补红旗层，但保持既有体系稳定、可解释、能逐项验证。执行原则：只加待解项红旗与派生/对照列，<strong>不新增 D 否决、不改阈值/主锚/排序</strong>，J 仍不参与。</li></ul>
+<h3>2. 规则改动（v1.1.0 → v1.2.0）</h3>
+<ul><li>新增 7 个 flags（全部落 B2 待解项，<code>main</code> 配置里每项可 <code>enabled=false</code> 单独禁用）：</li><li><code>payout_90_100</code> 分红率 90–100%（<strong>13</strong> 家，不与 <code>payout_over_100</code> 重叠）；</li><li><code>fcf_yield_below_div</code> 非金融 FCF 收益率 &lt; FY2025 股息率（<strong>56</strong> 家）；</li><li><code>ocf_below_div_latest</code> 非金融 2025 单年 OCF ÷ 当年分红 &lt; 1.0（<strong>14</strong> 家，与 <code>fcf_yield_below_div</code> 重叠的 14 家全部重叠）；</li><li><code>profit_negative</code> 2025 归母 ≤ 0（<strong>0</strong> 家）；</li><li><code>leverage_high</code> 有息负债/归母 &gt;100%（<strong>9</strong> 家）；</li><li><code>goodwill_high</code> 商誉/归母 &gt;30%（<strong>4</strong> 家）；</li><li><code>working_capital_high</code> (应收+存货)/营收 &gt;60%（<strong>19</strong> 家）；</li><li>金融 10 家不适用后四项与现金流项。</li><li>新红旗覆盖 <strong>82</strong> 家（1 个 58 家 / 2 个 16 家 / ≥3 个 8 家）。</li><li>新增派生列：<code>ocf_cover_fy</code>、<code>fcf_payout_fy_pct</code>、<code>dps_cv_5y</code>（175 非空）、<code>dps_cagr_5y_pct</code>（138 非空）、<code>net_debt_to_equity_pct</code>、<code>g_used_pct</code>、<code>implied_return_pct</code>、<code>implied_spread_pp</code>；CSV 同步加 8 列中文表头。</li><li>隐含要求回报率：<code>r = 主锚股息率 ×(1+g) + g</code>，<code>g = clamp(5 年实施 DPS CAGR, 0, 3%)</code>、强周期 <code>g=0</code>；只与估值提醒 <code>r_req%</code>（核心 6.5 / 其他 7.5，105 家）对照：176 家可算、105 家可比、<strong>82 家</strong> <code>implied_below_req</code>。<strong>明确标注不是目标价。</strong></li></ul>
+<h3>3. 影响分布与敏感度（已核）</h3>
+<ul><li>分布从 <code>1/44/91/13/29</code> 变为 <strong><code>A 0 / B1 23（near 4 / far 19）/ B2 113（near 16）/ C 13 / D 29</code></strong>；<code>ocf_basis</code> 仍 <code>actual 168</code>，V1/V3/V4/V0 计数不变，主锚 ≥6% 仍 12 家（9 家 B2 near、3 家 D：000568、002555、920029）。</li><li>22 家等级变化：<code>600398</code> 海澜之家 <code>A → B2 near</code>（分红率 90.9% 单旗 <code>payout_90_100</code>），21 家 <code>B1 → B2</code>（含 000895 双汇发展、603855 华荣股份两家 B1 near）；B1 near 从 6 降到 4（华域汽车 5.98、吉比特 5.81、洪城环境 5.07、中国国贸 5.04）。</li><li>单旗禁用敏感度（用于证明每个旗都在按设计工作）：全禁回 <code>1/44/91/13/29</code>；禁 <code>payout_90_100</code> → <code>1/24/111/13/29</code>；禁 <code>fcf_yield_below_div</code> → <code>0/28/108/13/29</code>；禁 <code>leverage_high</code> → <code>0/26/110/13/29</code>；禁 <code>working_capital_high</code> → <code>0/25/111/13/29</code>。</li><li>B2 ≥3 个红旗的 8 家：三全食品、大族数控、宇通客车、片仔癀、中国核电、华荣股份（4 个）、思特威、纽威数控。</li></ul>
+<h3>4. 测试、推送与线上验收</h3>
+<ul><li>本地 <code>research-system/tests/test_dividend_review.py</code> 14 项（新增 <code>test_07c_red_flags_derived_implied</code>），全套 pytest <strong>105 passed</strong>；仓库 <code>test_06</code> 升 v1.2.0，仓库 <strong>7 tests OK</strong>。</li><li>推 15 文件（<code>_gh_push_files.py</code>）<code>e79d57d8 → 6f17e39b</code>（含 <code>pipeline/research-system/docs/</code> 差异清单、规则/引擎/模板、四件套与本期交付副本、测试、README/CHANGELOG、根 README）；dispatch <code>daily-delivery.yml</code> run <code>52031930996</code> success → CI <code>9bef08b0</code>。</li><li>线上验收：index 200、<code>本期交付/高股息介入观察-2026-12-26.html</code> 200（rule 1.2.0、178 行、分布 0/23/113/13/29）、CSV 200（85,539 bytes，179 行含表头）、远端规则 JSON 1.2.0。</li><li>产物留档：本地 v1.0.0 留档 <code>research-system/output/dividend_review_v100/</code>、v1.1.0 留档 <code>_v110/</code>（只在本地，未推公开仓）。</li></ul><p class="ghlink"><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/entries/2026-12-27_workbuddy-dividend-v120-redflags.md" target="_blank" rel="noopener">在 GitHub 查看本篇原文（entries/2026-12-27_workbuddy-dividend-v120-redflags.md）↗</a></p></div></details></article><article class="entry" id="entry-20261226-fcf-ocf-v110" data-eid="20261226-fcf-ocf-v110" data-search="# fcf 与资产负债卡片派生（v2.6.0）+ 高股息 v1.1.0 改用现金流量表实际 ocf
+
+| 字段 | 内容 |
+|---|---|
+| 记录 id | `20261226-fcf-ocf-v110` |
+| 起止时间 | 2026-12-26 23:23 ～ 23:31（北京时间） |
+| ai 工具 / 客户端（`ai_tool`） | workbuddy（本机助手） |
+| 模型（`model`） | 未逐笔记录 / unknown |
+| 设备标签 / 环境 | 原工作机 pc-windows |
+| 证据依据 | commits `7b5a5a6f`（v2.6.0）、`841a84b4` + `5992b9aa`（v1.1.0）、`5e5a20ce`（ci 生成）、changelog v2.6.0 / v1.1.0、本地 `research-system/docs/fcf与balance扩采计划-v1.0-2026-12-26.md` 与 v1.1 差异清单、memory `2026-12-26.md` 续8 |
+| 涉及仓库 | `daily-stock-metrics`（cashflow / balance 补抓与 `--refresh` 接入）、`china-quality-equity-research`（卡片与规则） |
+| 任务状态 | 已完成并上线 |
+
+## 1. 用户意图与一次重要纠偏
+- 用户先要求「把 fcf 和 balance 也补上，先出个扩采计划」，随后选择「按默认执行先跑 p1」，并在本地阶段追问「目的是什么啊 我们不是已经上线了吗」「p2–p4 一起做了，但我是说参考人家去思考吧」——意思是**别只在本地做半拉子计划文档，直接上线进线上产物，并且参考外部框架思路做扩展**。后续 ai 也应注意：用户偏好直接交付可用的线上结果，而不是堆中间方案文档。
+
+## 2. 数据源侧（dsm）
+- 新增 `fetch_cashflow.py`（抓 ocf `netcash_operate` 与购建长期资产 `construct_long_asset`，178/178 家 8,850 行现金流年报、ocf/capex 0 缺失）并接入 `run_all.py` 第 3 组（`--refresh`，与 balance 同组串行写 `_fin_cache`，无事可做 0 请求）；`balance.csv` 补齐 4 家北交所后达 9,537 行、448/448 码。
+- `run_all.py` 中非关键步骤（非 `critical=&quot;a股&quot;`）失败只 warning 不阻塞部署，数据完整性由 `gate.py` 裁决。
+
+## 3. fcf 与资产负债卡片（v2.6.0，commit `7b5a5a6f`）
+- 每张卡挂 `fcf` / `balance` 与顶层 `fcf_meta`：
+  - `fcf = netcash_operate − construct_long_asset`（不扣并购）；净现金 = 货币资金 −（短借+长借+应付债券+一年内到期非流动负债）。
+  - 金融 10 家（7 银行+3 保险，模板 b/i/s）`applicable=false`：fcf、净现金、流动比率置 none 不以 0 替代，只展示 ocf、总资产、归母净资产、货币资金。
+  - 模板 g 四项有息负债原表全空时按 0 计并标 `debt_zero_assumed`（5 家：300033 同花顺、002690 美亚光电、002884 凌霄泵业、603173 福斯达、688336 三生国健）。
+- 覆盖：适用 168 家、fcf&gt;0 **152** 家（独立筛选标签，不进偏好分）、净现金&gt;0 **124** 家；快照时 fcf 为负 16 家。新增 `test_07_fcf_balance_contract`（仓库 7 tests ok），本地 `test_dividend_review` 与 pytest 后续到 104 项。
+
+## 4. 高股息 v1.1.0（commits `841a84b4` + 补推 `5992b9aa`）
+- 只换口径不换规则：5 年 ocf 覆盖的分子从「估算 `cfotonp × netprofit`」改为 **现金流量表年度实际 `netcash_operate`**（缺某年才回退估算，记 `ocf_basis` = actual / mixed / est，csv 加「ocf口径」列）。所有阈值/否决/主锚/排序不动。
+- 结果：168 家非金融全部 `actual`（5/5 年报）；**178 家中仅 1 家等级变化**——`301128` 强瑞技术 `d → b2 far`（覆盖 0.58 → 0.65 上穿 v1 0.6 线，待解项 `ocf_cover_weak` + `q3_yellow`）；v1 否决 3→2（余 688213 思特威 -2.65、301200 大族数控 0.56）；分布从 `1/44/90/13/30` 变为 **`1/44/91/13/29`**。
+- 顺带修口径 bug：v1 里「5 年 ocf ≤ 0」改看未舍入原值 `ocf_raw`，不再用四舍五入到 0.1 亿的展示值（避免小额 ocf 被误判 ≤0）。
+- 差异清单：`pipeline/research-system/docs/高股息规则v1.1-实际ocf-差异清单-2026-12-26.md`。
+
+## 5. 踩坑（极值得后来者记住）
+- `_gh_push_files.py` 第一版 `tree_map` 只对批内 sha 去重：**内容相同的第二个文件路径（如 `output/...` 与 `本期交付/` 下内容完全相同的副本）被当成重复 blob 跳过且没写进 tree**，导致 `841a84b4` 推上去漏了 `本期交付/` 4 个文件，随后补推 `5992b9aa` 修复脚本（拉远端 recursive tree 对比；相同内容可复用 blob sha，但每个路径都必须写 tree entry）。**以后推「生成目录 + 本期交付副本」必须核对远端 tree 里副本路径确实存在。**
+- ci 对应 run：`5e5a20ce7b` 为 v2.6.0 后 ci 提交；`5992b9aa` 推送后 dispatch `51968544979` 成功 → ci `e79d57d84d`。
+ workbuddy 未逐笔记录/unknown 20261226-fcf-ocf-v110"><details><summary><span class="etitle">FCF 与资产负债卡片派生（v2.6.0）+ 高股息 v1.1.0 实际 OCF</span><span class="emet">2026-12-26 23:23 ～ 23:31 ｜ WorkBuddy ｜ 已完成并上线</span></summary><div class="ebody"><div class="badges"><span>AI：WorkBuddy</span><span>模型：未逐笔记录/unknown</span><span>设备：PC-Windows-WorkBuddy</span><span class="badge-wide">提交：china-quality-equity-research: 7b5a5a6f(v2.6.0) / 841a84b4+5992b9aa(v1.1.0), daily-stock-metrics: fetch_cashflow 接入 run_all</span></div><p class="summary">FCF/净现金派生进 178 卡片（金融 10 不适用、debt_zero_assumed 5 家，独立筛选 FCF&gt;0 152/净现金&gt;0 124，不进偏好分）；高股息 5 年 OCF 覆盖换实际 NETCASH_OPERATE，仅强瑞技术 1 家 D→B2（A1/B1 44/B2 91/C 13/D 29）。修 _gh_push_files 同内容副本漏写 tree 的 bug。</p><h2>FCF 与资产负债卡片派生（v2.6.0）+ 高股息 v1.1.0 改用现金流量表实际 OCF</h2>
+<div class="twrap"><table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td>记录 ID</td><td><code>20261226-fcf-ocf-v110</code></td></tr><tr><td>起止时间</td><td>2026-12-26 23:23 ～ 23:31（北京时间）</td></tr><tr><td>AI 工具 / 客户端（<code>ai_tool</code>）</td><td>WorkBuddy（本机助手）</td></tr><tr><td>模型（<code>model</code>）</td><td>未逐笔记录 / unknown</td></tr><tr><td>设备标签 / 环境</td><td>原工作机 PC-Windows</td></tr><tr><td>证据依据</td><td>commits <code>7b5a5a6f</code>（v2.6.0）、<code>841a84b4</code> + <code>5992b9aa</code>（v1.1.0）、<code>5e5a20ce</code>（CI 生成）、CHANGELOG v2.6.0 / v1.1.0、本地 <code>research-system/docs/FCF与Balance扩采计划-v1.0-2026-12-26.md</code> 与 v1.1 差异清单、memory <code>2026-12-26.md</code> 续8</td></tr><tr><td>涉及仓库</td><td><code>daily-stock-metrics</code>（cashflow / balance 补抓与 <code>--refresh</code> 接入）、<code>china-quality-equity-research</code>（卡片与规则）</td></tr><tr><td>任务状态</td><td>已完成并上线</td></tr></tbody></table></div>
+<h3>1. 用户意图与一次重要纠偏</h3>
+<ul><li>用户先要求「把 FCF 和 balance 也补上，先出个扩采计划」，随后选择「按默认执行先跑 P1」，并在本地阶段追问「目的是什么啊 我们不是已经上线了吗」「P2–P4 一起做了，但我是说参考人家去思考吧」——意思是<strong>别只在本地做半拉子计划文档，直接上线进线上产物，并且参考外部框架思路做扩展</strong>。后续 AI 也应注意：用户偏好直接交付可用的线上结果，而不是堆中间方案文档。</li></ul>
+<h3>2. 数据源侧（DSM）</h3>
+<ul><li>新增 <code>fetch_cashflow.py</code>（抓 OCF <code>NETCASH_OPERATE</code> 与购建长期资产 <code>CONSTRUCT_LONG_ASSET</code>，178/178 家 8,850 行现金流年报、OCF/capex 0 缺失）并接入 <code>run_all.py</code> 第 3 组（<code>--refresh</code>，与 balance 同组串行写 <code>_fin_cache</code>，无事可做 0 请求）；<code>balance.csv</code> 补齐 4 家北交所后达 9,537 行、448/448 码。</li><li><code>run_all.py</code> 中非关键步骤（非 <code>CRITICAL=&quot;A股&quot;</code>）失败只 warning 不阻塞部署，数据完整性由 <code>gate.py</code> 裁决。</li></ul>
+<h3>3. FCF 与资产负债卡片（v2.6.0，commit <code>7b5a5a6f</code>）</h3>
+<ul><li>每张卡挂 <code>fcf</code> / <code>balance</code> 与顶层 <code>fcf_meta</code>：</li><li><code>FCF = NETCASH_OPERATE − CONSTRUCT_LONG_ASSET</code>（不扣并购）；净现金 = 货币资金 −（短借+长借+应付债券+一年内到期非流动负债）。</li><li>金融 10 家（7 银行+3 保险，模板 B/I/S）<code>applicable=false</code>：FCF、净现金、流动比率置 None 不以 0 替代，只展示 OCF、总资产、归母净资产、货币资金。</li><li>模板 G 四项有息负债原表全空时按 0 计并标 <code>debt_zero_assumed</code>（5 家：300033 同花顺、002690 美亚光电、002884 凌霄泵业、603173 福斯达、688336 三生国健）。</li><li>覆盖：适用 168 家、FCF&gt;0 <strong>152</strong> 家（独立筛选标签，不进偏好分）、净现金&gt;0 <strong>124</strong> 家；快照时 FCF 为负 16 家。新增 <code>test_07_fcf_balance_contract</code>（仓库 7 tests OK），本地 <code>test_dividend_review</code> 与 pytest 后续到 104 项。</li></ul>
+<h3>4. 高股息 v1.1.0（commits <code>841a84b4</code> + 补推 <code>5992b9aa</code>）</h3>
+<ul><li>只换口径不换规则：5 年 OCF 覆盖的分子从「估算 <code>cfoToNp × netProfit</code>」改为 <strong>现金流量表年度实际 <code>NETCASH_OPERATE</code></strong>（缺某年才回退估算，记 <code>ocf_basis</code> = actual / mixed / est，CSV 加「OCF口径」列）。所有阈值/否决/主锚/排序不动。</li><li>结果：168 家非金融全部 <code>actual</code>（5/5 年报）；<strong>178 家中仅 1 家等级变化</strong>——<code>301128</code> 强瑞技术 <code>D → B2 far</code>（覆盖 0.58 → 0.65 上穿 V1 0.6 线，待解项 <code>ocf_cover_weak</code> + <code>q3_yellow</code>）；V1 否决 3→2（余 688213 思特威 -2.65、301200 大族数控 0.56）；分布从 <code>1/44/90/13/30</code> 变为 <strong><code>1/44/91/13/29</code></strong>。</li><li>顺带修口径 bug：V1 里「5 年 OCF ≤ 0」改看未舍入原值 <code>ocf_raw</code>，不再用四舍五入到 0.1 亿的展示值（避免小额 OCF 被误判 ≤0）。</li><li>差异清单：<code>pipeline/research-system/docs/高股息规则v1.1-实际OCF-差异清单-2026-12-26.md</code>。</li></ul>
+<h3>5. 踩坑（极值得后来者记住）</h3>
+<ul><li><code>_gh_push_files.py</code> 第一版 <code>tree_map</code> 只对批内 sha 去重：<strong>内容相同的第二个文件路径（如 <code>output/...</code> 与 <code>本期交付/</code> 下内容完全相同的副本）被当成重复 blob 跳过且没写进 tree</strong>，导致 <code>841a84b4</code> 推上去漏了 <code>本期交付/</code> 4 个文件，随后补推 <code>5992b9aa</code> 修复脚本（拉远端 recursive tree 对比；相同内容可复用 blob sha，但每个路径都必须写 tree entry）。<strong>以后推「生成目录 + 本期交付副本」必须核对远端 tree 里副本路径确实存在。</strong></li><li>CI 对应 run：<code>5e5a20ce7b</code> 为 v2.6.0 后 CI 提交；<code>5992b9aa</code> 推送后 dispatch <code>51968544979</code> 成功 → CI <code>e79d57d84d</code>。</li></ul><p class="ghlink"><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/entries/2026-12-26_workbuddy-fcf-balance-ocf-v110.md" target="_blank" rel="noopener">在 GitHub 查看本篇原文（entries/2026-12-26_workbuddy-fcf-balance-ocf-v110.md）↗</a></p></div></details></article><article class="entry" id="entry-20261226-dividend-v100" data-eid="20261226-dividend-v100" data-search="# 高股息 / 股东回报介入复核 v1.0.0（参考外部提示词自建 a/b/c/d 逻辑）
+
+| 字段 | 内容 |
+|---|---|
+| 记录 id | `20261226-dividend-v100` |
+| 起止时间 | 2026-12-26 22:47 左右（北京时间，对应 utc 14:47 提交） |
+| ai 工具 / 客户端（`ai_tool`） | workbuddy（本机助手）；上游有一份**用户粘贴的外部《高股息标的介入时机分析提示词（完整版）》**（12 节，原始生成 ai/作者未标注） |
+| 模型（`model`） | workbuddy 当时模型未逐笔记录；外部文本来源 unknown |
+| 设备标签 / 环境 | 原工作机 pc-windows |
+| 证据依据 | commit `64abc7d2`、changelog v2.5.0、`pipeline/research-system/config/dividend_review_rules.json`、v1.1 差异清单中的 v1.0.0 基线列、本机 `research-system/docs/观企-高股息介入时机分析提示词-v1.0-2026-12-26.md` |
+| 涉及仓库 | `logic77lhl/china-quality-equity-research`（public） |
+| 任务状态 | 已完成上线（规则后被 v1.1.0 / v1.2.0 升级） |
+
+## 1. 用户原始意图与指令要点
+- 用户贴了一份外部 12 节高股息提示词，要求：「参考这个系统写一个我们的逻辑，然后看看还有哪些遗漏」；强调只是介入研究参考，不要变成喊买卖。
+
+## 2. 自建逻辑设计（与外部提示词的关系）
+- 先产出本地设计文档《观企-高股息介入时机分析提示词-v1.0-2026-12-26.md》，梳理外部提示词缺什么（如缺三季报财报层风控、缺分红可持续性现金流口径、容易把超卖当买点等），再落地为确定性代码规则（不是拿提示词直接去问大模型打分）。
+- 引擎 `pipeline/research-system/scripts/dividend_review.py`（纯标准库）+ 规则 `config/dividend_review_rules.json` **v1.0.0**。
+- 判定顺序固定：**资产类型（金融 / 强周期 / 其他）→ 数据完整性（缺项封顶 c）→ 一票否决（d）→ 待解项（b2）→ 主锚股息率 vs 6% 门槛**。
+  - 否决 d：`v0` 无分红、`v1` 5 年 ocf 覆盖 &lt;0.6、`v3` 近 5 年派现中断 ≥2 年或 dps 削减 ≥50% 达 ≥2 次、`v4` 季报红且 q3 累计归母 ≤ -20%、`v6` st（否决分布 v4 20 / v1 3 / v3 5 / v0 3）。
+  - 缺项封顶 c：金融 10 家缺资本充足率/偿付能力、近 5 年派现 &lt;3 年、可用年报 &lt;4 年、无 5 年 ocf 覆盖、季报红未达 v4。
+  - 主锚 dps：非强周期用 2025 年度（中期+年度，实施或已通过）；强周期 24 家用近 10 年实施分配 dps 中位数（抗周期顶部失真）；ttm 与东财「近12月股息率」只作对照列。
+  - 条件化观察阈值 = 主锚 dps ÷ 6%（现价 ≤ 阈值表示主锚股息率达门槛），**不是目标价**；压力测试 dps×0.8 ≥4%、×0.7 ≥3%。
+  - **j 信号完全不参与判定**（`j 超卖 ≠ 买点`），a 也不是买入指令。
+
+## 3. v1.0.0 基线分布（178 家）
+- **a 1**（600398 海澜之家，主锚股息率 6.13%）/ **b1 44**（near 6 / far 38）/ **b2 90**（near 13）/ **c 13** / **d 30**；主锚股息率 ≥6% 共 12 家。
+- 记得清为什么后来别处写 91/29：那是 v1.1.0 强瑞技术 d→b2 变动后的数字（见 `repo_map.md` 易误读第 1 条）。
+
+## 4. 修过的 bug 与接入流水线
+- `summarize` 里 `b1_near` / `b1_far` 最初误把 b2 的 near/far 也计进去（19/115），修正为只统计 b1（6/38），`b2_near` 仍单列 13。
+- 接入 `pipeline/run_daily.py`：卡片生成后自动重算高股息四件套并同步 `本期交付/`（首页顶部 `__div_link__` 插入入口链接）；workflow 的 `git add` 增加 `pipeline/research-system/output/dividend_review`；新增 `test_06_dividend_review_contract`。
+- 测试：当时仓库 7 项测试全 ok；后续版本测试演进见后续条目（本地 pytest 从最初一路增至 v1.2.0 的 105 passed）。
+ workbuddy（参考用户粘贴的外部 12 节提示词，原始来源未标注） 未逐笔记录/unknown 20261226-dividend-v100"><details><summary><span class="etitle">高股息 / 股东回报介入复核规则 v1.0.0（参考外部提示词自建逻辑）</span><span class="emet">2026-12-26 22:47 ｜ WorkBuddy（参考用户粘贴的外部 12 节提示词，原始来源未标注） ｜ 已完成并上线（规则后升 v1.1/v1.2）</span></summary><div class="ebody"><div class="badges"><span>AI：WorkBuddy（参考用户粘贴的外部 12 节提示词，原始来源未标注）</span><span>模型：未逐笔记录/unknown</span><span>设备：PC-Windows-WorkBuddy</span><span class="badge-wide">提交：china-quality-equity-research: 64abc7d2</span></div><p class="summary">把外部 12 节高股息提示词转为确定性 A/B1/B2/C/D 代码规则（否决 V0/V1/V3/V4/V6、缺项封顶 C、主锚 DPS÷6% 观察阈值非目标价、J 不参与）；修 B1 near/far 汇总误计 bug，接入每日流水线与 test_06。</p><h2>高股息 / 股东回报介入复核 v1.0.0（参考外部提示词自建 A/B/C/D 逻辑）</h2>
+<div class="twrap"><table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td>记录 ID</td><td><code>20261226-dividend-v100</code></td></tr><tr><td>起止时间</td><td>2026-12-26 22:47 左右（北京时间，对应 UTC 14:47 提交）</td></tr><tr><td>AI 工具 / 客户端（<code>ai_tool</code>）</td><td>WorkBuddy（本机助手）；上游有一份<strong>用户粘贴的外部《高股息标的介入时机分析提示词（完整版）》</strong>（12 节，原始生成 AI/作者未标注）</td></tr><tr><td>模型（<code>model</code>）</td><td>WorkBuddy 当时模型未逐笔记录；外部文本来源 unknown</td></tr><tr><td>设备标签 / 环境</td><td>原工作机 PC-Windows</td></tr><tr><td>证据依据</td><td>commit <code>64abc7d2</code>、CHANGELOG v2.5.0、<code>pipeline/research-system/config/dividend_review_rules.json</code>、v1.1 差异清单中的 v1.0.0 基线列、本机 <code>research-system/docs/观企-高股息介入时机分析提示词-v1.0-2026-12-26.md</code></td></tr><tr><td>涉及仓库</td><td><code>logic77lhl/china-quality-equity-research</code>（Public）</td></tr><tr><td>任务状态</td><td>已完成上线（规则后被 v1.1.0 / v1.2.0 升级）</td></tr></tbody></table></div>
+<h3>1. 用户原始意图与指令要点</h3>
+<ul><li>用户贴了一份外部 12 节高股息提示词，要求：「参考这个系统写一个我们的逻辑，然后看看还有哪些遗漏」；强调只是介入研究参考，不要变成喊买卖。</li></ul>
+<h3>2. 自建逻辑设计（与外部提示词的关系）</h3>
+<ul><li>先产出本地设计文档《观企-高股息介入时机分析提示词-v1.0-2026-12-26.md》，梳理外部提示词缺什么（如缺三季报财报层风控、缺分红可持续性现金流口径、容易把超卖当买点等），再落地为确定性代码规则（不是拿提示词直接去问大模型打分）。</li><li>引擎 <code>pipeline/research-system/scripts/dividend_review.py</code>（纯标准库）+ 规则 <code>config/dividend_review_rules.json</code> <strong>v1.0.0</strong>。</li><li>判定顺序固定：<strong>资产类型（金融 / 强周期 / 其他）→ 数据完整性（缺项封顶 C）→ 一票否决（D）→ 待解项（B2）→ 主锚股息率 vs 6% 门槛</strong>。</li><li>否决 D：<code>V0</code> 无分红、<code>V1</code> 5 年 OCF 覆盖 &lt;0.6、<code>V3</code> 近 5 年派现中断 ≥2 年或 DPS 削减 ≥50% 达 ≥2 次、<code>V4</code> 季报红且 Q3 累计归母 ≤ -20%、<code>V6</code> ST（否决分布 V4 20 / V1 3 / V3 5 / V0 3）。</li><li>缺项封顶 C：金融 10 家缺资本充足率/偿付能力、近 5 年派现 &lt;3 年、可用年报 &lt;4 年、无 5 年 OCF 覆盖、季报红未达 V4。</li><li>主锚 DPS：非强周期用 2025 年度（中期+年度，实施或已通过）；强周期 24 家用近 10 年实施分配 DPS 中位数（抗周期顶部失真）；TTM 与东财「近12月股息率」只作对照列。</li><li>条件化观察阈值 = 主锚 DPS ÷ 6%（现价 ≤ 阈值表示主锚股息率达门槛），<strong>不是目标价</strong>；压力测试 DPS×0.8 ≥4%、×0.7 ≥3%。</li><li><strong>J 信号完全不参与判定</strong>（<code>J 超卖 ≠ 买点</code>），A 也不是买入指令。</li></ul>
+<h3>3. v1.0.0 基线分布（178 家）</h3>
+<ul><li><strong>A 1</strong>（600398 海澜之家，主锚股息率 6.13%）/ <strong>B1 44</strong>（near 6 / far 38）/ <strong>B2 90</strong>（near 13）/ <strong>C 13</strong> / <strong>D 30</strong>；主锚股息率 ≥6% 共 12 家。</li><li>记得清为什么后来别处写 91/29：那是 v1.1.0 强瑞技术 D→B2 变动后的数字（见 <code>REPO_MAP.md</code> 易误读第 1 条）。</li></ul>
+<h3>4. 修过的 bug 与接入流水线</h3>
+<ul><li><code>summarize</code> 里 <code>B1_near</code> / <code>B1_far</code> 最初误把 B2 的 near/far 也计进去（19/115），修正为只统计 B1（6/38），<code>B2_near</code> 仍单列 13。</li><li>接入 <code>pipeline/run_daily.py</code>：卡片生成后自动重算高股息四件套并同步 <code>本期交付/</code>（首页顶部 <code>__DIV_LINK__</code> 插入入口链接）；workflow 的 <code>git add</code> 增加 <code>pipeline/research-system/output/dividend_review</code>；新增 <code>test_06_dividend_review_contract</code>。</li><li>测试：当时仓库 7 项测试全 OK；后续版本测试演进见后续条目（本地 pytest 从最初一路增至 v1.2.0 的 105 passed）。</li></ul><p class="ghlink"><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/entries/2026-12-26_workbuddy-dividend-review-v100.md" target="_blank" rel="noopener">在 GitHub 查看本篇原文（entries/2026-12-26_workbuddy-dividend-review-v100.md）↗</a></p></div></details></article><article class="entry" id="entry-20261226-pref-v241" data-eid="20261226-pref-v241" data-search="# 观企偏好分 v2.4.1（用户拍板权重、j 不进分）与配色语义分离
+
+| 字段 | 内容 |
+|---|---|
+| 记录 id | `20261226-pref-v241` |
+| 起止时间 | 2026-12-26 21:57 左右（北京时间，对应 utc 13:57 提交） |
+| ai 工具 / 客户端（`ai_tool`） | workbuddy（本机助手） |
+| 模型（`model`） | 未逐笔记录 / unknown |
+| 设备标签 / 环境 | 原工作机 pc-windows |
+| 证据依据 | 远端 commit `3cb1eaef`（`feat(v2.4.1)`）、changelog v2.4.1、当前 `pref_meta` 与 `test_05` |
+| 涉及仓库 | `logic77lhl/china-quality-equity-research`（public） |
+| 任务状态 | 已完成并上线 |
+
+## 1. 用户原始意图与指令要点
+- 用户问：「它这个绿红蓝黄是什么意思？……有没有一个我们自己的偏好指标……」——原有红黄绿既表示季报又混着 j 信号，用户看不懂。
+- 通过结构化提问（askuserquestion）由用户亲自拍板两件事：
+  1. 权重方案选 **质量优先 40 / 估值 25 / 回报 15 / 成长 10 / 季报健康 10**；
+  2. j 信号选 **「不进分，只做独立筛选（推荐）」**。
+
+## 2. 具体口径（冻结至今）
+- 五维加权到 0–100，子项先在 178 家名单内换算百分位（0–100，越高越靠前）：
+  - 质量 40%：roe 5 年均值 / roe 5 年最低 / roic 5 年均值 / 5 年累计净现比（各 1/4）；
+  - 估值 25%：`1/pe` 百分位 55% + pe 5 年分位 45%（pe 分位越低越便宜）；
+  - 股东回报 15%：2025 分红率 50% + 股息率 50%；
+  - 成长 10%：2026q3 累计营收同比 50% + 累计归母同比 50%；
+  - 季报健康 10%：绿 100 / 黄 55 / 红 10。
+- 缺失子项记 **50 中性**，并在卡片列出缺失项（`pref.miss`）。
+- **j 信号不进偏好分**；默认按偏好分排序，提供「偏好分」列（分数+名次）与「偏好分≥70」筛选；卡片弹窗 `prefhtml` 展示五维条形拆解。
+
+## 3. 配色分离（避免与财报红绿混淆）
+- 季报三色（财报层）：绿 / 黄 / 红（红须 15 个交易日内回原文核对）。
+- j 信号（价格层）：蓝 = 超卖观察（日 j&lt;20 或共振超卖）、紫 = 日/周/月 j 同时 &lt;0 共振新低、橙 = 超买（日 j&gt;80）、灰 = 中性 / 数据不足。顶部新增三行图例。
+- 后续 v2.6.0 与 v2.6.3 各自追加一行 fcf、风险派生图例，但季报复核与 j 信号两行色义再未变动。
+
+## 4. 数据解析修复
+- 总单「核心指标」里 5 年 roe 有三种写法：「5年roe最低…%/均值…%」「5年roe均值…%（区间…）」「5年均roe …%」，补齐解析后 14 家补上值，仅剩 4 家只有逐年 roe 序列的公司按缺失中性计。
+
+## 5. 改了哪些文件与验证
+- `pipeline/card_system/build_cards.py`（`compute_pref`、`pref_weights`）、`template.html`（图例、`prefhtml`、排序与筛选）、`data/company_cards.json`（`pref_meta`）、`index.html`、`tests/test_dsm_pipeline.py`（`test_05_pref_score_contract`）。
+- 红线核对：只回答「先复核谁」，不输出买卖建议；j 不进分写入 `test_05` 冻结。
+ workbuddy 未逐笔记录/unknown 20261226-pref-v241"><details><summary><span class="etitle">观企偏好分 v2.4.1（用户拍板 40/25/15/10/10，J 不进分）与配色分离</span><span class="emet">2026-12-26 21:57 ｜ WorkBuddy ｜ 已完成并上线</span></summary><div class="ebody"><div class="badges"><span>AI：WorkBuddy</span><span>模型：未逐笔记录/unknown</span><span>设备：PC-Windows-WorkBuddy</span><span class="badge-wide">提交：china-quality-equity-research: 3cb1eaef</span></div><p class="summary">用户通过选项确认偏好权重质量40/估值25/回报15/成长10/季报健康10 与 J 不进分只做独立筛选；季报绿黄红与 J 蓝紫橙灰分色加图例；补齐 14 家 ROE 文本解析。</p><h2>观企偏好分 v2.4.1（用户拍板权重、J 不进分）与配色语义分离</h2>
+<div class="twrap"><table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td>记录 ID</td><td><code>20261226-pref-v241</code></td></tr><tr><td>起止时间</td><td>2026-12-26 21:57 左右（北京时间，对应 UTC 13:57 提交）</td></tr><tr><td>AI 工具 / 客户端（<code>ai_tool</code>）</td><td>WorkBuddy（本机助手）</td></tr><tr><td>模型（<code>model</code>）</td><td>未逐笔记录 / unknown</td></tr><tr><td>设备标签 / 环境</td><td>原工作机 PC-Windows</td></tr><tr><td>证据依据</td><td>远端 commit <code>3cb1eaef</code>（<code>feat(v2.4.1)</code>）、CHANGELOG v2.4.1、当前 <code>pref_meta</code> 与 <code>test_05</code></td></tr><tr><td>涉及仓库</td><td><code>logic77lhl/china-quality-equity-research</code>（Public）</td></tr><tr><td>任务状态</td><td>已完成并上线</td></tr></tbody></table></div>
+<h3>1. 用户原始意图与指令要点</h3>
+<ul><li>用户问：「它这个绿红蓝黄是什么意思？……有没有一个我们自己的偏好指标……」——原有红黄绿既表示季报又混着 J 信号，用户看不懂。</li><li>通过结构化提问（AskUserQuestion）由用户亲自拍板两件事：</li></ul>
+<p>  1. 权重方案选 <strong>质量优先 40 / 估值 25 / 回报 15 / 成长 10 / 季报健康 10</strong>；</p>
+<p>  2. J 信号选 <strong>「不进分，只做独立筛选（推荐）」</strong>。</p>
+<h3>2. 具体口径（冻结至今）</h3>
+<ul><li>五维加权到 0–100，子项先在 178 家名单内换算百分位（0–100，越高越靠前）：</li><li>质量 40%：ROE 5 年均值 / ROE 5 年最低 / ROIC 5 年均值 / 5 年累计净现比（各 1/4）；</li><li>估值 25%：<code>1/PE</code> 百分位 55% + PE 5 年分位 45%（PE 分位越低越便宜）；</li><li>股东回报 15%：2025 分红率 50% + 股息率 50%；</li><li>成长 10%：2026Q3 累计营收同比 50% + 累计归母同比 50%；</li><li>季报健康 10%：绿 100 / 黄 55 / 红 10。</li><li>缺失子项记 <strong>50 中性</strong>，并在卡片列出缺失项（<code>pref.miss</code>）。</li><li><strong>J 信号不进偏好分</strong>；默认按偏好分排序，提供「偏好分」列（分数+名次）与「偏好分≥70」筛选；卡片弹窗 <code>prefHtml</code> 展示五维条形拆解。</li></ul>
+<h3>3. 配色分离（避免与财报红绿混淆）</h3>
+<ul><li>季报三色（财报层）：绿 / 黄 / 红（红须 15 个交易日内回原文核对）。</li><li>J 信号（价格层）：蓝 = 超卖观察（日 J&lt;20 或共振超卖）、紫 = 日/周/月 J 同时 &lt;0 共振新低、橙 = 超买（日 J&gt;80）、灰 = 中性 / 数据不足。顶部新增三行图例。</li><li>后续 v2.6.0 与 v2.6.3 各自追加一行 FCF、风险派生图例，但季报复核与 J 信号两行色义再未变动。</li></ul>
+<h3>4. 数据解析修复</h3>
+<ul><li>总单「核心指标」里 5 年 ROE 有三种写法：「5年ROE最低…%/均值…%」「5年ROE均值…%（区间…）」「5年均ROE …%」，补齐解析后 14 家补上值，仅剩 4 家只有逐年 ROE 序列的公司按缺失中性计。</li></ul>
+<h3>5. 改了哪些文件与验证</h3>
+<ul><li><code>pipeline/card_system/build_cards.py</code>（<code>compute_pref</code>、<code>PREF_WEIGHTS</code>）、<code>template.html</code>（图例、<code>prefHtml</code>、排序与筛选）、<code>data/company_cards.json</code>（<code>pref_meta</code>）、<code>index.html</code>、<code>tests/test_dsm_pipeline.py</code>（<code>test_05_pref_score_contract</code>）。</li><li>红线核对：只回答「先复核谁」，不输出买卖建议；J 不进分写入 <code>test_05</code> 冻结。</li></ul><p class="ghlink"><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/entries/2026-12-26_workbuddy-pref-score-v241-colors.md" target="_blank" rel="noopener">在 GitHub 查看本篇原文（entries/2026-12-26_workbuddy-pref-score-v241-colors.md）↗</a></p></div></details></article><article class="entry" id="entry-20261226-v22-guanqi-cards" data-eid="20261226-v22-guanqi-cards" data-search="# 公开仓工作树替换为观企季度交付面（v2.2）→ pages 自包含流水线（v2.3.0）→ 公司卡片目录（v2.4.0）
+
+| 字段 | 内容 |
+|---|---|
+| 记录 id | `20261226-v22-guanqi-cards` |
+| 起止时间 | 2026-12-26 19:33 ～ 21:47（北京时间，由 git utc 提交时间 +8h 换算） |
+| ai 工具 / 客户端（`ai_tool`） | workbuddy（本机助手） |
+| 模型（`model`） | 未逐笔记录 / unknown |
+| 设备标签 / 环境 | 原工作机 pc-windows |
+| 证据依据 | 远端 commits `544da2c1`、`2beff882`、`c17a528f`、`8ba29a5b`、`da62316f` 等、changelog v2.2/v2.3.0/v2.4.0、memory |
+| 涉及仓库 | `logic77lhl/china-quality-equity-research`（public）、`logic77lhl/daily-stock-metrics`（public，dsm 观察池扩充） |
+| 任务状态 | 已完成并上线 |
+
+## 1. 用户原始意图与指令要点
+- 收敛交付面：不要多页拼盘和 markdown 混排，手机打开要能直接看懂和操作；按季度一次性更新；后来进一步收敛为「公司卡片目录」单页。
+- 数据每天自动更新，但不能让本地没开机导致线上不更新 → 采用 dsm 云端采集后推送模式。
+
+## 2. 关键版本与提交
+- **v2.2（commit `544da2c1`）**「replace repo with guanqi quarterly delivery surface」：
+  - 公开仓 `main` 工作树从 v2.1.1 雷达多目录结构替换为「一个入口页 + 一页 readme + 本期交付/」；旧版保留在 **tag `v2.1.1`（`f95f65a`）** 与 git 历史。
+  - 纳入财报三色 + 价格层 kdj-j 极简版 + 估值提醒 2.2 + 研究队列（205 张卡口径）+ 本季变化与待办；季度更新由 `config/periods.json` 驱动；待办勾选只写 `localstorage`。
+- **v2.3.0（commit `2beff882`）**：
+  - 开启 github pages（workflow 部署），`daily-delivery.yml` 当时有多档 schedule 兜底 + 手动触发 + 幂等防重 + deploy-pages 三次重试。
+  - 价格源切到 dsm：178 家全部进入 dsm 观察池（`curated: true` 永不淘汰），补齐缺失的 65 家进 `2026-12-25` 归档；北交所 920 段在 dsm 增加 `bj` 映射并用**新浪日 k** 兜底（已在 github actions 云端实测通过——本机与 ci 出口 ip 被数据源限流表现不同，北交所映射必须在云端实测）。
+  - 新建公开仓自包含 `pipeline/`（纯 python 标准库，零 pip 依赖）与 `pipeline/run_daily.py`；新增数据新鲜度横幅（异常挂琥珀色警告）、「较上一交易日 j 信号变化」top 5 待办。
+- **v2.4.0（commit `c17a528f`）**：
+  - 首页改为现在的 178 家公司卡片目录（搜索/筛选/排序 + 弹窗卡片），去掉 `.md` 直链与 markdown 混排（这一约定后来写进 `test_04`）。
+  - **改推送模式**：dsm 侧在 `daily.yml` 写好 `done` 与缓存后直接 `workflow_dispatch` 观企 `daily-delivery.yml`（传 `inputs[as_of]`、`dsm_run_id`、`dsm_sha`），撤掉观企自己的 4 档 cron 轮询。
+  - 从 dsm `_fin_cache/fundamentals.csv`、`dividends.csv` 汇总真实 5/10 年财报与分红序列；德业股份附完整深研档案摘要（草稿，`dossier`）。
+  - 修复远端 csv 拉取缓存坑（commits `8ba29a5b` / `da62316f`）：`raw.githubusercontent.com` cdn 实测会缓存旧版 `dividends.csv`（曾比线上少 23 行），`dsm_csv` 改为优先走 github **contents api**（`accept: application/vnd.github.raw+json`），raw 仅作回退，且只在本地缓存不存在时拉取。
+
+## 3. 测试与验证
+- `pipeline/` 与 `tests/test_dsm_pipeline.py` 自包含进公开仓，ci 在 `run daily pipeline` 之后跑 `python -m unittest discover -s tests -v`（保证测试测的是本次重新生成的 `index.html`）。
+
+## 4. 踩坑记录（给后来的 ai）
+- `run_daily.py` 每次会重写 `index.html`、`data/company_cards.json`、`本期交付` 若干文件与 `daily_status.json`；改动模板后必须走流水线重生成，不能只改生成后的 html。
+- 定时 workflow 的 cron 在高负载 github 上会延迟数小时，所以后来改为「外部定时服务打 dsm → dsm dispatch 观企」的事件链，而不是两个仓库各自 cron 去猜对方跑完没有。
+ workbuddy 未逐笔记录/unknown 20261226-v22-guanqi-cards"><details><summary><span class="etitle">公开仓改组观企交付面 v2.2 → Pages 自包含流水线 v2.3.0 → 公司卡片目录 v2.4.0</span><span class="emet">2026-12-26 19:33 ～ 21:47 ｜ WorkBuddy ｜ 已完成并上线</span></summary><div class="ebody"><div class="badges"><span>AI：WorkBuddy</span><span>模型：未逐笔记录/unknown</span><span>设备：PC-Windows-WorkBuddy</span><span class="badge-wide">提交：china-quality-equity-research: 544da2c1(v2.2) / 2beff882(v2.3.0) / c17a528f(v2.4.0) / 8ba29a5b, da62316f(缓存修复)</span></div><p class="summary">v2.2 把工作树替换为季度交付面（旧版存 tag v2.1.1）；v2.3.0 上 Pages、178 家全入 DSM 观察池、北交所 920 新浪 K 线兜底、pipeline 纯标准库；v2.4.0 改 178 公司卡片目录并由 DSM 写 DONE 后 dispatch 推送，修 raw CDN 旧缓存改走 Contents API。</p><h2>公开仓工作树替换为观企季度交付面（v2.2）→ Pages 自包含流水线（v2.3.0）→ 公司卡片目录（v2.4.0）</h2>
+<div class="twrap"><table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td>记录 ID</td><td><code>20261226-v22-guanqi-cards</code></td></tr><tr><td>起止时间</td><td>2026-12-26 19:33 ～ 21:47（北京时间，由 git UTC 提交时间 +8h 换算）</td></tr><tr><td>AI 工具 / 客户端（<code>ai_tool</code>）</td><td>WorkBuddy（本机助手）</td></tr><tr><td>模型（<code>model</code>）</td><td>未逐笔记录 / unknown</td></tr><tr><td>设备标签 / 环境</td><td>原工作机 PC-Windows</td></tr><tr><td>证据依据</td><td>远端 commits <code>544da2c1</code>、<code>2beff882</code>、<code>c17a528f</code>、<code>8ba29a5b</code>、<code>da62316f</code> 等、CHANGELOG v2.2/v2.3.0/v2.4.0、memory</td></tr><tr><td>涉及仓库</td><td><code>logic77lhl/china-quality-equity-research</code>（Public）、<code>logic77lhl/daily-stock-metrics</code>（Public，DSM 观察池扩充）</td></tr><tr><td>任务状态</td><td>已完成并上线</td></tr></tbody></table></div>
+<h3>1. 用户原始意图与指令要点</h3>
+<ul><li>收敛交付面：不要多页拼盘和 Markdown 混排，手机打开要能直接看懂和操作；按季度一次性更新；后来进一步收敛为「公司卡片目录」单页。</li><li>数据每天自动更新，但不能让本地没开机导致线上不更新 → 采用 DSM 云端采集后推送模式。</li></ul>
+<h3>2. 关键版本与提交</h3>
+<ul><li><strong>v2.2（commit <code>544da2c1</code>）</strong>「replace repo with Guanqi quarterly delivery surface」：</li><li>公开仓 <code>main</code> 工作树从 v2.1.1 雷达多目录结构替换为「一个入口页 + 一页 README + 本期交付/」；旧版保留在 <strong>tag <code>v2.1.1</code>（<code>f95f65a</code>）</strong> 与 git 历史。</li><li>纳入财报三色 + 价格层 KDJ-J 极简版 + 估值提醒 2.2 + 研究队列（205 张卡口径）+ 本季变化与待办；季度更新由 <code>config/periods.json</code> 驱动；待办勾选只写 <code>localStorage</code>。</li><li><strong>v2.3.0（commit <code>2beff882</code>）</strong>：</li><li>开启 GitHub Pages（workflow 部署），<code>daily-delivery.yml</code> 当时有多档 schedule 兜底 + 手动触发 + 幂等防重 + deploy-pages 三次重试。</li><li>价格源切到 DSM：178 家全部进入 DSM 观察池（<code>curated: true</code> 永不淘汰），补齐缺失的 65 家进 <code>2026-12-25</code> 归档；北交所 920 段在 DSM 增加 <code>bj</code> 映射并用<strong>新浪日 K</strong> 兜底（已在 GitHub Actions 云端实测通过——本机与 CI 出口 IP 被数据源限流表现不同，北交所映射必须在云端实测）。</li><li>新建公开仓自包含 <code>pipeline/</code>（纯 Python 标准库，零 pip 依赖）与 <code>pipeline/run_daily.py</code>；新增数据新鲜度横幅（异常挂琥珀色警告）、「较上一交易日 J 信号变化」Top 5 待办。</li><li><strong>v2.4.0（commit <code>c17a528f</code>）</strong>：</li><li>首页改为现在的 178 家公司卡片目录（搜索/筛选/排序 + 弹窗卡片），去掉 <code>.md</code> 直链与 Markdown 混排（这一约定后来写进 <code>test_04</code>）。</li><li><strong>改推送模式</strong>：DSM 侧在 <code>daily.yml</code> 写好 <code>DONE</code> 与缓存后直接 <code>workflow_dispatch</code> 观企 <code>daily-delivery.yml</code>（传 <code>inputs[as_of]</code>、<code>dsm_run_id</code>、<code>dsm_sha</code>），撤掉观企自己的 4 档 cron 轮询。</li><li>从 DSM <code>_fin_cache/fundamentals.csv</code>、<code>dividends.csv</code> 汇总真实 5/10 年财报与分红序列；德业股份附完整深研档案摘要（草稿，<code>dossier</code>）。</li><li>修复远端 CSV 拉取缓存坑（commits <code>8ba29a5b</code> / <code>da62316f</code>）：<code>raw.githubusercontent.com</code> CDN 实测会缓存旧版 <code>dividends.csv</code>（曾比线上少 23 行），<code>dsm_csv</code> 改为优先走 GitHub <strong>Contents API</strong>（<code>Accept: application/vnd.github.raw+json</code>），raw 仅作回退，且只在本地缓存不存在时拉取。</li></ul>
+<h3>3. 测试与验证</h3>
+<ul><li><code>pipeline/</code> 与 <code>tests/test_dsm_pipeline.py</code> 自包含进公开仓，CI 在 <code>Run daily pipeline</code> 之后跑 <code>python -m unittest discover -s tests -v</code>（保证测试测的是本次重新生成的 <code>index.html</code>）。</li></ul>
+<h3>4. 踩坑记录（给后来的 AI）</h3>
+<ul><li><code>run_daily.py</code> 每次会重写 <code>index.html</code>、<code>data/company_cards.json</code>、<code>本期交付</code> 若干文件与 <code>daily_status.json</code>；改动模板后必须走流水线重生成，不能只改生成后的 HTML。</li><li>定时 workflow 的 cron 在高负载 GitHub 上会延迟数小时，所以后来改为「外部定时服务打 DSM → DSM dispatch 观企」的事件链，而不是两个仓库各自 cron 去猜对方跑完没有。</li></ul><p class="ghlink"><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/entries/2026-12-26_workbuddy-v22-surface-and-v23-v24-cards.md" target="_blank" rel="noopener">在 GitHub 查看本篇原文（entries/2026-12-26_workbuddy-v22-surface-and-v23-v24-cards.md）↗</a></p></div></details></article><article class="entry" id="entry-20261226-kdj-j-v200-thirdparty" data-eid="20261226-kdj-j-v200-thirdparty" data-search="# kdj-j 极简版 v2.0.0（撤月线/周线红黄绿）+ 定期复核标准 + 第三方交付就绪评估
+
+| 字段 | 内容 |
+|---|---|
+| 记录 id | `20261226-kdj-j-v200-thirdparty` |
+| 起止时间 | 2026-12-25 ～ 2026-12-26（北京时间） |
+| ai 工具 / 客户端（`ai_tool`） | workbuddy（本机助手） |
+| 模型（`model`） | 未逐笔记录 / unknown |
+| 设备标签 / 环境 | 原工作机 pc-windows |
+| 证据依据 | 本机 `.workbuddy/memory/2026-12-26.md`（续8「纯 kdj-j v2.0.0 + 第三方评估 5 步收尾」）、当前公开仓 `config/market_review_rules.json` v2.0.0、`config/review_rules.json` v1.0.0、`本期交付/第三方视角-交付就绪度评估-2026-12-26.md` |
+| 涉及仓库 | 本地 `research-system/`，随后汇入公开仓 v2.2 |
+
+## 1. 用户原始意图与指令要点
+- 用户直接拍板：「就按这个版本，月线和周线的红黄绿撤掉，然后去收尾吧」——价格层只看 kdj 的 j 值，不再给周线/月线打红黄绿灯。
+- 问「离最终交付还差几步」，并要求简单直观好用、按季度一次性更新。
+
+## 2. 怎么做的与固化口径
+1. **价格层 `market_review_rules.json` 升 v2.0.0**：移除 `monthly` / `weekly` 红黄绿级别，只保留 kdj(9,3,3) 日/周/月 j 读数与信号判定；`min_bars=120`（上市不足 120 交易日判「数据不足」、置灰，如 920138 杰理科技当时 base_bars 92 根被正确判为数据不足）；信号阈值：日线超卖 `j&lt;20`、三周期新低共振 `j&lt;0`、超买 `j&gt;80`；`principle` 含「不输出买卖建议」。
+2. **季度/年度复核标准 `review_rules.json` v1.0.0**（`effective_date: 2026-12-26`）：
+   - 季报红：`st` / 累计归母同比 ≤ -30% / 单季亏损 / 单季归母同比 ≤ -50%；
+   - 季报黄：累计归母 ≤ -10%、单季归母 ≤ -20%、累计营收 ≤ -10%、roe 同比 ≤ -2pp、净现比（ocf/归母）≤ 0.6、ocf 累计为负、毛利率同比 ≤ -3pp、有息负债率环比 +8pp；
+   - 年度复核按五轨资格做保留/观察/预警轨道迁移；配置驱动 `config/periods.json`。
+3. **p1 增补 59 张深研卡与季报列并入**：形成 `本期交付/p1深研任务卡-增补59家-2026-12-26.{md,html}`；研究队列口径定为初筛 **146** + 增补 p1 **59** = **205**（`research_queue.json` 的 `total` 保持 146、`combined_total=205`，两套键名含义不同）。
+4. **第三方视角就绪度评估**：交付 `第三方视角-交付就绪度评估-2026-12-26.{md,html}` 与分步收尾路线（上述 1～3 即其中的收尾动作）。
+5. **数据获取原则纠偏（12-26 日志首条）**：用户指出「数据类有接口（特别是营收）」后，把 pdf 抽取范围收窄——营收/归母/扣非/ocf/roe/roic/毛利率/净利率/负债率/同比一律走接口（dsm `fundamentals.csv` 等），只有接口拿不到的披露明细（分产品、前五客户供应商、股东质押、分红政策原文、研发费用人员、股权激励附注、账龄、审计意见等）才读 pdf。这个原则后来直接指导了 sbc 与 income 的实现方式。
+
+## 3. 测试与红线
+- 季报红黄绿规则由 `test_01`（价格层规则契约）与页面快照验证；正式台账 10 条 verified 0、无签认文件不变；待办勾选仅存 `localstorage`。
+- 注：当时 `market_review.py` / `build_changes.py` / `build_entry_page.py` 文案里把季报规则写成 `config/review_rules.json`，这在本地 `research-system/config/review_rules.json` 是存在的；但后续打包公开仓 `pipeline/research-system` 时漏拷了这个 json（已于 2026-12-27 v2.6.4 补回，见审计报告）。
+ workbuddy 未逐笔记录/unknown 20261226-kdj-j-v200-thirdparty"><details><summary><span class="etitle">KDJ-J 极简版 v2.0.0、季度/年度复核标准 v1.0 与交付就绪评估</span><span class="emet">2026-12-25 ～ 2026-12-26 ｜ WorkBuddy ｜ 已完成并汇入公开仓</span></summary><div class="ebody"><div class="badges"><span>AI：WorkBuddy</span><span>模型：未逐笔记录/unknown</span><span>设备：PC-Windows-WorkBuddy</span><span class="badge-wide">提交：本地/未推送提交</span></div><p class="summary">用户拍板撤月线/周线红黄绿：价格层 v2.0.0 只看 KDJ(9,3,3) J 值、min_bars 120；定季报红黄绿规则 review_rules v1.0.0 与 146+59=205 任务卡；确立数据先走接口、PDF 只补接口没有项的原则。</p><h2>KDJ-J 极简版 v2.0.0（撤月线/周线红黄绿）+ 定期复核标准 + 第三方交付就绪评估</h2>
+<div class="twrap"><table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td>记录 ID</td><td><code>20261226-kdj-j-v200-thirdparty</code></td></tr><tr><td>起止时间</td><td>2026-12-25 ～ 2026-12-26（北京时间）</td></tr><tr><td>AI 工具 / 客户端（<code>ai_tool</code>）</td><td>WorkBuddy（本机助手）</td></tr><tr><td>模型（<code>model</code>）</td><td>未逐笔记录 / unknown</td></tr><tr><td>设备标签 / 环境</td><td>原工作机 PC-Windows</td></tr><tr><td>证据依据</td><td>本机 <code>.workbuddy/memory/2026-12-26.md</code>（续8「纯 KDJ-J v2.0.0 + 第三方评估 5 步收尾」）、当前公开仓 <code>config/market_review_rules.json</code> v2.0.0、<code>config/review_rules.json</code> v1.0.0、<code>本期交付/第三方视角-交付就绪度评估-2026-12-26.md</code></td></tr><tr><td>涉及仓库</td><td>本地 <code>research-system/</code>，随后汇入公开仓 v2.2</td></tr></tbody></table></div>
+<h3>1. 用户原始意图与指令要点</h3>
+<ul><li>用户直接拍板：「就按这个版本，月线和周线的红黄绿撤掉，然后去收尾吧」——价格层只看 KDJ 的 J 值，不再给周线/月线打红黄绿灯。</li><li>问「离最终交付还差几步」，并要求简单直观好用、按季度一次性更新。</li></ul>
+<h3>2. 怎么做的与固化口径</h3>
+<p>1. <strong>价格层 <code>market_review_rules.json</code> 升 v2.0.0</strong>：移除 <code>monthly</code> / <code>weekly</code> 红黄绿级别，只保留 KDJ(9,3,3) 日/周/月 J 读数与信号判定；<code>min_bars=120</code>（上市不足 120 交易日判「数据不足」、置灰，如 920138 杰理科技当时 base_bars 92 根被正确判为数据不足）；信号阈值：日线超卖 <code>J&lt;20</code>、三周期新低共振 <code>J&lt;0</code>、超买 <code>J&gt;80</code>；<code>principle</code> 含「不输出买卖建议」。</p>
+<p>2. <strong>季度/年度复核标准 <code>review_rules.json</code> v1.0.0</strong>（<code>effective_date: 2026-12-26</code>）：</p>
+<ul><li>季报红：<code>ST</code> / 累计归母同比 ≤ -30% / 单季亏损 / 单季归母同比 ≤ -50%；</li><li>季报黄：累计归母 ≤ -10%、单季归母 ≤ -20%、累计营收 ≤ -10%、ROE 同比 ≤ -2pp、净现比（OCF/归母）≤ 0.6、OCF 累计为负、毛利率同比 ≤ -3pp、有息负债率环比 +8pp；</li><li>年度复核按五轨资格做保留/观察/预警轨道迁移；配置驱动 <code>config/periods.json</code>。</li></ul>
+<p>3. <strong>P1 增补 59 张深研卡与季报列并入</strong>：形成 <code>本期交付/P1深研任务卡-增补59家-2026-12-26.{md,html}</code>；研究队列口径定为初筛 <strong>146</strong> + 增补 P1 <strong>59</strong> = <strong>205</strong>（<code>research_queue.json</code> 的 <code>total</code> 保持 146、<code>combined_total=205</code>，两套键名含义不同）。</p>
+<p>4. <strong>第三方视角就绪度评估</strong>：交付 <code>第三方视角-交付就绪度评估-2026-12-26.{md,html}</code> 与分步收尾路线（上述 1～3 即其中的收尾动作）。</p>
+<p>5. <strong>数据获取原则纠偏（12-26 日志首条）</strong>：用户指出「数据类有接口（特别是营收）」后，把 PDF 抽取范围收窄——营收/归母/扣非/OCF/ROE/ROIC/毛利率/净利率/负债率/同比一律走接口（DSM <code>fundamentals.csv</code> 等），只有接口拿不到的披露明细（分产品、前五客户供应商、股东质押、分红政策原文、研发费用人员、股权激励附注、账龄、审计意见等）才读 PDF。这个原则后来直接指导了 SBC 与 income 的实现方式。</p>
+<h3>3. 测试与红线</h3>
+<ul><li>季报红黄绿规则由 <code>test_01</code>（价格层规则契约）与页面快照验证；正式台账 10 条 verified 0、无签认文件不变；待办勾选仅存 <code>localStorage</code>。</li><li>注：当时 <code>market_review.py</code> / <code>build_changes.py</code> / <code>build_entry_page.py</code> 文案里把季报规则写成 <code>config/review_rules.json</code>，这在本地 <code>research-system/config/review_rules.json</code> 是存在的；但后续打包公开仓 <code>pipeline/research-system</code> 时漏拷了这个 json（已于 2026-12-27 v2.6.4 补回，见审计报告）。</li></ul><p class="ghlink"><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/entries/2026-12-26_workbuddy-kdj-j-v200-and-thirdparty-ready.md" target="_blank" rel="noopener">在 GitHub 查看本篇原文（entries/2026-12-26_workbuddy-kdj-j-v200-and-thirdparty-ready.md）↗</a></p></div></details></article><article class="entry" id="entry-20261225-classic-and-review" data-eid="20261225-classic-and-review" data-search="# 纳入《聪明的投资者》《证券分析》视角、经典检查项与人工复核交互原型
+
+| 字段 | 内容 |
+|---|---|
+| 记录 id | `20261225-classic-and-review` |
+| 起止时间 | 2026-12-25（北京时间） |
+| ai 工具 / 客户端（`ai_tool`） | workbuddy（本机助手） |
+| 模型（`model`） | 未逐笔记录 / unknown |
+| 设备标签 / 环境 | 原工作机 pc-windows |
+| 证据依据 | 本机 `.workbuddy/memory/2026-12-25.md`、`research-system/docs/观企-经典价值投资看公司角度与指标映射表-2026-12-25.md`、`research-system/docs/人工复核交互调研与轻量设计-2026-12-25.md`、`research-system/scripts/classic_checks.json`、`build_classic_checks.py`、`build_signoff_prototype.py` |
+| 涉及仓库 | 本地私有仓工作区 `research-system/`（远端私有仓此日未推送新 commit） |
+| 任务状态 | 已完成本地产出（未推送私有远端） |
+
+## 1. 用户原始意图与指令要点
+- 把格雷厄姆《聪明的投资者》《证券分析》的研究视角纳入企业卡片与复核问题，而不是另造一套打分阈值；
+- 人工复核流程要有轻量可用的交互思路，但在正式签认机制未经确认前**不能污染正式证据台账**（保持人工签认 0）。
+
+## 2. 怎么做的（可追溯产物）
+- 经典书籍视角映射：产出 `research-system/docs/观企-经典价值投资看公司角度与指标映射表-2026-12-25.md`，把书中安全边际、盈利质量、财务稳健、长期记录、管理层与股东回报等视角映射到现有 a–h 维度和问句。
+- 脚本化与规则固化：`scripts/classic_checks.json` 与 `scripts/build_classic_checks.py`，书中阈值/经验数字只转写为**研究问句与反方检验条件**，不作为买卖信号、不进偏好分。
+- 人工复核交互：`scripts/build_signoff_prototype.py` 生成原型 `docs/人工复核交互原型-300573.html`（以汉钟精机 300573 为样例），配套调研设计文档《人工复核交互调研与轻量设计-2026-12-25.md》。正式落点设计上与 `evidence_signoff.jsonl` 隔离——当前冻结约束仍是**不创建正式签认文件**。
+- 同期延续价格层定期复核与 146 家研究队列初筛说明（`docs/146家研究队列-初筛任务卡说明-2026-12-24.md`、`scripts/periodic_review.py` 等）。
+
+## 3. 改了哪些文件
+- 见上文 `research-system/docs/`、`scripts/`、`scripts/research_kit/`（12-25 日志另记录 `api_extras.py` 等接口优先原则在 12-26 全面落地）。注意：这些文件属于**私有仓/本地 `research-system`**，当前公开仓 `pipeline/research-system/` 只带了一个精简子集。
+
+## 4. 红线核对
+- `data/evidence.jsonl` 保持 10 条、`verified=0`，未建 `evidence_signoff.jsonl`；书中经验阈值未被做成自动买卖指令。
+
+## 5. 换电脑提醒
+- 想看完整 `classic_checks.json`、映射表或复核原型，必须在原电脑 `research-system/` 或（私有仓同步后）克隆 `guanqi-research`，公开仓没有这个完整子目录。
+ workbuddy 未逐笔记录/unknown 20261225-classic-and-review"><details><summary><span class="etitle">纳入《聪明的投资者》《证券分析》视角与人工复核交互原型</span><span class="emet">2026-12-25 ｜ WorkBuddy ｜ 已完成本地产出（未推送私有远端）</span></summary><div class="ebody"><div class="badges"><span>AI：WorkBuddy</span><span>模型：未逐笔记录/unknown</span><span>设备：PC-Windows-WorkBuddy</span><span class="badge-wide">提交：本地/未推送提交</span></div><p class="summary">把两本经典著作视角映射到 A–H 问题（classic_checks.json），书中阈值只作问句与反方；做人工复核交互调研与 300573 原型，正式签认台账保持 0 未建。</p><h2>纳入《聪明的投资者》《证券分析》视角、经典检查项与人工复核交互原型</h2>
+<div class="twrap"><table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td>记录 ID</td><td><code>20261225-classic-and-review</code></td></tr><tr><td>起止时间</td><td>2026-12-25（北京时间）</td></tr><tr><td>AI 工具 / 客户端（<code>ai_tool</code>）</td><td>WorkBuddy（本机助手）</td></tr><tr><td>模型（<code>model</code>）</td><td>未逐笔记录 / unknown</td></tr><tr><td>设备标签 / 环境</td><td>原工作机 PC-Windows</td></tr><tr><td>证据依据</td><td>本机 <code>.workbuddy/memory/2026-12-25.md</code>、<code>research-system/docs/观企-经典价值投资看公司角度与指标映射表-2026-12-25.md</code>、<code>research-system/docs/人工复核交互调研与轻量设计-2026-12-25.md</code>、<code>research-system/scripts/classic_checks.json</code>、<code>build_classic_checks.py</code>、<code>build_signoff_prototype.py</code></td></tr><tr><td>涉及仓库</td><td>本地私有仓工作区 <code>research-system/</code>（远端私有仓此日未推送新 commit）</td></tr><tr><td>任务状态</td><td>已完成本地产出（未推送私有远端）</td></tr></tbody></table></div>
+<h3>1. 用户原始意图与指令要点</h3>
+<ul><li>把格雷厄姆《聪明的投资者》《证券分析》的研究视角纳入企业卡片与复核问题，而不是另造一套打分阈值；</li><li>人工复核流程要有轻量可用的交互思路，但在正式签认机制未经确认前<strong>不能污染正式证据台账</strong>（保持人工签认 0）。</li></ul>
+<h3>2. 怎么做的（可追溯产物）</h3>
+<ul><li>经典书籍视角映射：产出 <code>research-system/docs/观企-经典价值投资看公司角度与指标映射表-2026-12-25.md</code>，把书中安全边际、盈利质量、财务稳健、长期记录、管理层与股东回报等视角映射到现有 A–H 维度和问句。</li><li>脚本化与规则固化：<code>scripts/classic_checks.json</code> 与 <code>scripts/build_classic_checks.py</code>，书中阈值/经验数字只转写为<strong>研究问句与反方检验条件</strong>，不作为买卖信号、不进偏好分。</li><li>人工复核交互：<code>scripts/build_signoff_prototype.py</code> 生成原型 <code>docs/人工复核交互原型-300573.html</code>（以汉钟精机 300573 为样例），配套调研设计文档《人工复核交互调研与轻量设计-2026-12-25.md》。正式落点设计上与 <code>evidence_signoff.jsonl</code> 隔离——当前冻结约束仍是<strong>不创建正式签认文件</strong>。</li><li>同期延续价格层定期复核与 146 家研究队列初筛说明（<code>docs/146家研究队列-初筛任务卡说明-2026-12-24.md</code>、<code>scripts/periodic_review.py</code> 等）。</li></ul>
+<h3>3. 改了哪些文件</h3>
+<ul><li>见上文 <code>research-system/docs/</code>、<code>scripts/</code>、<code>scripts/research_kit/</code>（12-25 日志另记录 <code>api_extras.py</code> 等接口优先原则在 12-26 全面落地）。注意：这些文件属于<strong>私有仓/本地 <code>research-system</code></strong>，当前公开仓 <code>pipeline/research-system/</code> 只带了一个精简子集。</li></ul>
+<h3>4. 红线核对</h3>
+<ul><li><code>data/evidence.jsonl</code> 保持 10 条、<code>verified=0</code>，未建 <code>evidence_signoff.jsonl</code>；书中经验阈值未被做成自动买卖指令。</li></ul>
+<h3>5. 换电脑提醒</h3>
+<ul><li>想看完整 <code>classic_checks.json</code>、映射表或复核原型，必须在原电脑 <code>research-system/</code> 或（私有仓同步后）克隆 <code>guanqi-research</code>，公开仓没有这个完整子目录。</li></ul><p class="ghlink"><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/entries/2026-12-25_workbuddy-classic-value-and-signoff-proto.md" target="_blank" rel="noopener">在 GitHub 查看本篇原文（entries/2026-12-25_workbuddy-classic-value-and-signoff-proto.md）↗</a></p></div></details></article><article class="entry" id="entry-20261224-v2-terminal-pipeline" data-eid="20261224-v2-terminal-pipeline" data-search="# research-system v2 终端 + a–h 深研产线（含一次有记录的另一 ai 并行工作）
+
+| 字段 | 内容 |
+|---|---|
+| 记录 id | `20261224-v2-terminal-pipeline` |
+| 起止时间 | 2026-12-24（北京时间，跨日间至 18:07 及晚间） |
+| ai 工具 / 客户端（`ai_tool`） | 主体：workbuddy；其中 p1 第 3 家盛弘股份与 `research_kit/` 初建：**「另一 ai」（本机日志原话，工具/模型未署名）** |
+| 模型（`model`） | workbuddy 当时模型未逐笔记录；另一 ai 的模型 unknown |
+| 设备标签 / 环境 | 原工作机 pc-windows（同一本地工作区 `research-system/`） |
+| 证据依据 | 本机 `.workbuddy/memory/2026-12-24.md`（18:07 进度盘点明确记载「另一 ai 完成…」）、`research-system/docs/` 多份验收报告、`guanqi-research` commit `6905b03`/`ff1afe6` |
+| 涉及仓库 | 本地 `research-system/`（远端私有仓 `logic77lhl/guanqi-research`）；当时公开仓 `f95f65a` 与 dsm `80f9651` 保持只读未动 |
+
+## 1. 用户原始意图与指令要点
+- 把仪表盘升级为「观企 · 长期企业研究执行工作台」（研究终端 v2），跑通单公司 a–h 八维深研 → 草稿证据台账 → 机械核验产线；保护正式证据台账不被草稿污染。
+- 过程中存在**多个 ai 会话在同一台机器同一目录并行工作**的情况。
+
+## 2. 怎么做的
+### a. workbuddy 侧：v2 终端、v2.0.1 品牌与移动端
+- 新增/改造 `src/research.py`（a–h 八维档案 + 覆盖 + 口径核查 + 年度序列）、`src/report_pages.py`（日报/周报/月报结构化）、`src/terminal.py`（css/js 模板与 svg 图表），单文件离线 html `output/dashboard.html`（约 2.33mb）。
+- 口径快照：提醒 96 条 / 去重 67 家；风险三族 54 条 / 47 家（盈利恶化 36、预期下修 24、估值过热 17、流动性 1）；标签词表 14 类出现 12 类；覆盖 147 主体（立项 1、未研究 146、verified 0、正式台账 10）。
+- 修移动端 390/768 宽度横向溢出：`grid-template-columns:minmax(0,1fr)` 与 `.shell&gt;*{min-width:0}`；主看板与「观企-研究队列工作台」互加入口链接；拍 1440/768/390 三档截图验收。
+- 测试从 16 项扩到 **31 项 ok**、一致性核对 42/42、node --check 通过。
+- 推私有仓：`guanqi-research` 首次提交 `6905b03`（44 文件）→ 验收报告提交 `ff1afe6`（tag `v2.0.1-research-2026-12-24`）；提交前做 token 正则扫描（`gho_`/`ghp_`/`github_pat_` 0 命中）；`.gitignore` 排除 `raw/` 原始 pdf、全文提取、`output/`、截图、缓存。此后再没推送过私有仓（见 `current_state.md`）。
+
+### b. 另一 ai 侧（据 workbuddy 18:07 盘点日志，非本助手亲眼逐行记录）
+- 完成 p1 第 3 家 **盛弘股份 `300693`（`a300693`）** 研究档案与 **25 条草稿台账**（18 事实 / 5 推断 / 2 预测）+ 90 个派生指标；机械核验 **18/18 confirmed**，3 处页码回写，草稿 `verified` 仍 0。
+- 建成可复用产线 `scripts/research_kit/`（模块含 init/db/fetch/scan/check/merge 与 `db_lookup.py` 等）。最后写入时间 15:54，之后约 2h13m 无新落盘，workbuddy 于 18:07 盘点接手同步前端（done 同步为 3 家：德业 605117、宁德 300750、盛弘 300693，工作台重生成 675,602 bytes，正式台账仍 10 条、head `ff1afe6` 未动）。
+
+### c. 后续批量产线（12-24 至 12-25 延续）
+- 新建 `scripts/batch_p1_draft.py` 等，对 a 股全队列 **104 家** 跑「机械采集 → a–h 草稿 → 草稿台账 → 独立机械审计」。
+- 关键工程修复：
+  1. 年报 pdf 页码索引 `page_index` 必须先判「**半年度报告**」再判「年度报告」（前者包含后者子串，否则半年报覆盖年报）；
+  2. `dsm_cache` 各键结构为 `{locator, row_count, sample}`，实际指标在 `sample` 子字典，不能整 dict 直接读数；
+  3. 事实/推断/预测三类条目分开计数，草稿台账与正式 `evidence.jsonl`（10 条）物理隔离。
+
+## 3. 涉及文件/目录（多在本地私有仓工作区，不在公开仓）
+- `research-system/src/`（`research.py`、`terminal.py`、`report_pages.py` 等 15 个模块）、`scripts/research_kit/`、`scripts/batch_p1_draft.py`、`scripts/audit_draft_batch.py`、`scripts/build_queue_workbench.py` 等；`research/605117-德业股份/`、`research/300693-盛弘股份/` 等公司目录；`research-system/docs/` 下《v2终端整改验收报告-2026-12-24.md》《私有仓库安全检查与工作台验收报告-2026-12-24.md》《研究队列最终核查报告-2026-12-24.md》等。
+
+## 4. 红线核对
+- 全程正式 `evidence.jsonl` 10 条、`verified=0`，未创建正式签认台账；研究草稿全部标 `verified=0` 与草稿属性。
+
+## 5. 给后来者的启示
+- **「另一 ai」的工具名与模型从未被记录**，这正是用户这次要求建 `ai_handoff` 的直接痛点。以后任何 ai 接手别人的半成品（如当天 workbuddy 接另一 ai 的 `research_kit`），都应在本目录写明「我接的是谁的产物、证据是什么」。
+ workbuddy + 另一未署名 ai（日志原话） 均 unknown（未记录） 20261224-v2-terminal-pipeline"><details><summary><span class="etitle">research-system V2 终端、私有仓首推与另一 AI 并行完成盛弘股份+research_kit</span><span class="emet">2026-12-24 ｜ WorkBuddy + 另一未署名 AI（日志原话） ｜ 已完成本地与私有仓首版（此后私有远端未再更新）</span></summary><div class="ebody"><div class="badges"><span>AI：WorkBuddy + 另一未署名 AI（日志原话）</span><span>模型：均 unknown（未记录）</span><span>设备：PC-Windows-同一工作区</span><span class="badge-wide">提交：guanqi-research: 6905b03 / ff1afe6(tag v2.0.1-research-2026-12-24)</span></div><p class="summary">V2 八维终端与移动端适配（31 tests），推私有仓 44 文件并做 token 扫描；另一未署名 AI 并行完成盛弘股份 300693 档案与 25 条草稿台账（18/18 核验）及 research_kit 产线；后续 104 家 A–H 草稿批量跑通。</p><h2>research-system V2 终端 + A–H 深研产线（含一次有记录的另一 AI 并行工作）</h2>
+<div class="twrap"><table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td>记录 ID</td><td><code>20261224-v2-terminal-pipeline</code></td></tr><tr><td>起止时间</td><td>2026-12-24（北京时间，跨日间至 18:07 及晚间）</td></tr><tr><td>AI 工具 / 客户端（<code>ai_tool</code>）</td><td>主体：WorkBuddy；其中 P1 第 3 家盛弘股份与 <code>research_kit/</code> 初建：<strong>「另一 AI」（本机日志原话，工具/模型未署名）</strong></td></tr><tr><td>模型（<code>model</code>）</td><td>WorkBuddy 当时模型未逐笔记录；另一 AI 的模型 unknown</td></tr><tr><td>设备标签 / 环境</td><td>原工作机 PC-Windows（同一本地工作区 <code>research-system/</code>）</td></tr><tr><td>证据依据</td><td>本机 <code>.workbuddy/memory/2026-12-24.md</code>（18:07 进度盘点明确记载「另一 AI 完成…」）、<code>research-system/docs/</code> 多份验收报告、<code>guanqi-research</code> commit <code>6905b03</code>/<code>ff1afe6</code></td></tr><tr><td>涉及仓库</td><td>本地 <code>research-system/</code>（远端私有仓 <code>logic77lhl/guanqi-research</code>）；当时公开仓 <code>f95f65a</code> 与 DSM <code>80f9651</code> 保持只读未动</td></tr></tbody></table></div>
+<h3>1. 用户原始意图与指令要点</h3>
+<ul><li>把仪表盘升级为「观企 · 长期企业研究执行工作台」（研究终端 V2），跑通单公司 A–H 八维深研 → 草稿证据台账 → 机械核验产线；保护正式证据台账不被草稿污染。</li><li>过程中存在<strong>多个 AI 会话在同一台机器同一目录并行工作</strong>的情况。</li></ul>
+<h3>2. 怎么做的</h3>
+<h4>A. WorkBuddy 侧：V2 终端、V2.0.1 品牌与移动端</h4>
+<ul><li>新增/改造 <code>src/research.py</code>（A–H 八维档案 + 覆盖 + 口径核查 + 年度序列）、<code>src/report_pages.py</code>（日报/周报/月报结构化）、<code>src/terminal.py</code>（CSS/JS 模板与 SVG 图表），单文件离线 HTML <code>output/dashboard.html</code>（约 2.33MB）。</li><li>口径快照：提醒 96 条 / 去重 67 家；风险三族 54 条 / 47 家（盈利恶化 36、预期下修 24、估值过热 17、流动性 1）；标签词表 14 类出现 12 类；覆盖 147 主体（立项 1、未研究 146、verified 0、正式台账 10）。</li><li>修移动端 390/768 宽度横向溢出：<code>grid-template-columns:minmax(0,1fr)</code> 与 <code>.shell&gt;*{min-width:0}</code>；主看板与「观企-研究队列工作台」互加入口链接；拍 1440/768/390 三档截图验收。</li><li>测试从 16 项扩到 <strong>31 项 OK</strong>、一致性核对 42/42、node --check 通过。</li><li>推私有仓：<code>guanqi-research</code> 首次提交 <code>6905b03</code>（44 文件）→ 验收报告提交 <code>ff1afe6</code>（tag <code>v2.0.1-research-2026-12-24</code>）；提交前做 token 正则扫描（<code>gho_</code>/<code>ghp_</code>/<code>github_pat_</code> 0 命中）；<code>.gitignore</code> 排除 <code>raw/</code> 原始 PDF、全文提取、<code>output/</code>、截图、缓存。此后再没推送过私有仓（见 <code>CURRENT_STATE.md</code>）。</li></ul>
+<h4>B. 另一 AI 侧（据 WorkBuddy 18:07 盘点日志，非本助手亲眼逐行记录）</h4>
+<ul><li>完成 P1 第 3 家 <strong>盛弘股份 <code>300693</code>（<code>A300693</code>）</strong> 研究档案与 <strong>25 条草稿台账</strong>（18 事实 / 5 推断 / 2 预测）+ 90 个派生指标；机械核验 <strong>18/18 confirmed</strong>，3 处页码回写，草稿 <code>verified</code> 仍 0。</li><li>建成可复用产线 <code>scripts/research_kit/</code>（模块含 init/db/fetch/scan/check/merge 与 <code>db_lookup.py</code> 等）。最后写入时间 15:54，之后约 2h13m 无新落盘，WorkBuddy 于 18:07 盘点接手同步前端（DONE 同步为 3 家：德业 605117、宁德 300750、盛弘 300693，工作台重生成 675,602 bytes，正式台账仍 10 条、HEAD <code>ff1afe6</code> 未动）。</li></ul>
+<h4>C. 后续批量产线（12-24 至 12-25 延续）</h4>
+<ul><li>新建 <code>scripts/batch_p1_draft.py</code> 等，对 A 股全队列 <strong>104 家</strong> 跑「机械采集 → A–H 草稿 → 草稿台账 → 独立机械审计」。</li><li>关键工程修复：</li></ul>
+<p>  1. 年报 PDF 页码索引 <code>page_index</code> 必须先判「<strong>半年度报告</strong>」再判「年度报告」（前者包含后者子串，否则半年报覆盖年报）；</p>
+<p>  2. <code>dsm_cache</code> 各键结构为 <code>{locator, row_count, sample}</code>，实际指标在 <code>sample</code> 子字典，不能整 dict 直接读数；</p>
+<p>  3. 事实/推断/预测三类条目分开计数，草稿台账与正式 <code>evidence.jsonl</code>（10 条）物理隔离。</p>
+<h3>3. 涉及文件/目录（多在本地私有仓工作区，不在公开仓）</h3>
+<ul><li><code>research-system/src/</code>（<code>research.py</code>、<code>terminal.py</code>、<code>report_pages.py</code> 等 15 个模块）、<code>scripts/research_kit/</code>、<code>scripts/batch_p1_draft.py</code>、<code>scripts/audit_draft_batch.py</code>、<code>scripts/build_queue_workbench.py</code> 等；<code>research/605117-德业股份/</code>、<code>research/300693-盛弘股份/</code> 等公司目录；<code>research-system/docs/</code> 下《V2终端整改验收报告-2026-12-24.md》《私有仓库安全检查与工作台验收报告-2026-12-24.md》《研究队列最终核查报告-2026-12-24.md》等。</li></ul>
+<h3>4. 红线核对</h3>
+<ul><li>全程正式 <code>evidence.jsonl</code> 10 条、<code>verified=0</code>，未创建正式签认台账；研究草稿全部标 <code>verified=0</code> 与草稿属性。</li></ul>
+<h3>5. 给后来者的启示</h3>
+<ul><li><strong>「另一 AI」的工具名与模型从未被记录</strong>，这正是用户这次要求建 <code>AI_HANDOFF</code> 的直接痛点。以后任何 AI 接手别人的半成品（如当天 WorkBuddy 接另一 AI 的 <code>research_kit</code>），都应在本目录写明「我接的是谁的产物、证据是什么」。</li></ul><p class="ghlink"><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/entries/2026-12-24_workbuddy-multi-ai-v2-terminal-p1-pipeline.md" target="_blank" rel="noopener">在 GitHub 查看本篇原文（entries/2026-12-24_workbuddy-multi-ai-v2-terminal-p1-pipeline.md）↗</a></p></div></details></article><article class="entry" id="entry-20261224-radar-v20-v211" data-eid="20261224-radar-v20-v211" data-search="# 估值-基本面-机构预期提醒 v2.0 → v2.1 → v2.1.1 与第三方审计基线（tag v2.1.1）
+
+| 字段 | 内容 |
+|---|---|
+| 记录 id | `20261224-radar-v20-v211` |
+| 起止时间 | 2026-12-23 深夜 ～ 2026-12-24 09:55（北京时间） |
+| ai 工具 / 客户端（`ai_tool`） | workbuddy（本机助手） |
+| 模型（`model`） | 未逐笔记录 / unknown |
+| 设备标签 / 环境 | 原工作机 pc-windows |
+| 证据依据 | 远端 commit `43c498a`/`f5b5758`/`28263d1`/`f95f65a`、tag `v2.1.1`、当前仓 `changelog.md`、`本期交付/第三方审计说明书-china-quality-equity-research-v2.1.1.md`、本机 memory `2026-12-23.md`（续 12-24 段） |
+| 涉及仓库 | `logic77lhl/china-quality-equity-research`（public） |
+| 任务状态 | 已完成并推送打 tag（后被 v2.2 工作树替换，历史保留在 tag） |
+
+## 1. 用户原始意图与指令要点
+- 建立中国优秀企业名单与估值水位/基本面/机构一致预期的综合提醒体系，要求可审计、可复算、边界中性（不输出买卖建议与目标价）。
+- 过程中经历外部/第三方复核意见，需要逐项修正标签语气与口径，并给一份可交给独立第三方审计的说明书。
+
+## 2. 版本轨迹（commit 均为北京时间 utc 换算前原记录见 git）
+- `43c498a` `feat: china quality equity research list &amp; valuation-fundamental-consensus alert system v2.0`：v2.0 首次进公开仓。
+- `f5b5758` `fix(v2.1)`：修正前瞻 pe 与 m 层要求回报率（m 层 `r_req` 修正为 **7.5%**）、修正计数、冻结快照 `manifest`（`data/snapshots/2026-12-24/`）、加测试、license、标签语气中性化、p1a dossier。
+- `28263d1` `fix(v2.1.1)`：pe 变动说明 99/99、覆盖 raw **104** vs effective **99** 口径标注（「预期覆盖不足 / 景气修复中」等中性边界标签），测试扩到 **14** 项。
+- `f95f65a` `docs(audit)`：加入 526 行《第三方审计说明书》（受审 commit、5 分钟复现、8 个数据文件 sha256 清单、公式阈值、v2.1→v2.1.1 修订轨迹、105 行应得输出、12 家固定样本复算表、8 个边界样本、t1–t10 审计程序），并创建 lightweight **tag `v2.1.1` → `f95f65a`**。
+  - 当时推送方式：git push 网络不稳，改用 **github api** 推送提交并创建 tag。
+
+## 3. 关键口径与快照数字（仅对 tag v2.1.1 有效）
+- 估值提醒记录 **105** 条（84 主名单 + 9 观察池 + 12 漏网补录），`model_version=&quot;v2.1.1&quot;`、`snapshot_id=&quot;2026-12-24&quot;`。
+- 无风险利率 10 年国债 **1.52%**（2026-12-23）、erp 5.5%；核心/其他要求回报率对应后续高股息 r_req 对照的核心 6.5 / 其他 7.5 体系（注意 m 层 7.5% 与核心 6.5% 分层，具体见说明书原文）。
+- 总单当时 168 条（151 条上市公司记录，4 对同主体去重后 147 家唯一企业 + 17 只 etf）。
+
+## 4. 改动的文件（以 tag v2.1.1 树为准，不是当前 main）
+- `scripts/`（3 个估值脚本）、`tests/`（14 项测试）、`data/snapshots/2026-12-24/`（8 个数据文件 + manifest）、`docs/03-valuation-alert/`、`docs/04-audit/第三方审计说明书-v2.1.1-2026-12-24.md`、`dossiers/`、`readme.md`、`changelog.md`、`license`、`notice.md`。
+
+## 5. 测试与验证
+- tag 当时测试 14 项通过（详见说明书与 commit message）。
+
+## 6. 给后来者的提醒
+- 当前 `main` 的 `本期交付/第三方审计说明书-china-quality-equity-research-v2.1.1.md` 里写的 `data/snapshots/2026-12-24/`、`docs/03-valuation-alert/`、`tests/` 14 项，**在当前 main 目录树里不存在**，要复现它们必须 `git checkout v2.1.1`（或 `git show v2.1.1:&lt;路径&gt;`）。
+ workbuddy 未逐笔记录/unknown 20261224-radar-v20-v211"><details><summary><span class="etitle">估值提醒 v2.0→v2.1.1 与第三方审计说明书（tag v2.1.1）</span><span class="emet">2026-12-23 深夜 ～ 2026-12-24 09:55 ｜ WorkBuddy ｜ 已完成并推送打 tag（历史保留于 v2.1.1）</span></summary><div class="ebody"><div class="badges"><span>AI：WorkBuddy</span><span>模型：未逐笔记录/unknown</span><span>设备：PC-Windows-WorkBuddy</span><span class="badge-wide">提交：china-quality-equity-research: 43c498a / f5b5758 / 28263d1 / f95f65a(tag v2.1.1)</span></div><p class="summary">建估值-基本面-机构预期提醒 v2.0，修正前瞻 PE 与 M 层 r_req 7.5%，v2.1.1 中性标签 105 条/14 测试，写 526 行第三方审计说明书并打 tag v2.1.1（后被 v2.2 替换工作树）。</p><h2>估值-基本面-机构预期提醒 v2.0 → v2.1 → v2.1.1 与第三方审计基线（tag v2.1.1）</h2>
+<div class="twrap"><table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td>记录 ID</td><td><code>20261224-radar-v20-v211</code></td></tr><tr><td>起止时间</td><td>2026-12-23 深夜 ～ 2026-12-24 09:55（北京时间）</td></tr><tr><td>AI 工具 / 客户端（<code>ai_tool</code>）</td><td>WorkBuddy（本机助手）</td></tr><tr><td>模型（<code>model</code>）</td><td>未逐笔记录 / unknown</td></tr><tr><td>设备标签 / 环境</td><td>原工作机 PC-Windows</td></tr><tr><td>证据依据</td><td>远端 commit <code>43c498a</code>/<code>f5b5758</code>/<code>28263d1</code>/<code>f95f65a</code>、tag <code>v2.1.1</code>、当前仓 <code>CHANGELOG.md</code>、<code>本期交付/第三方审计说明书-china-quality-equity-research-v2.1.1.md</code>、本机 memory <code>2026-12-23.md</code>（续 12-24 段）</td></tr><tr><td>涉及仓库</td><td><code>logic77lhl/china-quality-equity-research</code>（Public）</td></tr><tr><td>任务状态</td><td>已完成并推送打 tag（后被 v2.2 工作树替换，历史保留在 tag）</td></tr></tbody></table></div>
+<h3>1. 用户原始意图与指令要点</h3>
+<ul><li>建立中国优秀企业名单与估值水位/基本面/机构一致预期的综合提醒体系，要求可审计、可复算、边界中性（不输出买卖建议与目标价）。</li><li>过程中经历外部/第三方复核意见，需要逐项修正标签语气与口径，并给一份可交给独立第三方审计的说明书。</li></ul>
+<h3>2. 版本轨迹（commit 均为北京时间 UTC 换算前原记录见 git）</h3>
+<ul><li><code>43c498a</code> <code>feat: China quality equity research list &amp; valuation-fundamental-consensus alert system v2.0</code>：v2.0 首次进公开仓。</li><li><code>f5b5758</code> <code>fix(v2.1)</code>：修正前瞻 PE 与 M 层要求回报率（M 层 <code>r_req</code> 修正为 <strong>7.5%</strong>）、修正计数、冻结快照 <code>manifest</code>（<code>data/snapshots/2026-12-24/</code>）、加测试、LICENSE、标签语气中性化、P1a dossier。</li><li><code>28263d1</code> <code>fix(v2.1.1)</code>：PE 变动说明 99/99、覆盖 raw <strong>104</strong> vs effective <strong>99</strong> 口径标注（「预期覆盖不足 / 景气修复中」等中性边界标签），测试扩到 <strong>14</strong> 项。</li><li><code>f95f65a</code> <code>docs(audit)</code>：加入 526 行《第三方审计说明书》（受审 commit、5 分钟复现、8 个数据文件 sha256 清单、公式阈值、v2.1→v2.1.1 修订轨迹、105 行应得输出、12 家固定样本复算表、8 个边界样本、T1–T10 审计程序），并创建 lightweight <strong>tag <code>v2.1.1</code> → <code>f95f65a</code></strong>。</li><li>当时推送方式：git push 网络不稳，改用 <strong>GitHub API</strong> 推送提交并创建 tag。</li></ul>
+<h3>3. 关键口径与快照数字（仅对 tag v2.1.1 有效）</h3>
+<ul><li>估值提醒记录 <strong>105</strong> 条（84 主名单 + 9 观察池 + 12 漏网补录），<code>model_version=&quot;v2.1.1&quot;</code>、<code>snapshot_id=&quot;2026-12-24&quot;</code>。</li><li>无风险利率 10 年国债 <strong>1.52%</strong>（2026-12-23）、ERP 5.5%；核心/其他要求回报率对应后续高股息 r_req 对照的核心 6.5 / 其他 7.5 体系（注意 M 层 7.5% 与核心 6.5% 分层，具体见说明书原文）。</li><li>总单当时 168 条（151 条上市公司记录，4 对同主体去重后 147 家唯一企业 + 17 只 ETF）。</li></ul>
+<h3>4. 改动的文件（以 tag v2.1.1 树为准，不是当前 main）</h3>
+<ul><li><code>scripts/</code>（3 个估值脚本）、<code>tests/</code>（14 项测试）、<code>data/snapshots/2026-12-24/</code>（8 个数据文件 + manifest）、<code>docs/03-valuation-alert/</code>、<code>docs/04-audit/第三方审计说明书-v2.1.1-2026-12-24.md</code>、<code>dossiers/</code>、<code>README.md</code>、<code>CHANGELOG.md</code>、<code>LICENSE</code>、<code>NOTICE.md</code>。</li></ul>
+<h3>5. 测试与验证</h3>
+<ul><li>tag 当时测试 14 项通过（详见说明书与 commit message）。</li></ul>
+<h3>6. 给后来者的提醒</h3>
+<ul><li>当前 <code>main</code> 的 <code>本期交付/第三方审计说明书-china-quality-equity-research-v2.1.1.md</code> 里写的 <code>data/snapshots/2026-12-24/</code>、<code>docs/03-valuation-alert/</code>、<code>tests/</code> 14 项，<strong>在当前 main 目录树里不存在</strong>，要复现它们必须 <code>git checkout v2.1.1</code>（或 <code>git show v2.1.1:&lt;路径&gt;</code>）。</li></ul><p class="ghlink"><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/entries/2026-12-24_workbuddy-early-v20-v211-valuation-audit.md" target="_blank" rel="noopener">在 GitHub 查看本篇原文（entries/2026-12-24_workbuddy-early-v20-v211-valuation-audit.md）↗</a></p></div></details></article><article class="entry" id="entry-20261223-resource-map" data-eid="20261223-resource-map" data-search="# 上游 chatgpt 资源清单实测纠错与企业研究候选名单初建
+
+| 字段 | 内容 |
+|---|---|
+| 记录 id | `20261223-resource-map` |
+| 起止时间 | 2026-12-23（北京时间） |
+| ai 工具 / 客户端（`ai_tool`） | 上游清单：**chatgpt**（用户提供）；实测与本地产出：**workbuddy** |
+| 模型（`model`） | chatgpt 具体模型未显示/unknown；workbuddy 当时模型未逐笔记录 |
+| 设备标签 / 环境 | 原工作机 pc-windows（windows + workbuddy） |
+| 证据依据 | 本机工作日志 `.workbuddy/memory/2026-12-23.md`（2026-12-27 回溯整理，非当时逐条留痕文件） |
+| 涉及仓库 | 此时尚未建立后续两个公开仓的新结构（产出在本地工作区根目录） |
+| 任务状态 | 已完成（本地交付） |
+
+## 1. 用户原始意图与指令要点
+- 用户提供一份 **chatgpt 生成的「中国优秀企业研究知识库」资源清单**，要求核实这些工具/数据源靠不靠谱、能不能用来搭长期企业研究知识库；随后明确要「优秀上市公司名单」而不是软件工具名单，并拒绝按市值 top n 排序。
+
+## 2. 怎么做的
+- 对清单里的 github 项目与数据源逐项实测：`github api`（查 star、license、归档状态）+ 仓库 readme/license 正文核对 + 网站直连 + websearch 交叉验证，不直接信清单描述。
+- 发现并纠正的典型问题：
+  - ai berkshire 正主是 `xbtlin/ai-berkshire`（约 17.5k stars、mit），而 `sinmentis/ai-berkshire-generic` 是 0 star 混淆仓；
+  - cnequity 代码 apache-2.0，但底层数据受上游许可约束，不能简单当自由数据用；
+  - 多个小仓库 0～1 star，存在名字相似但非官方的仓库。
+- 输出《中国优秀企业研究知识库-资源地图与深度评估.md》与《中国优秀企业研究资源地图-交互评估表.html》（四类各 5 个共 20 个精选资源、原清单纠错、避坑名单、12 模块映射）。
+- 转向公司名单：从商业模式、财务质量与长期股东回报角度筛选候选，而非按市值排 top n。
+
+## 3. 改了哪些文件
+- 工作区根目录：`中国优秀企业研究知识库-资源地图与深度评估.md`、`中国优秀企业研究资源地图-交互评估表.html`、候选名单相关 csv/脚本（后续部分进入 `_archive` 与后续名单迭代）。
+
+## 4. 测试与验证
+- 验证方式是外部接口与网页逐项核验（不是单元测试）；记录里保留了各仓库 star/license 实测结论。
+
+## 5. 提交与线上
+- 本阶段产物在本地工作区，尚未有 `china-quality-equity-research` 当前 main 结构的提交（该仓首次 v2.0 提交为次日 `43c498a`）。
+
+## 6. 给后来者的启示
+- 这是仓库史上**有明确文字记录的外部 ai 上游贡献**：chatgpt 出的初始资源清单存在「同名混淆仓 / star 虚报 / 许可混同」，说明任何 ai（包括本助手）给的仓库名和数据源都必须实测核验，不能直接入代码配置。
+ chatgpt（上游清单）+ workbuddy（实测纠错） 未显示/unknown（chatgpt 版本未记） 20261223-resource-map"><details><summary><span class="etitle">上游 ChatGPT 资源清单实测纠错与企业研究候选名单初建</span><span class="emet">2026-12-23 ｜ ChatGPT（上游清单）+ WorkBuddy（实测纠错） ｜ 已完成（本地交付）</span></summary><div class="ebody"><div class="badges"><span>AI：ChatGPT（上游清单）+ WorkBuddy（实测纠错）</span><span>模型：未显示/unknown（ChatGPT 版本未记）</span><span>设备：PC-Windows-WorkBuddy</span><span class="badge-wide">提交：本地/未推送提交</span></div><p class="summary">用户提供 ChatGPT 出的资源清单，WorkBuddy 用 GitHub API/LICENSE/网页逐项实测，揪出 ai-berkshire 0 Star 混淆仓等，产出资源地图与 20 个精选资源，随后转向非市值 Top N 优秀公司名单。</p><h2>上游 ChatGPT 资源清单实测纠错与企业研究候选名单初建</h2>
+<div class="twrap"><table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td>记录 ID</td><td><code>20261223-resource-map</code></td></tr><tr><td>起止时间</td><td>2026-12-23（北京时间）</td></tr><tr><td>AI 工具 / 客户端（<code>ai_tool</code>）</td><td>上游清单：<strong>ChatGPT</strong>（用户提供）；实测与本地产出：<strong>WorkBuddy</strong></td></tr><tr><td>模型（<code>model</code>）</td><td>ChatGPT 具体模型未显示/unknown；WorkBuddy 当时模型未逐笔记录</td></tr><tr><td>设备标签 / 环境</td><td>原工作机 PC-Windows（Windows + WorkBuddy）</td></tr><tr><td>证据依据</td><td>本机工作日志 <code>.workbuddy/memory/2026-12-23.md</code>（2026-12-27 回溯整理，非当时逐条留痕文件）</td></tr><tr><td>涉及仓库</td><td>此时尚未建立后续两个公开仓的新结构（产出在本地工作区根目录）</td></tr><tr><td>任务状态</td><td>已完成（本地交付）</td></tr></tbody></table></div>
+<h3>1. 用户原始意图与指令要点</h3>
+<ul><li>用户提供一份 <strong>ChatGPT 生成的「中国优秀企业研究知识库」资源清单</strong>，要求核实这些工具/数据源靠不靠谱、能不能用来搭长期企业研究知识库；随后明确要「优秀上市公司名单」而不是软件工具名单，并拒绝按市值 Top N 排序。</li></ul>
+<h3>2. 怎么做的</h3>
+<ul><li>对清单里的 GitHub 项目与数据源逐项实测：<code>GitHub API</code>（查 star、license、归档状态）+ 仓库 README/LICENSE 正文核对 + 网站直连 + WebSearch 交叉验证，不直接信清单描述。</li><li>发现并纠正的典型问题：</li><li>AI Berkshire 正主是 <code>xbtlin/ai-berkshire</code>（约 17.5k Stars、MIT），而 <code>sinmentis/ai-berkshire-generic</code> 是 0 Star 混淆仓；</li><li>CNEquity 代码 Apache-2.0，但底层数据受上游许可约束，不能简单当自由数据用；</li><li>多个小仓库 0～1 Star，存在名字相似但非官方的仓库。</li><li>输出《中国优秀企业研究知识库-资源地图与深度评估.md》与《中国优秀企业研究资源地图-交互评估表.html》（四类各 5 个共 20 个精选资源、原清单纠错、避坑名单、12 模块映射）。</li><li>转向公司名单：从商业模式、财务质量与长期股东回报角度筛选候选，而非按市值排 Top N。</li></ul>
+<h3>3. 改了哪些文件</h3>
+<ul><li>工作区根目录：<code>中国优秀企业研究知识库-资源地图与深度评估.md</code>、<code>中国优秀企业研究资源地图-交互评估表.html</code>、候选名单相关 CSV/脚本（后续部分进入 <code>_archive</code> 与后续名单迭代）。</li></ul>
+<h3>4. 测试与验证</h3>
+<ul><li>验证方式是外部接口与网页逐项核验（不是单元测试）；记录里保留了各仓库 Star/License 实测结论。</li></ul>
+<h3>5. 提交与线上</h3>
+<ul><li>本阶段产物在本地工作区，尚未有 <code>china-quality-equity-research</code> 当前 main 结构的提交（该仓首次 v2.0 提交为次日 <code>43c498a</code>）。</li></ul>
+<h3>6. 给后来者的启示</h3>
+<ul><li>这是仓库史上<strong>有明确文字记录的外部 AI 上游贡献</strong>：ChatGPT 出的初始资源清单存在「同名混淆仓 / Star 虚报 / 许可混同」，说明任何 AI（包括本助手）给的仓库名和数据源都必须实测核验，不能直接入代码配置。</li></ul><p class="ghlink"><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/entries/2026-12-23_chatgpt-list_workbuddy-verified_resource-map.md" target="_blank" rel="noopener">在 GitHub 查看本篇原文（entries/2026-12-23_chatgpt-list_workbuddy-verified_resource-map.md）↗</a></p></div></details></article></div>
+</div>
+<script>
+const ENTRY_COUNT = 12;
+function filterAll(){
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const terms = q.split(/\s+/).filter(Boolean);
+  let shown = 0;
+  document.querySelectorAll('.entry').forEach(el=>{
+    const s = el.getAttribute('data-search') || '';
+    const ok = terms.every(t=>s.includes(t));
+    el.classList.toggle('hidden', !ok);
+    if(ok){ shown++; if(q) el.querySelector('details').open = true; }
+  });
+  if(!q) document.querySelectorAll('.entry details').forEach((d,i)=>{ if(i>1) d.open=false; });
+  document.querySelectorAll('.doc-card').forEach(el=>{
+    const s = el.getAttribute('data-search') || '';
+    el.classList.toggle('hidden', !(terms.every(t=>s.includes(t))));
+  });
+  document.getElementById('cnt').textContent = q ? ('匹配到 ' + shown + ' 篇任务条目') : '提示：默认展开前 2 篇；输入任意关键词可全库搜索并自动展开命中项。';
+}
+</script>
+</body>
+</html>

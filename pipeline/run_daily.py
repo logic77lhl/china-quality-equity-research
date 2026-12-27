@@ -8,7 +8,8 @@
 1. 确保 pipeline/本期交付 下有最新估值 CSV（供入口统计读数）；
 2. 调用 pipeline/research-system/scripts/dsm_daily.py 拉 DSM 最新 metrics CSV 并重建价格层/变化页；
 3. 调用 pipeline/card_system/build_cards.py 从 DSM 基本面/分红/行情缓存 + 观企总单生成 178 家公司卡片首页；
-4. 同步产物到仓库根交付面（index.html、data/company_cards.json、本期交付/、data/price_history/）。
+4. 同步产物到仓库根交付面（index.html、data/company_cards.json、本期交付/、data/price_history/）；
+5. 刷新 AI_HANDOFF 手机可读交接页（本期交付/AI协作与交接记录.html，失败仅告警不阻塞主交付）。
 """
 from __future__ import annotations
 
@@ -102,6 +103,14 @@ def main() -> int:
     price_json = RS / "output" / "market_review" / f"价格层复核-{status['as_of']}.json"
     if price_json.exists():
         shutil.copy2(price_json, hist / price_json.name)
+
+    # AI_HANDOFF 手机可读交接页（自包含 HTML，Pages 随本期交付目录自动发布）
+    hb = subprocess.run([sys.executable, str(REPO / "AI_HANDOFF" / "build_html.py")],
+                        cwd=str(REPO), capture_output=True, text=True, encoding="utf-8", errors="replace")
+    sys.stdout.write(hb.stdout)
+    sys.stderr.write(hb.stderr)
+    if hb.returncode != 0:
+        print("::warning::AI_HANDOFF/build_html.py 返回非零，保留原有交接 HTML")
 
     shutil.rmtree(deliv_pipe, ignore_errors=True)
     (PIPE / "index.html").unlink(missing_ok=True)

@@ -459,6 +459,63 @@ class DsmPipelineTest(unittest.TestCase):
         for bad in ("目标价：", "目标价为", "买入目标", "建议买入", "强烈推荐"):
             self.assertNotIn(bad, clean)
 
+    def test_09_ai_handoff_contract(self):
+        """AI_HANDOFF 交接目录：文件齐全、索引与条目一一对应、状态含真实规则版本、页面与 registry 同步、无密钥。"""
+        hd = REPO / "AI_HANDOFF"
+        for name in ("README.md", "CURRENT_STATE.md", "PROTOCOL.md", "REPO_MAP.md", "TEMPLATE.md",
+                     "HANDOFF_LOG.md", "AUDIT_2026-12-27.md", "registry.json", "build_html.py"):
+            self.assertTrue((hd / name).is_file(), f"AI_HANDOFF 缺少 {name}")
+
+        # 目录与文件名全部 ASCII，避免手机端 URL 中文转码问题
+        for p in hd.rglob("*"):
+            self.assertTrue(p.relative_to(REPO).as_posix().isascii(), f"非 ASCII 路径: {p}")
+
+        reg = json.loads((hd / "registry.json").read_text(encoding="utf-8"))
+        self.assertEqual(reg.get("schema_version"), "1.0")
+        entries = reg["entries"]
+        self.assertIsInstance(entries, list) and self.assertGreaterEqual(len(entries), 10)
+        ids = [e["id"] for e in entries]
+        self.assertEqual(len(ids), len(set(ids)), "registry 中存在重复 id")
+        req_fields = ("id", "entry_file", "dates", "title", "ai_tool", "model", "device_label",
+                      "evidence_basis", "repos", "summary", "status", "commits")
+        for e in entries:
+            for k in req_fields:
+                self.assertIn(k, e, (e.get("id"), k))
+            p = (hd / e["entry_file"]).resolve()
+            self.assertTrue(p.is_file() and p.parent == (hd / "entries").resolve(), e["entry_file"])
+
+        # 磁盘 entries 文件、HANDOFF_LOG 索引、registry 三者必须一一对应（防只写文件不登记）
+        disk_files = {p.relative_to(hd).as_posix() for p in (hd / "entries").glob("*.md")}
+        self.assertEqual({e["entry_file"] for e in entries}, disk_files, "entries/ 与 registry.json 不一致")
+        log_md = (hd / "HANDOFF_LOG.md").read_text(encoding="utf-8")
+        for e in entries:
+            self.assertIn(e["entry_file"], log_md, f"HANDOFF_LOG 漏登记 {e['entry_file']}")
+
+        # CURRENT_STATE 必须反映当前规则文件的真实版本号（升级规则后忘改状态文档会被拦下）
+        cs = (hd / "CURRENT_STATE.md").read_text(encoding="utf-8")
+        for rel in ("market_review_rules.json", "dividend_review_rules.json", "review_rules.json"):
+            v = json.loads((RS / "config" / rel).read_text(encoding="utf-8"))["version"]
+            self.assertIn(f"v{v}", cs, f"CURRENT_STATE 未写入 {rel} 版本 v{v}")
+        self.assertIn("40", cs) and self.assertIn("J 不进分", cs)
+
+        # 首页（流水线已生成）含交接页链接且目标存在；交接 HTML 内嵌条目与 registry 同步
+        index = (REPO / "index.html").read_text(encoding="utf-8")
+        self.assertIn("AI协作与交接记录.html", index)
+        hpath = REPO / "本期交付" / "AI协作与交接记录.html"
+        self.assertTrue(hpath.is_file(), "缺少手机可读交接页（先跑 python AI_HANDOFF/build_html.py）")
+        hhtml = hpath.read_text(encoding="utf-8")
+        self.assertIn(f"const ENTRY_COUNT = {len(entries)};", hhtml)
+        for e in entries:
+            self.assertIn(f'data-eid="{e["id"]}"', hhtml, f"交接 HTML 未同步条目 {e['id']}")
+
+        # 防误贴密钥/token（不在此处测目标价等禁用词，因为 PROTOCOL 会举例说明禁用词原文）
+        secret_pat = re.compile(r"(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|gho_[A-Za-z0-9]{20,}"
+                                r"|sk-[A-Za-z0-9]{32,}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)")
+        for p in hd.rglob("*"):
+            if p.is_file() and p.suffix in (".md", ".json", ".py"):
+                self.assertIsNone(secret_pat.search(p.read_text(encoding="utf-8", errors="ignore")),
+                                  f"疑似密钥内容: {p.name}")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

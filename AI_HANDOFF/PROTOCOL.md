@@ -1,0 +1,82 @@
+# PROTOCOL — 多 AI / 多设备协作规范（动手改项目者必守）
+
+## 0. 适用范围
+
+本规范适用于在本项目相关仓库上做任何代码、规则、配置、数据、文档改动的 AI（WorkBuddy、Claude Code、OpenCode、ChatGPT/Codex、Cursor、Gemini CLI、DeepSeek 等）和人类。纯只读问答可以不写 `entries/`，但如果产出了新结论或纠错，建议也留一条记录。
+
+## 1. 三个仓库先认清（防止推错地方）
+
+| 仓库 | 可见性 | 用途 | 严禁行为 |
+|---|---|---|---|
+| `logic77lhl/china-quality-equity-research` | **PUBLIC 公开** | 当前主交付仓（观企公司卡片工作台 v2.x、GitHub Pages 在线站点） | 推私有底稿、草稿台账、PDF 原文、未脱敏路径配置、任何密钥 |
+| `logic77lhl/daily-stock-metrics` | **PUBLIC 公开** | DSM 行情/财务采集仓（metrics、fundamentals、cashflow、balance、income、sbc），写好 DONE 后自动触发观企 | 乱改触发链、删 DONE 防重、把测试写成依赖内网/本地盘路径 |
+| `logic77lhl/guanqi-research` | **PRIVATE 私有** | 观企研究执行工作台（A–H 深研、草稿台账、`research_kit/` 产线、`periodic_review.py` 季度复核） | 推原始 PDF（`raw/`）、全文提取件、截图、token；未做安全扫描就 push |
+
+注意：GitHub 上 `v2.1.1` 标签属于公开仓早期「估值提醒雷达」结构（指向 `f95f65a`），当前 `main` 已在 v2.2（`544da2c`）被替换为观企季度交付面，后续演进为 v2.4.0 公司卡片目录。`本期交付/第三方审计说明书-china-quality-equity-research-v2.1.1.md` 里的 `data/snapshots/`、`docs/03-valuation-alert/` 等路径**属于 tag `v2.1.1`，不属于当前 main**。DSM 仓另有 tag `pre-simplify`（`4858c323`）。
+
+## 2. 绝对红线（改任何一条都必须先问用户，且须升版本、改测试、出差异说明）
+
+1. **证据台账**：`pipeline/research-system/data/evidence.jsonl` 固定 **10 条、`verified=0`**；**绝不创建** `evidence_signoff.jsonl`（`total_signed=0`）。网页待办勾选只写浏览器 `localStorage`，绝不回写台账。
+2. **任务卡与公司卡片口径区分**：
+   - 研究任务卡：初筛 `total=146` + 增补 P1 `59` = **`combined_total=205`**（见 `pipeline/research-system/output/research_queue.json` 与 `test_03`）。
+   - 公司卡片：**178 家**（`data/company_cards.json` `total=178`，`research_status` 当前为 163 家「未研究」+ 15 家「已入总单」，自动流水线不改写它）。
+   - DSM 抓取缓存：`income.csv`、`balance.csv` 等抓的是 **448 个代码**（含扩展观察池），映射到公开仓 178 张卡时只取交集。**178 ≠ 205 ≠ 448**。
+3. **观企偏好分**（`pref_meta` / `PREF_WEIGHTS`）：质量 **40%** / 估值 **25%** / 股东回报 **15%** / 成长 **10%** / 季报健康 **10%**；各子项为 178 家内百分位，缺失记 50 中性；**J 信号不进偏好分**。任何新派生指标（FCF、净现金、EBIT、减值、SBC、52 周回撤）默认只做展示，**不进偏好分、不改高股息等级**。
+4. **价格层 J 信号**：`market_review_rules.json` **v2.0.0**，KDJ(9,3,3)、`min_bars=120`，只看日/周/月 J（日线 J<20 超卖、三周期共振新低 J<0、日 J>80 超买），月线/周线红黄绿已撤销。蓝=超卖观察、紫=共振新低、橙=超买、灰=中性/数据不足，与季报红/黄/绿两套色系不混用。**J 超卖 ≠ 买点**，财报层与价格层并列、不叠加为单一分数。
+5. **边界表述**：全仓不输出买卖建议、目标价、仓位指令（注意 `test_04` 禁用词：`目标价：`、`目标价为`、`买入目标` 等；写说明文字时用「不输出买卖建议、目标价」整体表述会被豁免）。高股息页的「条件化观察阈值 = 主锚 DPS ÷ 6%」「隐含要求回报率」均不是目标价。
+6. **高股息规则版本纪律**：当前 `dividend_review_rules.json` **v1.2.0**，基线分布 **A 0 / B1 23（near 4 / far 19）/ B2 113（near 16）/ C 13 / D 29**、`ocf_basis={"actual":168}`、`implied_below_req=82`。改动阈值、否决项或增删红旗必须升版本（如 v1.3.0）+ 重算全部四件套产物（JSON/CSV/MD/HTML，并同步 `本期交付/`）+ 更新 `test_06` 与本地 `research-system/tests/test_dividend_review.py` + 写差异清单（放 `pipeline/research-system/docs/`）。只加展示列不动判定可参照 v2.6.3（不升规则版本，但要写 CHANGELOG 与 handoff 记录）。
+7. **缺失值语义**：缺失一律显示「—」（None），**不当 0**。唯一例外：SBC 的 `status="none"`（2025 年报附注明示「不适用/无」或相关影响披露不适用）记 `0.0`；`unparsed`（有提及未识别，如 920982）与 `missing`（无 2025 年报，如 001232）必须留空。金融业 10 家（7 银行 601838/600036/002142/600926/600919/601009/601128 + 3 保险 601628/601601/601319，资产负债表模板 B/I/S）EBIT/利息保障、FCF、净现金、流动比率不适用（None），但减值/OCF/总资产/净资产照常展示。
+8. **首页与产物生成纪律**：`index.html` 与 `data/company_cards.json` 由 `pipeline/card_system/build_cards.py` + `template.html` 生成，**不要手改完模板不同步**。`index.html` 不得出现任何 `href="...md"` 直链（`test_04` 强校验）；链接到 GitHub 目录请用 `https://github.com/.../tree/main/AI_HANDOFF`，链接到在线可读页请用 `本期交付/AI协作与交接记录.html`。
+
+## 3. 身份与设备署名规范（本目录存在的核心理由）
+
+每条记录必须写明以下字段（写在 entry 文件头表格和 `registry.json` 里）：
+
+- `ai_tool`：客户端/工具名，例如 `WorkBuddy`、`Claude Code`、`OpenCode`、`ChatGPT`、`Cursor`、`Kimi`、`DeepSeek`；确实不知道写 `"unknown"`。
+- `model`：底层模型，例如 `Kimi-K3.2-Flash`、`Claude Sonnet 4.5`、`GPT-5`；界面没显示就写 `"未显示/unknown"`，**不要猜**。
+- `device_label`：用户给设备起的别名（如 `PC-Windows-主机`、`Laptop-Mac`、`Phone-iPhone-浏览器`）。不要写含用户名/公司信息的私密路径，不要写硬件序列号。
+- `os_env`：操作系统与关键运行环境一句话（如 `Windows 11 / Python 3.13 venv / git + gh CLI`）。
+- `evidence_basis`：本条记录的依据（如「本次会话实际操作」「本机 `.workbuddy/memory/2026-12-24.md` 日志 + commit `xxx`」）。**区分「我亲自做的」和「我从日志看到另一个 AI 做的」**。
+
+## 4. 记录命名与四步登记法
+
+### 文件名规范（全 ASCII，小写）
+```
+AI_HANDOFF/entries/YYYY-MM-DD_<ai-tool>-<model-short>_<任务slug>.md
+```
+示例：`2026-12-28_workbuddy-kimi_drawdown52-live-check.md`、`2026-12-29_claude-sonnet_div-v130-draft.md`。同一天同一工具多篇加 `-02` 或 `-HHMM`。文件内容用中文 UTF-8。
+
+### 四步登记（漏一步 `test_09` 会报错）
+1. 复制 `TEMPLATE.md` 到 `entries/<新文件名>.md`，填全各节（无内容的小节写「无」，不要删掉模板结构）。
+2. 在 `HANDOFF_LOG.md` 表格**最上方（倒序）**插入一行，并在 `registry.json` 的 `entries` 数组追加一个对象（字段与现有条目保持一致，`entry_file` 为相对 `AI_HANDOFF/` 的路径如 `entries/xxx.md`）。
+3. 若规则版本、测试数、覆盖率、最新 commit、下一步事项发生变化，同步更新 `CURRENT_STATE.md`；若协作中正在做长任务，先在 `CURRENT_STATE.md` 的「进行中任务登记」写一行（开始时间、设备、AI、改什么），完成后移除。
+4. 运行以下两条命令并确认通过：
+   ```bash
+   python AI_HANDOFF/build_html.py
+   python -m unittest discover -s tests -v
+   ```
+   （若改了高股息或本地私有产线，还要跑本地私有仓 `research-system` 的 `pytest tests -q`，并在记录里写清在哪台机器哪个目录跑的、结果多少。）
+
+## 5. 提交、推送与多机并发（极易踩坑）
+
+1. **远端 `main` 会被 GitHub Actions 自动提交**：每次 `daily-delivery.yml` 成功都会以 `github-actions[bot]` 提交 `daily delivery ...`。
+   - 用普通 git：`git pull --rebase origin main` 后再 `git push`；**禁止 `--force` 覆盖 main，禁止 `--amend` 已推送提交，禁止破坏性 `reset --hard` 丢远端提交**。
+   - 用本项目的 Git Data API 推送脚本 `_gh_push_files.py`（在工作区根目录，不入库）：它会比较远端 `main` 的 tree 只提交有差异的文件并处理竞态重试；清单文件只放真正改过的文件路径，**不要全量覆盖整个 `data/` 或 `本期交付/`**，以免把别的机器刚推的新产物用旧本地副本盖掉。
+2. **推荐「两笔提交法」方便追溯业务 commit SHA**：
+   - 第一笔推业务改动（代码/规则/数据/首页模板等），记下业务 commit SHA。
+   - 写 `AI_HANDOFF/` 记录（把刚拿到的业务 commit SHA、workflow run URL、线上验收结果写进去），再推第二笔 `docs(handoff): <日期> <任务>（<AI工具/模型>）`。
+   - 若业务与记录放在同一笔提交，entry 里 `commit_sha` 写 `"见本文件所在提交（git log 查询）"`，**不要瞎编 SHA**；下次接手者也不要去 rewrite 历史补它。
+3. **CI 自动联动**：改完推 `main` 后，如影响线上页面或数据，手动触发一次 `daily-delivery.yml` 并看结果：
+   ```bash
+   gh workflow run daily-delivery.yml --repo logic77lhl/china-quality-equity-research --ref main
+   gh run list --repo logic77lhl/china-quality-equity-research --workflow daily-delivery.yml --limit 1
+   ```
+   验收线上时用带时间戳参数的 `urllib`/curl 请求，避免 CDN 缓存误判（`build_cards.py` 拉 DSM CSV 也是优先走 Contents API 而非 raw CDN，原因见 commit `8ba29a5`）。
+4. **手机端 / 无 Python 环境设备的边界**：纯手机浏览器 AI 适合做只读审阅、写 Markdown 记录、通过 GitHub API 提小改动并触发 Actions；**不要在没有跑测试的环境里声称「测试已通过」**。可以在记录里写「未在本地跑测试（手机端），交由 GitHub Actions `daily-delivery.yml` 的 unittest 步骤验证」，并等 CI 绿了再关闭事项。
+
+## 6. 本机 Windows 环境备注（仅适用于原工作机 `D:\workbuddy\2026-12-23-14-26-56`，其他电脑不要照搬）
+
+以下为该台 Windows 机器实测环境约束（来自用户长期记忆，换电脑后未必成立）：
+- Python 虚拟环境：工作区 `./.venv/Scripts/python.exe`（含 pandas/pymupdf/pytest/requests）；托管 Python `C:\Users\user\.workbuddy\binaries\python\versions\3.13.12\python.exe`。
+- 装包用 `C:\Users\user\.local\bin\uv.exe` + 清华镜像，裸 `pip install` 曾静默失败；装完必须实际 import 验证。
+- 本机 Bash 缺部分 coreutils，PowerShell 直接调用 stdout 捕获可能为空；含中文 `.ps1` 必须带 UTF-8 BOM。新电脑应先实测再套用。

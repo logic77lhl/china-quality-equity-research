@@ -2,6 +2,11 @@
 
 > **在线工作台（手机/电脑浏览器直接打开）：** https://logic77lhl.github.io/china-quality-equity-research/
 
+> **多电脑 / 多手机 / 多 AI 交接与过程记录（新增）：**
+> - 在线可读总览页（手机直接点）：[本期交付/AI协作与交接记录.html](https://logic77lhl.github.io/china-quality-equity-research/本期交付/AI协作与交接记录.html)
+> - 仓库目录与规则 Markdown：[`AI_HANDOFF/`](https://github.com/logic77lhl/china-quality-equity-research/tree/main/AI_HANDOFF)（新接手 AI 先读 `AI_HANDOFF/CURRENT_STATE.md`、`PROTOCOL.md`、`REPO_MAP.md`、`HANDOFF_LOG.md`）
+> - 相关仓：`logic77lhl/daily-stock-metrics`（Public，数据采集 DSM）、`logic77lhl/guanqi-research`（**Private**，研究执行工作台私有仓；公开仓不包含完整深研草稿与产线代码）
+
 一页看清「这个名单一共有哪些公司」，点任意一家打开统一公司卡片：优势与核心指标、近 5/10 年营收与利润、最近季度、分红、护城河/首要验证点、最新季报与 KDJ-J 价格信号。首页顶部「延伸页面」可进入 **高股息介入观察**（178 家 A/B1/B2/C/D 研究介入等级与条件化观察阈值）。
 
 ## 1. 数据怎么来（采集在 DSM，推过来）
@@ -22,7 +27,7 @@
 3. **颜色怎么读（两套色系不混用）**：
    - 季报复核（财报层，季度更新）：**红** = 风险触发（如累计归母同比 ≤ −30%、单季亏损、ST，须 15 个交易日内回原文核对）；**黄** = 关注项触发（累计归母 ≤ −10%、净现比 ≤ 0.6、毛利率降 ≥ 3pct 等）；**绿** = 无触发。
    - J 信号（价格层，每日更新，KDJ(9,3,3)）：**蓝** = 日线 J<20 超卖或三周期共振超卖（观察）；**紫** = 日/周/月 J 同时 <0 共振新低；**橙** = 日线 J>80 超买；**灰** = 中性 / 上市不足 120 交易日数据不足。顶部图例有同样说明。
-4. **两层并列**：财报层季报三色（季度更新，`review_rules.json` v1.0.0）与价格层 KDJ-J（每日更新，`market_review_rules.json` v2.0.0，月线/周线红黄绿已撤）并列展示、不互相抵消。
+4. **两层并列**：财报层季报三色（季度更新，规则 `pipeline/research-system/config/review_rules.json` v1.0.0；季度执行脚本在私有/本地 `research-system`，公开仓用 `output/periodic_review/` 快照）与价格层 KDJ-J（每日更新，`pipeline/research-system/config/market_review_rules.json` v2.0.0，月线/周线红黄绿已撤）并列展示、不互相抵消。
 
 ## 观企偏好分（仅用于研究复核顺序）
 
@@ -82,24 +87,25 @@
 - **新增派生列（每行）**：`ocf_cover_fy`、`fcf_payout_fy_pct`、`dps_cv_5y`（175 家非空）、`dps_cagr_5y_pct`（138 家）、`net_debt_to_equity_pct`、`g_used_pct`、`implied_return_pct`、`implied_spread_pp`；CSV 对应新增「2025单年OCF覆盖」「2025FCF派息率%」「DPS5年变异系数」「DPS5年CAGR%」「有息负债/归母%」「隐含回报g%」「隐含要求回报率%」「隐含回报-r_req(pp)」。
 - **隐含要求回报率（仅对照，不是目标价）**：r = 主锚股息率 ×(1+g) + g，g = 5 年实施 DPS CAGR 截断在 [0, 3%]，强周期（主锚已是 10 年中位）g=0；仅与估值提醒 `r_req%`（核心 6.5 / 其他 7.5，105 家）对照并给 `implied_spread_pp`。176 家可算、105 家可比、82 家隐含回报率低于要求回报率。
 - **J 信号不参与判定**（`J 超卖 ≠ 买点`）；本规则只输出研究介入条件与等待信号，**不输出买卖建议、目标价或仓位**，A 也不是买入指令。
-- 2026-12-26 快照基线（v1.2.0）：**A 0** / B1 23（near 4：华域汽车 5.98、吉比特 5.81、洪城环境 5.07、中国国贸 5.04；far 19）/ B2 113（near 16）/ C 13 / D 29；主锚股息率 ≥6% 仍 12 家（其中 9 家 B2 near、3 家 D）；V1 否决 2 家（688213 思特威、301200 大族数控）不变。相对 v1.1.0（A 1 / B1 44 / B2 91 / C 13 / D 29）22 家等级变化：600398 海澜之家 A→B2 near（分红率 90.9% 触发 `payout_90_100`），另 21 家 B1→B2（含 2 家 B1 near：双汇发展、华荣股份）；差异清单见 `research-system/docs/高股息规则v1.2-红旗层-差异清单-2026-12-27.md`。
+- 2026-12-26 快照基线（v1.2.0）：**A 0** / B1 23（near 4：华域汽车 5.98、吉比特 5.81、洪城环境 5.07、中国国贸 5.04；far 19）/ B2 113（near 16）/ C 13 / D 29；主锚股息率 ≥6% 仍 12 家（其中 9 家 B2 near、3 家 D）；V1 否决 2 家（688213 思特威、301200 大族数控）不变。相对 v1.1.0（A 1 / B1 44 / B2 91 / C 13 / D 29）22 家等级变化：600398 海澜之家 A→B2 near（分红率 90.9% 触发 `payout_90_100`），另 21 家 B1→B2（含 2 家 B1 near：双汇发展、华荣股份）；差异清单见 `pipeline/research-system/docs/高股息规则v1.2-红旗层-差异清单-2026-12-27.md`。
 
 ## 3. 边界与红线
 
 - `J 超卖 ≠ 买点`；下跌趋势中 J 可钝化。不输出买卖建议、目标价，不自动修改研究结论与证据台账。
 - 偏好分只是研究复核排序（不含 J 信号），不构成投资结论；证据台账 10 条不变。
 - 146 张初筛任务卡 + 59 张 P1 = 205 张；证据台账 10 条、`verified=0`、无人工签认台账。
-- 除德业草稿外，其余公司卡片展示「首要验证点 / C 维护城河待验证问题」，不臆造护城河结论；研究状态保持「未研究」。
+- 除德业草稿外，其余公司卡片展示「首要验证点 / C 维护城河待验证问题」，不臆造护城河结论；自动流水线不改写研究状态（当前 178 家中 163 家「未研究」、15 家「已入总单」）。
 - 估值提醒 2.2、研究队列工作台、P1 深研卡为季度快照产物，保留在 `本期交付/`。
 
 ## 4. 目录
 
 - `index.html`：唯一入口「公司卡片目录」（自包含 HTML，无 Markdown 混排）
-- `data/company_cards.json`：178 家公司结构化卡片数据（含 `fcf` / `balance` 派生字段与 `fcf_meta`）
-- `本期交付/`：价格层看板、估值提醒 2.2、季度变化与待办、研究队列工作台、P1 深研卡、高股息介入观察（A/B/C/D）
-- `pipeline/`：自包含每日刷新产线（`python pipeline/run_daily.py`）：DSM 拉取 → 卡片/首页 → 高股息复核 → 产物同步；`pipeline/card_system/` 公司卡片生成器；`pipeline/research-system/` 价格层/季报/高股息规则与脚本
+- `data/company_cards.json`：178 家公司结构化卡片数据（含 `pref` 偏好分、`fcf`/`balance` FCF 与资产负债、`income`/`sbc`/`drawdown52` 风险派生字段，以及顶层 `pref_meta`/`fcf_meta`/`risk_meta`）
+- `AI_HANDOFF/`：多电脑 / 多手机 / 多 AI 的交接规范、当前状态快照、历史任务过程记录（`entries/`）与机器可读索引（`registry.json`）；在线可读版为 `本期交付/AI协作与交接记录.html`
+- `本期交付/`：价格层看板、估值提醒 2.2、季度变化与待办、研究队列工作台、P1 深研卡、高股息介入观察（A/B/C/D）、AI 协作与交接记录页
+- `pipeline/`：自包含每日刷新产线（`python pipeline/run_daily.py`）：DSM 拉取 → 卡片/首页 → 高股息复核 → 产物同步 → AI 交接 HTML；`pipeline/card_system/` 公司卡片生成器；`pipeline/research-system/` 价格层/季报/高股息规则与脚本
 - `pipeline/research-system/output/dividend_review/`：高股息复核 json / csv / md / html 四件套（每日重算）
-- `tests/`：离线单测、链接与红线检查
+- `tests/`：离线单测、链接与红线检查（当前 `test_01`～`test_09` 共 9 项）
 - `data/price_history/`：每日价格层 JSON 归档
 
-旧版研究雷达 v2.1.1 通过 Git tag `v2.1.1` 与历史保留可查。
+旧版估值提醒雷达 v2.1.1 完整保留在 Git tag **`v2.1.1`**（指向 `f95f65a`）与提交历史；当前 `main` 工作树自 v2.2（`544da2c1`）起为观企交付结构。因此 `本期交付/第三方审计说明书-china-quality-equity-research-v2.1.1.md` 与《项目全链路审计总结-2026-12-24》里的 `data/snapshots/`、`docs/03-valuation-alert/` 等路径属于当时快照/tag，**不在当前 main 目录树中**（复现请 `git checkout v2.1.1`）。

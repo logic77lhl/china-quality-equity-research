@@ -1,5 +1,17 @@
 # 变更记录
 
+## v2.6.4 — 2026-12-27
+
+- **新增 `AI_HANDOFF/` 多电脑 / 多手机 / 多 AI 交接体系**：面向跨设备与跨模型接手，统一记录「哪个 AI（工具/模型/设备）做了什么、怎么做的、改到哪个 commit、跑了哪些测试、遗留什么」。
+  - 核心文档：`README.md`（导航与给新 AI 的启动提示词）、`CURRENT_STATE.md`（当前版本/红线实测/覆盖/最新提交/进行中与下一步）、`PROTOCOL.md`（红线、署名规范、四步登记、两笔提交与并发防冲突、密钥与公开/私有仓边界）、`REPO_MAP.md`（三仓与本地目录映射、生成物清单、8 条易误读事实）、`TEMPLATE.md`。
+  - 历史回溯与索引：`HANDOFF_LOG.md` + 机器可读 `registry.json` + `entries/` 12 篇过程记录（覆盖 2026-12-23 ChatGPT 资源清单实测、12-24 另一未署名 AI 并行盛弘股份记录、v2.0～v2.6.3 各版本与高股息 v1.0/v1.1/v1.2 演进；无法考证的 AI/模型如实标 unknown）。
+  - 整仓审计报告：`AI_HANDOFF/AUDIT_2026-12-27.md`（基于干净克隆远端 `main@ec47e273` 全树复核的问题与处理清单，含私有仓本地 158 项未同步的风险提示）。
+  - 手机可读在线页：新增生成脚本 `AI_HANDOFF/build_html.py` → 输出 `本期交付/AI协作与交接记录.html`（自包含、支持关键词搜索；Pages 自动随 `本期交付/` 部署）。首页 `template.html` 的「延伸页面」加入口链接（遵守首页不直链 `.md` 规则）；`pipeline/run_daily.py` 每日自动刷新该 HTML。
+- **打包漏文件补齐与文档修正**：
+  - 补入 `pipeline/research-system/config/review_rules.json`（v1.0.0，原样来自 `research-system/config/`，消除 README 与 `build_changes.py`/`build_entry_page.py` 对该文件引用的悬空）。
+  - README 修正：季报规则文件写全 `pipeline/research-system/config/` 路径；`research_status` 按实际写为「163 家未研究 / 15 家已入总单，自动流水线不改写」；差异清单相对路径补 `pipeline/` 前缀；`company_cards.json` 字段说明补 risk 派生；补 `v2.1.1` tag 与历史审计底稿路径适用范围说明。
+- **测试**：`tests/test_dsm_pipeline.py` 新增 `test_09_ai_handoff_contract`（文件契约、ASCII 文件名、registry / entries / HANDOFF_LOG 一一对应、CURRENT_STATE 含当前规则 JSON 真实版本号、首页交接链接有效且交接 HTML 与 registry 同步、全目录密钥特征扫描）。仓库单测 **9 项 OK**；既有红线与规则 v1.2.0 完全未动。
+
 ## v2.6.3 — 2026-12-27
 
 - **公司卡片新增「利息保障 · 减值 · 股份支付 · 52 周回撤」派生区块**（仅研究信息，不进偏好分）：`pipeline/card_system/build_cards.py` 读取 DSM 新缓存 `_fin_cache/income.csv`、`_fin_cache/sbc.csv` 与 metrics 日线（尾 250 根），为 178/178 张卡挂 `income` / `sbc` / `drawdown52` 字段与顶层 `risk_meta`。

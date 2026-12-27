@@ -1,0 +1,119 @@
+{
+  "version": "1.0.0",
+  "effective_date": "2026-12-26",
+  "description": "A股研究总单定期复核标准：季度预警（盈利质量）+ 年度复核（轨道迁移/进出池）+ 增补圈选规则。阈值改动必须升版本号并重跑。",
+  "paths": {
+    "roster_csv": "output/A股研究总单-2026版-{date_tag}.csv",
+    "out_dir": "output/periodic_review",
+    "quarterly_cache": "output/periodic_review/cache/quarterly.json",
+    "ledger": "output/periodic_review/review_ledger.json",
+    "omission_csv": "output/A股全市场优秀企业遗漏名单-{date_tag}.csv",
+    "screen_csv": "output/全市场五轨初筛-{date_tag}.csv",
+    "scan_cache": "output/full_market_scan"
+  },
+  "selection": {
+    "version": "2026-12-26.v1",
+    "quota": [
+      {
+        "key": "T1_core_big",
+        "track": "T1",
+        "group": "核心",
+        "min_mcap": 500,
+        "max": 10
+      },
+      {
+        "key": "T1_core_mid",
+        "track": "T1",
+        "group": "核心",
+        "max_mcap": 500,
+        "max": 20
+      },
+      {
+        "key": "T2_core",
+        "track": "T2",
+        "group": "核心",
+        "max": 12
+      },
+      {
+        "key": "T3_core",
+        "track": "T3",
+        "group": "核心",
+        "max": 10
+      },
+      {
+        "key": "T5_core",
+        "track": "T5",
+        "group": "核心",
+        "max": 10
+      }
+    ],
+    "sector_cap_per_track": 2,
+    "sector_cap_total_core_new": 3,
+    "entry_gate": {
+      "core_excludes_q3_level": [
+        "红"
+      ],
+      "red_to_watch_max": 6,
+      "red_watch_sort": "mcap_desc"
+    },
+    "t4_watch": {
+      "max": 4,
+      "min_mcap": 100,
+      "min_kcf_ratio5": 0.85,
+      "min_roe_avg5": 8.0,
+      "sector_cap": 1
+    },
+    "bj_watch": {
+      "max": 4
+    }
+  },
+  "quarterly": {
+    "default_period": "2026Q3",
+    "red": {
+      "st": true,
+      "np_cum_yoy_le": -30.0,
+      "np_single_loss": true,
+      "np_single_yoy_le": -50.0
+    },
+    "yellow": {
+      "np_cum_yoy_le": -10.0,
+      "np_single_yoy_le": -20.0,
+      "rev_cum_yoy_le": -10.0,
+      "roe_cum_yoy_le": -2.0,
+      "ocf_to_np_le": 0.6,
+      "ocf_cum_negative": true,
+      "gm_yoy_le": -3.0,
+      "intdebt_qoq_up_pp": 8.0
+    },
+    "streak": {
+      "yellow_to_watch": 2,
+      "red_to_watch": 1
+    },
+    "threshold_fields_required": [
+      "np_cum_yoy",
+      "np_single_yoy",
+      "rev_cum_yoy",
+      "roe_cum_yoy",
+      "ocf_to_np",
+      "gm_yoy",
+      "intdebt_qoq_pp"
+    ]
+  },
+  "annual": {
+    "default_year": 2025,
+    "thresholds_source": "scripts/full_market_screen.py:TH",
+    "status": {
+      "keep": "命中任一五轨（记录是否轨道迁移）",
+      "watch": "未命中任一五轨 1 年",
+      "alert": "ST / 归母为负 / 连续 2 年未命中",
+      "na": "原总单 C/D/O 层，五轨口径不适用"
+    },
+    "misses_to_watch": 1,
+    "misses_to_alert": 2
+  },
+  "cadence": {
+    "quarterly": "一季报（4/30）、中报（8/31）、三季报（10/31）、年报（4/30）披露截止后 5 个交易日内跑一次",
+    "annual": "年报披露截止（4/30）后 10 个交易日内跑一次，含全市场重扫与下期候补更新",
+    "out_of_cycle": "业绩预告/快报、ST、审计非标、立案调查等事件触发时做临时复核（事件通道，v1.0 未接接口，人工登记）"
+  }
+}
