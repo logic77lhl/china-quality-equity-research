@@ -1,5 +1,16 @@
 # 变更记录
 
+## v2.6.3 — 2026-12-27
+
+- **公司卡片新增「利息保障 · 减值 · 股份支付 · 52 周回撤」派生区块**（仅研究信息，不进偏好分）：`pipeline/card_system/build_cards.py` 读取 DSM 新缓存 `_fin_cache/income.csv`、`_fin_cache/sbc.csv` 与 metrics 日线（尾 250 根），为 178/178 张卡挂 `income` / `sbc` / `drawdown52` 字段与顶层 `risk_meta`。
+  - **EBIT/利息保障**（非金融）：`EBIT = 利润总额 + 利息费用`，利息费用优先 `FE_INTEREST_EXPENSE`、缺失回退 `INTEREST_EXPENSE`，`利息保障 = EBIT ÷ 利息费用`（利息费用 ≤0 或缺失 → —）；金融 10 家不适用。
+  - **减值**：`资产减值损失 + 信用减值损失`（损失为正，`*_LOSS` 优先，否则 −`*_INCOME`），另给 `减值/归母`；金融业信用减值即拨备计提照常展示。
+  - **股份支付费用**：2025 年报附注抽取（权益+现金结算，负数为冲回），`found` 92 / `none` 84 / `unparsed` 1 / `missing` 1（嘉立创 001232 无 2025 年报）；`unparsed/missing` 显示 — 不记 0。
+  - **52 周回撤**：`52周最高/最低 = 日线尾 250 根 high_max/low_min`，`距52周高% = (最新收盘 ÷ 52周最高 − 1)×100`；不足 60 根为 —。线上 metrics 尚未含三列时显示「待 DSM 下一交易日更新」。
+  - 覆盖（2026-12-27 快照）：income 178 / EBIT 161 / 减值 178 / SBC 92·84·1·1 / 52 周 0（待下一交易日 metrics 更新）；偏好分权重不变（质量40/估值25/回报15/成长10/季报健康10）。
+  - 页面：卡片弹窗在 FCF 区块后新增风险派生 KPI 区块与口径说明，图例追加一行；同步产物 `data/company_cards.json` / `index.html`。
+- 数据源侧配套（DSM `daily-stock-metrics`）：`fetch_income.py` 抓取 448/448 码利润表（9,598 行）、`fetch_metrics.py` 新增 52 周三列；静态缓存 `_fin_cache/sbc.csv`（178 家）与契约测试 `test_sbc_contract`（DSM 69 项全过）；仓库单测新增 `test_sbc_contract` 数据契约校验。
+
 ## v2.6.2 — 2026-12-27
 
 - **高股息 / 股东回报介入复核规则升级 v1.2.0（新增红旗层与隐含要求回报率，不改阈值）**：参考公开红利安全筛查思路，只新增 7 个待解项 flags，**全部落 B2、不新增 D 否决、不改既有阈值/主锚/排序**（每项均可 `enabled=false` 单独禁用）：

@@ -445,6 +445,114 @@ def attach_fcf_balance(cards: list, cf_txt: str, bal_txt: str) -> dict:
     return meta
 
 
+def _impairment_part(loss, income):
+    """减值损失（正 = 损失，负 = 转回）。东财同一笔减值只填一套：*_LOSS 损失为正 / *_INCOME 收益为正（损失为负）。"""
+    if loss is not None:
+        return loss
+    if income is not None:
+        return -income
+    return None
+
+
+def attach_income_risk(cards: list, inc_txt: str, sbc_txt: str) -> dict:
+    """给每张卡挂 income / sbc 派生指标并返回 risk_meta。
+
+    EBIT = TOTAL_PROFIT + 利息费用（非金融；利息费用优先 FE_INTEREST_EXPENSE = 财务费用—利息费用，
+    缺失回退 INTEREST_EXPENSE）；利息保障 = EBIT ÷ 利息费用（利息费用 ≤ 0 或缺失 → None）。
+    减值损失 = 资产减值损失 + 信用减值损失（损失为正；*_LOSS 优先，否则 −(*_INCOME)）。
+    金融（模板 B/I/S）：EBIT/利息保障不适用（利息支出是金融业主营成本）；减值仍展示（银行信用减值=拨备计提）。
+    SBC：来自 DSM `_fin_cache/sbc.csv`（年报 PDF 抽取；status=found 金额 / none=年报披露不适用 → 0 / unparsed=有提及未识别 → None）。
+    """
+    inc_ann = _annual_map(inc_txt)
+    sbc_rows = {}
+    if sbc_txt:
+        for r in csv.DictReader(io.StringIO(sbc_txt)):
+            sbc_rows[str(r.get("code", "")).zfill(6)] = r
+
+    for c in cards:
+        code = c["code"]
+        is_fin = bool((c.get("balance") or {}).get("is_fin"))
+        by = inc_ann.get(code, {})
+        iy = max(by) if by else None
+        irow = by.get(iy) if iy is not None else None
+        inc = {"available": bool(irow), "year": iy,
+               "template": ((irow or {}).get("template") or "").strip() or None,
+               "is_fin": is_fin, "ebit_fy": None, "interest_fy": None, "interest_cover": None,
+               "interest_basis": None, "asset_impairment_fy": None, "credit_impairment_fy": None,
+               "impairment_fy": None, "impairment_to_np": None}
+        if irow:
+            a_loss = _impairment_part(_f(irow.get("ASSET_IMPAIRMENT_LOSS")),
+                                      _f(irow.get("ASSET_IMPAIRMENT_INCOME")))
+            c_loss = _impairment_part(_f(irow.get("CREDIT_IMPAIRMENT_LOSS")),
+                                      _f(irow.get("CREDIT_IMPAIRMENT_INCOME")))
+            parts = [x for x in (a_loss, c_loss) if x is not None]
+            imp_yuan = sum(parts) if parts else None
+            inc.update({"asset_impairment_fy": _yi(a_loss), "credit_impairment_fy": _yi(c_loss),
+                        "impairment_fy": _yi(imp_yuan)})
+            ann_y = next((a for a in (c.get("annual10") or []) if a["y"] == iy), None)
+            npf = (ann_y or {}).get("np")
+            if imp_yuan is not None and npf and npf > 0:
+                inc["impairment_to_np"] = round(imp_yuan / 1e8 / npf * 100, 1)
+            if not is_fin:
+                fe_int, int_exp = _f(irow.get("FE_INTEREST_EXPENSE")), _f(irow.get("INTEREST_EXPENSE"))
+                if fe_int is not None:
+                    inte, ibasis = fe_int, "FE_INTEREST_EXPENSE"
+                elif int_exp is not None:
+                    inte, ibasis = int_exp, "INTEREST_EXPENSE"
+                else:
+                    inte, ibasis = None, None
+                tp = _f(irow.get("TOTAL_PROFIT"))
+                if inte is not None and tp is not None:
+                    ebit = tp + inte
+                    inc.update({"ebit_fy": _yi(ebit), "interest_fy": _yi(inte),
+                                "interest_basis": ibasis,
+                                "interest_cover": round(ebit / inte, 1) if inte > 0 else None})
+        c["income"] = inc
+
+        sr = sbc_rows.get(code)
+        sbc = {"available": sr is not None, "year": None, "status": "missing",
+               "amount_fy": None, "to_np": None, "source": None, "confidence": None}
+        if sr:
+            ys = str(sr.get("fiscal_year") or sr.get("report_year") or "").strip()
+            st = (sr.get("status") or "").strip() or "missing"
+            sbc.update({"year": int(ys) if ys.isdigit() else None, "status": st,
+                        "source": (sr.get("source") or "").strip() or None,
+                        "confidence": (sr.get("confidence") or "").strip() or None})
+            amt = _f(sr.get("sbc_yuan"))
+            if st == "found" and amt is not None:
+                sbc["amount_fy"] = _yi(amt)
+                ann_y = next((a for a in (c.get("annual10") or []) if a["y"] == sbc["year"]), None)
+                npf = (ann_y or {}).get("np")
+                if npf and npf > 0:
+                    sbc["to_np"] = round(amt / 1e8 / npf * 100, 1)
+            elif st == "none":
+                sbc["amount_fy"] = 0.0
+                sbc["to_np"] = 0.0
+        c["sbc"] = sbc
+
+    from collections import Counter
+    sbc_stat = Counter(c["sbc"]["status"] for c in cards)
+    meta = {
+        "name": "利润表（EBIT/利息保障/减值）+ 股份支付 + 52 周回撤（派生）",
+        "source": "DSM _fin_cache/income.csv（利润表年报，东财 datacenter L2）· _fin_cache/sbc.csv（2025 年报 PDF 抽取）· metrics 日线尾 250 根（52 周高低）",
+        "formula_ebit": "EBIT = 利润总额 TOTAL_PROFIT + 利息费用（非金融优先 FE_INTEREST_EXPENSE 财务费用—利息费用，缺失回退 INTEREST_EXPENSE）；利息保障 = EBIT ÷ 利息费用（利息费用 ≤0 或缺失 → —）",
+        "formula_impairment": "减值损失 = 资产减值损失 + 信用减值损失（损失为正；*_LOSS 损失为正 / *_INCOME 收益为正，东财只填一套）；减值/归母 = 减值损失 ÷ 归母净利润（归母 ≤0 → —）",
+        "formula_sbc": "股份支付费用 = 2025 年报「股份支付」附注合计（权益结算 + 现金结算；按附近「单位：元/千元/万元/百万元」或页眉单位换算为元）；含负数为冲回；年报披露「不适用」记 0（status=none），有提及但未识别记 —（unparsed），缺 2025 年报记 —（missing）",
+        "formula_52w": "52周最高/最低 = 日线尾 250 根 high_max / low_min；距52周高% = (最新收盘 ÷ 52周最高 − 1)×100（≤0，-30 表示回撤 30%）；不足 60 根日线为 —",
+        "financial_note": "金融业（模板 B/I/S，10 家）EBIT/利息保障不适用（利息支出是主营成本）；减值照常展示（银行信用减值=拨备计提）；股份支付按年报实际披露展示",
+        "boundary": "仅用于研究复核与信息展示，不构成买卖建议、目标价或收益预测；未进入观企偏好分权重（仍为质量40/估值25/回报15/成长10/季报健康10）；J 信号不参与。",
+        "coverage": {
+            "income_cards": sum(1 for c in cards if c["income"]["available"]),
+            "ebit_cards": sum(1 for c in cards if c["income"]["interest_cover"] is not None),
+            "impairment_cards": sum(1 for c in cards if c["income"]["impairment_fy"] is not None),
+            "sbc_found": sbc_stat.get("found", 0), "sbc_none": sbc_stat.get("none", 0),
+            "sbc_unparsed": sbc_stat.get("unparsed", 0), "sbc_missing": sbc_stat.get("missing", 0),
+            "drawdown52_cards": sum(1 for c in cards if (c.get("drawdown52") or {}).get("available")),
+        },
+    }
+    return meta
+
+
 def build(offline: bool = False, as_of_override: str = "", out_html: Path | None = None,
           out_json: Path | None = None, dsm_run_url: str = "") -> dict:
     roster = load_roster()
@@ -475,6 +583,8 @@ def build(offline: bool = False, as_of_override: str = "", out_html: Path | None
     metrics_rows = list(csv.DictReader(io.StringIO(metrics_txt)))
     cf_txt = _dsm_csv_opt("_fin_cache/cashflow.csv", offline)
     bal_txt = _dsm_csv_opt("_fin_cache/balance.csv", offline)
+    inc_txt = _dsm_csv_opt("_fin_cache/income.csv", offline)
+    sbc_txt = _dsm_csv_opt("_fin_cache/sbc.csv", offline)
 
     by_code = defaultdict(list)
     for r in fund_rows:
@@ -582,6 +692,11 @@ def build(offline: bool = False, as_of_override: str = "", out_html: Path | None
             "seq": int(r.get("序号") or idx),
             "code": code, "name": r["名称"], "group": r["分组"], "layer": r["层级"],
             "industry": r["行业"], "market": r["市场"],
+            "drawdown52": {
+                "high": _f(m.get("52周最高")), "low": _f(m.get("52周最低")),
+                "off_high_pct": _f(m.get("距52周高%")),
+                "available": any(_f(m.get(k)) is not None for k in ("52周最高", "52周最低", "距52周高%")),
+            },
             "mcap": _f(r.get("总市值(亿)")), "pe": _f(r.get("PE_TTM")), "pb": _f(r.get("PB")),
             "q3": q.get("季报级别") or r.get("2026Q3季报复核") or "",
             "q3_trigger": q.get("触发项", ""),
@@ -608,6 +723,7 @@ def build(offline: bool = False, as_of_override: str = "", out_html: Path | None
     for c in cards:
         c["pref"] = pref[c["code"]]
     fcf_meta = attach_fcf_balance(cards, cf_txt, bal_txt)
+    risk_meta = attach_income_risk(cards, inc_txt, sbc_txt)
 
     out = {
         "generated": time.strftime("%Y-%m-%d %H:%M", time.localtime()),
@@ -624,6 +740,7 @@ def build(offline: bool = False, as_of_override: str = "", out_html: Path | None
             "boundary": "仅用于研究复核顺序，不是买卖建议、目标价或收益预测。",
         },
         "fcf_meta": fcf_meta,
+        "risk_meta": risk_meta,
         "cards": cards,
     }
     jpath = out_json or (HERE / "company_cards.json")

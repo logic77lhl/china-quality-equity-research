@@ -337,6 +337,128 @@ class DsmPipelineTest(unittest.TestCase):
         self.assertTrue(any(c["fcf"]["applicable"] and c["fcf"]["fcf_fy"] > 0 for c in cs))
         self.assertTrue(any((c["balance"]["net_cash"] or 0) > 0 for c in cs))
 
+    def test_08_income_sbc_risk_contract(self):
+        """EBIT/利息保障、减值、股份支付、52 周回撤：178 卡全接入、金融 10 家不适用、SBC 四态、不进偏好分。"""
+        cards = json.loads((REPO / "data" / "company_cards.json").read_text(encoding="utf-8"))
+        rm = cards["risk_meta"]
+        for k in ("name", "source", "formula_ebit", "formula_impairment", "formula_sbc", "formula_52w",
+                  "financial_note", "boundary", "coverage"):
+            self.assertIn(k, rm)
+        cov = rm["coverage"]
+        self.assertEqual((cov["income_cards"], cov["ebit_cards"], cov["impairment_cards"],
+                          cov["sbc_found"], cov["sbc_none"], cov["sbc_unparsed"], cov["sbc_missing"]),
+                         (178, 161, 178, 92, 84, 1, 1))
+        self.assertEqual(cov["drawdown52_cards"],
+                         sum(1 for c in cards["cards"] if c["drawdown52"]["available"]))
+        self.assertIn("不构成买卖建议", rm["boundary"])
+        self.assertIn("未进入观企偏好分", rm["boundary"])
+        self.assertIn("不适用", rm["financial_note"])
+        # 52 周为价格层尾 250 根派生；DSM metrics 尚未产出该列时应显式标注待更新
+        self.assertIn("待 DSM 下一交易日更新", rm["formula_52w"] + (REPO / "index.html").read_text(encoding="utf-8"))
+
+        cs = cards["cards"]
+        self.assertEqual(len(cs), 178)
+        self.assertEqual(sum(1 for c in cs if c["income"]["available"]), 178)
+        self.assertEqual(sum(1 for c in cs if c["sbc"]["available"]), 178)
+        for c in cs:
+            inc, sbc, dd = c["income"], c["sbc"], c["drawdown52"]
+            self.assertEqual(set(inc), {"available", "year", "template", "is_fin", "ebit_fy", "interest_fy",
+                                        "interest_cover", "interest_basis", "asset_impairment_fy",
+                                        "credit_impairment_fy", "impairment_fy", "impairment_to_np"},
+                             c["code"])
+            self.assertEqual(set(sbc), {"available", "year", "status", "amount_fy", "to_np",
+                                        "source", "confidence"}, c["code"])
+            self.assertEqual(set(dd), {"high", "low", "off_high_pct", "available"}, c["code"])
+            self.assertEqual(dd["available"], any(dd[k] is not None for k in ("high", "low", "off_high_pct")),
+                             c["code"])
+            self.assertIsNotNone(inc["impairment_fy"], c["code"])
+            self.assertIsNotNone(inc["impairment_to_np"], c["code"])
+            self.assertIn(sbc["status"], {"found", "none", "unparsed", "missing"}, c["code"])
+            if inc["is_fin"]:
+                for k in ("ebit_fy", "interest_fy", "interest_cover", "interest_basis"):
+                    self.assertIsNone(inc[k], (c["code"], k))
+            elif inc["interest_cover"] is not None:
+                self.assertGreater(inc["interest_cover"], 0, c["code"])
+                # 利息费用按亿元保留 2 位，极小利息可舍入为 0.0（保障倍数仍由原始值计算）
+                self.assertGreaterEqual(inc["interest_fy"], 0, c["code"])
+                self.assertIsNotNone(inc["ebit_fy"], c["code"])
+                self.assertIn(inc["interest_basis"], {"FE_INTEREST_EXPENSE", "INTEREST_EXPENSE"}, c["code"])
+            if sbc["status"] == "found":
+                self.assertEqual(sbc["year"], 2025, c["code"])
+                self.assertIsInstance(sbc["amount_fy"], (int, float), c["code"])
+                self.assertIn(sbc["confidence"], {"high", "medium"}, c["code"])
+            elif sbc["status"] == "none":
+                self.assertEqual((sbc["amount_fy"], sbc["to_np"]), (0.0, 0.0), c["code"])
+            else:
+                self.assertIsNone(sbc["amount_fy"], c["code"])
+                self.assertIsNone(sbc["to_np"], c["code"])
+            # 减值/归母、股份支付/归母与年报归母净利口径一致（负数为转回/冲回）
+            np_imp = next((a.get("np") for a in c["annual10"] if a["y"] == inc["year"]), None)
+            if inc["impairment_to_np"] is not None:
+                self.assertTrue(np_imp and np_imp > 0, c["code"])
+                self.assertAlmostEqual(inc["impairment_to_np"], inc["impairment_fy"] / np_imp * 100,
+                                       delta=0.6, msg=c["code"])
+            if sbc["status"] == "found" and sbc["to_np"] is not None:
+                np_sbc = next((a.get("np") for a in c["annual10"] if a["y"] == sbc["year"]), None)
+                self.assertTrue(np_sbc and np_sbc > 0, c["code"])
+                self.assertAlmostEqual(sbc["to_np"], sbc["amount_fy"] / np_sbc * 100,
+                                       delta=0.6, msg=c["code"])
+
+        fin = [c for c in cs if c["income"]["is_fin"]]
+        self.assertEqual(len(fin), 10)
+        self.assertEqual({c["code"] for c in fin},
+                         {"601838", "600036", "002142", "600926", "600919", "601009", "601128",
+                          "601628", "601601", "601319"})
+        self.assertEqual(sum(1 for c in cs if not c["income"]["is_fin"]
+                             and c["income"]["interest_cover"] is None), 7)
+
+        by = {c["code"]: c for c in cs}
+        # found 金样例（覆盖句内单位/附注合计/多列表格/人员分行/现金结算/负数为冲回）
+        self.assertEqual(by["000333"]["income"]["ebit_fy"], 552.97)
+        self.assertEqual(by["000333"]["income"]["interest_fy"], 22.11)
+        self.assertEqual(by["000333"]["income"]["interest_cover"], 25.0)
+        self.assertEqual(by["000333"]["income"]["impairment_fy"], 15.12)
+        self.assertEqual(by["000333"]["sbc"]["amount_fy"], 8.73)
+        self.assertEqual(by["000333"]["sbc"]["source"], "sentence_unit")
+        self.assertEqual(by["002594"]["sbc"]["amount_fy"], 9.12)
+        self.assertEqual(by["300760"]["income"]["interest_cover"], 403.7)
+        self.assertEqual(by["300760"]["sbc"]["amount_fy"], 0.05)
+        self.assertEqual(by["920138"]["sbc"]["amount_fy"], 0.66)
+        self.assertEqual(by["601728"]["sbc"]["amount_fy"], 9.48)
+        self.assertEqual(by["601728"]["sbc"]["source"], "cash_settled")
+        self.assertEqual(by["601899"]["sbc"]["source"], "note_row")
+        self.assertEqual(by["002555"]["sbc"]["amount_fy"], -1.19)
+        self.assertEqual(by["002555"]["sbc"]["source"], "expense_lines")
+        self.assertEqual(by["002555"]["sbc"]["confidence"], "medium")
+        self.assertEqual(by["300750"]["sbc"]["amount_fy"], -0.83)
+        # 金融：EBIT 不适用，但减值照常（招行信用减值 = 拨备计提）
+        self.assertTrue(by["600036"]["income"]["is_fin"])
+        self.assertIsNone(by["600036"]["income"]["interest_cover"])
+        self.assertEqual(by["600036"]["income"]["impairment_fy"], 395.86)
+        self.assertEqual(by["600036"]["sbc"]["status"], "none")
+        # 不适用 → none 记 0；unparsed / missing 留空不当 0
+        self.assertEqual(by["600519"]["sbc"]["status"], "none")
+        self.assertEqual(by["600519"]["sbc"]["source"], "impact_na")
+        self.assertEqual(by["600519"]["sbc"]["amount_fy"], 0.0)
+        self.assertEqual(by["920982"]["sbc"]["status"], "unparsed")
+        self.assertIsNone(by["920982"]["sbc"]["amount_fy"])
+        self.assertEqual(by["001232"]["sbc"]["status"], "missing")
+        self.assertIsNone(by["001232"]["sbc"]["amount_fy"])
+
+        # 不进偏好分：权重不变、无新键
+        pm = cards["pref_meta"]
+        self.assertEqual(pm["weights"], {"quality": 0.40, "val": 0.25, "ret": 0.15,
+                                         "growth": 0.10, "health": 0.10})
+        for c in cs:
+            self.assertFalse(any(k in c["pref"] for k in ("sbc", "income", "drawdown52")), c["code"])
+
+        index = (REPO / "index.html").read_text(encoding="utf-8")
+        for needle in ("riskHtml", "利息保障 · 减值 · 股份支付 · 52周回撤", "股份支付", "距52周高%"):
+            self.assertIn(needle, index)
+        clean = index.replace("不输出买卖建议、目标价", "").replace("不构成买卖建议、目标价", "")
+        for bad in ("目标价：", "目标价为", "买入目标", "建议买入", "强烈推荐"):
+            self.assertNotIn(bad, clean)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

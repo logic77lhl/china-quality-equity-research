@@ -89,6 +89,7 @@ tbody tr:hover{background:#f2f7ff}
     <div class="row"><b>J 信号（价格层 · 每日更新，与季报独立不叠加）：</b><span class="tag t-blue">超卖</span> 日J&lt;20 或三周期共振超卖（观察） <span class="tag t-purple">共振新低</span> 日/周/月 J 同时&lt;0 <span class="tag t-orange">超买</span> 日J&gt;80 <span class="tag t-gray">中性 / 数据不足</span>（上市&lt;120交易日不判）</div>
     <div class="row"><b>观企偏好分（研究复核排序，非买卖信号）：</b>质量 40% ｜ 估值 25% ｜ 股东回报 15% ｜ 成长 10% ｜ 季报健康 10%；各子项为 178 家内百分位，缺失记 50 中性；J 信号不计入总分</div>
     <div class="row"><b>FCF 与资产负债（年报派生）：</b>FCF = 经营现金流净额 − 资本开支（购建长期资产支付的现金）；净现金 = 货币资金 − 有息负债；金融业（银行/保险/券商）FCF、净现金、流动比率不适用（仅展示 OCF 与总资产/净资产/货币资金）；缺失显示「—」，仅作研究信息、不进偏好分。</div>
+    <div class="row"><b>利息保障 / 减值 / 股份支付 / 52周回撤（年报与日线派生）：</b>EBIT = 利润总额 + 利息费用，利息保障 = EBIT ÷ 利息费用（非金融；金融不适用）；减值损失 = 资产减值损失 + 信用减值损失（损失为正），减值/归母 = 减值损失 ÷ 归母净利；股份支付费用取自 2025 年报附注（「不适用」记 0，未识别记 —）；距52周高% = (现价 ÷ 52周最高 − 1)×100（≤0）；缺失显示「—」，仅作研究信息、不进偏好分。</div>
     <div class="row">⚠️ J 超卖 ≠ 买点；财报层与价格层并列展示、不互相抵消；偏好分只用于研究复核先后，不输出买卖建议、目标价，也不是收益预测。</div>
   </div>
 
@@ -347,6 +348,49 @@ function fcfHtml(c){
     <div class="note">${esc(note)}${miss.length?' ｜ 缺失：'+esc(miss.join('；')):''} ｜ ${esc(fm.boundary || '仅用于研究复核与信息展示，不构成买卖建议、目标价或收益预测。')}</div>
   </div>`;
 }
+function riskHtml(c){
+  const i = c.income || {}, s = c.sbc || {}, d = c.drawdown52 || {}, rm = D.risk_meta || {};
+  if(!i.available && !s.available && !(d && d.available)) return '';
+  const f2 = (v, dd=1) => (v==null || v==='' || isNaN(v)) ? '—' : Number(v).toFixed(dd);
+  const yi = (v, dd=2) => (v==null || v==='' || isNaN(v)) ? '—' : Number(v).toFixed(dd)+'亿';
+  const fin = !!i.is_fin;
+  const kp = [];
+  if(i.available){
+    if(!fin){
+      kp.push(['EBIT（年报）', yi(i.ebit_fy)]);
+      kp.push(['利息费用', yi(i.interest_fy)]);
+      kp.push(['利息保障 EBIT÷利息', i.interest_cover==null?'—':f2(i.interest_cover,1)+'x']);
+    }
+    kp.push(['减值损失合计', yi(i.impairment_fy)]);
+    kp.push(['资产 / 信用减值', `${yi(i.asset_impairment_fy)} / ${yi(i.credit_impairment_fy)}`]);
+    kp.push(['减值 / 归母净利', i.impairment_to_np==null?'—':f2(i.impairment_to_np,1)+'%']);
+  }
+  if(s.available){
+    kp.push(['股份支付费用', s.status==='unparsed' ? '未识别' : yi(s.amount_fy)]);
+    kp.push(['股份支付 / 归母', (s.status==='unparsed' || s.to_np==null) ? '—' : f2(s.to_np,1)+'%']);
+  }
+  if(d.available){
+    kp.push(['52周最高 / 最低', `${d.high==null?'—':Number(d.high).toFixed(2)} / ${d.low==null?'—':Number(d.low).toFixed(2)}`]);
+    kp.push(['距52周高', d.off_high_pct==null?'—':f2(d.off_high_pct,2)+'%']);
+  }
+  const notes = [];
+  if(i.available && !fin && i.interest_basis) notes.push('利息费用口径 ' + i.interest_basis);
+  if(i.available && fin) notes.push('金融业：EBIT/利息保障不适用，仅展示减值');
+  if(s.available){
+    if(s.status==='none') notes.push('股份支付：2025 年报披露不适用（记 0）');
+    else if(s.status==='unparsed') notes.push('股份支付：年报有提及但未识别到金额（显示 —，不当 0）');
+    else if(s.status==='missing') notes.push('股份支付：缺 2025 年报（' + esc(s.source || '无年报') + '，显示 —）');
+    else notes.push(`股份支付：年报附注抽取（${esc(s.source || '')}${s.confidence ? '·' + esc(s.confidence) : ''}），负数为冲回`);
+  }
+  else notes.push('股份支付：未覆盖（sbc.csv 缺该股）');
+  if(!(d && d.available)) notes.push('52周回撤：最新 metrics 尚未含 52 周列（待 DSM 下一交易日更新）');
+  const cov = rm.coverage || {};
+  return `<div class="prefbox">
+    <div class="prefhead"><b>利息保障 · 减值 · 股份支付 · 52周回撤</b><span class="preftag">年报 ${esc(String(i.year || s.year || '—'))} · 派生口径（未进偏好分）</span></div>
+    <div class="kpis">${kp.map(([k,v])=>`<div class="kpi"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>
+    <div class="note">${notes.join(' ｜ ')} ｜ ${esc(rm.boundary || '仅用于研究复核与信息展示，不构成买卖建议、目标价或收益预测。')}</div>
+  </div>`;
+}
 function body(){
   const c=cur, k=c.core, ann = range===5 ? c.annual5 : c.annual10;
   const kpi = [
@@ -371,6 +415,7 @@ function body(){
       <div class="lead">${esc(c.strength)}${c.valuation?` ｜ 估值标签：<b>${esc(c.valuation)}</b>`:''}</div>
       ${prefHtml(c)}
       ${fcfHtml(c)}
+      ${riskHtml(c)}
       <div class="kpis">${kpi.map(([s,v])=>`<div class="kpi"><b>${esc(v)}</b><span>${esc(s)}</span></div>`).join('')}</div>
       <div class="note">最新季报 ${q3Tag(c.q3)} 2026Q3：累计营收 ${c.q3_rev==null?'—':c.q3_rev+'亿'}（${c.q3_rev_yoy==null?'—':c.q3_rev_yoy+'%'}），归母 ${c.q3_np==null?'—':c.q3_np+'亿'}（${c.q3_np_yoy==null?'—':c.q3_np_yoy+'%'}）；收盘 ${c.close==null?'—':c.close+'元'}，日/周/月 J = ${num(c.d)} / ${num(c.w)} / ${num(c.mo)}（${esc(c.jtag)}${c.signal_change&&c.signal_change!=='无变化'?'，'+esc(c.signal_change):''}）。</div>
       ${c.q3_trigger?`<div class="note">季报触发项：${esc(c.q3_trigger)}</div>`:''}
