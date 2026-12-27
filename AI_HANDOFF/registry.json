@@ -347,6 +347,26 @@
       "status": "已完成并上线（本地 11 项 OK；提交/CI/线上验收见 entry 第 6 节）",
       "tests": "unittest 11 OK；JS 语法与运行时探针通过；Chrome headless 桌面+390px手机视觉核对",
       "redline_checked": true
+    },
+    {
+      "id": "20261228-technical-tab",
+      "entry_file": "entries/2026-12-28_workbuddy-kimi_technical-tab-v2610.md",
+      "dates": "2026-12-28 06:53 ～ 07:25",
+      "title": "卡片新增独立「技术面」标签页（v2.6.10）：近一年日K线 + 价格信号",
+      "ai_tool": "WorkBuddy",
+      "model": "Kimi-K3.2-Flash",
+      "device_label": "PC-Windows-WorkBuddy",
+      "evidence_basis": "用户手机截图（吉比特603444钱与风险页）+ 原话「卡片这了单独来个 技术面的呢」；全量日K抓取、12项测试与桌面/390px手机截图",
+      "repos": [
+        "china-quality-equity-research(Public, 数据/页面/交接记录)"
+      ],
+      "commits": {
+        "china-quality-equity-research": "登记提交见 git log -1；CI 与线上验收见 entry 第 6 节"
+      },
+      "summary": "按用户手机截图诉求新增独立「技术面」标签页：新增 fetch_price_kline.py 抓腾讯前复权日K（174家）与北交所新浪不复权日K（4家），产出 data/price_kline.json（178/178、最多250根、1.84MB）；模板自绘SVG蜡烛图+成交量，默认近3月可切近1年，A股红涨绿跌，与季报三色分开；展示价格信号/收盘/距一年高点/日周月J并折叠口径边界；新增 test_12，12项契约测试 OK。规则/权重/冻结台账未动。",
+      "status": "已完成并上线（本地 12 项 OK；提交/CI/线上验收见 entry 第 6 节）",
+      "tests": "unittest 12 OK；JS 语法与运行时探针通过；Chrome headless 桌面+390px手机视觉核对",
+      "redline_checked": true
     }
   ]
 }

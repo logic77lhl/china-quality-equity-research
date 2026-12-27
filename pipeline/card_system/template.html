@@ -80,6 +80,9 @@ details.more[open] summary{margin-bottom:6px}
 .mini{overflow:auto;border:1px solid var(--line);border-radius:9px;margin-top:8px}
 .mini table{font-size:12px}.mini th,.mini td{padding:6px 9px}
 .chart{width:100%;height:200px;display:block;border:1px solid var(--line);border-radius:9px;background:#fff;margin-bottom:8px}
+.kchart{width:100%;height:260px;display:block;border:1px solid var(--line);border-radius:9px;background:#fff;margin:8px 0}
+.klegend{color:var(--muted);font-size:11.5px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kup{color:var(--red)}.kdown{color:var(--green)}
 .mixhead,.mixrow{display:grid;grid-template-columns:minmax(96px,1.2fr) 1.4fr 52px 76px 60px;gap:8px;align-items:center;font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--line)}
 .mixhead{font-size:11.5px;color:var(--muted);padding-top:0}
 .mixrow:last-child{border-bottom:0}
@@ -138,6 +141,7 @@ details.more[open] summary{margin-bottom:6px}
     <p><b>复核分：</b>观企偏好分，仅用于研究复核顺序，非买卖信号。按质量 40% / 估值 25% / 股东回报 15% / 成长 10% / 季报健康 10% 加权；按 178 家里的相对位置计算，缺项按 50 分中性，价格信号不计入。</p>
     <p><b>其他口径：</b>「自由现金流」= 经营收到的现金 − 投入；「账面净现金」= 货币资金 − 有息负债；银行/保险不适用这两项，只展示经营现金流与资产规模；「距一年高点」按近 250 根日线最高/最低算。缺失一律显示「—」，不当 0。</p>
     <p><b>靠什么赚钱：</b>取自 2025 年报「分产品 / 分行业 / 分地区」主营构成（东方财富 F10 公开财报口径），默认展示收入占比前 4 项；个别公司原表分类有重叠，占比之和可能超过 100%，以年报原文为准。缺失显示「—」。</p>
+    <p><b>技术面：</b>近 250 根日 K（腾讯前复权，北交所回退新浪不复权），<b>红涨绿跌</b>，与季报三色分开看；价格信号按 KDJ(9,3,3)、min_bars=120 每日更新，偏低/新低 ≠ 买点，不进偏好分。</p>
     <p>价格信号偏低 ≠ 买点；两层信号分开看、不合成一个分数。本页只做研究复核，不输出买卖建议、目标价；证据台账 10 条待核实，不自动改写研究结论。</p>
   </details>
 </div>
@@ -147,6 +151,7 @@ details.more[open] summary{margin-bottom:6px}
   <div class="tabs" id="mtabs">
     <button class="tab on" data-tab="overview">一眼看懂</button>
     <button class="tab" data-tab="business">靠什么赚钱</button>
+    <button class="tab" data-tab="tech">技术面</button>
     <button class="tab" data-tab="money">钱与风险</button>
     <button class="tab" data-tab="history">过去 5 / 10 年财报与分红</button>
     <button class="tab" data-tab="check">要验证的事</button>
@@ -156,9 +161,11 @@ details.more[open] summary{margin-bottom:6px}
 
 <script id="card-data" type="application/json">__CARDS_JSON__</script>
 <script id="mix-data" type="application/json">__MIX_JSON__</script>
+<script id="kline-data" type="application/json">__KLINE_JSON__</script>
 <script>
 const D = JSON.parse(document.getElementById('card-data').textContent);
 const M = (JSON.parse(document.getElementById('mix-data').textContent) || {}).cards || {};
+const K = (JSON.parse(document.getElementById('kline-data').textContent) || {}).cards || {};
 const C = D.cards;
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -261,7 +268,7 @@ function render(){
 }
 $('rows').onclick = e => { const tr=e.target.closest('tr[data-code]'); if (tr) open(tr.dataset.code); };
 
-let cur = null, range = 5, tab = 'overview';
+let cur = null, range = 5, tab = 'overview', kRange = 60;
 function svgChart(ann){
   const W=920,H=200,pl=48,pr=48,pt=18,pb=28;
   const max = Math.max(1, ...ann.map(a=>Math.max(a.rev||0,a.np||0)));
@@ -487,6 +494,60 @@ function overviewHtml(c,k){
       ${c.q3_trigger?`<p>季报触发项：${esc(c.q3_trigger)}</p>`:''}
     </details>`;
 }
+function klineSvg(bars){
+  const rows = (bars||[]).slice(-kRange);
+  if(!rows.length) return '<div class="caption">日 K 数据暂缺，显示「—」。</div>';
+  const W=920,H=260,pl=10,pr=56,pt=14,ph=172,vTop=192,vH=52;
+  const hi=Math.max(...rows.map(r=>r[3])), lo=Math.min(...rows.map(r=>r[4]));
+  const pad=(hi-lo)*0.06||1, ymax=hi+pad, ymin=lo-pad;
+  const vmax=Math.max(...rows.map(r=>r[5]),1);
+  const iw=(W-pl-pr)/rows.length, bw=Math.max(1,Math.min(9,iw*0.62));
+  const py=v=>pt+ph-(v-ymin)/(ymax-ymin)*ph;
+  let s=`<svg class="kchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="近${rows.length}根日K线" xmlns="http://www.w3.org/2000/svg">`;
+  for(let i=0;i<=4;i++){
+    const y=pt+ph*i/4, v=ymax-(ymax-ymin)*i/4;
+    s+=`<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#e9edf3"/>`;
+    s+=`<text x="${W-pr+5}" y="${y+4}" font-size="10" fill="#7a8794">${num(v,2)}</text>`;
+  }
+  rows.forEach((r,i)=>{
+    const x=pl+iw*i+iw/2, o=r[1], c=r[2], h=r[3], l=r[4], vol=r[5];
+    const col=c>=o?'#b42318':'#177245';
+    const y1=py(Math.max(o,c)), y2=py(Math.min(o,c));
+    s+=`<line x1="${x}" y1="${py(h)}" x2="${x}" y2="${py(l)}" stroke="${col}" stroke-width="1"/>`;
+    s+=`<rect x="${x-bw/2}" y="${y1}" width="${bw}" height="${Math.max(1,y2-y1)}" fill="${col}"/>`;
+    const vh=Math.max(1,(vol/vmax)*vH);
+    s+=`<rect x="${x-bw/2}" y="${vTop+vH-vh}" width="${bw}" height="${vh}" fill="${col}" opacity="0.45"/>`;
+  });
+  [0,Math.floor(rows.length/2),rows.length-1].forEach(i=>{
+    const d=rows[i][0], lab=`20${d.slice(0,2)}-${d.slice(2,4)}-${d.slice(4)}`;
+    const x=pl+iw*i+iw/2;
+    s+=`<text x="${x}" y="${H-6}" text-anchor="middle" font-size="10" fill="#7a8794">${lab}</text>`;
+  });
+  return s+'</svg>';
+}
+function techHtml(c){
+  const kd = K[c.code] || {}, bars = kd.bars || [], last = bars[bars.length-1];
+  const dd = c.drawdown52 || {};
+  const src = kd.source==='tencent_qfq' ? '腾讯前复权日K' : kd.source==='sina' ? '新浪日K（不复权）' : '—';
+  const kpis = [
+    ['价格信号', jTag(c.jtag), 1],
+    ['收盘', last?num(last[2],2)+'元':'—'],
+    ['距一年高点', dd.off_high_pct==null?'—':f2pct(dd.off_high_pct)],
+    ['日/周/月 J', `${num(c.d)} / ${num(c.w)} / ${num(c.mo)}`],
+    ['信号变化', esc(c.signal_change || '无变化')]
+  ];
+  return `<div class="box"><div class="prefhead"><b>价格走势</b><span class="caption" style="margin:0">${esc(src)} · 共 ${bars.length} 根日线</span></div>
+    <div class="tabs" style="padding:0;border:0;margin:8px 0 0"><button class="tab mini ${kRange===60?'on':''}" data-kr="60">近 3 月</button><button class="tab mini ${kRange===250?'on':''}" data-kr="250">近 1 年</button></div>
+    ${klineSvg(bars)}
+    <div class="klegend"><span class="kup">■ 红涨</span><span class="kdown">■ 绿跌</span><span>上：日 K · 下：成交量</span></div>
+    </div>
+    <div class="box"><h3>当前价格信号</h3>
+      <div class="kpis">${kpis.map(([s,v,h])=>`<div class="kpi"><b>${h?v:esc(v)}</b><span>${esc(s)}</span></div>`).join('')}</div>
+      <details class="more"><summary>口径与边界</summary>
+        <p>K 线为日线（腾讯前复权，北交所回退新浪不复权；${esc(src)}），A 股习惯<b>红涨绿跌</b>，与季报「正常/留意/需核查」两套色系分开看。价格信号按 DSM 规则 v2.0.0：KDJ(9,3,3)、min_bars=120，日 J&lt;20 偏低、J&lt;0 新低、J&gt;80 偏高；价格层每日更新，与季报层不合成一个分数。偏低/新低 ≠ 买点；仅作研究信息，不输出买卖建议、目标价，未进入观企偏好分。</p>
+      </details>
+    </div>`;
+}
 function body(){
   const c=cur, k=c.core, ann = range===5 ? c.annual5 : c.annual10;
   const finLine = `最新季报 ${q3Tag(c.q3)}：营收 ${c.q3_rev==null?'—':c.q3_rev+'亿'}（${c.q3_rev_yoy==null?'—':c.q3_rev_yoy+'%'}），归母 ${c.q3_np==null?'—':c.q3_np+'亿'}（${c.q3_np_yoy==null?'—':c.q3_np_yoy+'%'}）`;
@@ -498,6 +559,8 @@ function body(){
     inner = overviewHtml(c,k);
   } else if(tab==='business'){
     inner = mixHtml(c);
+  } else if(tab==='tech'){
+    inner = techHtml(c);
   } else if(tab==='money'){
     inner = fcfHtml(c) + riskHtml(c) + `<details class="more"><summary>价格信号怎么读</summary><p>${finLine}；价格信号 ${jTag(c.jtag)}（偏低 ≠ 买点）。</p></details>`;
   } else if(tab==='history'){
@@ -519,7 +582,7 @@ function body(){
 const f2pct = v => Number(v).toFixed(2)+'%';
 function open(code){
   cur = C.find(c=>c.code===code); if(!cur) return;
-  range = 5; tab = 'overview';
+  range = 5; tab = 'overview'; kRange = 60;
   $('mname').innerHTML = `${esc(cur.name)}<span class="code">${cur.code} · ${esc(cur.market)}</span>`;
   $('mtags').innerHTML = [cur.group, q3Tag(cur.q3), jTag(cur.jtag), cur.has_fin?'<span class="tag t-green">完整财报</span>':'<span class="tag t-amber">待补抓</span>'].join(' ');
   document.querySelectorAll('#mtabs .tab').forEach(b=>b.classList.toggle('on', b.dataset.tab===tab));
@@ -534,7 +597,12 @@ $('mtabs').onclick = e => {
   document.querySelectorAll('#mtabs .tab').forEach(b=>b.classList.toggle('on', b===t));
   $('mbody').innerHTML = body();
 };
-$('mbody').onclick = e => { const t=e.target.closest('.tab[data-r]'); if(!t) return; range=+t.dataset.r; $('mbody').innerHTML=body(); };
+$('mbody').onclick = e => {
+  const kr=e.target.closest('.tab[data-kr]');
+  if(kr){ kRange=+kr.dataset.kr; $('mbody').innerHTML=body(); return; }
+  const t=e.target.closest('.tab[data-r]');
+  if(t){ range=+t.dataset.r; $('mbody').innerHTML=body(); }
+};
 const close = () => { $('mask').classList.remove('open'); document.body.style.overflow=''; };
 $('close').onclick = close;
 $('mask').onclick = e => { if(e.target===$('mask')) close(); };

@@ -625,5 +625,40 @@ class DsmPipelineTest(unittest.TestCase):
         self.assertIn("不输出买卖建议、目标价", index)
 
 
+    def test_12_technical_tab_contract(self):
+        """技术面标签页：178 家日 K 覆盖、红涨绿跌与季报色系分开、不进偏好分、不输出买卖建议。"""
+        p = REPO / "data" / "price_kline.json"
+        self.assertTrue(p.is_file(), "缺少 data/price_kline.json，请运行 pipeline/card_system/fetch_price_kline.py")
+        kd = json.loads(p.read_text(encoding="utf-8"))
+        self.assertEqual(kd.get("schema_version"), "1.0")
+        self.assertEqual(kd["coverage"]["total"], 178)
+        self.assertEqual(kd["coverage"]["with_kline"], 178)
+        self.assertIn("红涨绿跌", kd.get("boundary", ""))
+        self.assertIn("未进入观企偏好分", kd.get("boundary", ""))
+        cards = json.loads((REPO / "data" / "company_cards.json").read_text(encoding="utf-8"))["cards"]
+        by = kd["cards"]
+        self.assertEqual(len(by), len(cards))
+        for c in cards:
+            m = by[c["code"]]
+            self.assertEqual(m["name"], c["name"], c["code"])
+            self.assertIn(m["source"], ("tencent_qfq", "sina"), c["code"])
+            self.assertGreaterEqual(len(m["bars"]), 20, c["code"])
+            for r in m["bars"][-3:]:
+                self.assertEqual(len(r), 6, c["code"])
+                self.assertGreaterEqual(r[3], r[1], c["code"])  # high >= open
+                self.assertGreaterEqual(r[3], r[2], c["code"])  # high >= close
+                self.assertLessEqual(r[4], r[1], c["code"])     # low <= open
+                self.assertLessEqual(r[4], r[2], c["code"])     # low <= close
+        self.assertEqual(by["603444"]["source"], "tencent_qfq")
+        self.assertEqual(by["920138"]["source"], "sina")
+        self.assertLessEqual(len(by["920138"]["bars"]), 250)
+        index = (REPO / "index.html").read_text(encoding="utf-8")
+        for needle in ('id="kline-data"', "技术面", "klineSvg", "techHtml",
+                       "红涨绿跌", "腾讯前复权日K", "新浪日K（不复权）", "近 3 月", "近 1 年"):
+            self.assertIn(needle, index)
+        pm = json.loads((REPO / "data" / "company_cards.json").read_text(encoding="utf-8"))["pref_meta"]
+        self.assertNotIn("kline", pm["weights"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
