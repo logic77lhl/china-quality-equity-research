@@ -1,0 +1,75 @@
+{
+ "schema_version": "1.2",
+ "generated_at": "2026-12-27 13:08",
+ "repo": "logic77lhl/guanqi-research",
+ "visibility": "private",
+ "branch": "main",
+ "commit": "db54c82c6ca016db186058d8e6c812b43f55d8d6",
+ "tag": "v2.1.1-research-2026-12-27",
+ "file_count": 1183,
+ "total_bytes": 11857040,
+ "contains_private_body": false,
+ "note": "精简摘要（约 2–3KB，当前 <3KB），给无私有仓权限的外部 AI / 手机先读；完整路径清单见同目录 private_repo_manifest.json 或下方 raw_url。",
+ "summary": {
+  "for_external_ai": "仅目录摘要与计数，不含任何私有文件正文；无私有权限的 AI 先读本摘要（约 2–3KB），需要逐文件路径清单时再读 private_repo_manifest.json（较大，约 180KB）",
+  "file_count": 1183,
+  "total_bytes": 11857040,
+  "top_level_dirs": {
+   ".github": 1,
+   "config": 4,
+   "data": 4,
+   "docs": 17,
+   "research": 1083,
+   "scripts": 38,
+   "src": 17,
+   "tests": 15
+  },
+  "top_level_files": [
+   ".gitignore",
+   "README.md",
+   "config.json",
+   "requirements.txt"
+  ],
+  "extensions": {
+   "(no-ext)": 1,
+   ".csv": 1,
+   ".html": 2,
+   ".json": 630,
+   ".jsonl": 106,
+   ".md": 336,
+   ".py": 88,
+   ".txt": 18,
+   ".yml": 1
+  },
+  "key_entrypoints_present": {
+   "README.md": true,
+   "requirements.txt": true,
+   "config.json": true,
+   "config/periods.json": true,
+   "scripts/pre_sync_check.py": true,
+   "scripts/periodic_review.py": true,
+   "scripts/dividend_review.py": true,
+   "scripts/research_kit/pipeline_config.json": true,
+   "data/evidence.jsonl": true,
+   "tests/test_pipeline.py": true
+  },
+  "contains_private_body": false,
+  "remote_verified": {
+   "method": "gh api repos/{slug}/commits/{main|tag}（git ls-remote 不可达时回退，仍为 GitHub 远端真实状态）",
+   "remote_main": "db54c82c6ca016db186058d8e6c812b43f55d8d6",
+   "tag": "v2.1.1-research-2026-12-27",
+   "tag_resolves_to_head": true,
+   "visibility": "private"
+  }
+ },
+ "excluded_from_git": [
+  "research/**/raw/（原始年报/季报 PDF、接口页缓存 *_pages.json）",
+  "research/**/audit/text/（PDF 全文提取文本）",
+  "output/（本地生成看板、缓存、规则旧版留档）",
+  "docs/screenshots/、.venv/、_* 临时文件、.env*/密钥文件、__pycache__/"
+ ],
+ "raw_urls": {
+  "summary": "https://raw.githubusercontent.com/logic77lhl/china-quality-equity-research/main/AI_HANDOFF/private_repo_summary.json",
+  "full_manifest": "https://raw.githubusercontent.com/logic77lhl/china-quality-equity-research/main/AI_HANDOFF/private_repo_manifest.json"
+ }
+}

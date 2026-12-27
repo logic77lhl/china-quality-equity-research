@@ -63,7 +63,7 @@ def dsm_csv(relpath: str, offline: bool = False) -> tuple[str, str]:
     except Exception:  # noqa: BLE001
         raw = _http(f"https://raw.githubusercontent.com/{DSM_REPO}/main/{relpath}", timeout=25, attempts=2)
     txt = raw.decode("utf-8-sig")
-    fp.write_text(txt, encoding="utf-8")
+    fp.write_text(txt, encoding="utf-8", newline="\n")
     return txt, "dsm"
 
 
@@ -748,11 +748,22 @@ def build(offline: bool = False, as_of_override: str = "", out_html: Path | None
     jpath.parent.mkdir(parents=True, exist_ok=True)
     hpath.parent.mkdir(parents=True, exist_ok=True)
     jtext = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
-    jpath.write_text(jtext, encoding="utf-8")
+    # 同一份数据幂等：除 generated 外内容未变时沿用旧 generated，避免纯时间戳空提交
+    if jpath.exists():
+        try:
+            old = json.loads(jpath.read_text(encoding="utf-8"))
+            old_cmp = {k: v for k, v in old.items() if k != "generated"}
+            new_cmp = {k: v for k, v in out.items() if k != "generated"}
+            if old_cmp == new_cmp and old.get("generated"):
+                out["generated"] = old["generated"]
+                jtext = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
+        except (ValueError, OSError):
+            pass
+    jpath.write_text(jtext, encoding="utf-8", newline="\n")
     tpl = (HERE / "template.html").read_text(encoding="utf-8")
     html = (tpl.replace("__CARDS_JSON__", jtext.replace("</", "<\\/"))
                .replace("__DIV_LINK__", dividend_link_html()))
-    hpath.write_text(html, encoding="utf-8")
+    hpath.write_text(html, encoding="utf-8", newline="\n")
     print(json.dumps({"total": out["total"], "fin_covered": out["fin_covered"],
                       "as_of": dsm_date, "html_bytes": len(html.encode("utf-8"))}, ensure_ascii=False))
     return out

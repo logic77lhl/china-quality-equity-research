@@ -3,13 +3,13 @@
 | 字段 | 内容 |
 |---|---|
 | 记录 ID | `20261227-private-sync-boundary` |
-| 起止时间 | 2026-12-27 10:20 ～ 10:50（北京时间） |
+| 起止时间 | 2026-12-27 09:50 ～ 10:35（北京时间；公开提交时间 10:28/10:30 属实） |
 | AI 工具 / 客户端（`ai_tool`） | WorkBuddy（本机助手） |
 | 模型（`model`） | Kimi-K3.2-Flash |
 | 设备标签 / 环境（`device_label` / `os_env`） | 原工作机 `PC-Windows-WorkBuddy` / Windows + Python venv + git + gh CLI |
 | 证据依据 | 本次会话亲自执行（git status -uall 展开 1,138 文件、密钥扫描、pytest、git push 与 gh api 远端核验） |
 | 涉及仓库 | `logic77lhl/guanqi-research`（Private，本次推送）、`logic77lhl/china-quality-equity-research`（Public，写说明与清单） |
-| 任务状态 | 已完成（私有仓已推并验证，公开仓推送后由流水线验收） |
+| 任务状态 | 已完成并上线（私有仓已推验证；公开仓 `1b5ba12`→`a4f308e`→CI `610a017`，Actions run `52044686009` 成功） |
 | 关联前序记录 | `20261227-ai-handoff-audit` |
 
 ## 1. 用户原始指令
@@ -46,6 +46,9 @@
 - 测试：`tests/test_dsm_pipeline.py` 的 `test_09` 追加 manifest 契约（commit 40 位 hex、计数一致、无 PDF/raw/text 路径、`CURRENT_STATE` 含该 commit 短 sha 等），本地仓库 `unittest` **9 项 OK**（测试总数未增加，扩展在原 test_09 内）。
 
 ## 5. 验证与遗留
-- 私有仓推送结果已实测（commit `5911b60`、tag、远端 `private`、本地 clean）。私有仓 `pytest tests -q` 105 passed。
-- 公开仓推送后的验收（workflow 运行与 URL 200）见当次对话汇报；本地 `python -m unittest discover -s tests -v` 9 项 OK。
-- 仍然存在的客观边界（**不是故障，是设计**）：① 原始 PDF 与 `output/` 不在任何 GitHub 仓，换机必须重采或拷贝；② 无私有权限 AI 无法读取私有仓正文，只能用公开仓摘要与 manifest。
+- 私有仓推送结果已实测（commit `5911b60`、tag `v2.1.0-research-2026-12-27`、远端 `private`、本地 clean）。私有仓 `pytest tests -q` 105 passed（本机有 `output/` 产物；干净 clone 无 `output/` 的实测与补齐见下条 `20261227-audit-hardening`）。
+- 公开仓推送与验收（事后补登，避免只留在聊天里）：
+  - 文档提交 `1b5ba12`（v2.6.5）→ `a4f308e`（REPO_MAP 编号修正）→ 流水线提交 `610a017`；
+  - `daily-delivery.yml` run [`52044686009`](https://github.com/logic77lhl/china-quality-equity-research/actions/runs/52044686009)（headSha `a4f308e`，18s，成功，CI 内 unittest 9 项通过）；
+  - 线上验收：交接页 `https://logic77lhl.github.io/china-quality-equity-research/本期交付/AI协作与交接记录.html` HTTP 200（`ENTRY_COUNT = 13`、`data-eid="20261227-private-sync-boundary"`），首页 200 且含交接入口。
+- 仍然存在的客观边界（**不是故障，是设计**）：① 原始 PDF 与 `output/` 不在任何 GitHub 仓，换机必须重采或拷贝；② 无私有权限 AI 无法读取私有仓正文，只能用公开摘要与目录清单（后续已加精简摘要并强化校验，见下条）。

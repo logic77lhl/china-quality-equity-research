@@ -13,7 +13,6 @@ from __future__ import annotations
 import html
 import json
 import re
-from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
 
@@ -124,7 +123,7 @@ def meta_rows(text: str) -> dict:
 def build() -> Path:
     reg = json.loads((HERE / "registry.json").read_text(encoding="utf-8"))
     entries = reg["entries"]
-    now = datetime.now().strftime("%Y-%m-%d %H:%M")
+    latest_dates = entries[-1].get("dates", "") if entries else ""
 
     doc_sections, nav_items = [], []
     for key, title, fname in CORE_DOCS:
@@ -220,7 +219,7 @@ th{{background:#f9fafb}}
 <header class="top">
   <h1>观企 · AI 协作与交接记录</h1>
   <p>记录每个 AI（工具/模型/设备）在这个项目上做了什么、怎么做的、改到哪个 commit。适用于多电脑、多手机、多 AI 接手。</p>
-  <p>本页生成时间：{esc(now)} ｜ 共收录 <b id="n-entry">{len(entries)}</b> 篇任务记录 ｜ <a href="{GH_SITE_INDEX}">返回公司卡片首页</a> ｜ <a href="https://github.com/logic77lhl/china-quality-equity-research/tree/main/AI_HANDOFF" target="_blank" rel="noopener">GitHub 交接目录 ↗</a></p>
+  <p>最新条目时段：{esc(latest_dates)} ｜ 共收录 <b id="n-entry">{len(entries)}</b> 篇任务记录 ｜ <a href="{GH_SITE_INDEX}">返回公司卡片首页</a> ｜ <a href="https://github.com/logic77lhl/china-quality-equity-research/tree/main/AI_HANDOFF" target="_blank" rel="noopener">GitHub 交接目录 ↗</a></p>
 </header>
 <div class="toolbar">
   <input id="q" type="search" placeholder="搜索：AI 名称（如 WorkBuddy / ChatGPT）、公司代码（如 600036 / 300693）、任务关键词（SBC / 52周 / v1.2.0）…" oninput="filterAll()">
@@ -255,7 +254,7 @@ function filterAll(){{
 </html>
 """
     OUT_HTML.parent.mkdir(parents=True, exist_ok=True)
-    OUT_HTML.write_text(page, encoding="utf-8")
+    OUT_HTML.write_text(page, encoding="utf-8", newline="\n")
     print(f"AI handoff html written: {OUT_HTML} ({len(page.encode('utf-8'))} bytes, entries={len(entries)})")
     return OUT_HTML
 

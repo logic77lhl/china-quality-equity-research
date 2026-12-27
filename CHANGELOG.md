@@ -1,5 +1,14 @@
 # 变更记录
 
+## v2.6.6 — 2026-12-27
+
+- **按第三方独立复核意见加固多设备/AI 交接链路**（不改业务规则、卡片数据与冻结台账）：
+  - **私有仓（`logic77lhl/guanqi-research`）**：`main` `5911b60 → db54c82c6ca016db186058d8e6c812b43f55d8d6`，新 tag `v2.1.1-research-2026-12-27`（1,183 个跟踪文件）。新增 `requirements.txt`（pytest/requests/pypdf/pymupdf）、纯标准库 `scripts/pre_sync_check.py`（密钥特征、禁止入库路径、`data/evidence.jsonl` 10 行 `verified=0` 且无 `evidence_signoff.jsonl`、`--compile`/`--run-tests`）与最小私有 CI `.github/workflows/redline-check.yml`（每次 push/PR 跑静态检查+compileall）。README 写明干净 clone 无 `output/` 时 pytest 实测 **53 passed / 13 failed / 39 errors（105 项，均缺本地 output 产物）**、带 `output/` 才 105 passed；17 个 `research/300750-宁德时代/audit/*.txt` 是审计小片段摘录（非 PDF 全文）已入库。
+  - **公开仓清单脚本加固（`AI_HANDOFF/update_private_manifest.py`）**：origin 精确匹配 `github.com/logic77lhl/guanqi-research`；要求工作区干净、分支 `main`、`--tag` 必填且本地/远端均指向同一 HEAD（`git ls-remote` 校验远端 main 与 tag）；`visibility` 不再写死而是用 `gh api` 实时查询并强制为 `private`；禁入路径扩至 PDF/raw/audit text/output/screenshots/venv/pycache/env/key/pem；新增顶层 `summary` 与精简文件 `private_repo_summary.json`（约 2–3KB，给无私有权限外部 AI 先读）。重新生成清单（1,183 文件 / 183,144 bytes，commit `db54c82c` / tag `v2.1.1-research-2026-12-27`）。
+  - **幂等与行尾**：`build_cards.py` 除 `generated` 外内容未变时沿用旧 `generated`；`build_html.py` 去掉墙钟时间改为「最新条目时段」；两者写文件固定 `newline="\n"`；新增 `.gitattributes`（`* text=auto eol=lf`）并统一全仓文本为 LF，消除纯时间戳空提交与 CRLF/LF 整文件翻转 diff。
+  - **文档对账**：修正公开 README `config/*.json` 路径为 `pipeline/research-system/config/*.json`、补充换机推荐目录树（`github_repo/` 两份旧雷达克隆固定 `v2.1.1`，勿与公开仓 main 混用）与依赖安装/干净 clone 测试说明；补齐条目 `20261227-private-sync-boundary` 的真实公开 commit/CI/run 52044686009 与验收；修正其起止时间；更新 `AUDIT_2026-12-27.md` 第 5 节 P5 陈旧表述；`PROTOCOL.md` 同步纪律加 `--tag` 与校验说明；`CURRENT_STATE.md` 同步到 v2.6.6。
+  - `test_09` 扩展：校验 manifest 摘要/精简摘要一致性、tag 与 commit、`README.md`/`CURRENT_STATE.md` 同时含私有 commit 短 sha 与 tag、更宽禁入路径。公开仓单测仍 **9 项 OK**。
+
 ## v2.6.5 — 2026-12-27
 
 - **私有研究仓 `guanqi-research` 完成补同步，并在公开仓写明公开/私有边界**（仅文档与清单脚本，未改任何规则与卡片业务数据）：

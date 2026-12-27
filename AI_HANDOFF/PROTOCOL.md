@@ -59,7 +59,7 @@ AI_HANDOFF/entries/YYYY-MM-DD_<ai-tool>-<model-short>_<任务slug>.md
 
 ### 私有仓改动的额外同步纪律（防止多机断档）
 - 如果你在本地 `research-system/`（私有仓 `logic77lhl/guanqi-research` 的 clone）改了代码、测试、配置或新增研究档案，**提交并测试通过后应同时推送到私有仓 `main`**（不要像 12-24～12-27 那样在本地积压 1000+ 文件却不推）。推前照例做密钥扫描并检查 `.gitignore`（PDF、`raw/`、`audit/text/`、`output/`、截图绝不入库）。
-- 推完私有仓后，回到公开仓更新交接记录时：**entry 里只写摘要、文件路径计数和私有 commit SHA，不复制私有草稿正文/台账内容到公开仓**；并运行 `python AI_HANDOFF/update_private_manifest.py --repo-dir <私有仓本地路径> --tag <同步tag>` 刷新公开仓的 `private_repo_manifest.json`（这样无私有权限的外部 AI 也能看到私有仓目录结构已更新）。
+- 推完私有仓后，回到公开仓更新交接记录时：**entry 里只写摘要、文件路径计数和私有 commit SHA，不复制私有草稿正文/台账内容到公开仓**；运行 `python AI_HANDOFF/update_private_manifest.py --repo-dir <私有仓本地路径> --tag <已推送且指向 HEAD 的 tag>` 同时刷新 `private_repo_manifest.json`（完整路径清单，约 183KB）与 `private_repo_summary.json`（约 2–3KB 精简摘要，给外部 AI 先读）。脚本会强制校验：origin 精确等于 `github.com/logic77lhl/guanqi-research`、工作区干净且在 `main`、远端 `main` 与 tag 均指向本地 HEAD、GitHub 实时可见性为 `private`。私有仓推前先跑 `python scripts/pre_sync_check.py --compile`（密钥/禁入路径/台账/语法）；干净 clone 缺 `output/` 时全套 pytest 不完整，如实记录，不要把本机 105 passed 说成干净 clone 结果。
 - 诚实原则：你所在环境若打不开私有仓（`github.com/logic77lhl/guanqi-research` 返回 404），说明没有私有仓权限。这时只能引用公开仓的摘要与 manifest，**禁止编造私有仓里的具体数值**。
 
 ## 5. 提交、推送与多机并发（极易踩坑）

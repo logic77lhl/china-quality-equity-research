@@ -516,22 +516,63 @@ class DsmPipelineTest(unittest.TestCase):
                 self.assertIsNone(secret_pat.search(p.read_text(encoding="utf-8", errors="ignore")),
                                   f"疑似密钥内容: {p.name}")
 
-        # 私有仓目录清单（给无私有权限的 AI 看）：存在、计数自洽、无私有正文路径（PDF/raw/text）
+        # 私有仓目录清单（给无私有权限的 AI 看）：存在、计数自洽、无私有正文路径（PDF/raw/text 等）
         mf_path = hd / "private_repo_manifest.json"
         self.assertTrue(mf_path.is_file(), "缺少 private_repo_manifest.json")
         mf = json.loads(mf_path.read_text(encoding="utf-8"))
+        self.assertEqual(mf.get("schema_version"), "1.1")
         self.assertEqual(mf.get("visibility"), "private")
         self.assertEqual(mf.get("repo"), "logic77lhl/guanqi-research")
+        self.assertEqual(mf.get("branch"), "main")
         self.assertRegex(mf.get("commit", ""), r"^[0-9a-f]{40}$")
+        tag = mf.get("tag")
+        self.assertIsInstance(tag, str)
+        self.assertTrue(tag.startswith("v"), f"manifest tag 不合理: {tag}")
         self.assertIsInstance(mf.get("files"), list)
-        self.assertEqual(mf.get("file_count"), len(mf["files"]))
-        self.assertGreater(len(mf["files"]), 0)
-        for f in mf["files"]:
+        files = mf["files"]
+        self.assertEqual(mf.get("file_count"), len(files))
+        self.assertGreater(len(files), 0)
+        self.assertEqual(mf.get("total_bytes"), sum(f.get("size") or 0 for f in files))
+        for f in files:
+            self.assertRegex(f.get("blob_sha", ""), r"^[0-9a-f]{40}$", f.get("path"))
             low = f["path"].lower()
-            self.assertFalse(low.endswith(".pdf") or "/raw/" in f"/{low}" or "/audit/text/" in f"/{low}",
-                             f["path"])
-        self.assertIn(mf["commit"][:8], (hd / "CURRENT_STATE.md").read_text(encoding="utf-8"),
-                      "CURRENT_STATE 私有仓 HEAD 与 manifest commit 不一致")
+            wrapped = "/" + low.lstrip("/")
+            self.assertFalse(
+                low.endswith((".pdf", ".pyc", ".pyo", ".env", ".key", ".pem"))
+                or any(seg in wrapped for seg in ("/raw/", "/audit/text/", "/output/", "/docs/screenshots/",
+                                                  "/.venv/", "/__pycache__/"))
+                or low.rsplit("/", 1)[-1].startswith(".env"),
+                f"manifest 含禁止路径: {f['path']}",
+            )
+        summary = mf.get("summary") or {}
+        self.assertFalse(summary.get("contains_private_body"))
+        self.assertEqual(summary.get("file_count"), len(files))
+        self.assertEqual(summary.get("total_bytes"), mf.get("total_bytes"))
+        rv = summary.get("remote_verified") or {}
+        self.assertEqual(rv.get("visibility"), "private")
+        self.assertEqual(rv.get("remote_main"), mf["commit"])
+        self.assertEqual(rv.get("tag"), tag)
+        self.assertTrue(rv.get("tag_resolves_to_head"))
+        self.assertTrue(summary.get("key_entrypoints_present"))
+        self.assertTrue(all(summary["key_entrypoints_present"].values()),
+                        f"manifest 缺少关键入口: {summary['key_entrypoints_present']}")
+        # 精简摘要文件（约 2–3KB，外部 AI 先读）必须与完整清单同步
+        sm_path = hd / "private_repo_summary.json"
+        self.assertTrue(sm_path.is_file(), "缺少 private_repo_summary.json")
+        sm = json.loads(sm_path.read_text(encoding="utf-8"))
+        self.assertEqual(sm.get("commit"), mf["commit"])
+        self.assertEqual(sm.get("tag"), tag)
+        self.assertEqual(sm.get("file_count"), len(files))
+        self.assertEqual(sm.get("visibility"), "private")
+        self.assertEqual(sm.get("summary"), summary)
+        self.assertLess(sm_path.stat().st_size, 6000, "精简摘要应保持小体积，避免外部 AI 读不动")
+        # 同步状态在公开 README 与 CURRENT_STATE 都必须与 manifest 一致（防下次只改一边）
+        cs_txt = (hd / "CURRENT_STATE.md").read_text(encoding="utf-8")
+        readme_txt = (REPO / "README.md").read_text(encoding="utf-8")
+        for doc_name, doc_txt in (("CURRENT_STATE.md", cs_txt), ("README.md", readme_txt)):
+            self.assertIn(mf["commit"][:8], doc_txt, f"{doc_name} 私有仓 commit 与 manifest 不一致")
+            self.assertIn(tag, doc_txt, f"{doc_name} 私有仓 tag 与 manifest 不一致")
+        self.assertIn("private_repo_summary.json", readme_txt)
         self.assertIn("update_private_manifest.py", (hd / "PROTOCOL.md").read_text(encoding="utf-8"))
 
 

@@ -1,20 +1,79 @@
 {
- "schema_version": "1.0",
- "generated_at": "2026-12-27 10:26",
+ "schema_version": "1.1",
+ "generated_at": "2026-12-27 13:08",
  "repo": "logic77lhl/guanqi-research",
  "visibility": "private",
+ "visibility_source": "gh api repos/logic77lhl/guanqi-research --jq .visibility（生成时实时查询）",
  "branch": "main",
- "commit": "5911b600f2f99d2aef08b39cd5f00d4116a3c156",
- "tag": "v2.1.0-research-2026-12-27",
- "file_count": 1180,
- "note": "仅含私有仓已跟踪文件的路径、字节大小与 git blob sha，不含文件正文；无权限设备可据此了解结构与版本，不能据此读取内容。",
+ "commit": "db54c82c6ca016db186058d8e6c812b43f55d8d6",
+ "tag": "v2.1.1-research-2026-12-27",
+ "file_count": 1183,
+ "total_bytes": 11857040,
+ "note": "仅含私有仓已跟踪文件的路径、字节大小与 git blob sha，不含文件正文；无法读取正文的设备可据此了解结构、核对版本，但不能据此读取内容。",
+ "summary": {
+  "for_external_ai": "仅目录摘要与计数，不含任何私有文件正文；无私有权限的 AI 先读本摘要（约 2–3KB），需要逐文件路径清单时再读 private_repo_manifest.json（较大，约 180KB）",
+  "file_count": 1183,
+  "total_bytes": 11857040,
+  "top_level_dirs": {
+   ".github": 1,
+   "config": 4,
+   "data": 4,
+   "docs": 17,
+   "research": 1083,
+   "scripts": 38,
+   "src": 17,
+   "tests": 15
+  },
+  "top_level_files": [
+   ".gitignore",
+   "README.md",
+   "config.json",
+   "requirements.txt"
+  ],
+  "extensions": {
+   "(no-ext)": 1,
+   ".csv": 1,
+   ".html": 2,
+   ".json": 630,
+   ".jsonl": 106,
+   ".md": 336,
+   ".py": 88,
+   ".txt": 18,
+   ".yml": 1
+  },
+  "key_entrypoints_present": {
+   "README.md": true,
+   "requirements.txt": true,
+   "config.json": true,
+   "config/periods.json": true,
+   "scripts/pre_sync_check.py": true,
+   "scripts/periodic_review.py": true,
+   "scripts/dividend_review.py": true,
+   "scripts/research_kit/pipeline_config.json": true,
+   "data/evidence.jsonl": true,
+   "tests/test_pipeline.py": true
+  },
+  "contains_private_body": false,
+  "remote_verified": {
+   "method": "gh api repos/{slug}/commits/{main|tag}（git ls-remote 不可达时回退，仍为 GitHub 远端真实状态）",
+   "remote_main": "db54c82c6ca016db186058d8e6c812b43f55d8d6",
+   "tag": "v2.1.1-research-2026-12-27",
+   "tag_resolves_to_head": true,
+   "visibility": "private"
+  }
+ },
  "excluded_from_git": [
   "research/**/raw/（原始年报/季报 PDF、接口页缓存 *_pages.json）",
   "research/**/audit/text/（PDF 全文提取文本）",
   "output/（本地生成看板、缓存、规则旧版留档）",
-  "docs/screenshots/、.venv/、_* 临时文件、.env*/密钥文件"
+  "docs/screenshots/、.venv/、_* 临时文件、.env*/密钥文件、__pycache__/"
  ],
  "files": [
+  {
+   "path": ".github/workflows/redline-check.yml",
+   "size": 388,
+   "blob_sha": "7bcc434863c57a091e359f52d9c31137dc1c1a34"
+  },
   {
    "path": ".gitignore",
    "size": 256,
@@ -22,8 +81,8 @@
   },
   {
    "path": "README.md",
-   "size": 19722,
-   "blob_sha": "f0d10f8f09c613d4c8d3a01ce3c7516f6c380edb"
+   "size": 21449,
+   "blob_sha": "cf21495778d7b82d19452ab33ac9a0643e2adc36"
   },
   {
    "path": "config.json",
@@ -154,6 +213,11 @@
    "path": "docs/高股息规则v1.2-红旗层-差异清单-2026-12-27.md",
    "size": 13036,
    "blob_sha": "6e69af4b9e625c327e3d61b9dd4d2dde5c624991"
+  },
+  {
+   "path": "requirements.txt",
+   "size": 700,
+   "blob_sha": "d1a1b4850be7f66bd3335a7176a142b8ad9b6c6d"
   },
   {
    "path": "research/000333-美的集团/audit/audit_results.json",
@@ -5679,6 +5743,11 @@
    "path": "scripts/periodic_review.py",
    "size": 42366,
    "blob_sha": "2e7f5c0fff606eb1367a43902b49c37a0825fd23"
+  },
+  {
+   "path": "scripts/pre_sync_check.py",
+   "size": 6133,
+   "blob_sha": "bea5ef8698237dfc1de10a7f75cfbb935ca64df0"
   },
   {
    "path": "scripts/quarterly_update.py",
