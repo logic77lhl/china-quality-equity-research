@@ -58,9 +58,9 @@
 
 ## 6. 提交、工作流与线上验收
 
-- 业务与交接提交：见 `git log -1` / 本节回填（推送后以实际 SHA 为准）。
-- GitHub Actions `daily-delivery.yml`：run ID 与结果待验收后回填。
-- 线上验收：Pages 首页与交接页 HTTP 200 待验收后回填。
+- 公开仓业务与交接提交：`177f518b3f2c24585958f64d9d1e7fc1b3f939ce`（12 文件，`e7e60dcc` → `177f518b`，message `feat(business-mix): v2.6.8 ...`）。
+- GitHub Actions `daily-delivery.yml`：dispatch run **`52125036387`**（headSha `177f518b`），**success**，CI 内 10 项测试通过、Pages 部署成功；CI 未产生新提交，远端 main 保持 `177f518b`（幂等生效）。
+- 线上验收：`https://logic77lhl.github.io/china-quality-equity-research/` **200 / 1,062,906 bytes**（含 `靠什么赚钱`、`id="mix-data"`、`营收主力`、`分产品口径`、`东方财富 F10 主营构成`）；`本期交付/AI协作与交接记录.html` **200 / 365,031 bytes**（`const ENTRY_COUNT = 16;`、`data-eid="20261227-business-mix"`、`显示全部 16 条` 均在）。
 
 ## 7. 遗留问题、风险与建议的下一步
 

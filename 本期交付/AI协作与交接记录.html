@@ -685,9 +685,9 @@ README.md / CHANGELOG.md              # 面向用户/使用者的说明与版本
 
 ## 6. 提交、工作流与线上验收
 
-- 业务与交接提交：见 `git log -1` / 本节回填（推送后以实际 sha 为准）。
-- github actions `daily-delivery.yml`：run id 与结果待验收后回填。
-- 线上验收：pages 首页与交接页 http 200 待验收后回填。
+- 公开仓业务与交接提交：`177f518b3f2c24585958f64d9d1e7fc1b3f939ce`（12 文件，`e7e60dcc` → `177f518b`，message `feat(business-mix): v2.6.8 ...`）。
+- github actions `daily-delivery.yml`：dispatch run **`52125036387`**（headsha `177f518b`），**success**，ci 内 10 项测试通过、pages 部署成功；ci 未产生新提交，远端 main 保持 `177f518b`（幂等生效）。
+- 线上验收：`https://logic77lhl.github.io/china-quality-equity-research/` **200 / 1,062,906 bytes**（含 `靠什么赚钱`、`id=&quot;mix-data&quot;`、`营收主力`、`分产品口径`、`东方财富 f10 主营构成`）；`本期交付/ai协作与交接记录.html` **200 / 365,031 bytes**（`const entry_count = 16;`、`data-eid=&quot;20261227-business-mix&quot;`、`显示全部 16 条` 均在）。
 
 ## 7. 遗留问题、风险与建议的下一步
 
@@ -708,7 +708,7 @@ README.md / CHANGELOG.md              # 面向用户/使用者的说明与版本
 <h3>5. 测试与验证（必须写真实结果）</h3>
 <ul><li><code>python -m unittest discover -s tests -q</code> → <strong>Ran 10 tests ... OK</strong>（含新 test_10）。</li><li>Node 22 <code>new Function()</code> 解析首页内联脚本 → 通过；Chrome headless 截图核对桌面 1100×900 与 390px 手机宽度弹窗，占比条、文字、标签换行均正常。</li><li>金样例（2025 年报分产品）：贵州茅台 茅台酒 86.77% / 其他系列酒 13.19%；宁德时代 动力电池系统 74.70% / 储能电池系统 14.74%；德业股份 储能逆变器 42.68% / 储能电池包 31.35% / 光伏逆变器 8.62% / 热交换器 7.67%；吉比特 自主运营 62.74% / 联合运营 32.18%。</li><li>冻结红线：evidence.jsonl 10 行 <code>verified=0</code>、无 signoff、178 卡、偏好权重 40/25/15/10/10、J 不进分、高股息 v1.2.0 未改。</li></ul>
 <h3>6. 提交、工作流与线上验收</h3>
-<ul><li>业务与交接提交：见 <code>git log -1</code> / 本节回填（推送后以实际 SHA 为准）。</li><li>GitHub Actions <code>daily-delivery.yml</code>：run ID 与结果待验收后回填。</li><li>线上验收：Pages 首页与交接页 HTTP 200 待验收后回填。</li></ul>
+<ul><li>公开仓业务与交接提交：<code>177f518b3f2c24585958f64d9d1e7fc1b3f939ce</code>（12 文件，<code>e7e60dcc</code> → <code>177f518b</code>，message <code>feat(business-mix): v2.6.8 ...</code>）。</li><li>GitHub Actions <code>daily-delivery.yml</code>：dispatch run <strong><code>52125036387</code></strong>（headSha <code>177f518b</code>），<strong>success</strong>，CI 内 10 项测试通过、Pages 部署成功；CI 未产生新提交，远端 main 保持 <code>177f518b</code>（幂等生效）。</li><li>线上验收：<code>https://logic77lhl.github.io/china-quality-equity-research/</code> <strong>200 / 1,062,906 bytes</strong>（含 <code>靠什么赚钱</code>、<code>id=&quot;mix-data&quot;</code>、<code>营收主力</code>、<code>分产品口径</code>、<code>东方财富 F10 主营构成</code>）；<code>本期交付/AI协作与交接记录.html</code> <strong>200 / 365,031 bytes</strong>（<code>const ENTRY_COUNT = 16;</code>、<code>data-eid=&quot;20261227-business-mix&quot;</code>、<code>显示全部 16 条</code> 均在）。</li></ul>
 <h3>7. 遗留问题、风险与建议的下一步</h3>
 <ul><li>数据源为东方财富 F10 归集的年报主营构成，非逐家 PDF 手工核对；个别公司原表分类重叠（前 4 项之和 &gt;100%）已在页面明示「以年报原文为准」。如需进入正式证据台账，仍需按 A–H 流程回原文 S1 签认。</li><li>本批数据为静态快照（2025 年报），不随每日价格自动变化；若后续要随年报季刷新，手工运行 <code>fetch_business_mix.py</code> 并复核 diff 即可。</li><li>回滚方法：revert 本次 v2.6.8 提交，或删除 <code>data/business_mix.json</code> 后重建首页（模板会自动降级为空数据）。</li></ul><p class="ghlink"><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/entries/2026-12-27_workbuddy-kimi_business-mix-v268.md" target="_blank" rel="noopener">在 GitHub 查看本篇原文（entries/2026-12-27_workbuddy-kimi_business-mix-v268.md）↗</a></p></div></details></article><article class="entry" id="entry-20261227-ui-simplify" data-eid="20261227-ui-simplify" data-search="# 页面减负改版（v2.6.7）：降术语密度、压缩默认说明、重排首页与详情排版
 
