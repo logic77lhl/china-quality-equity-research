@@ -61,6 +61,11 @@ h3{margin:0 0 10px;font-size:15px;font-weight:600}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:8px}
 .kpi{background:#fafbfd;border:1px solid var(--line);border-radius:9px;padding:9px 11px}
 .kpi b{display:block;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}.kpi span{color:var(--muted);font-size:11.5px}
+.judge{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line)}
+.judge:last-of-type{border-bottom:0}
+.jlabel{color:var(--muted);font-size:12px}
+.jtext{font-size:13.5px;line-height:1.6}
+.jwarn{background:var(--amberbg);border:1px solid #f3e0be;border-radius:9px;padding:9px 12px;margin-top:8px;border-bottom:0}
 .box{background:#fafbfd;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
 .box h3{margin-bottom:8px}
 .prefhead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:8px}
@@ -429,9 +434,41 @@ function mixHtml(c){
     </details>
   </div>`;
 }
-function body(){
-  const c=cur, k=c.core, ann = range===5 ? c.annual5 : c.annual10;
-  const kpi = [
+function sparkRoe(ann){
+  const ys = (ann||[]).filter(a=>a.roe!=null).slice(-5);
+  if(ys.length<2) return '';
+  const max = Math.max(...ys.map(a=>a.roe), 1), bw=34, gap=48, H=28, W=gap*(ys.length-1)+bw+8;
+  return `<svg viewBox="0 0 ${W} ${H+14}" style="width:${W}px;max-width:100%;height:${H+14}px;display:block;margin-top:5px" role="img" aria-label="近五年盈利趋势">`
+    + ys.map((a,i)=>{const h=Math.max(2,Math.round(a.roe/max*H));
+      return `<rect x="${4+i*gap}" y="${H-h}" width="${bw}" height="${h}" rx="2" fill="var(--blue)" opacity="${(0.5+0.5*a.roe/max).toFixed(2)}"/><text x="${4+i*gap+bw/2}" y="${H+11}" text-anchor="middle" font-size="10" fill="#7a8794">${String(a.y).slice(2)}</text>`;}).join('')
+    + '</svg>';
+}
+function overviewHtml(c,k){
+  const m = M[c.code] || {}, p = m.products || [];
+  const top2 = p.slice(0,2).reduce((s,x)=>s+(x.ratio||0),0);
+  const biz = p.length
+    ? `${esc(p[0].name)} ${num(p[0].ratio,1)}%${p[1]?` + ${esc(p[1].name)} ${num(p[1].ratio,1)}%`:''}${p.length>1?`，前两项占 ${num(top2,1)}%`:''}`
+    : '主营构成暂缺，显示「—」';
+  const a5 = c.annual5 || [], r0 = a5[0], r1 = a5[a5.length-1];
+  const earn = `${k.roe_avg5==null?'盈利数据 —':`近 5 年盈利均值 ${k.roe_avg5}%`}${k.roe_min5!=null?`、最低 ${k.roe_min5}%`:''}${r0&&r1&&r0.rev!=null&&r1.rev!=null?`；营收 ${num(r0.rev,1)} 亿 → ${num(r1.rev,1)} 亿`:''}`;
+  const fin = c.fcf && c.fcf.applicable && c.balance;
+  const cash = [];
+  if(c.payout2025!=null) cash.push(`分红率 ${c.payout2025}%`);
+  if(k.gm2025!=null) cash.push(`毛利率 ${k.gm2025}%`);
+  if(k.netcash5!=null) cash.push(`利润变现金 ${k.netcash5}`);
+  if(fin && c.fcf.fcf_fy!=null) cash.push(`自由现金流 ${num(c.fcf.fcf_fy,2)} 亿${c.fcf.fcf_fy>0?'（为正）':''}`);
+  if(fin && c.balance.net_cash!=null) cash.push(`账上净现金${c.balance.net_cash>0?'为正':'为负'}`);
+  else if(!fin && c.fcf && c.fcf.ocf_fy!=null) cash.push(`经营现金流 ${num(c.fcf.ocf_fy,2)} 亿（金融业口径）`);
+  const quality = cash.join('、') || '数据待补';
+  const price = `${c.pe==null?'市盈率 —':`市盈率 ${num(c.pe,1)} 倍`}${c.pe_pct5==null?'':`，处在近 5 年 ${num(c.pe_pct5,1)}% 的位置`}；价格信号 ${jTag(c.jtag)}（信号 ≠ 买点）`;
+  const d = [
+    ['靠什么赚钱', biz],
+    ['赚钱稳不稳', earn + sparkRoe(a5)],
+    ['回报与质量', quality],
+    ['现在贵不贵', price]
+  ].map(([l,t])=>`<div class="judge"><span class="jlabel">${l}</span><span class="jtext">${t}</span></div>`).join('');
+  const doubt = `<div class="judge jwarn"><span class="jlabel">最该怀疑</span><span class="jtext">${esc(c.verify_point || '—')}${c.q3_trigger?`；季报触发：${esc(c.q3_trigger)}`:''}</span></div>`;
+  const kpis = [
     ['5年盈利 均/低', k.roe_avg5==null?'—':`${k.roe_avg5}% / ${k.roe_min5==null?'—':k.roe_min5+'%'}`,'5年ROE 均值/最低'],
     ['投入回报', k.roic_avg5==null?'—':`${k.roic_avg5}%`,'5年均 ROIC'],
     ['利润变现金', k.netcash5==null?'—':k.netcash5,'利润现金含量(5年)'],
@@ -442,30 +479,23 @@ function body(){
     ['距一年高点', (c.drawdown52 && c.drawdown52.off_high_pct!=null) ? f2pct(c.drawdown52.off_high_pct) : '—']
   ];
   const finLine = `最新季报 ${q3Tag(c.q3)}：营收 ${c.q3_rev==null?'—':c.q3_rev+'亿'}（${c.q3_rev_yoy==null?'—':c.q3_rev_yoy+'%'}），归母 ${c.q3_np==null?'—':c.q3_np+'亿'}（${c.q3_np_yoy==null?'—':c.q3_np_yoy+'%'}）`;
+  return `<div class="box" style="padding:6px 14px 10px">${d}${doubt}</div>
+    <details class="more" style="margin-top:10px;border-top:0"><summary>复核分拆解与更多指标</summary>
+      ${prefHtml(c)}
+      <h3>关键数字</h3><div class="kpis">${kpis.map(([s,v,t])=>`<div class="kpi"${t?` title="${esc(t)}"`:''}><b>${esc(v)}</b><span>${esc(s)}</span></div>`).join('')}</div>
+      <p style="margin-top:10px">${finLine}；收盘 ${c.close==null?'—':c.close+'元'}，日/周/月 J = ${num(c.d)} / ${num(c.w)} / ${num(c.mo)}（${esc(c.jtag)}${c.signal_change&&c.signal_change!=='无变化'?'，'+esc(c.signal_change):''}）。</p>
+      ${c.q3_trigger?`<p>季报触发项：${esc(c.q3_trigger)}</p>`:''}
+    </details>`;
+}
+function body(){
+  const c=cur, k=c.core, ann = range===5 ? c.annual5 : c.annual10;
+  const finLine = `最新季报 ${q3Tag(c.q3)}：营收 ${c.q3_rev==null?'—':c.q3_rev+'亿'}（${c.q3_rev_yoy==null?'—':c.q3_rev_yoy+'%'}），归母 ${c.q3_np==null?'—':c.q3_np+'亿'}（${c.q3_np_yoy==null?'—':c.q3_np_yoy+'%'}）`;
   const dossierHtml = c.dossier ? `<div class="box"><h3>德业股份深研摘要（草稿）</h3>
     <div class="quote"><b>${esc(c.dossier.title)}</b>${c.dossier.three_lines.map((x,i)=>`<div>${i+1}. ${esc(x)}</div>`).join('')}</div>
     <details class="more"><summary>护城河判断与边界</summary><p>${esc(c.dossier.moat_judgement)}</p><p>${esc(c.dossier.boundary)}</p></details></div>` : '';
   let inner = '';
   if(tab==='overview'){
-    const jShort = (c.jtag||'').includes('新低') ? '新低' : (c.jtag||'').includes('超买') ? '偏高'
-      : ((c.jtag||'').includes('超卖') || (c.jtag||'').includes('共振')) ? '偏低' : '中性';
-    const brief = [k.roe_avg5==null?null:`近 5 年盈利 ${k.roe_avg5}%`,
-      k.gm2025==null?null:`毛利率 ${k.gm2025}%`,
-      c.payout2025==null?null:`分红率 ${c.payout2025}%`,
-      `价格信号 ${jShort}`].filter(Boolean).join(' · ');
-    const bm = M[c.code] && M[c.code].products && M[c.code].products[0];
-    inner = `<div class="lead">${esc(brief)}
-      ${bm?`<div style="margin-top:4px">营收主力：${esc(bm.name)} ${num(bm.ratio,1)}%</div>`:''}
-      <details class="more"><summary>完整指标摘要</summary><p>${esc(c.strength)}${c.valuation?` ｜ ${esc(c.valuation)}`:''}</p></details></div>
-      ${prefHtml(c)}
-      <h3>关键数字</h3><div class="kpis">${kpi.slice(0,6).map(([s,v,t])=>`<div class="kpi"${t?` title="${esc(t)}"`:''}><b>${esc(v)}</b><span>${esc(s)}</span></div>`).join('')}</div>
-      <div class="box" style="margin-top:12px"><h3>最该核实的一件事</h3><div class="quote">${esc(c.verify_point || '—')}</div>
-        <details class="more"><summary>更多指标与季报情况</summary>
-          <div class="kpis">${kpi.slice(6).map(([s,v,t])=>`<div class="kpi"${t?` title="${esc(t)}"`:''}><b>${esc(v)}</b><span>${esc(s)}</span></div>`).join('')}</div>
-          <p>${finLine}；收盘 ${c.close==null?'—':c.close+'元'}，日/周/月 J = ${num(c.d)} / ${num(c.w)} / ${num(c.mo)}（${esc(c.jtag)}${c.signal_change&&c.signal_change!=='无变化'?'，'+esc(c.signal_change):''}）。</p>
-          ${c.q3_trigger?`<p>季报触发项：${esc(c.q3_trigger)}</p>`:''}
-        </details>
-      </div>`;
+    inner = overviewHtml(c,k);
   } else if(tab==='business'){
     inner = mixHtml(c);
   } else if(tab==='money'){

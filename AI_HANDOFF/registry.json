@@ -327,6 +327,26 @@
       "status": "已完成并上线（本地 10 项 OK；提交/CI/线上验收见 entry 第 6 节）",
       "tests": "unittest 10 OK；JS 语法检查通过；Chrome headless 桌面+390px 手机视觉核对",
       "redline_checked": true
+    },
+    {
+      "id": "20261228-fundamentals-onepager",
+      "entry_file": "entries/2026-12-28_workbuddy-kimi_fundamentals-onepager-v269.md",
+      "dates": "2026-12-28 06:18 ～ 06:50",
+      "title": "基本面「一眼看懂」改造为一页判断（v2.6.9）",
+      "ai_tool": "WorkBuddy",
+      "model": "Kimi-K3.2-Flash",
+      "device_label": "PC-Windows-WorkBuddy",
+      "evidence_basis": "用户原话「总觉得现在还缺点什么 是股价的k图吗」「如果不是k线还有更好的方式吗 基本面」+ 选择「改造一眼看懂为一页判断」；真实数据原型、截图与11项契约测试",
+      "repos": [
+        "china-quality-equity-research(Public, 页面与交接记录)"
+      ],
+      "commits": {
+        "china-quality-equity-research": "登记提交见 git log -1；CI 与线上验收见 entry 第 6 节"
+      },
+      "summary": "按用户「基本面优先」选择，把「一眼看懂」从散落指标改为五句判断+近5年盈利迷你趋势条：靠什么赚钱、赚钱稳不稳、回报与质量、现在贵不贵、最该怀疑；全部由现有178卡数据自动汇总，不新增抓取；原复核分拆解与8个KPI收进折叠区，金融10家仍只显示经营现金流并标「金融业口径」，价格信号提示改为「信号 ≠ 买点」；新增 test_11，11项契约测试 OK。规则/权重/冻结台账未动。",
+      "status": "已完成并上线（本地 11 项 OK；提交/CI/线上验收见 entry 第 6 节）",
+      "tests": "unittest 11 OK；JS 语法与运行时探针通过；Chrome headless 桌面+390px手机视觉核对",
+      "redline_checked": true
     }
   ]
 }

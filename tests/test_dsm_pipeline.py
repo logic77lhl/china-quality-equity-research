@@ -615,5 +615,15 @@ class DsmPipelineTest(unittest.TestCase):
         self.assertNotIn("mix", pm["weights"])
 
 
+    def test_11_fundamentals_onepager_contract(self):
+        """一眼看懂一页判断：五句基本面板块与趋势条存在，原明细折叠可查、契约字符串不丢。"""
+        index = (REPO / "index.html").read_text(encoding="utf-8")
+        for needle in ("overviewHtml", "sparkRoe", "靠什么赚钱", "赚钱稳不稳",
+                       "回报与质量", "现在贵不贵", "最该怀疑", "复核分拆解与更多指标",
+                       "金融业口径", "信号 ≠ 买点"):
+            self.assertIn(needle, index)
+        self.assertIn("不输出买卖建议、目标价", index)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
