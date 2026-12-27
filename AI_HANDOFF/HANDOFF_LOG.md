@@ -7,6 +7,7 @@
 
 | 参与者身份 | 可考证据 | 参与范围 |
 |---|---|---|
+| 2026-12-27 12:58 ～ 13:15 | WorkBuddy（Kimi-K3.2-Flash） | PC-Windows-WorkBuddy | 第三方独立复核后加固交接链路（v2.6.6）：按用户转贴的第三方复核逐项实测；私有仓补 requirements.txt/pre_sync_check.py/redline-check.yml 并写明清 clone 测试差异（53 passed/13 failed/39 errors，缺 output；本机带 output 105 passed）；公开仓 manifest 脚本严格校验 origin/干净 main/远端 main+tag/实时 private 并新增 2–3KB 精简摘要；build_cards/build_html 幂等+LF、.gitattributes；补齐条目 13 公开 commit/run 与文档对账。 | 已完成并上线（公开仓 run 52061165214 成功；私有仓 db54c82c / tag v2.1.1-research-2026-12-27） | guanqi-research: db54c82c(tag v2.1.1-research-2026-12-27)<br>china-quality-equity-research: 8f3633d8(v2.6.6) / CI 22d73ec6(run 52061165214)；登记提交见 git log -1 | [`2026-12-27_workbuddy-kimi_audit-hardening-v266.md`](entries/2026-12-27_workbuddy-kimi_audit-hardening-v266.md) |
 | **ChatGPT**（具体模型未记录） | `memory/2026-12-23.md` 明写「用户提供的 ChatGPT 资源清单」 | 2026-12-23 初始研究资源清单（后经 WorkBuddy 实测纠错，发现混淆仓与许可问题） |
 | **另一 AI**（工具与模型均未记录，本机日志原话叫「另一 AI」） | `memory/2026-12-24.md` 18:07 进度盘点段 | 2026-12-24 P1 第 3 家盛弘股份 300693 的 A–H 档案、25 条草稿台账与 `research_kit/` 产线初建 |
 | **外部未署名来源**（可能含其他 AI 或人工文章，用户粘贴，无法区分） | 用户对话中粘贴的 12 节《高股息标的介入时机分析提示词》、外部「高股息参考」文本等 | 高股息规则 v1.0 / v1.2 的外部参考思路来源；落地代码均由 WorkBuddy 写 |

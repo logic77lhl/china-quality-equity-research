@@ -1,6 +1,6 @@
 # CURRENT_STATE — 当前真实状态快照（新 AI 开工第一份必读）
 
-> 最后核对时间：**2026-12-27 13:10（北京时间）**，核对基准：公开仓 `v2.6.6`（第三方复核后加固：私有仓依赖与红线检查、manifest 严格校验与摘要、公开仓幂等与 LF 行尾）+ DSM 远端 `2e84283` + **私有仓远端 `db54c82c`（tag `v2.1.1-research-2026-12-27`）**。
+> 最后核对时间：**2026-12-27 13:15（北京时间）**，核对基准：公开仓 `v2.6.6`（第三方复核后加固：私有仓依赖与红线检查、manifest 严格校验与摘要、公开仓幂等与 LF 行尾）+ DSM 远端 `2e84283` + **私有仓远端 `db54c82c`（tag `v2.1.1-research-2026-12-27`）**。
 > **注意时效**：本文件描述的是写入时刻的状态。如果你看到的日期已晚于 2026-12-28，52 周回撤覆盖数等每日指标请以 `data/company_cards.json` 实测和 `registry.json` 最新条目为准，并顺手更新本节。
 
 ## 1. 一句话现状
@@ -35,7 +35,7 @@
 ## 5. 相关仓库与最新提交
 | 仓库 | 可见性 | 远端 HEAD / 关键提交 | 说明 |
 |---|---|---|---|
-| `logic77lhl/china-quality-equity-research` | Public | v2.6.5 文档 `1b5ba12`→`a4f308e`→CI `610a017`（run 52044686009 成功）；v2.6.6 推送后以 `git log -1` 为准 | tag `v2.1.1` = `f95f65a`（旧雷达审计基线） |
+| `logic77lhl/china-quality-equity-research` | Public | v2.6.5 文档 `1b5ba12`→`a4f308e`→CI `610a017`（run 52044686009）；**v2.6.6 加固 `8f3633d8`→CI `22d73ec6`（run 52061165214 成功）**；后续登记提交见 `git log -1` | tag `v2.1.1` = `f95f65a`（旧雷达审计基线） |
 | `logic77lhl/daily-stock-metrics` | Public | `2e84283`（CI 纳入 test_fundamentals）；`baca1ff`（sbc.csv）、`6d4f372`（income+52周） | tag `pre-simplify` = `4858c323`；工作日北京 16:35 外部 cron dispatch 为主触发，3 档 schedule 兜底 |
 | `logic77lhl/guanqi-research` | **Private** | 远端 **`db54c82c6ca016db186058d8e6c812b43f55d8d6`**（tag **`v2.1.1-research-2026-12-27`**；首次补同步 `5911b60` / tag `v2.1.0-research-2026-12-27`） | **已同步并加固**：本地 `research-system/` 含 **1,183** 个跟踪文件、0 未提交积压；新增 `requirements.txt`、`scripts/pre_sync_check.py`、`.github/workflows/redline-check.yml`。`raw/` PDF、`output/` 等仍只在本地不入 GitHub。无私有权限设备先看 `private_repo_summary.json`（约 2–3KB 摘要）再看 `private_repo_manifest.json`（1,183 条路径，不含正文） |
 

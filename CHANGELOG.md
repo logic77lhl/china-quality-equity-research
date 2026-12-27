@@ -8,6 +8,7 @@
   - **幂等与行尾**：`build_cards.py` 除 `generated` 外内容未变时沿用旧 `generated`；`build_html.py` 去掉墙钟时间改为「最新条目时段」；两者写文件固定 `newline="\n"`；新增 `.gitattributes`（`* text=auto eol=lf`）并统一全仓文本为 LF，消除纯时间戳空提交与 CRLF/LF 整文件翻转 diff。
   - **文档对账**：修正公开 README `config/*.json` 路径为 `pipeline/research-system/config/*.json`、补充换机推荐目录树（`github_repo/` 两份旧雷达克隆固定 `v2.1.1`，勿与公开仓 main 混用）与依赖安装/干净 clone 测试说明；补齐条目 `20261227-private-sync-boundary` 的真实公开 commit/CI/run 52044686009 与验收；修正其起止时间；更新 `AUDIT_2026-12-27.md` 第 5 节 P5 陈旧表述；`PROTOCOL.md` 同步纪律加 `--tag` 与校验说明；`CURRENT_STATE.md` 同步到 v2.6.6。
   - `test_09` 扩展：校验 manifest 摘要/精简摘要一致性、tag 与 commit、`README.md`/`CURRENT_STATE.md` 同时含私有 commit 短 sha 与 tag、更宽禁入路径。公开仓单测仍 **9 项 OK**。
+  - 上线：公开仓加固提交 `8f3633d8` → CI run `52061165214`（19s 成功，CI 内 9 项测试 OK）→ 流水线提交 `22d73ec6`（仅 `.cmd` 行尾归一）；私有仓提交 `db54c82c` / tag `v2.1.1-research-2026-12-27`。
 
 ## v2.6.5 — 2026-12-27
 

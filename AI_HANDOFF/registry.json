@@ -265,6 +265,28 @@
       "status": "已完成并上线（私有仓已验证；公开仓 1b5ba12→a4f308e→CI 610a017，run 52044686009 成功）",
       "tests": "私有仓 pytest 105 passed；公开仓 unittest 9 OK（test_09 扩展 manifest 契约）",
       "redline_checked": true
+    },
+    {
+      "id": "20261227-audit-hardening",
+      "entry_file": "entries/2026-12-27_workbuddy-kimi_audit-hardening-v266.md",
+      "dates": "2026-12-27 12:58 ～ 13:15",
+      "title": "第三方独立复核后加固交接链路：私有仓依赖/红线检查、清单校验与摘要、公开仓幂等/LF 行尾（v2.6.6）",
+      "ai_tool": "WorkBuddy",
+      "model": "Kimi-K3.2-Flash",
+      "device_label": "PC-Windows-WorkBuddy",
+      "evidence_basis": "用户转贴第三方只读复核报告（98,162 bytes ×2 相同）+ 本机干净 clone 实测/静态检查/pytest/gh api 远端核验",
+      "repos": [
+        "guanqi-research(Private, 加固推送)",
+        "china-quality-equity-research(Public, 修复上线)"
+      ],
+      "commits": {
+        "guanqi-research": "db54c82c6ca016db186058d8e6c812b43f55d8d6(tag v2.1.1-research-2026-12-27)",
+        "china-quality-equity-research": "8f3633d866(v2.6.6 加固) / CI 22d73ec660(run 52061165214)；登记提交见 git log -1"
+      },
+      "summary": "按第三方复核逐项实测并加固：私有仓补 requirements.txt、scripts/pre_sync_check.py（密钥/禁入路径/台账10行verified=0/语法）、私有 CI redline-check.yml，并如实写明干净 clone 无 output/ 时 pytest 为 53 passed/13 failed/39 errors（带 output/ 才 105 passed）；公开仓 update_private_manifest.py 改为精确 origin、干净 main、--tag 必填且远端 main/tag 同 HEAD、gh api 实时 visibility=private、更宽禁入路径，新增 summary 与 2,567 bytes 的 private_repo_summary.json；build_cards 沿用旧 generated、build_html 去墙钟、新增 .gitattributes 并统一 LF；补齐条目 13 的公开 commit/run/验收、修正 README 路径与 v2.1.1 目录树、AUDIT 第5节 P5 旧表述、CURRENT_STATE。",
+      "status": "已完成并上线（公开仓 8f3633d8 → CI 22d73ec6，run 52061165214 成功；私有仓 db54c82c，tag v2.1.1-research-2026-12-27）",
+      "tests": "私有仓本机 pytest 105 passed（17.82s）；干净 clone 53 passed/13 failed/39 errors（缺 output/）；pre_sync_check --compile OK；公开仓 unittest 9 OK",
+      "redline_checked": true
     }
   ]
 }
