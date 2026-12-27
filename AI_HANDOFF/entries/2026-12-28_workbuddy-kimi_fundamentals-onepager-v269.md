@@ -55,9 +55,9 @@
 
 ## 6. 提交、工作流与线上验收
 
-- 公开仓提交：见 `git log -1`（本节回填实际 SHA）。
-- GitHub Actions `daily-delivery.yml`：run ID 与结果待验收后回填。
-- 线上验收：Pages 首页与交接页 HTTP 200 待验收后回填。
+- 公开仓提交：`c91f143fc01fad68c6f20e7bcddb46a048d74227`（9 文件，`5fa25592` → `c91f143f`，message `feat(overview): v2.6.9 ...`）；回填本节的登记提交见 `git log -1`。
+- GitHub Actions `daily-delivery.yml`：dispatch run **`52181547528`**（headSha `c91f143f`），**success**，CI 内 11 项测试通过、Pages 部署成功；流水线提交 `06e4b8e0`（`daily delivery 2026-12-28 price as_of=2026-12-25`，仅刷新 `本期交付/季度变化-2026Q3.{html,md}`）。
+- 线上验收：`https://logic77lhl.github.io/china-quality-equity-research/` **200 / 1,065,299 bytes**（含 `overviewHtml`、`sparkRoe`、`靠什么赚钱`、`赚钱稳不稳`、`回报与质量`、`现在贵不贵`、`最该怀疑`、`复核分拆解与更多指标`、`信号 ≠ 买点`）；`本期交付/AI协作与交接记录.html` **200 / 383,517 bytes**（`const ENTRY_COUNT = 17;`、`data-eid="20261228-fundamentals-onepager"`、`显示全部 17 条` 均在）。
 
 ## 7. 遗留问题、风险与建议的下一步
 

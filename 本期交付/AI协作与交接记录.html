@@ -683,9 +683,9 @@ README.md / CHANGELOG.md              # 面向用户/使用者的说明与版本
 
 ## 6. 提交、工作流与线上验收
 
-- 公开仓提交：见 `git log -1`（本节回填实际 sha）。
-- github actions `daily-delivery.yml`：run id 与结果待验收后回填。
-- 线上验收：pages 首页与交接页 http 200 待验收后回填。
+- 公开仓提交：`c91f143fc01fad68c6f20e7bcddb46a048d74227`（9 文件，`5fa25592` → `c91f143f`，message `feat(overview): v2.6.9 ...`）；回填本节的登记提交见 `git log -1`。
+- github actions `daily-delivery.yml`：dispatch run **`52181547528`**（headsha `c91f143f`），**success**，ci 内 11 项测试通过、pages 部署成功；流水线提交 `06e4b8e0`（`daily delivery 2026-12-28 price as_of=2026-12-25`，仅刷新 `本期交付/季度变化-2026q3.{html,md}`）。
+- 线上验收：`https://logic77lhl.github.io/china-quality-equity-research/` **200 / 1,065,299 bytes**（含 `overviewhtml`、`sparkroe`、`靠什么赚钱`、`赚钱稳不稳`、`回报与质量`、`现在贵不贵`、`最该怀疑`、`复核分拆解与更多指标`、`信号 ≠ 买点`）；`本期交付/ai协作与交接记录.html` **200 / 383,517 bytes**（`const entry_count = 17;`、`data-eid=&quot;20261228-fundamentals-onepager&quot;`、`显示全部 17 条` 均在）。
 
 ## 7. 遗留问题、风险与建议的下一步
 
@@ -712,7 +712,7 @@ README.md / CHANGELOG.md              # 面向用户/使用者的说明与版本
 <h3>5. 测试与验证（必须写真实结果）</h3>
 <ul><li><code>python -m unittest discover -s tests -q</code> → <strong>Ran 11 tests ... OK</strong>。</li><li>Node 22 <code>new Function()</code> 解析首页内联脚本 → 通过。</li><li>修复一处运行时错误：重构时 body() 中 <code>const kpi</code>/<code>finLine</code> 被移除但 <code>overviewHtml(c,k)</code> 与「钱与风险」仍引用 <code>k</code>/<code>finLine</code>，Chrome headless 注入探针报 <code>ReferenceError: k is not defined</code>；恢复 <code>const c=cur, k=c.core, ann=...</code> 与 <code>finLine</code> 后，探针返回 <code>OK</code>，弹窗正常。</li><li>视觉检查：1100×900 桌面（德业股份 605117、招商银行 600036）与 390px 手机宽度模拟；确认金融业不显示 FCF/净现金、趋势条与五句判断排版正常、边界说明保留。</li><li>冻结红线未动：规则版本、178 卡、偏好权重 40/25/15/10/10、J 不进分、evidence.jsonl 10 行 <code>verified=0</code>、高股息 v1.2.0 均保持原样。</li></ul>
 <h3>6. 提交、工作流与线上验收</h3>
-<ul><li>公开仓提交：见 <code>git log -1</code>（本节回填实际 SHA）。</li><li>GitHub Actions <code>daily-delivery.yml</code>：run ID 与结果待验收后回填。</li><li>线上验收：Pages 首页与交接页 HTTP 200 待验收后回填。</li></ul>
+<ul><li>公开仓提交：<code>c91f143fc01fad68c6f20e7bcddb46a048d74227</code>（9 文件，<code>5fa25592</code> → <code>c91f143f</code>，message <code>feat(overview): v2.6.9 ...</code>）；回填本节的登记提交见 <code>git log -1</code>。</li><li>GitHub Actions <code>daily-delivery.yml</code>：dispatch run <strong><code>52181547528</code></strong>（headSha <code>c91f143f</code>），<strong>success</strong>，CI 内 11 项测试通过、Pages 部署成功；流水线提交 <code>06e4b8e0</code>（<code>daily delivery 2026-12-28 price as_of=2026-12-25</code>，仅刷新 <code>本期交付/季度变化-2026Q3.{html,md}</code>）。</li><li>线上验收：<code>https://logic77lhl.github.io/china-quality-equity-research/</code> <strong>200 / 1,065,299 bytes</strong>（含 <code>overviewHtml</code>、<code>sparkRoe</code>、<code>靠什么赚钱</code>、<code>赚钱稳不稳</code>、<code>回报与质量</code>、<code>现在贵不贵</code>、<code>最该怀疑</code>、<code>复核分拆解与更多指标</code>、<code>信号 ≠ 买点</code>）；<code>本期交付/AI协作与交接记录.html</code> <strong>200 / 383,517 bytes</strong>（<code>const ENTRY_COUNT = 17;</code>、<code>data-eid=&quot;20261228-fundamentals-onepager&quot;</code>、<code>显示全部 17 条</code> 均在）。</li></ul>
 <h3>7. 遗留问题、风险与建议的下一步</h3>
 <ul><li>本轮只改呈现，五句判断全部由既有数据机械生成，未新增人工结论、未写入证据台账。</li><li>后续可选：① 同行业横向位置（ROE / PE / 分红率在同行中的排位）；② 近一年前复权 K 线图（腾讯接口已实测可用，作为独立标签页）；③ 主营构成同比变化。按用户优先级推进，不预设一定做。</li><li>回滚方法：revert 本次 v2.6.9 提交即可回到 v2.6.8 的「一眼看懂」版本。</li></ul><p class="ghlink"><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/entries/2026-12-28_workbuddy-kimi_fundamentals-onepager-v269.md" target="_blank" rel="noopener">在 GitHub 查看本篇原文（entries/2026-12-28_workbuddy-kimi_fundamentals-onepager-v269.md）↗</a></p></div></details></article><article class="entry" id="entry-20261227-business-mix" data-eid="20261227-business-mix" data-search="# 接入主营业务与营收构成（v2.6.8）：178 家 2025 年报分产品占比
 
