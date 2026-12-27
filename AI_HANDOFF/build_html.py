@@ -23,12 +23,12 @@ GH_BLOB = "https://github.com/logic77lhl/china-quality-equity-research/blob/main
 GH_SITE_INDEX = "https://logic77lhl.github.io/china-quality-equity-research/"
 
 CORE_DOCS = [
-    ("state", "当前状态快照（CURRENT_STATE）", "CURRENT_STATE.md"),
-    ("handoff", "时间线索引（HANDOFF_LOG）", "HANDOFF_LOG.md"),
-    ("protocol", "协作规范与红线（PROTOCOL）", "PROTOCOL.md"),
-    ("repomap", "仓库地图与易误读点（REPO_MAP）", "REPO_MAP.md"),
-    ("audit", "2026-12-27 整仓复核报告", "AUDIT_2026-12-27.md"),
-    ("readme", "目录说明（README）", "README.md"),
+    ("state", "当前状态", "CURRENT_STATE.md"),
+    ("handoff", "时间线总表", "HANDOFF_LOG.md"),
+    ("protocol", "规范与红线", "PROTOCOL.md"),
+    ("repomap", "仓库地图", "REPO_MAP.md"),
+    ("audit", "整仓复核报告", "AUDIT_2026-12-27.md"),
+    ("readme", "目录说明", "README.md"),
 ]
 
 
@@ -135,13 +135,13 @@ def build() -> Path:
         doc_sections.append(
             f'<section class="doc-card" id="sec-{key}" data-search="{esc((title + p.read_text(encoding="utf-8")).lower())}">'
             f'<div class="doc-head"><b>{esc(title)}</b><a href="{esc(gh)}" target="_blank" rel="noopener">GitHub 原文 ↗</a></div>'
-            f'<details><summary>展开阅读</summary><div class="md">{body}</div></details></section>'
+            f'<details><summary>展开</summary><div class="md">{body}</div></details></section>'
         )
         nav_items.append(f'<a href="#sec-{key}">{esc(title.split("（")[0])}</a>')
 
     entry_cards = []
-    # 页面展示倒序（最新在最前），registry 保留追加顺序
-    for e in reversed(entries):
+    # 页面展示倒序（最新在最前），默认只显示最近 3 条；registry 保留追加顺序
+    for idx, e in enumerate(reversed(entries)):
         rel = e["entry_file"]
         text = (HERE / rel).read_text(encoding="utf-8")
         body = md_to_html(text)
@@ -154,10 +154,11 @@ def build() -> Path:
         summary = esc(e.get("summary", ""))
         commits = ", ".join(f"{esc(k)}: {esc(v)}" for k, v in (e.get("commits") or {}).items())
         plain = esc(text.lower() + " " + tool.lower() + " " + model.lower() + " " + e["id"].lower())
+        extra = " extra" if idx >= 3 else ""
         card = (
-            f'<article class="entry" id="entry-{esc(e["id"])}" data-eid="{esc(e["id"])}" data-search="{plain}">'
+            f'<article class="entry{extra}" id="entry-{esc(e["id"])}" data-eid="{esc(e["id"])}" data-search="{plain}">'
             f'<details><summary><span class="etitle">{esc(e["title"])}</span>'
-            f'<span class="emet">{dates} ｜ {tool} ｜ {status}</span></summary>'
+            f'<span class="emet">{dates} ｜ {tool}</span></summary>'
             f'<div class="ebody"><div class="badges">'
             f'<span>AI：{tool}</span><span>模型：{model}</span><span>设备：{dev}</span>'
             f'<span class="badge-wide">提交：{commits or "本地/未推送提交"}</span></div>'
@@ -178,9 +179,9 @@ def build() -> Path:
 *{{box-sizing:border-box}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}}
 .wrap{{max-width:980px;margin:0 auto;padding:18px 14px 60px}}
-header.top{{background:linear-gradient(135deg,#173b8f,#1d5fd6);color:#fff;border-radius:14px;padding:20px 18px;margin-bottom:14px}}
-header.top h1{{margin:0 0 6px;font-size:22px}}header.top p{{margin:4px 0;font-size:13px;opacity:.92}}
-header.top a{{color:#fff;text-decoration:underline}}
+header.top{{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:12px;padding:16px 18px;margin-bottom:12px}}
+header.top h1{{margin:0 0 5px;font-size:21px}}header.top p{{margin:3px 0;font-size:12.5px;color:var(--sub)}}
+header.top a{{color:var(--brand);text-decoration:none}}
 .toolbar{{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px}}
 .toolbar input{{width:100%;padding:11px 13px;border:1px solid #cfd8e3;border-radius:10px;font-size:15px;background:#fff}}
 .nav{{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}}
@@ -188,11 +189,11 @@ header.top a{{color:#fff;text-decoration:underline}}
 .nav a.home{{background:#e8f6ef;color:#067647}}
 h2.sec{{font-size:18px;margin:22px 0 10px}}
 .doc-card,.entry{{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}}
-.doc-head{{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;font-size:15px}}
+.doc-head{{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 13px;font-size:14px}}
 .doc-head a,.ghlink a{{color:var(--brand);font-size:12px;text-decoration:none;word-break:break-all}}
 details summary{{cursor:pointer;list-style:none}}
 details summary::-webkit-details-marker{{display:none}}
-.doc-card details summary{{padding:0 14px 12px;color:var(--sub);font-size:13px}}
+.doc-card details summary{{padding:0 13px 9px;color:var(--sub);font-size:12.5px}}
 .entry details summary{{padding:12px 14px}}
 .entry details[open] summary{{border-bottom:1px solid var(--line);background:#fafbff}}
 .etitle{{display:block;font-weight:600;font-size:15px}}
@@ -212,29 +213,40 @@ th,td{{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-ali
 th{{background:#f9fafb}}
 .count{{font-size:12px;color:var(--sub);margin:8px 2px 0}}
 .hidden{{display:none}}
+.entry.extra{{display:none}}
+#elist.showall .entry.extra{{display:block}}
+.morebtn{{border:1px solid var(--line);background:var(--card);color:var(--brand);border-radius:8px;padding:6px 12px;font-size:12.5px;cursor:pointer;margin-left:8px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-  <h1>观企 · AI 协作与交接记录</h1>
-  <p>记录每个 AI（工具/模型/设备）在这个项目上做了什么、怎么做的、改到哪个 commit。适用于多电脑、多手机、多 AI 接手。</p>
-  <p>最新条目时段：{esc(latest_dates)} ｜ 共收录 <b id="n-entry">{len(entries)}</b> 篇任务记录 ｜ <a href="{GH_SITE_INDEX}">返回公司卡片首页</a> ｜ <a href="https://github.com/logic77lhl/china-quality-equity-research/tree/main/AI_HANDOFF" target="_blank" rel="noopener">GitHub 交接目录 ↗</a></p>
+  <h1>观企 · 谁做过什么</h1>
+  <p>按时间倒序查每件事是谁做的、改到哪一步；搜公司名或关键词即可。</p>
+  <p>最新：{esc(latest_dates)} ｜ 共 <b id="n-entry">{len(entries)}</b> 条 ｜ <a href="{GH_SITE_INDEX}">返回公司卡片首页</a> ｜ <a href="https://github.com/logic77lhl/china-quality-equity-research/tree/main/AI_HANDOFF" target="_blank" rel="noopener">GitHub 原文目录 ↗</a></p>
 </header>
 <div class="toolbar">
-  <input id="q" type="search" placeholder="搜索：AI 名称（如 WorkBuddy / ChatGPT）、公司代码（如 600036 / 300693）、任务关键词（SBC / 52周 / v1.2.0）…" oninput="filterAll()">
-  <div class="nav">{"".join(nav_items)}<a class="home" href="#entries">任务条目明细</a></div>
+  <input id="q" type="search" placeholder="搜公司名、代码、AI 名称或关键词" oninput="filterAll()">
+  <div class="nav">{"".join(nav_items)}<a class="home" href="#entries">做事记录</a></div>
   <div class="count" id="cnt"></div>
 </div>
 {"".join(doc_sections)}
-<h2 class="sec" id="entries">任务条目明细（最新在前，点击展开全文）</h2>
+<h2 class="sec" id="entries">做事记录（最新在前）<button class="morebtn" id="showall" onclick="showAll()">显示全部 {len(entries)} 条</button></h2>
 <div id="elist">{"".join(entry_cards)}</div>
 </div>
 <script>
 const ENTRY_COUNT = {len(entries)};
+let userExpanded = false;
+function showAll(){{
+  userExpanded = !userExpanded;
+  document.getElementById('elist').classList.toggle('showall', userExpanded);
+  document.getElementById('showall').textContent = userExpanded ? '只看最近 3 条' : '显示全部 {len(entries)} 条';
+  document.getElementById('cnt').textContent = userExpanded ? '已展开全部 ' + ENTRY_COUNT + ' 条' : '';
+}}
 function filterAll(){{
   const q = document.getElementById('q').value.trim().toLowerCase();
   const terms = q.split(/\\s+/).filter(Boolean);
+  document.getElementById('elist').classList.toggle('showall', !!q || userExpanded);
   let shown = 0;
   document.querySelectorAll('.entry').forEach(el=>{{
     const s = el.getAttribute('data-search') || '';
@@ -242,12 +254,11 @@ function filterAll(){{
     el.classList.toggle('hidden', !ok);
     if(ok){{ shown++; if(q) el.querySelector('details').open = true; }}
   }});
-  if(!q) document.querySelectorAll('.entry details').forEach((d,i)=>{{ if(i>1) d.open=false; }});
   document.querySelectorAll('.doc-card').forEach(el=>{{
     const s = el.getAttribute('data-search') || '';
     el.classList.toggle('hidden', !(terms.every(t=>s.includes(t))));
   }});
-  document.getElementById('cnt').textContent = q ? ('匹配到 ' + shown + ' 篇任务条目') : '提示：默认展开前 2 篇；输入任意关键词可全库搜索并自动展开命中项。';
+  document.getElementById('cnt').textContent = q ? ('匹配 ' + shown + ' 条') : (userExpanded ? '已展开全部 ' + ENTRY_COUNT + ' 条' : '');
 }}
 </script>
 </body>

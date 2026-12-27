@@ -287,6 +287,26 @@
       "status": "已完成并上线（公开仓 8f3633d8 → CI 22d73ec6，run 52061165214 成功；私有仓 db54c82c，tag v2.1.1-research-2026-12-27）",
       "tests": "私有仓本机 pytest 105 passed（17.82s）；干净 clone 53 passed/13 failed/39 errors（缺 output/）；pre_sync_check --compile OK；公开仓 unittest 9 OK",
       "redline_checked": true
+    },
+    {
+      "id": "20261227-ui-simplify",
+      "entry_file": "entries/2026-12-27_workbuddy-kimi_ui-simplify-v267.md",
+      "dates": "2026-12-27 13:20 ～ 14:00",
+      "title": "页面减负改版（v2.6.7）：降术语密度、压缩默认说明、重排首页与详情排版",
+      "ai_tool": "WorkBuddy",
+      "model": "Kimi-K3.2-Flash",
+      "device_label": "PC-Windows-WorkBuddy",
+      "evidence_basis": "用户原话反馈 + 改版前后可见文案计数、9 项 unittest、JS 检查、桌面与 390px 手机截图核对",
+      "repos": [
+        "china-quality-equity-research(Public, 页面与交接记录)"
+      ],
+      "commits": {
+        "china-quality-equity-research": "登记提交见 git log -1；CI 与线上验收见 entry 第 6 节"
+      },
+      "summary": "按用户反馈做页面减负：长口径收进折叠区，季报与价格标签改「正常/留意/需核查」「偏低/新低/偏高/中性」；详情拆 4 标签页并改写口语短标题，内部层级映射为短分类，手机端统计与计数不再溢出；交接页默认只显示最近 3 条，修正 HANDOFF_LOG 第14条错位。业务规则、178 卡数据与冻结台账未动，9 项契约测试 OK。",
+      "status": "已完成并上线（本地 9 项 OK；提交/CI/线上验收见 entry 第 6 节）",
+      "tests": "unittest 9 OK；JS 语法检查通过；Chrome headless 桌面+390px 手机视觉核对",
+      "redline_checked": true
     }
   ]
 }
