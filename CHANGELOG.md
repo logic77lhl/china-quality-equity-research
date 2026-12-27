@@ -1,5 +1,16 @@
 # 变更记录
 
+## v2.6.2 — 2026-12-27
+
+- **高股息 / 股东回报介入复核规则升级 v1.2.0（新增红旗层与隐含要求回报率，不改阈值）**：参考公开红利安全筛查思路，只新增 7 个待解项 flags，**全部落 B2、不新增 D 否决、不改既有阈值/主锚/排序**（每项均可 `enabled=false` 单独禁用）：
+  - `payout_90_100`（2025 分红率 90–100%，13 家，不与 `payout_over_100` 重叠）；`fcf_yield_below_div`（非金融 FCF 收益率 < FY2025 股息率，56 家）；`ocf_below_div_latest`（非金融 2025 单年 OCF ÷ 当年分红 < 1.0，14 家）；`profit_negative`（2025 归母 ≤ 0，0 家）；`leverage_high`（有息负债/归母 >100%，9 家）；`goodwill_high`（商誉/归母 >30%，4 家）；`working_capital_high`（(应收+存货)/营收 >60%，19 家）；金融 10 家不适用后四项与现金流项。
+  - 派生列（每行）：`ocf_cover_fy`、`fcf_payout_fy_pct`、`dps_cv_5y`（175 家非空）、`dps_cagr_5y_pct`（138 家）、`net_debt_to_equity_pct`、`g_used_pct`、`implied_return_pct`、`implied_spread_pp`；CSV 头新增 8 列「2025单年OCF覆盖 / 2025FCF派息率% / DPS5年变异系数 / DPS5年CAGR% / 有息负债/归母% / 隐含回报g% / 隐含要求回报率% / 隐含回报-r_req(pp)」。
+  - **隐含要求回报率** r = 主锚股息率 ×(1+g) + g，g = 5 年实施 DPS CAGR 截断在 [0, 3%]，强周期 g=0；仅与估值提醒 `r_req%`（105 家）对照给 `implied_spread_pp`；176 家可算、105 家可比、82 家隐含回报率低于要求回报率；**不是目标价**。
+  - 判定影响（2026-12-26 快照）：**A 1→0、B1 44→23、B2 91→113、C 13、D 29**；22 家等级变化——600398 海澜之家 A→B2 near（分红率 90.9% 触发 `payout_90_100`），21 家 B1→B2（含双汇发展、华荣股份 2 家 B1 near）；B1 near 6→4（华域汽车 5.98、吉比特 5.81、洪城环境 5.07、中国国贸 5.04）、B1 far 38→19；B2 near 13→16；主锚股息率 ≥6% 仍 12 家（9 家 B2 near、3 家 D）；V1 仍 2 家；新红旗覆盖 82 家（1 个 58 / 2 个 16 / ≥3 个 8），`fcf_yield_below_div` 与 `ocf_below_div_latest` 重叠 14 家。
+  - 差异清单：`research-system/docs/高股息规则v1.2-红旗层-差异清单-2026-12-27.md`（汇总对比、22 家等级变动、新红旗逐项名单、阈值敏感度、隐含要求回报率、派生列覆盖与边界）。
+  - 页面：图例与口径行追加红旗层说明，弹窗新增 2025 单年 OCF 覆盖 / FCF 派息率、DPS 5 年 CV / CAGR、有息负债/归母、隐含要求回报率（标注「非目标价」）KPI。
+- 单测同步：本地 `research-system/tests/test_dividend_review.py`（14 项，新增 `test_07c_red_flags_derived_implied` 覆盖 7 个红旗、派生列、g 截断/强周期 g=0、r_req 对照、金融与无分红边界；105 passed）；仓库 `test_06_dividend_review_contract` 改 v1.2.0（7 tests OK）。
+
 ## v2.6.1 — 2026-12-26
 
 - **高股息 / 股东回报介入复核规则升级 v1.1.0（只换 OCF 口径，不改阈值）**：5 年 OCF 覆盖从「净现比 `cfoToNp` × 归母净利润」估算改为 **现金流量表年度实际经营现金流净额 `NETCASH_OPERATE`**（DSM `_fin_cache/cashflow.csv`，年报 12-31，合并口径）；仅某年度缺失才回退估算并记 `ocf_basis = actual / mixed / est`，CSV 新增「OCF口径」列，summary 新增 `ocf_basis` 分布，页面页脚与卡片弹窗显示口径与年报数（168 家全部 actual、5/5 年报）。

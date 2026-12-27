@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "effective_date": "2026-12-26",
+  "version": "1.2.0",
+  "effective_date": "2026-12-27",
   "title": "观企 · 高股息 / 股东回报标的介入时机复核规则",
   "boundary": "研究复核规则：只输出研究介入条件（A/B/C/D）与条件化观察阈值，不输出买卖建议、目标价、仓位；价格层 KDJ-J 仅记录状态，不参与判定；证据纪律沿用 S1–S4 与 verified=0。",
   "snapshot": {
@@ -111,6 +111,40 @@
     },
     "cyclical_normalized": {
       "desc": "强周期：主锚采用 10 年实施 DPS 中位数（非当年 DPS）"
+    },
+    "payout_90_100": {
+      "enabled": true,
+      "lower_pct": 90.0,
+      "upper_pct": 100.0,
+      "desc": "2025 分红率 90%–100%：利润缓冲薄（>100% 另见 payout_over_100；参考公开红利筛查 90% 红旗，落 B2 待解项）"
+    },
+    "fcf_yield_below_div": {
+      "enabled": true,
+      "desc": "非金融：FCF 收益率（FCF ÷ 总市值）< FY2025 股息率（DPS ÷ 现价），即 FCF 未覆盖当年分红（落 B2）"
+    },
+    "ocf_below_div_latest": {
+      "enabled": true,
+      "max_ratio": 1.0,
+      "desc": "非金融：2025 单年经营现金流净额 ÷ 2025 年度现金分红 < 1.0（5 年累计口径之外的当年失血提示；落 B2）"
+    },
+    "profit_negative": {
+      "enabled": true,
+      "desc": "2025 归母净利润 ≤ 0（盈利为负；落 B2，盈亏年份分红不可持续）"
+    },
+    "leverage_high": {
+      "enabled": true,
+      "int_debt_to_equity_gt_pct": 100.0,
+      "desc": "非金融：有息负债（短借+长借+应付债券+一年内到期）÷ 归母净资产 > 100%；公用事业/地产等重杠杆行业天然偏高，仅作红旗提示（落 B2）"
+    },
+    "goodwill_high": {
+      "enabled": true,
+      "goodwill_to_equity_gt_pct": 30.0,
+      "desc": "非金融：商誉 ÷ 归母净资产 > 30%（减值风险侵蚀分红能力；落 B2）"
+    },
+    "working_capital_high": {
+      "enabled": true,
+      "rec_plus_inv_to_rev_gt_pct": 60.0,
+      "desc": "非金融：(应收账款 + 存货) ÷ 营业收入 > 60%（营运资本占用高、利润含金量待验证；落 B2）"
     }
   },
   "caps": {
@@ -197,6 +231,11 @@
   },
   "changelog": [
     {
+      "version": "1.2.0",
+      "date": "2026-12-27",
+      "change": "新增红旗层 v1.2.0（7 个 flags，只落 B2 待解项，不新增 D 否决、不改既有阈值）：payout_90_100、fcf_yield_below_div、ocf_below_div_latest、profit_negative、leverage_high、goodwill_high、working_capital_high；新增派生列 DPS 5 年 CV/CAGR、有息负债/归母、单年 OCF 覆盖、FCF 派息率与隐含要求回报率 r = D1/P + g（与 r_req 对照，不出价格）。"
+    },
+    {
       "version": "1.1.0",
       "date": "2026-12-26",
       "change": "5 年 OCF 覆盖改用现金流量表实际 NETCASH_OPERATE（缺失年度回退净现比估算并标 ocf_basis）；v1.0 为全估算。阈值与判定顺序不变。"
@@ -206,5 +245,18 @@
       "date": "2026-12-26",
       "change": "初版：A/B1/B2/C/D 五档、V0/V1/V3/V4/V6 否决、缺项封顶 C、待解项 B2。"
     }
-  ]
+  ],
+  "implied_return": {
+    "enabled": true,
+    "growth_cap_pct": 3.0,
+    "growth_floor_pct": 0.0,
+    "cyclic_growth_pct": 0.0,
+    "base": "d1_over_price_plus_g",
+    "desc": "隐含要求回报率 r = D1 ÷ 现价 + g；D1 = 主锚 DPS × (1+g)；g = 5 年实施 DPS CAGR 截断在 [0, 3%]（强周期取 0，因其主锚已是 10 年中位正常化 DPS）。仅与 r_req（105 家估值提醒）对照，不是目标价，不改任何门槛。"
+  },
+  "derived": {
+    "dps_cv_years": 5,
+    "dps_cagr_years": 5,
+    "desc": "DPS 5 年变异系数 = 2021–2025 实施 DPS 总体标准差 ÷ 均值（无均值记 None）；DPS 5 年 CAGR = (DPS2025/DPS2020)^(1/5)-1（首尾须 >0）。"
+  }
 }

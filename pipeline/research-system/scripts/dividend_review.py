@@ -70,9 +70,11 @@ CSV_HEADERS = [
     ("price", "现价"), ("price_watch", "观察阈值(现价≤)"), ("to_watch_pct", "距观察价%"),
     ("y_stress", "压力-20%股息率%"), ("y_deep", "深度-30%股息率%"),
     ("ocf_cover_5y", "5年OCF覆盖"), ("ocf_basis", "OCF口径"), ("ocf_5y_yi", "5年累计OCF(亿)"),
-    ("div_5y_yi", "5年累计分红(亿)"),
+    ("div_5y_yi", "5年累计分红(亿)"), ("ocf_cover_fy", "2025单年OCF覆盖"), ("fcf_payout_fy_pct", "2025FCF派息率%"),
     ("payout_fy", "2025分红率%"), ("div_years_5y", "近5年派现年数"), ("consecutive_years", "连续派现年数"),
     ("gap_years_5y", "近5年中断年数"), ("cuts_ge50_5y", "近5年削减≥50%次数"), ("share_chg_5y_pct", "5年股本变动%"),
+    ("dps_cv_5y", "DPS5年变异系数"), ("dps_cagr_5y_pct", "DPS5年CAGR%"), ("net_debt_to_equity_pct", "有息负债/归母%"),
+    ("g_used_pct", "隐含回报g%"), ("implied_return_pct", "隐含要求回报率%"), ("implied_spread_pp", "隐含回报-r_req(pp)"),
     ("is_cyc", "强周期"), ("is_fin", "金融业"), ("st", "ST"), ("q3", "季报级别"), ("q3_np_yoy", "Q3累计归母同比%"),
     ("q3_rev_yoy", "Q3累计营收同比%"), ("int_debt_ratio", "有息负债率%"), ("int_debt_chg_pp", "有息负债较年初pp"),
     ("pe", "PE-TTM"), ("pe_pct5", "PE5年分位%"), ("val_label", "估值状态"), ("r2", "R2%"), ("r_req", "r_req%"),
@@ -342,6 +344,82 @@ def evaluate(code: str, card: dict, fund_c: dict, divs: list, scan_r: dict, q3_r
     def add(lst, code_, text):
         lst.append({"code": code_, "text": text})
 
+    # ---- v1.2.0 红旗（全部落 flags → B2 待解项；不新增否决）
+    bal_card = card.get("balance") or {}
+    fcf_card = card.get("fcf") or {}
+    npf25 = _f(r25.get("netProfit")) if r25 is not None else None
+    sh25 = _f(r25.get("totalShare")) if r25 is not None else None
+    ocf_fy = (cf_c or {}).get(fy)
+    if ocf_fy is None and r25 is not None:
+        c2n25 = _f(r25.get("cfoToNp"))
+        ocf_fy = c2n25 * npf25 if (c2n25 is not None and npf25 is not None) else None
+    div_fy_total = dps_fy * sh25 if (sh25 and dps_fy > 0) else None
+    ocf_cover_fy = (round(ocf_fy / div_fy_total, 2)
+                    if (not is_fin and ocf_fy is not None and div_fy_total and div_fy_total > 0) else None)
+    fcf_fy = _f(fcf_card.get("fcf_fy"))
+    fcf_payout_fy_pct = (round(div_fy_total / 1e8 / fcf_fy * 100, 1)
+                         if (not is_fin and fcf_fy is not None and fcf_fy > 0 and div_fy_total) else None)
+    fcf_yield_fy = _f(fcf_card.get("fcf_yield"))
+    int_debt_v, parent_eq_v = _f(bal_card.get("int_debt")), _f(bal_card.get("parent_equity"))
+    net_debt_to_equity_pct = (round(int_debt_v / parent_eq_v * 100, 1)
+                              if (not is_fin and int_debt_v is not None and parent_eq_v) else None)
+    gw_to_eq = _f(bal_card.get("goodwill_to_equity"))
+    rec_rev, inv_rev = _f(bal_card.get("receivable_to_rev")), _f(bal_card.get("inventory_to_rev"))
+    f_cfg = flag_cfg
+
+    if payout_fy is not None:
+        c = f_cfg.get("payout_90_100") or {}
+        if c.get("enabled", True) and float(c.get("lower_pct", 90.0)) <= payout_fy <= float(c.get("upper_pct", 100.0)):
+            add(flags, "payout_90_100", f"2025 分红率 {payout_fy}%（90–100% 区间，利润缓冲薄）")
+    if f_cfg.get("profit_negative", {}).get("enabled", True) and npf25 is not None and npf25 <= 0:
+        add(flags, "profit_negative", f"2025 归母净利润 {round(npf25 / 1e8, 2)} 亿 ≤ 0（盈利为负）")
+    if not is_fin:
+        if (f_cfg.get("fcf_yield_below_div", {}).get("enabled", True) and fcf_yield_fy is not None
+                and fcf_yield_fy < (y_fy if y_fy > 0 else 0.0)):
+            add(flags, "fcf_yield_below_div",
+                f"FCF 收益率 {fcf_yield_fy}% < FY2025 股息率 {y_fy}%（FCF 未覆盖当年分红）")
+        if (f_cfg.get("ocf_below_div_latest", {}).get("enabled", True) and ocf_cover_fy is not None
+                and ocf_cover_fy < float(f_cfg.get("ocf_below_div_latest", {}).get("max_ratio", 1.0))):
+            add(flags, "ocf_below_div_latest",
+                f"2025 单年 OCF 覆盖 {ocf_cover_fy} < 1.0（OCF {round((ocf_fy or 0) / 1e8, 1)} 亿 vs 分红 {round((div_fy_total or 0) / 1e8, 1)} 亿）")
+        lv_cfg = f_cfg.get("leverage_high") or {}
+        if (lv_cfg.get("enabled", True) and net_debt_to_equity_pct is not None
+                and net_debt_to_equity_pct > float(lv_cfg.get("int_debt_to_equity_gt_pct", 100.0))):
+            add(flags, "leverage_high", f"有息负债/归母净资产 {net_debt_to_equity_pct}% > 100%")
+        gw_cfg = f_cfg.get("goodwill_high") or {}
+        if (gw_cfg.get("enabled", True) and gw_to_eq is not None
+                and gw_to_eq > float(gw_cfg.get("goodwill_to_equity_gt_pct", 30.0))):
+            add(flags, "goodwill_high", f"商誉/归母净资产 {gw_to_eq}% > 30%")
+        wc_cfg = f_cfg.get("working_capital_high") or {}
+        if wc_cfg.get("enabled", True) and rec_rev is not None and inv_rev is not None:
+            wc_pct = round(rec_rev + inv_rev, 1)
+            if wc_pct > float(wc_cfg.get("rec_plus_inv_to_rev_gt_pct", 60.0)):
+                add(flags, "working_capital_high",
+                    f"(应收+存货)/营收 {wc_pct}% > 60%（应收 {rec_rev}% + 存货 {inv_rev}%）")
+
+    # ---- v1.2.0 派生：DPS 稳定性和隐含要求回报率（D1/P + g；不是目标价）
+    vals5 = [dps_year(divs, y, {impl}) for y in range(fy - 4, fy + 1)]
+    mean5 = sum(vals5) / len(vals5) if vals5 else 0.0
+    dps_cv_5y = round(statistics.pstdev(vals5) / mean5, 2) if mean5 > 0 else None
+    cagr_years = int((cfg.get("derived") or {}).get("dps_cagr_years", 5))
+    dps0 = dps_year(divs, fy - cagr_years, {impl})
+    dps_cagr_5y_pct = (round(((dps_fy / dps0) ** (1.0 / cagr_years) - 1) * 100, 1)
+                       if (dps0 > 0 and dps_fy > 0) else None)
+    imp_cfg = cfg.get("implied_return") or {}
+    if basis == "norm_10y_median":
+        g_used = float(imp_cfg.get("cyclic_growth_pct", 0.0))
+    elif dps_cagr_5y_pct is not None:
+        g_used = min(max(dps_cagr_5y_pct, float(imp_cfg.get("growth_floor_pct", 0.0))),
+                     float(imp_cfg.get("growth_cap_pct", 3.0)))
+    else:
+        g_used = float(imp_cfg.get("growth_floor_pct", 0.0))
+    g_used_pct = round(g_used, 2)
+    implied_return_pct = (round(y_primary * (1 + g_used / 100.0) + g_used, 2)
+                          if (imp_cfg.get("enabled", True) and price and dps_primary and dps_primary > 0) else None)
+    r_req = _f((val_r or {}).get("r_req%"))
+    implied_spread_pp = (round(implied_return_pct - r_req, 2)
+                         if (implied_return_pct is not None and r_req is not None) else None)
+
     # ---- 否决项
     if veto_cfg["V0_NO_DIVIDEND"]["enabled"] and dps_fy <= 0:
         add(vetoes, "V0_NO_DIVIDEND", "2025年度无现金分红（含中期+年度，实施或已通过）")
@@ -440,6 +518,11 @@ def evaluate(code: str, card: dict, fund_c: dict, divs: list, scan_r: dict, q3_r
         "ocf_cover_5y": cover["cover"], "ocf_basis": cover["basis"],
         "ocf_years_actual": cover["n_actual"], "ocf_years_est": cover["n_est"],
         "ocf_5y_yi": cover["ocf_yi"], "div_5y_yi": cover["div_yi"],
+        "ocf_cover_fy": ocf_cover_fy, "fcf_payout_fy_pct": fcf_payout_fy_pct,
+        "dps_cv_5y": dps_cv_5y, "dps_cagr_5y_pct": dps_cagr_5y_pct,
+        "net_debt_to_equity_pct": net_debt_to_equity_pct,
+        "g_used_pct": g_used_pct, "implied_return_pct": implied_return_pct,
+        "implied_spread_pp": implied_spread_pp,
         "payout_fy": payout_fy, "div_years_5y": hist["div_years_5y"],
         "consecutive_years": hist["consecutive_years"], "gap_years_5y": hist["gap_years_5y"],
         "cuts_ge50_5y": hist["cuts_ge50_5y"], "share_chg_5y_pct": share_chg,
@@ -450,7 +533,7 @@ def evaluate(code: str, card: dict, fund_c: dict, divs: list, scan_r: dict, q3_r
         "debt_to_asset": _f(r25.get("liabilityToAsset")) if r25 is not None else None,
         "pe": _f(card.get("pe")), "pe_pct5": _f(card.get("pe_pct5")),
         "val_label": val_info.get("估值状态") or "", "r2": _f(val_info.get("R2%")),
-        "r_req": _f(val_info.get("r_req%")), "spread2": _f(val_info.get("spread2(pp)")),
+        "r_req": r_req, "spread2": _f(val_info.get("spread2(pp)")),
         "val_yield": _f(val_info.get("股息率%")), "val_inst": _f(val_info.get("机构数")),
         "pref_score": (card.get("pref") or {}).get("score"), "pref_rank": (card.get("pref") or {}).get("rank"),
         "scan_yield_12m": _f(scan_r.get("近12月股息率")),
@@ -500,7 +583,9 @@ def summarize(rows: list) -> dict:
             "yield_ge_6": sum(1 for r in rows if r["y_primary"] >= 6.0),
             "veto_by": dict(Counter(v["code"] for r in rows for v in r["vetoes"])),
             "flag_by": dict(Counter(f["code"] for r in rows for f in r["flags"])),
-            "missing_by": dict(Counter(m["code"] for r in rows for m in r["missing"]))}
+            "missing_by": dict(Counter(m["code"] for r in rows for m in r["missing"])),
+            "implied_below_req": sum(1 for r in rows if r.get("implied_spread_pp") is not None
+                                     and r["implied_spread_pp"] < 0)}
 
 
 def write_outputs(rows: list, cfg: dict, out_dir: Path | None = None) -> dict:
@@ -554,7 +639,9 @@ def render_md(payload: dict) -> str:
     A(f"- 主锚股息率 = 主锚 DPS ÷ 现价；观察阈值 = 主锚 DPS ÷ {d['normal_yield_pct']:.0f}%（现价 ≤ 阈值 表示主锚股息率达到正常门槛）。")
     A(f"- 压力：DPS × {d['stress_dps_factor']} 后股息率 ≥ {d['stress_safe_yield_pct']:.0f}%；深度 DPS × {d['deep_dps_factor']} 后 ≥ {d['stress_floor_yield_pct']:.0f}%。")
     A(f"- A 条件：无否决、无缺项、无待解项、主锚股息率 ≥ {d['normal_yield_pct']:.0f}%；B1 = 无否决/无缺项/无待解项但股息率不足；B2 = 存在待解项（季报黄、现金覆盖 0.6–1.0、分红率 >100%、连续派现 <5 年等）；C = 缺项（金融资本、记录不足、季报红未达 V4）；D = 触发 V0 无分红 / V1 现金覆盖 <0.6 / V3 中断≥2 年或削减≥2 次 / V4 季报红且累计归母 ≤-20% / V6 ST。")
-    A(f"- 否决分布：{s['veto_by']}；待解项分布：{s['flag_by']}；缺项分布：{s['missing_by']}；5 年 OCF 口径分布：{s.get('ocf_basis')}（actual=现金流量表实际 NETCASH_OPERATE，mixed/est=缺失年度回退净现比估算）。\n")
+    A(f"- 否决分布：{s['veto_by']}；待解项分布：{s['flag_by']}；缺项分布：{s['missing_by']}；5 年 OCF 口径分布：{s.get('ocf_basis')}（actual=现金流量表实际 NETCASH_OPERATE，mixed/est=缺失年度回退净现比估算）。")
+    A("- **v1.2.0 红旗层（只落 B2 待解项，不新增否决）**：`payout_90_100`（2025 分红率 90–100%，利润缓冲薄）、`fcf_yield_below_div`（FCF 收益率 < FY2025 股息率，FCF 未覆盖当年分红）、`ocf_below_div_latest`（2025 单年 OCF 覆盖 <1.0）、`profit_negative`（2025 归母 ≤0）、`leverage_high`（有息负债/归母净资产 >100%）、`goodwill_high`（商誉/归母 >30%）、`working_capital_high`（(应收+存货)/营收 >60%）；非金融适用后四项与现金流项，阈值均写在规则 `flags` 段，行业差异大，只作复核提示。")
+    A("- **v1.2.0 派生列**：DPS 5 年变异系数（2021–2025 实施 DPS 总体标准差 ÷ 均值）、DPS 5 年 CAGR（2020→2025，首尾须 >0）、有息负债/归母净资产、2025 单年 OCF 覆盖、2025 FCF 派息率；**隐含要求回报率** r = D1/P + g（D1 = 主锚 DPS × (1+g)，g = min(max(5 年 DPS CAGR, 0), 3%)，强周期取 0），仅与 105 家估值提醒的 `r_req` 对照（`implied_below_req` " + str(s.get('implied_below_req')) + " 家），**不是目标价、不改变任何门槛**。\n")
     for title, sub in (("3. A：研究条件齐备", "A"), ("4. B1-near：资产合格、主锚股息率 ≥5% 但不足 6%", "B1n"),
                        ("5. B1-far：资产合格、股息率 <5%", "B1f")):
         L.append(f"## {title}\n")

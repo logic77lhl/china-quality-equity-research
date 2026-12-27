@@ -75,11 +75,11 @@ tbody tr:hover{background:#f2f7ff}
     <div class="row"><b>结论级别（研究介入条件，不是买卖信号）：</b>
       <span class="tag t-green">A 条件齐备</span> 无否决/无缺项/无待解项 且 主锚股息率 ≥ 6%　
       <span class="tag t-blue">B1 价格未到</span> 质量干净，但股息率不足（near ≥5% / far &lt;5%）　
-      <span class="tag t-amber">B2 有待解项</span> 季报黄、现金覆盖 0.6–1.0、分红率 &gt;100%、连续派现 &lt;5 年等　
+      <span class="tag t-amber">B2 有待解项</span> 季报黄、现金覆盖 0.6–1.0、分红率 &gt;100% 或 90–100% 薄缓冲、FCF/单年 OCF 未覆盖分红、高杠杆（有息/归母&gt;100%）、商誉/归母&gt;30%、(应收+存货)/营收&gt;60%、连续派现 &lt;5 年等　
       <span class="tag t-gray">C 观察</span> 缺项：金融缺资本数据、记录不足、季报红未达 V4
       <span class="tag t-red">D 否决</span> V0 无分红 / V1 5年 OCF 覆盖 &lt;0.6 / V3 中断≥2年或削减≥2次 / V4 季报红且累计归母 ≤−20% / V6 ST
     </div>
-    <div class="row"><b>口径：</b>主锚股息率 = 主锚 DPS ÷ 现价（非强周期用 2025 年度含中期+年度 DPS；强周期用近 10 年实施 DPS 中位数）｜观察阈值 = 主锚 DPS ÷ 6%（现价 ≤ 阈值 表示达到正常门槛）｜压力：DPS −20% 后 ≥4%，−30% 后 ≥3%｜5 年 OCF 覆盖 = 近 5 个年度现金流量表经营现金流净额（NETCASH_OPERATE，年报）÷ 同期实施分红总额，缺失年度回退净现比估算并标口径｜TTM 与东财「近12月股息率」仅作对照。</div>
+    <div class="row"><b>口径：</b>主锚股息率 = 主锚 DPS ÷ 现价（非强周期用 2025 年度含中期+年度 DPS；强周期用近 10 年实施 DPS 中位数）｜观察阈值 = 主锚 DPS ÷ 6%（现价 ≤ 阈值 表示达到正常门槛）｜压力：DPS −20% 后 ≥4%，−30% 后 ≥3%｜5 年 OCF 覆盖 = 近 5 个年度现金流量表经营现金流净额（NETCASH_OPERATE，年报）÷ 同期实施分红总额，缺失年度回退净现比估算并标口径｜v1.2.0 红旗只落 B2 待解项、不新增否决；隐含要求回报率 r = D1÷现价 + g（g ≤3%，强周期取 0）仅与 r_req 对照，不是目标价｜TTM 与东财「近12月股息率」仅作对照。</div>
     <div class="row">⚠️ J 信号（KDJ）不参与判定，`J 超卖 ≠ 买点`；本页为研究复核规则输出，不输出买卖建议、目标价或收益预测。</div>
   </div>
 
@@ -220,6 +220,10 @@ function open(code) {
     ['观察阈值（现价≤）', c.price_watch == null ? '—' : `${num(c.price_watch, 2)} 元（距 ${pctS(c.to_watch_pct, 1)}）`],
     ['压力 −20% / 深度 −30%', `${num(c.y_stress, 2)}% / ${num(c.y_deep, 2)}%`],
     ['5年 OCF 覆盖', c.ocf_cover_5y == null ? '—（未计/缺）' : `${num(c.ocf_cover_5y, 2)}（OCF ${num(c.ocf_5y_yi, 1)}亿 / 分红 ${num(c.div_5y_yi, 2)}亿${c.ocf_basis ? '，' + (BASIS[c.ocf_basis] || c.ocf_basis) + ' ' + (c.ocf_years_actual || 0) + '/' + ((c.ocf_years_actual || 0) + (c.ocf_years_est || 0)) + ' 年报' : ''}）`],
+    ['2025 单年 OCF 覆盖 / FCF 派息率', `${c.ocf_cover_fy == null ? '—' : num(c.ocf_cover_fy, 2)} / ${c.fcf_payout_fy_pct == null ? '—' : num(c.fcf_payout_fy_pct, 1) + '%'}`],
+    ['DPS 5年 CV / CAGR', `${c.dps_cv_5y == null ? '—' : num(c.dps_cv_5y, 2)} / ${c.dps_cagr_5y_pct == null ? '—' : pctS(c.dps_cagr_5y_pct, 1)}`],
+    ['有息负债/归母', c.net_debt_to_equity_pct == null ? '—' : `${num(c.net_debt_to_equity_pct, 1)}%`],
+    ['隐含要求回报率（对照 r_req）', c.implied_return_pct == null ? '—' : `${num(c.implied_return_pct, 2)}%（g ${num(c.g_used_pct, 1)}%${c.implied_spread_pp == null ? '' : '，较 r_req ' + pctS(c.implied_spread_pp, 2) + 'pp'}；非目标价）`],
     ['2025 分红率', c.payout_fy == null ? '—' : `${num(c.payout_fy, 1)}%`],
     ['连续派现 / 近5年', `${c.consecutive_years} 年 / ${c.div_years_5y} 年（中断 ${c.gap_years_5y} 年，削减≥50% ${c.cuts_ge50_5y} 次）`],
     ['5年股本变动', c.share_chg_5y_pct == null ? '—' : pctS(c.share_chg_5y_pct, 1)],

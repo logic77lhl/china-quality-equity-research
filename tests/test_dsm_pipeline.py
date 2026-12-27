@@ -144,9 +144,9 @@ class DsmPipelineTest(unittest.TestCase):
         self.assertNotIn("不叠加为单一分数", index)
 
     def test_06_dividend_review_contract(self):
-        """高股息 / 股东回报介入复核（规则 v1.1.0）：A/B/C/D 五档、OCF 用实际值、J 不参与、产物与首页入口一致。"""
+        """高股息 / 股东回报介入复核（规则 v1.2.0）：A/B/C/D 五档、OCF 用实际值、红旗层落 B2、隐含要求回报率仅对照、J 不参与、产物与首页入口一致。"""
         rules = json.loads((RS / "config" / "dividend_review_rules.json").read_text(encoding="utf-8"))
-        self.assertEqual(rules["version"], "1.1.0")
+        self.assertEqual(rules["version"], "1.2.0")
         self.assertIn("NETCASH_OPERATE", rules["ocf"]["source"])
         self.assertEqual(set(rules["ocf"]["basis_labels"]), {"actual", "mixed", "est"})
         d = rules["defaults"]
@@ -159,25 +159,50 @@ class DsmPipelineTest(unittest.TestCase):
         self.assertEqual(rules["dividend"]["report_year"], 2025)
         self.assertIn("KDJ-J", rules["boundary"])
         self.assertIn("不输出买卖建议", rules["boundary"])
+        # v1.2.0：红旗层只落 flags（B2 待解项），否决仍为五个；隐含要求回报率不是目标价
+        self.assertEqual(set(rules["flags"]), {
+            "ocf_cover_weak", "payout_over_100", "q3_yellow", "q3_red_no_veto", "consecutive_lt",
+            "gap_in_5y", "cyclical_normalized", "payout_90_100", "profit_negative",
+            "fcf_yield_below_div", "ocf_below_div_latest", "leverage_high", "goodwill_high",
+            "working_capital_high"})
+        self.assertTrue(rules["implied_return"]["enabled"])
+        self.assertEqual((rules["implied_return"]["growth_cap_pct"], rules["implied_return"]["cyclic_growth_pct"]),
+                         (3.0, 0.0))
+        self.assertIn("不是目标价", rules["implied_return"]["desc"])
+        self.assertEqual(rules["derived"]["dps_cagr_years"], 5)
 
         out = RS / "output" / "dividend_review"
         j = json.loads((out / rules["outputs"]["json"]).read_text(encoding="utf-8"))
-        self.assertEqual(j["meta"]["rule_version"], "1.1.0")
+        self.assertEqual(j["meta"]["rule_version"], "1.2.0")
         s = j["meta"]["summary"]
-        self.assertEqual((s["total"], s["A"], s["B1"], s["B2"], s["C"], s["D"]), (178, 1, 44, 91, 13, 29))
+        self.assertEqual((s["total"], s["A"], s["B1"], s["B2"], s["C"], s["D"]), (178, 0, 23, 113, 13, 29))
         self.assertEqual(s["A"] + s["B1"] + s["B2"] + s["C"] + s["D"], 178)
-        self.assertEqual((s["B1_near"], s["B1_far"], s["B2_near"], s["yield_ge_6"]), (6, 38, 13, 12))
+        self.assertEqual((s["B1_near"], s["B1_far"], s["B2_near"], s["yield_ge_6"]), (4, 19, 16, 12))
         self.assertEqual(s["veto_by"], {"V4_DOWNTREND": 20, "V1_CASH_COVER": 2,
                                         "V3_DIV_INSTABILITY": 5, "V0_NO_DIVIDEND": 3})
         self.assertEqual(s["ocf_basis"], {"actual": 168})
         self.assertEqual(s["flag_by"]["ocf_cover_weak"], 5)
+        self.assertEqual((s["flag_by"]["payout_90_100"], s["flag_by"]["fcf_yield_below_div"],
+                          s["flag_by"]["ocf_below_div_latest"], s["flag_by"]["leverage_high"],
+                          s["flag_by"]["goodwill_high"], s["flag_by"]["working_capital_high"]),
+                         (13, 56, 14, 9, 4, 19))
+        self.assertNotIn("profit_negative", s["flag_by"])
+        self.assertEqual(s["implied_below_req"], 82)
         rows = j["rows"]
         self.assertEqual(len(rows), 178)
         self.assertEqual([r["seq"] for r in rows], list(range(1, 179)))
         by = {r["code"]: r for r in rows}
-        self.assertEqual([(r["code"], r["name"]) for r in rows if r["sub"] == "A"], [("600398", "海澜之家")])
-        self.assertEqual(by["600398"]["grade"], "A")
+        # v1.2.0：当前无 A；海澜之家 600398 分红率 90.9% 触发 payout_90_100 → B2 near
+        self.assertEqual([(r["code"], r["name"]) for r in rows if r["sub"] == "A"], [])
+        self.assertEqual((by["600398"]["grade"], by["600398"]["sub"], by["600398"]["tier"]), ("B", "B2", "near"))
+        self.assertEqual([f["code"] for f in by["600398"]["flags"]], ["payout_90_100"])
         self.assertGreaterEqual(by["600398"]["y_primary"], 6.0)
+        # 派生覆盖：隐含要求回报率 176 可算 / 105 可比 / 82 低于 r_req；新红旗覆盖 82 家
+        new_flags = {"payout_90_100", "profit_negative", "fcf_yield_below_div", "ocf_below_div_latest",
+                     "leverage_high", "goodwill_high", "working_capital_high"}
+        self.assertEqual(sum(1 for r in rows if r["implied_return_pct"] is not None), 176)
+        self.assertEqual(sum(1 for r in rows if r["implied_spread_pp"] is not None), 105)
+        self.assertEqual(sum(1 for r in rows if any(f["code"] in new_flags for f in r["flags"])), 82)
         for r in rows:
             if r["sub"] == "D":
                 self.assertTrue(r["vetoes"], r["code"])
