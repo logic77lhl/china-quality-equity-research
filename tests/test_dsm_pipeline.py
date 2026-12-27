@@ -576,5 +576,44 @@ class DsmPipelineTest(unittest.TestCase):
         self.assertIn("update_private_manifest.py", (hd / "PROTOCOL.md").read_text(encoding="utf-8"))
 
 
+    def test_10_business_mix_contract(self):
+        """主营构成（2025年报分产品/分行业/分地区）：178 卡全覆盖、口径与来源标注、不进偏好分。"""
+        p = REPO / "data" / "business_mix.json"
+        self.assertTrue(p.is_file(), "缺少 data/business_mix.json，请运行 pipeline/card_system/fetch_business_mix.py")
+        mix = json.loads(p.read_text(encoding="utf-8"))
+        self.assertEqual(mix.get("schema_version"), "1.0")
+        self.assertEqual(mix.get("report_date"), "2025-12-31")
+        self.assertIn("东方财富", mix.get("source", ""))
+        self.assertIn("未进入观企偏好分", mix.get("boundary", ""))
+        cards = json.loads((REPO / "data" / "company_cards.json").read_text(encoding="utf-8"))["cards"]
+        by = mix["cards"]
+        self.assertEqual(mix["coverage"]["total"], len(cards))
+        self.assertEqual(len(by), len(cards))
+        for c in cards:
+            m = by[c["code"]]
+            self.assertEqual(m["name"], c["name"], c["code"])
+            self.assertEqual(m["report_date"], "2025-12-31", c["code"])
+            self.assertTrue(m.get("products"), f"{c['code']} 缺分产品构成")
+            self.assertLessEqual(len(m["products"]), 4, c["code"])
+            for item in m["products"]:
+                self.assertIn("name", item) and self.assertIn("revenue_yi", item)
+                self.assertIsInstance(item["ratio"], (int, float))
+                self.assertGreaterEqual(item["ratio"], 0, c["code"])
+                self.assertTrue(item["gpm"] is None or isinstance(item["gpm"], (int, float)))
+            self.assertGreater(m["products"][0]["ratio"], 0, c["code"])
+        # 金样例：2025 年报分产品占比
+        self.assertAlmostEqual(by["600519"]["products"][0]["ratio"], 86.77, delta=0.2)
+        self.assertIn("茅台酒", by["600519"]["products"][0]["name"])
+        self.assertAlmostEqual(by["300750"]["products"][0]["ratio"], 74.70, delta=0.2)
+        self.assertIn("动力电池系统", by["300750"]["products"][0]["name"])
+        self.assertAlmostEqual(by["605117"]["products"][0]["ratio"], 42.68, delta=0.2)
+        self.assertIn("储能逆变器", by["605117"]["products"][0]["name"])
+        index = (REPO / "index.html").read_text(encoding="utf-8")
+        for needle in ("靠什么赚钱", 'id="mix-data"', "分产品口径", "东方财富 F10 主营构成", "未进入观企偏好分"):
+            self.assertIn(needle, index)
+        pm = json.loads((REPO / "data" / "company_cards.json").read_text(encoding="utf-8"))["pref_meta"]
+        self.assertNotIn("mix", pm["weights"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

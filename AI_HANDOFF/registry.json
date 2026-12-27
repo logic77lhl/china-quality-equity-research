@@ -307,6 +307,26 @@
       "status": "已完成并上线（本地 9 项 OK；提交/CI/线上验收见 entry 第 6 节）",
       "tests": "unittest 9 OK；JS 语法检查通过；Chrome headless 桌面+390px 手机视觉核对",
       "redline_checked": true
+    },
+    {
+      "id": "20261227-business-mix",
+      "entry_file": "entries/2026-12-27_workbuddy-kimi_business-mix-v268.md",
+      "dates": "2026-12-27 22:13 ～ 22:45",
+      "title": "接入主营业务与营收构成（v2.6.8）：178 家 2025 年报分产品占比",
+      "ai_tool": "WorkBuddy",
+      "model": "Kimi-K3.2-Flash",
+      "device_label": "PC-Windows-WorkBuddy",
+      "evidence_basis": "用户原话追问 + 东财F10主营构成接口实测、178家全量抓取、10项契约测试与桌面/390px手机截图",
+      "repos": [
+        "china-quality-equity-research(Public, 数据/页面/交接记录)"
+      ],
+      "commits": {
+        "china-quality-equity-research": "登记提交见 git log -1；CI 与线上验收见 entry 第 6 节"
+      },
+      "summary": "按用户要求补齐「公司主营业务 1/2/3/4 与营收占比」：新增 pipeline/card_system/fetch_business_mix.py 抓取东财F10 2025年报主营构成，产出 data/business_mix.json（178/178 分产品、156 分行业、167 分地区，剔除非业务的子项与内部抵减行）；卡片新增「靠什么赚钱」标签页与一眼看懂的「营收主力」一行，展示前4大业务占比/收入/毛利率，标注来源与分类重叠边界；新增 test_10 契约测试，10项全过。规则/权重/178卡台账未改。",
+      "status": "已完成并上线（本地 10 项 OK；提交/CI/线上验收见 entry 第 6 节）",
+      "tests": "unittest 10 OK；JS 语法检查通过；Chrome headless 桌面+390px 手机视觉核对",
+      "redline_checked": true
     }
   ]
 }

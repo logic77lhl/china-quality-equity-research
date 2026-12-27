@@ -75,8 +75,15 @@ details.more[open] summary{margin-bottom:6px}
 .mini{overflow:auto;border:1px solid var(--line);border-radius:9px;margin-top:8px}
 .mini table{font-size:12px}.mini th,.mini td{padding:6px 9px}
 .chart{width:100%;height:200px;display:block;border:1px solid var(--line);border-radius:9px;background:#fff;margin-bottom:8px}
+.mixhead,.mixrow{display:grid;grid-template-columns:minmax(96px,1.2fr) 1.4fr 52px 76px 60px;gap:8px;align-items:center;font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--line)}
+.mixhead{font-size:11.5px;color:var(--muted);padding-top:0}
+.mixrow:last-child{border-bottom:0}
+.mixnm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt{display:block;height:8px;background:#e7edf6;border-radius:4px;overflow:hidden}.mf{display:block;height:100%;background:var(--blue);border-radius:4px}
+.mixr{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.mixv{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
 .boundary{margin-top:14px;padding:9px 12px;background:var(--card);border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:12px}
-@media(max-width:640px){h1{font-size:20px}.hide-s{display:none}.mhead,.tabs,.mbody{padding-left:12px;padding-right:12px}.stats{gap:6px}.stat{min-width:0;flex:1 1 auto;padding:6px 8px}.stat b{font-size:15px}.stat span{font-size:10.5px}.bar{gap:8px}.count{margin-left:0;flex:0 0 100%;text-align:right}.tab{font-size:12px;padding:7px 10px}}
+@media(max-width:640px){h1{font-size:20px}.hide-s{display:none}.mhead,.tabs,.mbody{padding-left:12px;padding-right:12px}.stats{gap:6px}.stat{min-width:0;flex:1 1 auto;padding:6px 8px}.stat b{font-size:15px}.stat span{font-size:10.5px}.bar{gap:8px}.count{margin-left:0;flex:0 0 100%;text-align:right}.tab{font-size:12px;padding:7px 10px}.mixhead,.mixrow{grid-template-columns:minmax(84px,1fr) 1fr 46px 58px 50px;gap:5px;font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -125,6 +132,7 @@ details.more[open] summary{margin-bottom:6px}
     <p><b>价格信号（每日更新，与季报分开看）：</b><span class="tag t-blue">偏低</span> 短线偏冷，可观察　<span class="tag t-purple">新低</span> 日/周/月同时偏冷　<span class="tag t-orange">偏高</span> 短线偏热　<span class="tag t-gray">中性</span> 无明显信号。原口径名：KDJ-J 超卖 / 共振新低 / 超买。</p>
     <p><b>复核分：</b>观企偏好分，仅用于研究复核顺序，非买卖信号。按质量 40% / 估值 25% / 股东回报 15% / 成长 10% / 季报健康 10% 加权；按 178 家里的相对位置计算，缺项按 50 分中性，价格信号不计入。</p>
     <p><b>其他口径：</b>「自由现金流」= 经营收到的现金 − 投入；「账面净现金」= 货币资金 − 有息负债；银行/保险不适用这两项，只展示经营现金流与资产规模；「距一年高点」按近 250 根日线最高/最低算。缺失一律显示「—」，不当 0。</p>
+    <p><b>靠什么赚钱：</b>取自 2025 年报「分产品 / 分行业 / 分地区」主营构成（东方财富 F10 公开财报口径），默认展示收入占比前 4 项；个别公司原表分类有重叠，占比之和可能超过 100%，以年报原文为准。缺失显示「—」。</p>
     <p>价格信号偏低 ≠ 买点；两层信号分开看、不合成一个分数。本页只做研究复核，不输出买卖建议、目标价；证据台账 10 条待核实，不自动改写研究结论。</p>
   </details>
 </div>
@@ -133,6 +141,7 @@ details.more[open] summary{margin-bottom:6px}
   <div class="mhead"><h2 id="mname"></h2><span id="mtags"></span><button class="close" id="close">关闭</button></div>
   <div class="tabs" id="mtabs">
     <button class="tab on" data-tab="overview">一眼看懂</button>
+    <button class="tab" data-tab="business">靠什么赚钱</button>
     <button class="tab" data-tab="money">钱与风险</button>
     <button class="tab" data-tab="history">过去 5 / 10 年财报与分红</button>
     <button class="tab" data-tab="check">要验证的事</button>
@@ -141,8 +150,10 @@ details.more[open] summary{margin-bottom:6px}
 </div></div>
 
 <script id="card-data" type="application/json">__CARDS_JSON__</script>
+<script id="mix-data" type="application/json">__MIX_JSON__</script>
 <script>
 const D = JSON.parse(document.getElementById('card-data').textContent);
+const M = (JSON.parse(document.getElementById('mix-data').textContent) || {}).cards || {};
 const C = D.cards;
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -387,6 +398,37 @@ function riskHtml(c){
     </details>
   </div>`;
 }
+function mixRows(items){
+  if(!items || !items.length) return '<div class="caption">暂无披露，显示「—」。</div>';
+  const max = Math.max(...items.map(x=>x.ratio||0), 1);
+  return `<div class="mixhead"><span>业务</span><span></span><span class="mixv">占比</span><span class="mixv">收入(亿)</span><span class="mixv">毛利率</span></div>`
+    + items.map(x=>`<div class="mixrow" title="${esc(x.name)}">
+      <span class="mixnm">${esc(x.name)}</span>
+      <span class="mt"><span class="mf" style="width:${Math.max(2,Math.min(100,(x.ratio||0)/max*100))}%"></span></span>
+      <span class="mixr">${x.ratio==null?'—':num(x.ratio,1)+'%'}</span>
+      <span class="mixv">${x.revenue_yi==null?'—':num(x.revenue_yi,2)}</span>
+      <span class="mixv">${x.gpm==null?'—':num(x.gpm,1)+'%'}</span>
+    </div>`).join('');
+}
+function mixHtml(c){
+  const m = M[c.code];
+  if(!m || !(m.products||[]).length) return '<div class="box"><h3>靠什么赚钱</h3><div class="caption">这家公司的主营构成暂缺，显示「—」。</div></div>';
+  const p = m.products, label = m.report_label || '2025年报';
+  const brief = `${label}：主营业务收入主要来自「${p[0].name}」${num(p[0].ratio,1)}%${p[1]?`，其次「${p[1].name}」${num(p[1].ratio,1)}%`:''}。`;
+  const more = (m.industries||[]).length || (m.regions||[]).length
+    ? `<details class="more"><summary>分行业 / 分地区</summary>
+        ${(m.industries||[]).length?`<h3>按行业</h3>${mixRows(m.industries)}`:''}
+        ${(m.regions||[]).length?`<h3 style="margin-top:12px">按地区</h3>${mixRows(m.regions)}`:''}
+      </details>` : '';
+  return `<div class="box"><h3>靠什么赚钱</h3><div class="caption">${esc(label)} · 分产品口径 · 东方财富 F10 主营构成</div>
+    <div class="lead" style="margin-bottom:10px">${esc(brief)}</div>
+    ${mixRows(p)}
+    ${more}
+    <details class="more"><summary>口径与边界</summary>
+      <p>收入占比与毛利率来自年报「主营业务分产品 / 分行业 / 分地区情况」表（东方财富 F10 公开财报口径），金额单位亿元；前 4 项按收入占比降序。个别公司原表分类重叠，占比之和可能超过 100%，以年报原文为准；缺失显示「—」，不当 0；未进入观企偏好分。</p>
+    </details>
+  </div>`;
+}
 function body(){
   const c=cur, k=c.core, ann = range===5 ? c.annual5 : c.annual10;
   const kpi = [
@@ -411,7 +453,9 @@ function body(){
       k.gm2025==null?null:`毛利率 ${k.gm2025}%`,
       c.payout2025==null?null:`分红率 ${c.payout2025}%`,
       `价格信号 ${jShort}`].filter(Boolean).join(' · ');
+    const bm = M[c.code] && M[c.code].products && M[c.code].products[0];
     inner = `<div class="lead">${esc(brief)}
+      ${bm?`<div style="margin-top:4px">营收主力：${esc(bm.name)} ${num(bm.ratio,1)}%</div>`:''}
       <details class="more"><summary>完整指标摘要</summary><p>${esc(c.strength)}${c.valuation?` ｜ ${esc(c.valuation)}`:''}</p></details></div>
       ${prefHtml(c)}
       <h3>关键数字</h3><div class="kpis">${kpi.slice(0,6).map(([s,v,t])=>`<div class="kpi"${t?` title="${esc(t)}"`:''}><b>${esc(v)}</b><span>${esc(s)}</span></div>`).join('')}</div>
@@ -422,6 +466,8 @@ function body(){
           ${c.q3_trigger?`<p>季报触发项：${esc(c.q3_trigger)}</p>`:''}
         </details>
       </div>`;
+  } else if(tab==='business'){
+    inner = mixHtml(c);
   } else if(tab==='money'){
     inner = fcfHtml(c) + riskHtml(c) + `<details class="more"><summary>价格信号怎么读</summary><p>${finLine}；价格信号 ${jTag(c.jtag)}（偏低 ≠ 买点）。</p></details>`;
   } else if(tab==='history'){

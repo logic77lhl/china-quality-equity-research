@@ -22,8 +22,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 WORKSPACE = HERE.parent
+REPO = WORKSPACE.parent
 RS = WORKSPACE / "research-system"
 CACHE = Path(os.environ.get("DSM_CARD_CACHE", str(HERE / "_dsm_cache")))
+MIX_PATH = REPO / "data" / "business_mix.json"
 DSM_REPO = "logic77lhl/daily-stock-metrics"
 
 UA = "guanqi-company-cards/1.0"
@@ -760,12 +762,15 @@ def build(offline: bool = False, as_of_override: str = "", out_html: Path | None
         except (ValueError, OSError):
             pass
     jpath.write_text(jtext, encoding="utf-8", newline="\n")
+    mix_text = MIX_PATH.read_text(encoding="utf-8").strip() if MIX_PATH.exists() else "{}"
     tpl = (HERE / "template.html").read_text(encoding="utf-8")
     html = (tpl.replace("__CARDS_JSON__", jtext.replace("</", "<\\/"))
+               .replace("__MIX_JSON__", mix_text.replace("</", "<\\/"))
                .replace("__DIV_LINK__", dividend_link_html()))
     hpath.write_text(html, encoding="utf-8", newline="\n")
     print(json.dumps({"total": out["total"], "fin_covered": out["fin_covered"],
-                      "as_of": dsm_date, "html_bytes": len(html.encode("utf-8"))}, ensure_ascii=False))
+                      "as_of": dsm_date, "mix_embedded": mix_text != "{}",
+                      "html_bytes": len(html.encode("utf-8"))}, ensure_ascii=False))
     return out
 
 
