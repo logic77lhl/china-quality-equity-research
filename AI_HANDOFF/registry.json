@@ -407,6 +407,28 @@
       "status": "已完成并上线（本地 13 项 OK；提交/CI/线上验收见 entry 第 5 节）",
       "tests": "unittest 13 OK；JS 语法检查通过；本地 HTTP + Chrome headless 公告页与简报页桌面/手机截图核对",
       "redline_checked": true
+    },
+    {
+      "id": "20261228-audit-p12-cleanup",
+      "entry_file": "entries/2026-12-28_workbuddy-kimi_audit-p12-cleanup-v270.md",
+      "dates": "2026-12-28 09:05 ～ 09:45",
+      "title": "第三方审计 P1/P2 一次性治理（v2.7.0）：台账口径、草稿上卡、分红封顶、高股息 v1.3.0 与私有测试收口",
+      "ai_tool": "WorkBuddy",
+      "model": "Kimi-K3.2-Flash",
+      "device_label": "PC-Windows-WorkBuddy",
+      "evidence_basis": "第三方审计报告与用户「利用 mcp 先解决一次性」指令；104 台账本地实查、本机 PDF 页文本与接口口径核对、双仓测试与 CI 日志",
+      "repos": [
+        "guanqi-research(Private, 台账/规则/测试/CI)",
+        "china-quality-equity-research(Public, 偏好分/卡片/CI/文档)"
+      ],
+      "commits": {
+        "guanqi-research": "bff71e6ed9beb8155ac6dc3041688bf14d7cbc08",
+        "china-quality-equity-research": "见 entry 第 7 节回填"
+      },
+      "summary": "一次性清掉审计 P1/P2 与工程收口：200 条 S3 fact→claim 加源头与校验红线；查明 28 条页码未过实为接口分红合计口径误标 S1（全库 99 条一并正名 S3/claim）；4 条勘误状态刷新、1609 行 review_status 统一（verified 仍 0）；104 份草稿纯计数摘要挂卡片；五粮液分红>100%回报分封顶 50（金融 50 中性实测反证保留）；高股息 v1.3.0 解锁 9 家纯周期误锁（B1 23→32/B2 113→104）；私有 conftest 分层后干净 26p/79s 云端 CI 过、本机 105p；公开 CI 加鲜度状态与 schedule 兜底；CURRENT_STATE 15 项 OK；两仓本地 git 精确对齐干净。",
+      "status": "已完成并上线（本地 15 项 OK；公开提交/CI/线上验收见 entry 第 7 节回填）",
+      "tests": "公开 unittest 15 OK；私有本机 105 passed；私有干净/CI 26 passed 79 skipped",
+      "redline_checked": true
     }
   ]
 }

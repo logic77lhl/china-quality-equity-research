@@ -62,6 +62,22 @@ def notice_top(notices_map: dict, code: str, n: int = 2) -> str:
     return ("<ul>" + "".join(out) + "</ul>") if out else '<div class="muted">近期公告索引未加载，可在公司卡片「要验证的事」查看。</div>'
 
 
+def freshness_banner() -> str:
+    fp = REPO / "data" / "refresh_status.json"
+    if not fp.exists():
+        return ""
+    try:
+        r = json.loads(fp.read_text(encoding="utf-8"))
+    except Exception:
+        return ""
+    kcov, ncov = r.get("kline_coverage", 0), r.get("notice_coverage", 0)
+    if r.get("kline_stale_vs_price"):
+        return (f'<div class="box" style="background:#fff5e0;border-color:#f0d48a;color:#7a4a00">'
+                f'<b>数据日期提示：</b>{esc(r.get("note"))}（K 线覆盖 {kcov}/178，公告索引覆盖 {ncov}/178）。</div>')
+    return (f'<div class="muted" style="margin-bottom:8px">日 K 截至 {esc(r.get("kline_last_date"))}（覆盖 {kcov}/178）· '
+            f'公告索引最新 {esc(r.get("notice_latest_date"))}（覆盖 {ncov}/178）· 与价格日期 {esc(r.get("price_as_of"))} 同步</div>')
+
+
 def render_html() -> str:
     data = json.loads(CARDS.read_text(encoding="utf-8"))
     s = brief_summary()
@@ -137,6 +153,7 @@ details summary{{cursor:pointer;color:#1d5fd6;font-size:12.5px;margin-top:6px}}
   <div class="stat"><b>{s["changed"]}</b><span>信号较上期变化</span></div>
   <div class="stat"><b>{s["q"]["需核查"]}</b><span>季报需核查</span></div>
 </div>
+{freshness_banner()}
 <div class="box" style="background:#f7faff;border-color:#dce8fb">
   季报层（正常 {s["q"]["正常"]} / 留意 {s["q"]["留意"]} / 需核查 {s["q"]["需核查"]}）与价格层（偏低 {s["p"]["偏低"]}、新低 {s["p"]["新低"]}、偏高 {s["p"]["偏高"]}、中性 {s["p"]["中性"]}、数据不足 {s["p"]["数据不足"]}）<b>分开看，不合成一个分数</b>。
   <br><b>边界：</b>只做研究复核，不输出买卖建议或目标价；价格偏低/新低 ≠ 买点；公告为公开索引，未自动改写正式证据台账。

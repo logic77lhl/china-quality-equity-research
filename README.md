@@ -5,7 +5,7 @@
 > **多电脑 / 多手机 / 多 AI 交接与过程记录（新增）：**
 > - 在线可读总览页（手机直接点）：[本期交付/AI协作与交接记录.html](https://logic77lhl.github.io/china-quality-equity-research/本期交付/AI协作与交接记录.html)
 > - 仓库目录与规则 Markdown：[`AI_HANDOFF/`](https://github.com/logic77lhl/china-quality-equity-research/tree/main/AI_HANDOFF)（新接手 AI 先读 `AI_HANDOFF/CURRENT_STATE.md`、`PROTOCOL.md`、`REPO_MAP.md`、`HANDOFF_LOG.md`）
-> - 相关仓：`logic77lhl/daily-stock-metrics`（Public，数据采集 DSM）、`logic77lhl/guanqi-research`（**Private**，研究执行工作台私有仓，已于 2026-12-27 同步至 `db54c82c` / tag `v2.1.1-research-2026-12-27`；公开仓与私有仓分工详见下方「## 0.」节）
+> - 相关仓：`logic77lhl/daily-stock-metrics`（Public，数据采集 DSM）、`logic77lhl/guanqi-research`（**Private**，研究执行工作台私有仓，已于 2026-12-28 治理同步至 `bff71e6` / tag `v2.1.2-research-2026-12-28`；公开仓与私有仓分工详见下方「## 0.」节）
 > - **MCP 协同（v2.6.12 起）**：已接入 GitHub、腾讯自选股、通达信、智能体邮箱 4 个 MCP。换电脑/手机 AI 优先用 GitHub MCP 直接读写仓库（免本地 `git clone`），用法与行情/公告/邮箱工具的实测约束统一见 [`AI_HANDOFF/PROTOCOL.md`](https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/PROTOCOL.md) 第 7 节。
 
 一页看清「这个名单一共有哪些公司」，点任意一家打开统一公司卡片：五句基本面判断、主营 1/2/3/4 与营收占比、近 10 年技术面 K 线与均线/J 副图（按需加载单股数据）、FCF 与风险、近 5/10 年财报分红、要验证的事（附最新公开公告线索与一键复制 AI 核查指令）。首页「延伸页面」可进入 **高股息介入观察**、**每日复核简报**（随 CI 自动刷新）与 **AI 协作交接记录**；技术面 K 线与公开公告索引已接入 `daily-delivery.yml` 自动日更（带失败回滚护栏，不覆盖成旧数据）。
@@ -20,7 +20,7 @@
 | 定位 | **交付面与在线工作台**：Pages 在线页面、178 家公司汇总卡片、规则配置、每日自动流水线 | **研究执行工作台**：A–H 深研产线源码、公司档案与草稿台账、季度复核计算脚本 |
 | 放什么 | `index.html` 与 `data/company_cards.json`（178 家汇总卡片）；`pipeline/research-system/config/*.json`（价格层/高股息/季报规则）；`pipeline/` 精简产线（含 `dividend_review.py`、`market_review.py` 等）；`本期交付/` 快照；`AI_HANDOFF/` 交接记录与 `private_repo_manifest.json` / `private_repo_summary.json`（私有仓文件目录清单与精简摘要，均不含正文） | `src/`、`tests/`（105 项 pytest）；`scripts/` 完整产线（含 `periodic_review.py` 季报计算、`research_kit/`、`batch_p1_draft.py`、`pre_sync_check.py` 等）；`config/`；`requirements.txt`；`research/<代码>-<名称>/` **104 家公司** A–H 研究档案、`evidence_ledger_draft.jsonl` 草稿台账（`verified=0`）与审计脚本；研究设计与验收 `docs/*.md` |
 | 不放什么 | **故意不放** 104 家完整深研底稿/草稿台账正文、`research_kit` 与 `periodic_review.py` 源码、任何原始 PDF / PDF 全文文本、任何密钥 | **故意不放**（`.gitignore` 强制排除）`research/**/raw/` 原始 PDF 与接口缓存、`research/**/audit/text/` 全文提取、`output/` 本地产物与留档、`docs/screenshots/`、`.venv/`、`.env*`（注：`research/300750-宁德时代/audit/*.txt` 的 17 个小片段是审计摘录，非 PDF 全文，已在私有仓入库） |
-| 当前同步状态（2026-12-27） | 远端 `main` 持续由流水线/AI 提交更新，最新见 `git log -1` | **2026-12-27 完成补同步并加固**：当前 `main` = **`db54c82c6ca016db186058d8e6c812b43f55d8d6`**，标签 **`v2.1.1-research-2026-12-27`**（**1,183** 个跟踪文件；首次补同步 `5911b60` / tag `v2.1.0-research-2026-12-27` 推 1,138 个文本文件前经密钥扫描 0 命中、本机 `pytest` **105 passed**；本次追加 `requirements.txt`、`scripts/pre_sync_check.py`、`.github/workflows/redline-check.yml` 与 README 说明）。此前远端停在 12-24 `ff1afe6`。 |
+| 当前同步状态（2026-12-27） | 远端 `main` 持续由流水线/AI 提交更新，最新见 `git log -1` | **2026-12-27 完成补同步并加固**：当前 `main` = **`bff71e6ed9beb8155ac6dc3041688bf14d7cbc08`**，标签 **`v2.1.2-research-2026-12-28`**（**1,183** 个跟踪文件；首次补同步 `5911b60` / tag `v2.1.0-research-2026-12-27` 推 1,138 个文本文件前经密钥扫描 0 命中、本机 `pytest` **105 passed**；本次追加 `requirements.txt`、`scripts/pre_sync_check.py`、`.github/workflows/redline-check.yml` 与 README 说明）。此前远端停在 12-24 `ff1afe6`。 |
 
 **换电脑 / 换设备怎么拿全：**
 1. 只克隆本公开仓 → 得到在线工作台与全部规则/快照/交接记录，日常卡片使用与规则测算足够；本地跑公开仓单测：`python -m unittest discover -s tests -v`（纯标准库，9 项）。

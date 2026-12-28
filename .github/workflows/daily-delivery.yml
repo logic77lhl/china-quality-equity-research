@@ -3,6 +3,9 @@ name: daily-delivery
 # 由 daily-stock-metrics（DSM）采集完成并写好 DONE 后直接 workflow_dispatch 推过来；
 # 本仓不再轮询 DSM。手动触发同样可用。
 on:
+  schedule:
+    # 兜底档：工作日北京时间 17:30（UTC 09:30）自动补跑；DSM 未推过来时兜底，同数据幂等不产生空提交
+    - cron: "30 9 * * 1-5"
   workflow_dispatch:
     inputs:
       as_of:
@@ -58,6 +61,7 @@ jobs:
         run: |
           python pipeline/card_system/fetch_price_kline.py || (echo "K线刷新未达标，回滚保留旧文件" && git checkout -- data/price_kline.json data/kline || true)
           python pipeline/card_system/fetch_notices.py || (echo "公告刷新未达标，回滚保留旧文件" && git checkout -- data/notices.json || true)
+          python pipeline/card_system/write_refresh_status.py
           python pipeline/card_system/build_brief.py
 
       - name: Offline tests, link check & redlines
@@ -67,7 +71,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html data/company_cards.json data/price_kline.json data/kline data/notices.json 本期交付 data/price_history \
+          git add index.html data/company_cards.json data/price_kline.json data/kline data/notices.json data/refresh_status.json 本期交付 data/price_history \
             pipeline/research-system/output/dividend_review \
             pipeline/research-system/output/daily_status.json \
             pipeline/research-system/output/market_review/market_review_ledger.json \
@@ -99,6 +103,7 @@ jobs:
           cp data/company_cards.json _site/data/
           cp data/price_kline.json _site/data/
           cp data/notices.json _site/data/
+          cp data/refresh_status.json _site/data/
           cp -r data/kline _site/data/
           touch _site/.nojekyll
 

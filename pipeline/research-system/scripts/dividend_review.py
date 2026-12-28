@@ -75,7 +75,7 @@ CSV_HEADERS = [
     ("gap_years_5y", "近5年中断年数"), ("cuts_ge50_5y", "近5年削减≥50%次数"), ("share_chg_5y_pct", "5年股本变动%"),
     ("dps_cv_5y", "DPS5年变异系数"), ("dps_cagr_5y_pct", "DPS5年CAGR%"), ("net_debt_to_equity_pct", "有息负债/归母%"),
     ("g_used_pct", "隐含回报g%"), ("implied_return_pct", "隐含要求回报率%"), ("implied_spread_pp", "隐含回报-r_req(pp)"),
-    ("is_cyc", "强周期"), ("is_fin", "金融业"), ("st", "ST"), ("q3", "季报级别"), ("q3_np_yoy", "Q3累计归母同比%"),
+    ("is_cyc", "强周期"), ("cyclical_note", "周期口径提示"), ("is_fin", "金融业"), ("st", "ST"), ("q3", "季报级别"), ("q3_np_yoy", "Q3累计归母同比%"),
     ("q3_rev_yoy", "Q3累计营收同比%"), ("int_debt_ratio", "有息负债率%"), ("int_debt_chg_pp", "有息负债较年初pp"),
     ("pe", "PE-TTM"), ("pe_pct5", "PE5年分位%"), ("val_label", "估值状态"), ("r2", "R2%"), ("r_req", "r_req%"),
     ("spread2", "spread2(pp)"), ("pref_score", "偏好分"), ("pref_rank", "偏好排名"),
@@ -465,8 +465,8 @@ def evaluate(code: str, card: dict, fund_c: dict, divs: list, scan_r: dict, q3_r
         add(flags, "consecutive_lt", f"连续派现 {hist['consecutive_years']} 年 < 5")
     if hist["gap_years_5y"] == flag_cfg["gap_in_5y"]["min_years"] and hist["gap_years_5y"] < veto_cfg["V3_DIV_INSTABILITY"]["gap_years_5y_ge"]:
         add(flags, "gap_in_5y", f"近5年有 1 年派现中断（{hist['gap_years']}）")
-    if is_cyc:
-        add(flags, "cyclical_normalized", "强周期：主锚用 10 年实施 DPS 中位数（正常化）")
+    # v1.3.0：cyclical_normalized 为口径说明而非质量红旗，写入 cyclical_note 展示，不再触发 B2
+    cyclical_note = "强周期：主锚用 10 年实施 DPS 中位数（正常化）" if is_cyc else ""
 
     # ---- 结论
     if vetoes:
@@ -526,7 +526,7 @@ def evaluate(code: str, card: dict, fund_c: dict, divs: list, scan_r: dict, q3_r
         "payout_fy": payout_fy, "div_years_5y": hist["div_years_5y"],
         "consecutive_years": hist["consecutive_years"], "gap_years_5y": hist["gap_years_5y"],
         "cuts_ge50_5y": hist["cuts_ge50_5y"], "share_chg_5y_pct": share_chg,
-        "is_cyc": is_cyc, "is_fin": is_fin, "st": st,
+        "is_cyc": is_cyc, "cyclical_note": cyclical_note, "is_fin": is_fin, "st": st,
         "q3": q3_level, "q3_np_yoy": q3_np_yoy, "q3_rev_yoy": q3_rev_yoy,
         "q3_np_single": q3_np_single, "q3_np_cum": q3_np_cum, "q3_trigger": q3_trigger,
         "int_debt_ratio": int_debt, "int_debt_chg_pp": int_debt_chg,

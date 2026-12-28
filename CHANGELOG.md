@@ -1,5 +1,16 @@
 # 变更记录
 
+## v2.7.0 — 2026-12-28
+
+- **一次性清理 104 份草稿台账（私有仓 `bff71e6` / tag `v2.1.2-research-2026-12-28`）**：扩展 `assertion_type` 合法类型 `claim`（二手主张）并加校验红线「S3/S4 不得标 fact」；200 条 F02 S3 归集主张由 fact 正名为 claim，99 条（含原 28 条 insufficient）F08 接口合计分红由误标 S1/fact 更正为 S3/claim 并拆清参考页码与合计来源（同步修正生成器 `batch_p1_draft.py` 源头）；宁德时代 4 条已改 statement 的勘误刷新 `audit_status`（原错误归档 `prior_audit_status`）；全部 1609 行 `review_status` 统一；`verified` 恒为 0，正式 10 行台账不动。
+- **104 份草稿进度挂到公开卡片**：新增 `data/draft_summary.json`（仅计数不含正文，104 家）与生成脚本；`build_cards.py` 挂 `draft` 字段与 `research_status` 状态，「要验证的事」显示台账进度；公开 CI 直接读取仓库内摘要，不依赖私有仓访问。
+- **偏好分修复分红透支奖励**：分红率 >100% 时有效分红率按 100% 封顶、回报子分 `ret` 封顶 50 中性（五粮液 ret 96.3→50.0、总分 54.3→47.4），与高股息 `payout_over_100` 红旗对齐；金融 10 家「50 中性压分」经实测为反证（剔除 50 后 10 家分数全降），保留原 `PREF_NEUTRAL=50` 规则并在口径说明中写清。
+- **高股息规则升 v1.3.0（公私同步）**：`cyclical_normalized` 从质量红旗 `flags` 移出改为 `cyclical_note` 展示列，不再一刀切锁 B2；主锚 10 年中位 DPS 与阈值不变。基线由 A0/B1 23/B2 113/C13/D29 变为 **A0/B1 32/B2 104/C13/D29**（9 家零红旗强周期股回到 B1）。`test_06` 基线同步更新。
+- **私有测试摆脱本机 `output/` 与外部快照硬依赖**：新增 `tests/conftest.py` 声明各集成测试所需文件，缺失时显式 skip 并打印缺失路径；私有 CI 新增 `pytest` 测试步骤。干净环境/云端实测 **26 passed, 79 skipped, 0 failed**，本机带产物 **105 passed**；私有 README 更新。
+- **CI 鲜度透明与定时兜底**：新增 `write_refresh_status.py` 生成 `data/refresh_status.json`，简报顶部显式展示 K线/公告日期及是否落后（不再静默用旧数据）；公开仓 `daily-delivery.yml` 增加 `schedule`（工作日 UTC 09:30 / 北京 17:30）兜底触发。
+- **文档与本地 git 收口**：`CURRENT_STATE.md` 原「9 项 OK」更正为 15 项 OK，核对时间与私有提交/tag/规则版本同步；公开与私有本地 git 分支均用离线对象重建精确对齐远端 HEAD 且工作区干净。
+- 新增 `test_14`、`test_15`，共 **15 项公开契约测试全过**。冻结约束仍守：偏好总权重 40/25/15/10/10、J 不进分、min_bars=120、证据台账 10 行 `verified=0`、不输出买卖建议与目标价。
+
 ## v2.6.12 — 2026-12-28
 
 - **接入 4 个外部 MCP（GitHub / 腾讯自选股 / 通达信 / 智能体邮箱）并固化使用规范**：`AI_HANDOFF/PROTOCOL.md` 新增第 7 节（跨设备 GitHub MCP 免 clone 读写与 CI 触发、自选股/通达信 K 线与 KDJ 口径差异、`min_bars=120` 门槛不改、不接目标价卡片、`wenda` 慢且需本地日期过滤、Agent Mail 确认机制与配额、自选股写操作纪律）。

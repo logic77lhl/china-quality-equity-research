@@ -1,27 +1,27 @@
 # CURRENT_STATE — 当前真实状态快照（新 AI 开工第一份必读）
 
-> 最后核对时间：**2026-12-28 09:00（北京时间）**，核对基准：公开仓 `v2.6.12`（MCP 工作流落地：公告核查线索与 AI 核查指令、K线/公告随 CI 自动日更、每日复核简报页、MCP 使用规范；v2.6.11 技术面 10 年 K 线按需加载）+ DSM 远端 `2e84283` + **私有仓远端 `db54c82c`（tag `v2.1.1-research-2026-12-27`）**。
+> 最后核对时间：**2026-12-28 09:39（北京时间）**，核对基准：公开仓 `v2.7.0`（一次性审计收口：台账口径/勘误清理、草稿进度上卡、分红回报封顶、高股息 v1.3.0 强周期解锁、鲜度透明；v2.6.12 MCP 工作流）+ DSM 远端 `2e84283` + **私有仓远端 `bff71e6`（tag `v2.1.2-research-2026-12-28`）**。
 > **注意时效**：本文件描述的是写入时刻的状态。如果你看到的日期已晚于 2026-12-28，52 周回撤覆盖数等每日指标请以 `data/company_cards.json` 实测和 `registry.json` 最新条目为准，并顺手更新本节。
 
 ## 1. 一句话现状
-公开仓已是「观企 · 公司卡片目录」工作台（当前版本 **v2.6.12**，上一业务版本 v2.6.3 引入 income/SBC/52周派生，v2.6.4 建 AI_HANDOFF 交接体系，v2.6.5 补私有仓同步说明，v2.6.6 审计加固，v2.6.7 页面减负，v2.6.8 接入主营构成，v2.6.9 一页基本判断，v2.6.10 独立技术面日 K）：178 家卡片 + 观企偏好分 + FCF/资产负债 + 利息保障/减值/SBC/52周回撤派生 + 高股息 A/B1/B2/C/D 介入复核（规则 v1.2.0），数据由 DSM 每交易日 16:35 采集后自动推送构建并部署 GitHub Pages。**私有研究仓 `guanqi-research` 已于 2026-12-27 完成补同步并加固**（远端 commit `db54c82c`，tag `v2.1.1-research-2026-12-27`），两仓分工与哪些内容不进 GitHub 见公开仓 `README.md`「## 0.」节与 `REPO_MAP.md`。老的 v2.1.1 估值雷达仓库结构保留在 tag `v2.1.1`（`f95f65a`）。
+公开仓已是「观企 · 公司卡片目录」工作台（当前版本 **v2.7.0**，上一业务版本 v2.6.3 引入 income/SBC/52周派生，v2.6.4 建 AI_HANDOFF 交接体系，v2.6.5 补私有仓同步说明，v2.6.6 审计加固，v2.6.7 页面减负，v2.6.8 接入主营构成，v2.6.9 一页基本判断，v2.6.10 独立技术面日 K）：178 家卡片 + 观企偏好分 + FCF/资产负债 + 利息保障/减值/SBC/52周回撤派生 + 高股息 A/B1/B2/C/D 介入复核（规则 v1.2.0），数据由 DSM 每交易日 16:35 采集后自动推送构建并部署 GitHub Pages。**私有研究仓 `guanqi-research` 已于 2026-12-27 完成补同步并加固**（远端 commit `bff71e6`，tag `v2.1.2-research-2026-12-28`），两仓分工与哪些内容不进 GitHub 见公开仓 `README.md`「## 0.」节与 `REPO_MAP.md`。老的 v2.1.1 估值雷达仓库结构保留在 tag `v2.1.1`（`f95f65a`）。
 
 ## 2. 版本与规则一览（改规则必须同步这里与测试）
 
 | 项目 | 当前版本 / 配置 | 关键口径与基线数字 | 校验位置 |
 |---|---|---|---|
-| 观企仓库版本（CHANGELOG） | **v2.6.12**（2026-12-28） | v2.6.4 建交接体系；v2.6.5 私有仓补同步；v2.6.6 审计加固；v2.6.7 页面减负；v2.6.8 接入 178 家 2025 年报主营构成；v2.6.9 「一眼看懂」改五句基本判断；v2.6.10 新增独立「技术面」日 K 标签页（只增呈现，不进偏好分）；业务最新 v2.6.3 | `CHANGELOG.md` |
+| 观企仓库版本（CHANGELOG） | **v2.7.0**（2026-12-28） | v2.6.4 建交接体系；v2.6.5 私有仓补同步；v2.6.6 审计加固；v2.6.7 页面减负；v2.6.8 接入 178 家 2025 年报主营构成；v2.6.9 「一眼看懂」改五句基本判断；v2.6.10 新增独立「技术面」日 K 标签页（只增呈现，不进偏好分）；业务最新 v2.6.3 | `CHANGELOG.md` |
 | 观企偏好分 | 质量 40 / 估值 25 / 股东回报 15 / 成长 10 / 季报健康 10（%） | 178 家内百分位加权，缺失 50 中性，**J 不进分** | `pref_meta` / `test_05` |
 | 价格层规则 `market_review_rules.json` | **v2.0.0** | KDJ(9,3,3)、`min_bars=120`；日 J<20 超卖 / J<0 共振新低 / J>80 超买；无月线周线红黄绿 | `test_01` / `test_02` |
 | 季报三色规则 `review_rules.json` | **v1.0.0**（本次已补入公开仓 `pipeline/research-system/config/`） | 红：ST/累计归母≤-30%/单季亏损/单季同比≤-50%；黄：累计归母≤-10% 等 8 项 | `output/periodic_review/季报复核-2026Q3.json` |
-| 高股息规则 `dividend_review_rules.json` | **v1.2.0** | **A 0 / B1 23（near 4 / far 19）/ B2 113（near 16）/ C 13 / D 29**；`ocf_basis={"actual":168}`；`implied_below_req=82`；V1=2（688213、301200） | `test_06` / `dividend_review.py` |
+| 高股息规则 `dividend_review_rules.json` | **v1.3.0** | **A 0 / B1 32（near 6 / far 26）/ B2 104（near 14）/ C 13 / D 29**（v1.3.0 解锁 9 家纯周期误锁 B2；阈值/否决未变）；`ocf_basis={"actual":168}`；`implied_below_req=82`；V1=2（688213、301200） | `test_06` / `dividend_review.py` |
 
 ## 3. 冻结红线实测（2026-12-27 在干净克隆上核对）
 - 证据台账 `pipeline/research-system/data/evidence.jsonl`：**10 行，verified 全为 0**；`evidence_signoff.jsonl` **不存在**。
 - 任务队列 `pipeline/research-system/output/research_queue.json`：`total=146`、`combined_total=205`（146 初筛 + 59 P1）。
 - 公司卡片 `data/company_cards.json`：`total=178`，`as_of="2026-12-25"`、`price_as_of="2026-12-25"`；`research_status` = 163 家「未研究」+ 15 家「已入总单」；德业股份 605117 带草稿 dossier。
 - 测试基线（本次核对实跑）：
-  - 公开仓 `python -m unittest discover -s tests -v`：**9 项 OK**（原 8 项 + 本次新增 `test_09_ai_handoff_contract`）。
+  - 公开仓 `python -m unittest discover -s tests -v`：**15 项 OK**（含 test_09 交接契约、test_10 主营、test_11 一页判断、test_12 技术面按需加载、test_13 公告/简报/MCP、test_14 草稿摘要与分红封顶、test_15 鲜度透明与定时兜底）。
   - 本地私有仓工作区 `research-system` 的 `pytest tests -q`：**105 passed**（本机有 `output/` 产物）；**干净 clone（无 `output/`）实测 53 passed / 13 failed / 39 errors**，失败/报错均为缺本地 `output/`，换机要跑全套需拷贝或重建 `output/`（私有仓 README 已写明）。私有仓静态检查 `python scripts/pre_sync_check.py --compile`：**OK**（干净 clone 可跑，私有仓 CI `redline-check.yml` 自动执行）。
   - DSM 本地 clone `tests/test_fundamentals.py`：**69 项通过**；DSM `daily.yml` CI 回归测试步骤共跑 **11 个测试脚本**（原 10 个 + 本次新纳入的 `test_fundamentals.py`）。
 
@@ -37,7 +37,7 @@
 |---|---|---|---|
 | `logic77lhl/china-quality-equity-research` | Public | v2.6.5 文档 `1b5ba12`→`a4f308e`→CI `610a017`（run 52044686009）；**v2.6.6 加固 `8f3633d8`→CI `22d73ec6`（run 52061165214 成功）**；后续登记提交见 `git log -1` | tag `v2.1.1` = `f95f65a`（旧雷达审计基线） |
 | `logic77lhl/daily-stock-metrics` | Public | `2e84283`（CI 纳入 test_fundamentals）；`baca1ff`（sbc.csv）、`6d4f372`（income+52周） | tag `pre-simplify` = `4858c323`；工作日北京 16:35 外部 cron dispatch 为主触发，3 档 schedule 兜底 |
-| `logic77lhl/guanqi-research` | **Private** | 远端 **`db54c82c6ca016db186058d8e6c812b43f55d8d6`**（tag **`v2.1.1-research-2026-12-27`**；首次补同步 `5911b60` / tag `v2.1.0-research-2026-12-27`） | **已同步并加固**：本地 `research-system/` 含 **1,183** 个跟踪文件、0 未提交积压；新增 `requirements.txt`、`scripts/pre_sync_check.py`、`.github/workflows/redline-check.yml`。`raw/` PDF、`output/` 等仍只在本地不入 GitHub。无私有权限设备先看 `private_repo_summary.json`（约 2–3KB 摘要）再看 `private_repo_manifest.json`（1,183 条路径，不含正文） |
+| `logic77lhl/guanqi-research` | **Private** | 远端 **`bff71e6ed9beb8155ac6dc3041688bf14d7cbc08`**（tag **`v2.1.2-research-2026-12-28`**；首次补同步 `5911b60` / tag `v2.1.0-research-2026-12-27`） | **已同步并治理台账/测试/高股息规则**：本地 `research-system/` 含 **1,183** 个跟踪文件、0 未提交积压；新增 `requirements.txt`、`scripts/pre_sync_check.py`、`.github/workflows/redline-check.yml`。`raw/` PDF、`output/` 等仍只在本地不入 GitHub。无私有权限设备先看 `private_repo_summary.json`（约 2–3KB 摘要）再看 `private_repo_manifest.json`（1,183 条路径，不含正文） |
 
 ## 6. 进行中任务登记（正在做但还没写完 handoff 的活；开工前先扫这里避免撞车）
 > 格式：`开始时间 | ai_tool/model | device_label | 正在改的文件/范围`

@@ -144,9 +144,9 @@ class DsmPipelineTest(unittest.TestCase):
         self.assertNotIn("不叠加为单一分数", index)
 
     def test_06_dividend_review_contract(self):
-        """高股息 / 股东回报介入复核（规则 v1.2.0）：A/B/C/D 五档、OCF 用实际值、红旗层落 B2、隐含要求回报率仅对照、J 不参与、产物与首页入口一致。"""
+        """高股息 / 股东回报介入复核（规则 v1.3.0）：A/B/C/D 五档、OCF 用实际值、红旗层落 B2、隐含要求回报率仅对照、J 不参与、产物与首页入口一致。"""
         rules = json.loads((RS / "config" / "dividend_review_rules.json").read_text(encoding="utf-8"))
-        self.assertEqual(rules["version"], "1.2.0")
+        self.assertEqual(rules["version"], "1.3.0")
         self.assertIn("NETCASH_OPERATE", rules["ocf"]["source"])
         self.assertEqual(set(rules["ocf"]["basis_labels"]), {"actual", "mixed", "est"})
         d = rules["defaults"]
@@ -162,7 +162,7 @@ class DsmPipelineTest(unittest.TestCase):
         # v1.2.0：红旗层只落 flags（B2 待解项），否决仍为五个；隐含要求回报率不是目标价
         self.assertEqual(set(rules["flags"]), {
             "ocf_cover_weak", "payout_over_100", "q3_yellow", "q3_red_no_veto", "consecutive_lt",
-            "gap_in_5y", "cyclical_normalized", "payout_90_100", "profit_negative",
+            "gap_in_5y", "payout_90_100", "profit_negative",
             "fcf_yield_below_div", "ocf_below_div_latest", "leverage_high", "goodwill_high",
             "working_capital_high"})
         self.assertTrue(rules["implied_return"]["enabled"])
@@ -173,11 +173,12 @@ class DsmPipelineTest(unittest.TestCase):
 
         out = RS / "output" / "dividend_review"
         j = json.loads((out / rules["outputs"]["json"]).read_text(encoding="utf-8"))
-        self.assertEqual(j["meta"]["rule_version"], "1.2.0")
+        self.assertEqual(j["meta"]["rule_version"], "1.3.0")
         s = j["meta"]["summary"]
-        self.assertEqual((s["total"], s["A"], s["B1"], s["B2"], s["C"], s["D"]), (178, 0, 23, 113, 13, 29))
+        self.assertEqual((s["total"], s["A"], s["B1"], s["B2"], s["C"], s["D"]), (178, 0, 32, 104, 13, 29))
+        self.assertNotIn("cyclical_normalized", s["flag_by"])
         self.assertEqual(s["A"] + s["B1"] + s["B2"] + s["C"] + s["D"], 178)
-        self.assertEqual((s["B1_near"], s["B1_far"], s["B2_near"], s["yield_ge_6"]), (4, 19, 16, 12))
+        self.assertEqual((s["B1_near"], s["B1_far"], s["B2_near"], s["yield_ge_6"]), (6, 26, 14, 12))
         self.assertEqual(s["veto_by"], {"V4_DOWNTREND": 20, "V1_CASH_COVER": 2,
                                         "V3_DIV_INSTABILITY": 5, "V0_NO_DIVIDEND": 3})
         self.assertEqual(s["ocf_basis"], {"actual": 168})
@@ -192,7 +193,10 @@ class DsmPipelineTest(unittest.TestCase):
         self.assertEqual(len(rows), 178)
         self.assertEqual([r["seq"] for r in rows], list(range(1, 179)))
         by = {r["code"]: r for r in rows}
-        # v1.2.0：当前无 A；海澜之家 600398 分红率 90.9% 触发 payout_90_100 → B2 near
+        # v1.3.0：9 家零红旗强周期公司因不再被口径标签误锁而由 B2 回到 B1
+        for mc in ("600546", "601919", "601001", "601225", "601298", "000933", "600989", "002648", "601899"):
+            self.assertEqual(by[mc]["sub"], "B1", mc)
+        # 海澜之家 600398 分红率 90.9% 触发 payout_90_100 → B2 near
         self.assertEqual([(r["code"], r["name"]) for r in rows if r["sub"] == "A"], [])
         self.assertEqual((by["600398"]["grade"], by["600398"]["sub"], by["600398"]["tier"]), ("B", "B2", "near"))
         self.assertEqual([f["code"] for f in by["600398"]["flags"]], ["payout_90_100"])
@@ -716,6 +720,58 @@ class DsmPipelineTest(unittest.TestCase):
 
         pm = json.loads((REPO / "data" / "company_cards.json").read_text(encoding="utf-8"))["pref_meta"]
         self.assertNotIn("notice", pm["weights"])
+
+
+
+    def test_14_draft_summary_and_payout_cap_contract(self):
+        """104 份草稿进度摘要挂接（仅计数不含正文）+ 分红率>100%回报分封顶与 compute_pref 一致性。"""
+        dp = REPO / "data" / "draft_summary.json"
+        self.assertTrue(dp.is_file(), "缺少 data/draft_summary.json")
+        raw = dp.read_text(encoding="utf-8")
+        self.assertNotIn("statement", raw)
+        self.assertNotIn("locator", raw)
+        ds = json.loads(raw)
+        self.assertEqual(ds["companies_count"], 104)
+        self.assertIn("verified=0", ds["boundary"])
+        cards = json.loads((REPO / "data" / "company_cards.json").read_text(encoding="utf-8"))["cards"]
+        self.assertEqual(len(cards), 178)
+        hit = 0
+        for c in cards:
+            if c["code"] in ds["companies"]:
+                hit += 1
+                self.assertEqual(c.get("research_status"), "草稿台账待人工签认", c["code"])
+                self.assertEqual(c["draft"]["records"], ds["companies"][c["code"]]["records"], c["code"])
+                self.assertEqual(c["draft"]["verified"], 0, c["code"])
+            if c.get("payout2025") is not None and c["payout2025"] > 100.0:
+                self.assertLessEqual(c["pref"]["parts"]["ret"], 50.0, c["code"])
+        self.assertEqual(hit, 104)
+        # 五粮液分红率 223.6% 不再拿 96 分回报奖励
+        wly = next(c for c in cards if c["code"] == "000858")
+        self.assertEqual(wly["pref"]["parts"]["ret"], 50.0)
+        self.assertLess(wly["pref"]["score"], 50.0)
+        # build_cards.compute_pref 离线重算与卡片 pref 完全一致（防 DSM CI 重算漂移）
+        sys.path.insert(0, str(REPO / "pipeline" / "card_system"))
+        import build_cards as BC
+        rep = BC.compute_pref(cards)
+        for c in cards:
+            self.assertEqual(rep[c["code"]]["score"], c["pref"]["score"], c["code"])
+
+
+
+    def test_15_freshness_transparency_and_schedule_contract(self):
+        """K线/公告鲜度状态显式落盘与简报披露，公开仓含 GitHub schedule 兜底档。"""
+        rp = REPO / "data" / "refresh_status.json"
+        self.assertTrue(rp.is_file(), "缺少 data/refresh_status.json")
+        r = json.loads(rp.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(r["kline_coverage"], 170)
+        self.assertGreaterEqual(r["notice_coverage"], 170)
+        self.assertIn("boundary", r)
+        self.assertIsInstance(r["kline_stale_vs_price"], bool)
+        yml = (REPO / ".github" / "workflows" / "daily-delivery.yml").read_text(encoding="utf-8")
+        for needle in ("schedule:", 'cron: "30 9 * * 1-5"', "write_refresh_status.py", "data/refresh_status.json"):
+            self.assertIn(needle, yml)
+        brief = (REPO / "本期交付" / "每日复核简报.html").read_text(encoding="utf-8")
+        self.assertIn("日 K 截至", brief) if not r["kline_stale_vs_price"] else self.assertIn("数据日期提示", brief)
 
 
 if __name__ == "__main__":

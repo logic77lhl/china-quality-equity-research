@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "effective_date": "2026-12-27",
   "title": "观企 · 高股息 / 股东回报标的介入时机复核规则",
   "boundary": "研究复核规则：只输出研究介入条件（A/B/C/D）与条件化观察阈值，不输出买卖建议、目标价、仓位；价格层 KDJ-J 仅记录状态，不参与判定；证据纪律沿用 S1–S4 与 verified=0。",
@@ -8,7 +8,7 @@
     "q3_review": "2026Q3",
     "valuation_as_of": "2026-12-24",
     "scan_as_of": "2026-12-26",
-    "note": "规则以本快照为口径基准；换快照重跑须同步更新 output/dividend_review 产物与单测。"
+    "note": "规则 v1.3.0：阈值与快照基准不变，仅修正强周期口径标签误触发 B2 的问题；重跑产物同步更新。"
   },
   "defaults": {
     "normal_yield_pct": 6.0,
@@ -44,7 +44,7 @@
       "years": 10,
       "method": "median_of_implemented_annual_dps_with_payout",
       "applies_to": "强周期行业=True",
-      "desc": "强周期主锚 DPS = 近 10 个年度（2016–2025）中有实际派现年度（实施分配）每股分红的中位数；非强周期主锚 DPS = 2025 年度 DPS（含中期+年度，实施或已通过）。"
+      "desc": "强周期主锚 DPS = 近 10 个年度（2016–2025）中有实际派现年度（实施分配）每股分红的中位数（口径提示列 cyclical_note，v1.3.0 起不再作为红旗触发 B2）；非强周期主锚 DPS = 2025 年度 DPS（含中期+年度，实施或已通过）。"
     },
     "conflict_note": "卡片 div_yield 为年度除息日股息率合计，全市场扫描「近12月股息率」为东财单字段（口径不明、常只含年度派现）；本规则主锚统一用「年度 DPS ÷ 现价」或强周期中位 DPS ÷ 现价，二者只作对照列，不得混用。"
   },
@@ -108,9 +108,6 @@
     "gap_in_5y": {
       "min_years": 1,
       "desc": "近 5 年有 1 年派现中断"
-    },
-    "cyclical_normalized": {
-      "desc": "强周期：主锚采用 10 年实施 DPS 中位数（非当年 DPS）"
     },
     "payout_90_100": {
       "enabled": true,
@@ -230,6 +227,11 @@
     "note": "v1.1.0：5 年 OCF 覆盖改用现金流量表实际经营现金流净额（原 v1.0.0 为净现比×归母估算）；仅数据缺失年度回退估算并在行内标 ocf_basis；不改任何阈值/门槛/否决条件，仅数据口径升级。"
   },
   "changelog": [
+    {
+      "version": "1.3.0",
+      "date": "2026-12-28",
+      "change": "修正强周期口径提示标签 cyclical_normalized 被塞进 flags 导致无质量红旗强周期股一刀切锁 B2 的问题；cyclical_normalized 移出 flags、改为行上 cyclical_note 展示列，主锚 10 年中位 DPS 与门槛/否决/阈值完全不变。"
+    },
     {
       "version": "1.2.0",
       "date": "2026-12-27",

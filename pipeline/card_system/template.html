@@ -138,7 +138,7 @@ details.more[open] summary{margin-bottom:6px}
     <summary>颜色怎么读 · 口径与边界（点开）</summary>
     <p><b>季报（财报层，每季度更新）：</b><span class="tag t-green">正常</span> 无触发项　<span class="tag t-amber">留意</span> 盈利/现金流/毛利率转弱　<span class="tag t-red">需核查</span> 风险红灯（15 个交易日内回原文核对）。原口径名：季报绿 / 季报黄 / 季报红。</p>
     <p><b>价格信号（每日更新，与季报分开看）：</b><span class="tag t-blue">偏低</span> 短线偏冷，可观察　<span class="tag t-purple">新低</span> 日/周/月同时偏冷　<span class="tag t-orange">偏高</span> 短线偏热　<span class="tag t-gray">中性</span> 无明显信号。原口径名：KDJ-J 超卖 / 共振新低 / 超买。</p>
-    <p><b>复核分：</b>观企偏好分，仅用于研究复核顺序，非买卖信号。按质量 40% / 估值 25% / 股东回报 15% / 成长 10% / 季报健康 10% 加权；按 178 家里的相对位置计算，缺项按 50 分中性，价格信号不计入。</p>
+    <p><b>复核分：</b>观企偏好分，仅用于研究复核顺序，非买卖信号。按质量 40% / 估值 25% / 股东回报 15% / 成长 10% / 季报健康 10% 加权；按 178 家里的相对位置计算，缺项按 50 分中性，价格信号不计入。分红率 >100% 属透支分红（与高股息红旗口径一致），回报子分按 50 中性封顶。</p>
     <p><b>其他口径：</b>「自由现金流」= 经营收到的现金 − 投入；「账面净现金」= 货币资金 − 有息负债；银行/保险不适用这两项，只展示经营现金流与资产规模；「距一年高点」按近 250 根日线最高/最低算。缺失一律显示「—」，不当 0。</p>
     <p><b>靠什么赚钱：</b>取自 2025 年报「分产品 / 分行业 / 分地区」主营构成（东方财富 F10 公开财报口径），默认展示收入占比前 4 项；个别公司原表分类有重叠，占比之和可能超过 100%，以年报原文为准。缺失显示「—」。</p>
     <p><b>公告核查线索：</b>「要验证的事」页内列出近期公开公告标题、日期与详情链接（东方财富公告索引，非逐条 PDF 人工签认），未入正式证据台账；可用「复制 AI 核查指令」交给已接入公告 MCP 的 AI 深查。</p>
@@ -728,6 +728,15 @@ function techHtml(c){
     <div class="caption" style="margin-top:6px">本区间实际显示 ${rows.length} 根；上市未满 10 年的按实际全部历史显示。数据截至 ${last ? fmtKDate(last[0]) : '—'}（静态快照）。</div>
     </div>` + sigBox;
 }
+function draftHtml(c){
+  const d = c.draft;
+  if(!d) return '';
+  return `<div class="box" style="background:#f8faff;border-color:#dce8fb"><h3>研究草稿台账进度（私有仓同步）</h3>
+    <div style="font-size:13px">共 <b>${d.records}</b> 条：S1 事实 <b>${d.fact}</b> 条 · 二手主张 <b>${d.claim}</b> 条 · 推断 ${d.inference} 条 · 预测 ${d.prediction} 条</div>
+    <div class="caption" style="margin-top:4px">待回 S1 原文核对（claim）：${d.needs_s1_crosscheck} 条${d.correction_applied_pending ? '；勘误已入正文待签认：' + d.correction_applied_pending + ' 条' : ''}。全部未签认（verified=0），正文在私有研究仓，此处只同步计数。</div>
+  </div>`;
+}
+
 function body(){
   const c=cur, k=c.core, ann = range===5 ? c.annual5 : c.annual10;
   const finLine = `最新季报 ${q3Tag(c.q3)}：营收 ${c.q3_rev==null?'—':c.q3_rev+'亿'}（${c.q3_rev_yoy==null?'—':c.q3_rev_yoy+'%'}），归母 ${c.q3_np==null?'—':c.q3_np+'亿'}（${c.q3_np_yoy==null?'—':c.q3_np_yoy+'%'}）`;
@@ -754,6 +763,7 @@ function body(){
       <div class="box"><h3>首要验证点</h3><div class="quote">${esc(c.verify_point || '—')}</div>
         <div style="margin-top:8px"><button type="button" class="tab mini" data-copy-ai="${c.code}" style="padding:5px 11px;font-size:12px">复制 AI 核查指令</button> <span class="caption" style="margin:0">粘贴给已接公告 MCP 的 AI 即可深查</span></div>
         ${c.moat_question?`<details class="more"><summary>护城河待验证问题（不是结论）</summary><p>${esc(c.moat_question)}</p></details>`:''}</div>
+      ${draftHtml(c)}
       ${noticeHtml(c)}
       <h3>最近季度</h3>${c.quarters.length?qTable(c.quarters):'<div class="caption">季度序列待补抓；上方已列出最新季报。</div>'}
       ${dossierHtml}

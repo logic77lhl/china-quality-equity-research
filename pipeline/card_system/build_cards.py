@@ -233,8 +233,31 @@ def _pctl(pairs, higher_better: bool = True) -> dict:
     return out
 
 
+def attach_draft_summary(cards: list[dict]) -> None:
+    """把公开仓内 data/draft_summary.json（仅计数）挂到卡片 research_status 与 draft，供公开 CI 直接读取。"""
+    dp = REPO / "data" / "draft_summary.json"
+    ds = {}
+    if dp.exists():
+        try:
+            ds = (json.loads(dp.read_text(encoding="utf-8")) or {}).get("companies", {}) or {}
+        except Exception:
+            ds = {}
+    for c in cards:
+        d = ds.get(c["code"])
+        if d:
+            c["draft"] = d
+            c["research_status"] = "草稿台账待人工签认"
+
+
 def compute_pref(cards: list[dict]) -> dict:
-    """返回 {code: {"score", "rank", "parts", "miss"}}；缺失子项按 50 中性计并登记在 miss。"""
+    """返回 {code: {"score", "rank", "parts", "miss", "na"}}。
+
+    规则（总权重 quality40/val25/ret15/growth10/health10、缺项 50 中性与 J 不进分不变）：
+    - 分红率 >100%（透支分红红旗，与高股息 payout_over_100 对齐）：分红率有效值按 100% 封顶算百分位，
+      且股东回报子分 ret 上限压回 50 中性，不再奖励透支分红；原因写入 na 说明。
+    - 金融业 ROIC/净现比不适用的缺项仍按 50 中性处理（实测金融 ROE 在 178 家百分位多低于 50，50 中性并未压分），
+      在 miss 中原样标注，不擅自改成推高/压低总分的归一算法。
+    """
     getters = {
         "roe_avg5": (lambda c: c["core"].get("roe_avg5"), True),
         "roe_min5": (lambda c: c["core"].get("roe_min5"), True),
@@ -242,7 +265,7 @@ def compute_pref(cards: list[dict]) -> dict:
         "netcash5": (lambda c: c["core"].get("netcash5"), True),
         "pe_inv": (lambda c: (1.0 / c["pe"]) if (c.get("pe") and c["pe"] > 0) else None, True),
         "pe_pct5": (lambda c: c.get("pe_pct5"), False),
-        "payout2025": (lambda c: c.get("payout2025"), True),
+        "payout2025": (lambda c: (min(c.get("payout2025"), 100.0) if c.get("payout2025") is not None else None), True),
         "div_yield": (lambda c: c.get("div_yield"), True),
         "q3_rev_yoy": (lambda c: c.get("q3_rev_yoy"), True),
         "q3_np_yoy": (lambda c: c.get("q3_np_yoy"), True),
@@ -251,7 +274,7 @@ def compute_pref(cards: list[dict]) -> dict:
     tmp = []
     for c in cards:
         k = c["code"]
-        miss = []
+        miss, na = [], []
 
         def subw(pairs):
             total = 0.0
@@ -263,10 +286,18 @@ def compute_pref(cards: list[dict]) -> dict:
                 total += w * v
             return total
 
+        ret_raw = subw((("payout2025", .5), ("div_yield", .5)))
+        payout = c.get("payout2025")
+        if payout is not None and payout > 100.0:
+            ret_val = min(ret_raw, PREF_NEUTRAL)
+            na.append("分红率>100%红旗：回报分封顶50")
+        else:
+            ret_val = ret_raw
+
         parts = {
             "quality": round(subw((("roe_avg5", .25), ("roe_min5", .25), ("roic_avg5", .25), ("netcash5", .25))), 1),
             "val": round(subw((("pe_inv", .55), ("pe_pct5", .45))), 1),
-            "ret": round(subw((("payout2025", .5), ("div_yield", .5))), 1),
+            "ret": round(ret_val, 1),
             "growth": round(subw((("q3_rev_yoy", .5), ("q3_np_yoy", .5))), 1),
             "health": 0.0,
         }
@@ -276,12 +307,12 @@ def compute_pref(cards: list[dict]) -> dict:
             miss.append(PREF_LABELS["q3"])
         parts["health"] = round(h, 1)
         score = round(sum(parts[d] * w for d, w in PREF_WEIGHTS.items()), 1)
-        tmp.append((c["seq"], k, score, parts, miss))
+        tmp.append((c["seq"], k, score, parts, miss, na))
     order = sorted(tmp, key=lambda x: (-x[2], x[0]))
     out = {}
-    for _, code, score, parts, miss in order:
+    for _, code, score, parts, miss, na in order:
         rank = 1 + sum(1 for x in tmp if x[2] > score)
-        out[code] = {"score": score, "rank": rank, "parts": parts, "miss": miss}
+        out[code] = {"score": score, "rank": rank, "parts": parts, "miss": miss, "na": na}
     return out
 
 
@@ -721,11 +752,12 @@ def build(offline: bool = False, as_of_override: str = "", out_html: Path | None
             "research_status": card.get("research_status", "已入总单"),
         })
 
+    fcf_meta = attach_fcf_balance(cards, cf_txt, bal_txt)
+    risk_meta = attach_income_risk(cards, inc_txt, sbc_txt)
+    attach_draft_summary(cards)
     pref = compute_pref(cards)
     for c in cards:
         c["pref"] = pref[c["code"]]
-    fcf_meta = attach_fcf_balance(cards, cf_txt, bal_txt)
-    risk_meta = attach_income_risk(cards, inc_txt, sbc_txt)
 
     out = {
         "generated": time.strftime("%Y-%m-%d %H:%M", time.localtime()),
@@ -736,8 +768,8 @@ def build(offline: bool = False, as_of_override: str = "", out_html: Path | None
             "name": "观企偏好分", "scale": "0-100",
             "weights": PREF_WEIGHTS, "neutral": PREF_NEUTRAL,
             "dims": [{"key": k, "name": nm, "weight": PREF_WEIGHTS[k]} for k, nm in PREF_DIMS],
-            "method": "各子项在 178 家名单内换算百分位（0-100，越高越靠前）；质量=ROE5年均值/5年最低/ROIC5年均值/5年累计净现比各1/4；"
-                      "估值=1/PE 55%+PE5年分位45%；股东回报=2025分红率50%+股息率50%；成长=2026Q3营收同比50%+归母同比50%；"
+            "method": "各子项在 178 家名单内换算百分位（0-100，越高越靠前）；质量=ROE5年均值/5年最低/ROIC5年均值/5年累计净现比各1/4（金融不适用项记50中性并标注）；"
+                      "估值=1/PE 55%+PE5年分位45%；股东回报=有效分红率（100%封顶）50%+股息率50%，分红率>100%时回报子分按50中性封顶（对齐高股息透支红旗）；成长=2026Q3营收同比50%+归母同比50%；"
                       "季报健康=绿100/黄55/红10；缺失子项记50中性并标注。J信号属价格层，独立展示、不计入。",
             "boundary": "仅用于研究复核顺序，不是买卖建议、目标价或收益预测。",
         },

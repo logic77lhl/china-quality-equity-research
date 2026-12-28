@@ -1,28 +1,28 @@
 {
  "schema_version": "1.1",
- "generated_at": "2026-12-27 13:08",
+ "generated_at": "2026-12-28 09:38",
  "repo": "logic77lhl/guanqi-research",
  "visibility": "private",
  "visibility_source": "gh api repos/logic77lhl/guanqi-research --jq .visibility（生成时实时查询）",
  "branch": "main",
- "commit": "db54c82c6ca016db186058d8e6c812b43f55d8d6",
- "tag": "v2.1.1-research-2026-12-27",
- "file_count": 1183,
- "total_bytes": 11857040,
+ "commit": "bff71e6ed9beb8155ac6dc3041688bf14d7cbc08",
+ "tag": "v2.1.2-research-2026-12-28",
+ "file_count": 1185,
+ "total_bytes": 12001682,
  "note": "仅含私有仓已跟踪文件的路径、字节大小与 git blob sha，不含文件正文；无法读取正文的设备可据此了解结构、核对版本，但不能据此读取内容。",
  "summary": {
   "for_external_ai": "仅目录摘要与计数，不含任何私有文件正文；无私有权限的 AI 先读本摘要（约 2–3KB），需要逐文件路径清单时再读 private_repo_manifest.json（较大，约 180KB）",
-  "file_count": 1183,
-  "total_bytes": 11857040,
+  "file_count": 1185,
+  "total_bytes": 12001682,
   "top_level_dirs": {
    ".github": 1,
    "config": 4,
    "data": 4,
    "docs": 17,
    "research": 1083,
-   "scripts": 38,
+   "scripts": 39,
    "src": 17,
-   "tests": 15
+   "tests": 16
   },
   "top_level_files": [
    ".gitignore",
@@ -37,7 +37,7 @@
    ".json": 630,
    ".jsonl": 106,
    ".md": 336,
-   ".py": 88,
+   ".py": 90,
    ".txt": 18,
    ".yml": 1
   },
@@ -55,9 +55,9 @@
   },
   "contains_private_body": false,
   "remote_verified": {
-   "method": "gh api repos/{slug}/commits/{main|tag}（git ls-remote 不可达时回退，仍为 GitHub 远端真实状态）",
-   "remote_main": "db54c82c6ca016db186058d8e6c812b43f55d8d6",
-   "tag": "v2.1.1-research-2026-12-27",
+   "method": "git ls-remote（远端真实 refs）",
+   "remote_main": "bff71e6ed9beb8155ac6dc3041688bf14d7cbc08",
+   "tag": "v2.1.2-research-2026-12-28",
    "tag_resolves_to_head": true,
    "visibility": "private"
   }
@@ -71,8 +71,8 @@
  "files": [
   {
    "path": ".github/workflows/redline-check.yml",
-   "size": 388,
-   "blob_sha": "7bcc434863c57a091e359f52d9c31137dc1c1a34"
+   "size": 605,
+   "blob_sha": "e0871a74c24ddea18651472469ee9b48d4075278"
   },
   {
    "path": ".gitignore",
@@ -81,8 +81,8 @@
   },
   {
    "path": "README.md",
-   "size": 21449,
-   "blob_sha": "cf21495778d7b82d19452ab33ac9a0643e2adc36"
+   "size": 21052,
+   "blob_sha": "f4264747ea27278cc00c7feba31e63f4102f9f3c"
   },
   {
    "path": "config.json",
@@ -91,8 +91,8 @@
   },
   {
    "path": "config/dividend_review_rules.json",
-   "size": 10445,
-   "blob_sha": "131fce2cf371fb14aafcb2797145fc6c3a0527b9"
+   "size": 10770,
+   "blob_sha": "dcda09ed6a7ad9cf9e0ddf011723d37d50d6af3e"
   },
   {
    "path": "config/market_review_rules.json",
@@ -246,8 +246,8 @@
   },
   {
    "path": "research/000333-美的集团/evidence_ledger_draft.jsonl",
-   "size": 11200,
-   "blob_sha": "8acc70d4a57918c6b940f8fedfea0abb15ebc644"
+   "size": 12369,
+   "blob_sha": "0d551e2eb1824b66a716ae78b97f5a64681a6530"
   },
   {
    "path": "research/000333-美的集团/pdf_todo.json",
@@ -296,8 +296,8 @@
   },
   {
    "path": "research/000429-粤高速A/evidence_ledger_draft.jsonl",
-   "size": 13977,
-   "blob_sha": "39bf8a57d37fdd3be3aa70ed6217422f8a19ab19"
+   "size": 15257,
+   "blob_sha": "2e808581fc8333346ef10593971f44b59e19d417"
   },
   {
    "path": "research/000429-粤高速A/pdf_todo.json",
@@ -346,8 +346,8 @@
   },
   {
    "path": "research/000568-泸州老窖/evidence_ledger_draft.jsonl",
-   "size": 15065,
-   "blob_sha": "ae258a512f736478438f9b61af599fcf5fec8f25"
+   "size": 16389,
+   "blob_sha": "4785ecc7bd220e5de2454eaf4ab8077d9abb0bf7"
   },
   {
    "path": "research/000568-泸州老窖/pdf_todo.json",
@@ -396,8 +396,8 @@
   },
   {
    "path": "research/000651-格力电器/evidence_ledger_draft.jsonl",
-   "size": 14930,
-   "blob_sha": "1c3864aeaea92170f76fa3a752e5871ae8c224c2"
+   "size": 16253,
+   "blob_sha": "1633ebf6e70385f180d31e4bcfc317bc2bc6f65f"
   },
   {
    "path": "research/000651-格力电器/pdf_todo.json",
@@ -446,8 +446,8 @@
   },
   {
    "path": "research/000848-承德露露/evidence_ledger_draft.jsonl",
-   "size": 14908,
-   "blob_sha": "e24f24398798c7ce996819656de5d52189acfc7b"
+   "size": 16231,
+   "blob_sha": "05e7cce299affd1f4d3cf11f8734bf94c275da15"
   },
   {
    "path": "research/000848-承德露露/pdf_todo.json",
@@ -496,8 +496,8 @@
   },
   {
    "path": "research/000858-五粮液/evidence_ledger_draft.jsonl",
-   "size": 15179,
-   "blob_sha": "a61ba2a1ba049f9c13cc9710e223d17be02b8efe"
+   "size": 16520,
+   "blob_sha": "19a3c36499647c9f295b1d61481e1731c84074a7"
   },
   {
    "path": "research/000858-五粮液/pdf_todo.json",
@@ -546,8 +546,8 @@
   },
   {
    "path": "research/000895-双汇发展/evidence_ledger_draft.jsonl",
-   "size": 14817,
-   "blob_sha": "c41edaea19d016756c9aa321a6715b0b589393f1"
+   "size": 16158,
+   "blob_sha": "b9ae4804047469d8cc42b71ce7e16934fc5b6936"
   },
   {
    "path": "research/000895-双汇发展/pdf_todo.json",
@@ -596,8 +596,8 @@
   },
   {
    "path": "research/000999-华润三九/evidence_ledger_draft.jsonl",
-   "size": 15171,
-   "blob_sha": "f85a9690cc1f6dc16b8febc303a7915c7be8045b"
+   "size": 16495,
+   "blob_sha": "76d098915d9d9c1e196274cebeff05e91d6d12ea"
   },
   {
    "path": "research/000999-华润三九/pdf_todo.json",
@@ -646,8 +646,8 @@
   },
   {
    "path": "research/002003-伟星股份/evidence_ledger_draft.jsonl",
-   "size": 14115,
-   "blob_sha": "3d5e2ede7b235573e79ed82986fc3557996d5401"
+   "size": 15395,
+   "blob_sha": "edf4073975998b3057d3c17553e0fd494a585df8"
   },
   {
    "path": "research/002003-伟星股份/pdf_todo.json",
@@ -696,8 +696,8 @@
   },
   {
    "path": "research/002014-永新股份/evidence_ledger_draft.jsonl",
-   "size": 13935,
-   "blob_sha": "976850bfec56796f17746b9a4dfa1a3ab960a354"
+   "size": 15215,
+   "blob_sha": "841e3bc16d87312cf49d53d5357159c21bec6ddd"
   },
   {
    "path": "research/002014-永新股份/pdf_todo.json",
@@ -746,8 +746,8 @@
   },
   {
    "path": "research/002032-苏泊尔/evidence_ledger_draft.jsonl",
-   "size": 14909,
-   "blob_sha": "79aebb164510c5adb4be18c891b1119ddd7671d1"
+   "size": 16232,
+   "blob_sha": "6e161bef19201eef5362e1dd276e889a8aa7c92d"
   },
   {
    "path": "research/002032-苏泊尔/pdf_todo.json",
@@ -796,8 +796,8 @@
   },
   {
    "path": "research/002050-三花智控/evidence_ledger_draft.jsonl",
-   "size": 14964,
-   "blob_sha": "a7001f49ebe1131898bdabb66c6768abfeee119d"
+   "size": 16288,
+   "blob_sha": "e97f2971ae11c426c908a3ece75700e87463d1c4"
   },
   {
    "path": "research/002050-三花智控/pdf_todo.json",
@@ -846,8 +846,8 @@
   },
   {
    "path": "research/002128-电投能源/evidence_ledger_draft.jsonl",
-   "size": 14931,
-   "blob_sha": "298c3852d1616189d6f9586accf160a827ff8e33"
+   "size": 16272,
+   "blob_sha": "7847fa98ea96cfee109128360cfc66cee9eac703"
   },
   {
    "path": "research/002128-电投能源/pdf_todo.json",
@@ -896,8 +896,8 @@
   },
   {
    "path": "research/002142-宁波银行/evidence_ledger_draft.jsonl",
-   "size": 9788,
-   "blob_sha": "031485d7c085b82696267cdc3ba90b27752c25c4"
+   "size": 10853,
+   "blob_sha": "f4da39e138e70c0cc0b4878ff51b1578562a9b8d"
   },
   {
    "path": "research/002142-宁波银行/pdf_todo.json",
@@ -946,8 +946,8 @@
   },
   {
    "path": "research/002222-福晶科技/evidence_ledger_draft.jsonl",
-   "size": 13204,
-   "blob_sha": "50d3bb8518093d32ec55657afe5ab96448ed0c43"
+   "size": 14449,
+   "blob_sha": "b1a7cd24dc367a9ab18022ae357d6d1539287d24"
   },
   {
    "path": "research/002222-福晶科技/pdf_todo.json",
@@ -996,8 +996,8 @@
   },
   {
    "path": "research/002318-久立特材/evidence_ledger_draft.jsonl",
-   "size": 14122,
-   "blob_sha": "321ccd703412a7e3337c70486725a392ae30fc2a"
+   "size": 15402,
+   "blob_sha": "599f0ef5295cf79ac53b2c479962aea0c0a1a137"
   },
   {
    "path": "research/002318-久立特材/pdf_todo.json",
@@ -1046,8 +1046,8 @@
   },
   {
    "path": "research/002371-北方华创/evidence_ledger_draft.jsonl",
-   "size": 15490,
-   "blob_sha": "80d35431aeb1bd47875f9d19282e83ab20374a3d"
+   "size": 16813,
+   "blob_sha": "e87e319d104570f148ea9b44fc5805a339f5785e"
   },
   {
    "path": "research/002371-北方华创/pdf_todo.json",
@@ -1096,8 +1096,8 @@
   },
   {
    "path": "research/002372-伟星新材/evidence_ledger_draft.jsonl",
-   "size": 14062,
-   "blob_sha": "289441988ea8c5304ed70e5d9582c5b374596b32"
+   "size": 15342,
+   "blob_sha": "a8be523875d148ca80bc25c657621584fb7df6f7"
   },
   {
    "path": "research/002372-伟星新材/pdf_todo.json",
@@ -1146,8 +1146,8 @@
   },
   {
    "path": "research/002415-海康威视/evidence_ledger_draft.jsonl",
-   "size": 15192,
-   "blob_sha": "fc5f8129e0508a70a72e54256aa5782c1a70081b"
+   "size": 16516,
+   "blob_sha": "03dafc31c7098a8da1910f78c0d741f61615c228"
   },
   {
    "path": "research/002415-海康威视/pdf_todo.json",
@@ -1196,8 +1196,8 @@
   },
   {
    "path": "research/002463-沪电股份/evidence_ledger_draft.jsonl",
-   "size": 13513,
-   "blob_sha": "122cfc8c66dfda83b8de479b617b79f45d7603e3"
+   "size": 14750,
+   "blob_sha": "cc0fdef3b7b40ef5e505e8366af3ed320cf37ff6"
   },
   {
    "path": "research/002463-沪电股份/pdf_todo.json",
@@ -1246,8 +1246,8 @@
   },
   {
    "path": "research/002475-立讯精密/evidence_ledger_draft.jsonl",
-   "size": 15298,
-   "blob_sha": "b230457a15d3e12c069a51855a99ef4ff20d9c1c"
+   "size": 16621,
+   "blob_sha": "c031b25dd716925b3ca64cd5f7012f75a9f451d4"
   },
   {
    "path": "research/002475-立讯精密/pdf_todo.json",
@@ -1296,8 +1296,8 @@
   },
   {
    "path": "research/002517-恺英网络/evidence_ledger_draft.jsonl",
-   "size": 14919,
-   "blob_sha": "d465efed47fa0eea1a856db7f9c053297f4bc941"
+   "size": 16260,
+   "blob_sha": "ab2202aa9e2d770271eb8259dcab5cb0ebc6036d"
   },
   {
    "path": "research/002517-恺英网络/pdf_todo.json",
@@ -1346,8 +1346,8 @@
   },
   {
    "path": "research/002555-三七互娱/evidence_ledger_draft.jsonl",
-   "size": 14771,
-   "blob_sha": "fa5a24d7a8b30a15be1c1b2d21cf084718724805"
+   "size": 16094,
+   "blob_sha": "4af3cc9a4bd715798d76b0288a2728b536017af1"
   },
   {
    "path": "research/002555-三七互娱/pdf_todo.json",
@@ -1396,8 +1396,8 @@
   },
   {
    "path": "research/002594-比亚迪/evidence_ledger_draft.jsonl",
-   "size": 15216,
-   "blob_sha": "00c000aab9b3b3412ff852fc0ff674f6f81dfe62"
+   "size": 16540,
+   "blob_sha": "d62c3dfe6375bf8664ae1d5386e05a8d91b92c74"
   },
   {
    "path": "research/002594-比亚迪/pdf_todo.json",
@@ -1446,8 +1446,8 @@
   },
   {
    "path": "research/002690-美亚光电/evidence_ledger_draft.jsonl",
-   "size": 14793,
-   "blob_sha": "02c1eed0405aaf3affb087af1b5cd091d80ead6f"
+   "size": 16116,
+   "blob_sha": "41d5443a3ce37f5a64bcca81e429cb468b575142"
   },
   {
    "path": "research/002690-美亚光电/pdf_todo.json",
@@ -1496,8 +1496,8 @@
   },
   {
    "path": "research/002833-弘亚数控/evidence_ledger_draft.jsonl",
-   "size": 13869,
-   "blob_sha": "05346ca421c8d41741193b6d8a475b8481585463"
+   "size": 15149,
+   "blob_sha": "41bc071470f1cec93637cf5f88c5f1f5bd86082c"
   },
   {
    "path": "research/002833-弘亚数控/pdf_todo.json",
@@ -1546,8 +1546,8 @@
   },
   {
    "path": "research/002847-盐津铺子/evidence_ledger_draft.jsonl",
-   "size": 15191,
-   "blob_sha": "e4ec597d0035ec0e32153b3f8c266a3d091a567b"
+   "size": 16514,
+   "blob_sha": "90d5b459de64f36ae05247bb8671c07f1f65e6c2"
   },
   {
    "path": "research/002847-盐津铺子/pdf_todo.json",
@@ -1596,8 +1596,8 @@
   },
   {
    "path": "research/002884-凌霄泵业/evidence_ledger_draft.jsonl",
-   "size": 13908,
-   "blob_sha": "f04fc07948e2fc27225458e7c6b7ba1d423c3b7a"
+   "size": 15196,
+   "blob_sha": "ff233f01d7f8871f3aeef1307a2615e0c797f902"
   },
   {
    "path": "research/002884-凌霄泵业/pdf_todo.json",
@@ -1646,8 +1646,8 @@
   },
   {
    "path": "research/002911-佛燃能源/evidence_ledger_draft.jsonl",
-   "size": 13935,
-   "blob_sha": "4170e544e799a059872a157ad0d49b73e2fd01ec"
+   "size": 15215,
+   "blob_sha": "597cc8bf92072b099f17636afbf0bb6da114933e"
   },
   {
    "path": "research/002911-佛燃能源/pdf_todo.json",
@@ -1696,8 +1696,8 @@
   },
   {
    "path": "research/003006-百亚股份/evidence_ledger_draft.jsonl",
-   "size": 13936,
-   "blob_sha": "fb635294edee6418ca606d31ba12c398b288b078"
+   "size": 15216,
+   "blob_sha": "10097e5e03d59548f901affb6ea005f4cced1359"
   },
   {
    "path": "research/003006-百亚股份/pdf_todo.json",
@@ -1746,8 +1746,8 @@
   },
   {
    "path": "research/003816-中国广核/evidence_ledger_draft.jsonl",
-   "size": 15070,
-   "blob_sha": "4012118dd45b6684cedfe15c534c3c1d35292d16"
+   "size": 16411,
+   "blob_sha": "49b21367fc882cd2a9b4f093ef42f464499cf913"
   },
   {
    "path": "research/003816-中国广核/pdf_todo.json",
@@ -1796,8 +1796,8 @@
   },
   {
    "path": "research/300012-华测检测/evidence_ledger_draft.jsonl",
-   "size": 13861,
-   "blob_sha": "e7052e3012916e72a2926d5a5979748a21c766b4"
+   "size": 15141,
+   "blob_sha": "8e7702332f23674c97937d3495c171662703048e"
   },
   {
    "path": "research/300012-华测检测/pdf_todo.json",
@@ -1846,8 +1846,8 @@
   },
   {
    "path": "research/300015-爱尔眼科/evidence_ledger_draft.jsonl",
-   "size": 13876,
-   "blob_sha": "08806e2ad0fc64bc1946cbe5b439e7598513ed59"
+   "size": 15156,
+   "blob_sha": "b427a0a8115a4117327d5a4900b22a35ca74372a"
   },
   {
    "path": "research/300015-爱尔眼科/pdf_todo.json",
@@ -1896,8 +1896,8 @@
   },
   {
    "path": "research/300033-同花顺/evidence_ledger_draft.jsonl",
-   "size": 14740,
-   "blob_sha": "ed4d490830eda05648190829f805c104e0977479"
+   "size": 16063,
+   "blob_sha": "3307d1470af1285fb3b0f66ca608ac5ea0fa5d96"
   },
   {
    "path": "research/300033-同花顺/pdf_todo.json",
@@ -1946,8 +1946,8 @@
   },
   {
    "path": "research/300124-汇川技术/evidence_ledger_draft.jsonl",
-   "size": 15005,
-   "blob_sha": "6a27e3d291ce19d8f7ec56939f30d02635b14c6f"
+   "size": 16328,
+   "blob_sha": "f1306927d08484037ba1cd0ed77940dda4310dae"
   },
   {
    "path": "research/300124-汇川技术/pdf_todo.json",
@@ -1996,8 +1996,8 @@
   },
   {
    "path": "research/300453-三鑫医疗/evidence_ledger_draft.jsonl",
-   "size": 13146,
-   "blob_sha": "20567da7e9c81158621af3fdc1f74dc4c3654615"
+   "size": 14391,
+   "blob_sha": "4b9828b5024a5cccd77b9681a7553a2176a46112"
   },
   {
    "path": "research/300453-三鑫医疗/pdf_todo.json",
@@ -2046,8 +2046,8 @@
   },
   {
    "path": "research/300487-蓝晓科技/evidence_ledger_draft.jsonl",
-   "size": 13712,
-   "blob_sha": "db063930bcf09530bd9ebeb72c9fb90ddf80e59a"
+   "size": 14992,
+   "blob_sha": "b2225c51d39c0e659ff89df040a53b583ed176f7"
   },
   {
    "path": "research/300487-蓝晓科技/pdf_todo.json",
@@ -2096,8 +2096,8 @@
   },
   {
    "path": "research/300573-兴齐眼药/evidence_ledger_draft.jsonl",
-   "size": 15105,
-   "blob_sha": "d9bb31fe6f027c9e0e008b0d6c85a0a091cea154"
+   "size": 16428,
+   "blob_sha": "6b54b21747a7f7cfbcf59be3ad4f09cf62e7e5a6"
   },
   {
    "path": "research/300573-兴齐眼药/pdf_todo.json",
@@ -2111,8 +2111,8 @@
   },
   {
    "path": "research/300573-兴齐眼药/兴齐眼药-深挖追问表-2026-12-25.md",
-   "size": 31441,
-   "blob_sha": "41ec708096735f680d993ea3aff433028318f8d9"
+   "size": 31615,
+   "blob_sha": "7404cd51f29d779dc4c36ff22f70db845dea4883"
   },
   {
    "path": "research/300573-兴齐眼药/兴齐眼药-第一份完整企业研究档案-2026-12-25.md",
@@ -2146,8 +2146,8 @@
   },
   {
    "path": "research/300627-华测导航/evidence_ledger_draft.jsonl",
-   "size": 14881,
-   "blob_sha": "2f89c7041c3a99f51a0ad4b0c902621a98d5c3bb"
+   "size": 16204,
+   "blob_sha": "845f289905d04eb76569254aed64cef283810524"
   },
   {
    "path": "research/300627-华测导航/pdf_todo.json",
@@ -2196,8 +2196,8 @@
   },
   {
    "path": "research/300628-亿联网络/evidence_ledger_draft.jsonl",
-   "size": 13728,
-   "blob_sha": "340424f655568bc955494f7faa206f055092b6e2"
+   "size": 15008,
+   "blob_sha": "2bf09d7bff861604be629eea2d05b7593991af15"
   },
   {
    "path": "research/300628-亿联网络/pdf_todo.json",
@@ -2256,8 +2256,8 @@
   },
   {
    "path": "research/300693-盛弘股份/evidence_ledger_draft.jsonl",
-   "size": 20698,
-   "blob_sha": "1a6965e3a3d3b37bd78f180e2d7145904546d279"
+   "size": 21732,
+   "blob_sha": "20c24edc00b32f7b790fefcc621eeb1d5c193118"
   },
   {
    "path": "research/300693-盛弘股份/pdf_todo.json",
@@ -2306,8 +2306,8 @@
   },
   {
    "path": "research/300705-九典制药/evidence_ledger_draft.jsonl",
-   "size": 12965,
-   "blob_sha": "637f14d244e63e6fed06bdd68bec7c2e83d5e587"
+   "size": 14210,
+   "blob_sha": "dd8accc40dd55d44fb6b0769c75f9da5f5556459"
   },
   {
    "path": "research/300705-九典制药/pdf_todo.json",
@@ -2516,8 +2516,8 @@
   },
   {
    "path": "research/300750-宁德时代/evidence_ledger_draft.jsonl",
-   "size": 52840,
-   "blob_sha": "73cdbdacd39658f24e8f548cb0205062bc6dfcc6"
+   "size": 56115,
+   "blob_sha": "962a1a06cc3c874e79ee7f53ab36b95d85da5ab2"
   },
   {
    "path": "research/300750-宁德时代/fetch_sources.py",
@@ -2586,8 +2586,8 @@
   },
   {
    "path": "research/300760-迈瑞医疗/evidence_ledger_draft.jsonl",
-   "size": 15110,
-   "blob_sha": "76397342eac402d1e9ebacf6c52c342b65a378bc"
+   "size": 16434,
+   "blob_sha": "3d2bf6b79abb92759ef3fc83aae53f3e1c39bb67"
   },
   {
    "path": "research/300760-迈瑞医疗/pdf_todo.json",
@@ -2636,8 +2636,8 @@
   },
   {
    "path": "research/300770-新媒股份/evidence_ledger_draft.jsonl",
-   "size": 14130,
-   "blob_sha": "c42a2cc6feb0d4e34b0bbdedf5509c49bd14e041"
+   "size": 15418,
+   "blob_sha": "bc80def75ea37bee69f77b3d12cd25bea9df2fc3"
   },
   {
    "path": "research/300770-新媒股份/pdf_todo.json",
@@ -2686,8 +2686,8 @@
   },
   {
    "path": "research/300832-新产业/evidence_ledger_draft.jsonl",
-   "size": 14065,
-   "blob_sha": "8ab439d07824c02e39302c5875f39e393753005b"
+   "size": 15345,
+   "blob_sha": "7643e8f9b9932b2b8eed366f2aca4e575ce5eb0c"
   },
   {
    "path": "research/300832-新产业/pdf_todo.json",
@@ -2736,8 +2736,8 @@
   },
   {
    "path": "research/300896-爱美客/evidence_ledger_draft.jsonl",
-   "size": 13825,
-   "blob_sha": "25efc1e0106bb674d731406790972936d98e78f4"
+   "size": 15105,
+   "blob_sha": "f93e1e98f0632c51a747d47bd65c7c1b92afc722"
   },
   {
    "path": "research/300896-爱美客/pdf_todo.json",
@@ -2786,8 +2786,8 @@
   },
   {
    "path": "research/300979-华利集团/evidence_ledger_draft.jsonl",
-   "size": 15183,
-   "blob_sha": "d0917894d3985524df144c35a49de4bc0e42c907"
+   "size": 16506,
+   "blob_sha": "b09505bcf750d75a15b96c36e3be924b32254287"
   },
   {
    "path": "research/300979-华利集团/pdf_todo.json",
@@ -2836,8 +2836,8 @@
   },
   {
    "path": "research/301004-嘉益股份/evidence_ledger_draft.jsonl",
-   "size": 14102,
-   "blob_sha": "18d3b3c21533d3dda6e5109ca01ec13f7b03605b"
+   "size": 15382,
+   "blob_sha": "dc68f2c94e37bb2bf846dfd6d3fed38f6fa336db"
   },
   {
    "path": "research/301004-嘉益股份/pdf_todo.json",
@@ -2886,8 +2886,8 @@
   },
   {
    "path": "research/600012-皖通高速/evidence_ledger_draft.jsonl",
-   "size": 12727,
-   "blob_sha": "b40c7590c25d2e443a1025aa0c0d197aca73e0ec"
+   "size": 13921,
+   "blob_sha": "59d1934218c9de712348e2cd3ef32d74b923b506"
   },
   {
    "path": "research/600012-皖通高速/pdf_todo.json",
@@ -2936,8 +2936,8 @@
   },
   {
    "path": "research/600025-华能水电/evidence_ledger_draft.jsonl",
-   "size": 13558,
-   "blob_sha": "dc53b1e0c790457589204576eddaf18f812d86d8"
+   "size": 14813,
+   "blob_sha": "c5fa8a3405f2858d43785d2ed0be5fe8855d2fa1"
   },
   {
    "path": "research/600025-华能水电/pdf_todo.json",
@@ -2986,8 +2986,8 @@
   },
   {
    "path": "research/600036-招商银行/evidence_ledger_draft.jsonl",
-   "size": 9855,
-   "blob_sha": "b723c4c076392b623655c806511e05446f467596"
+   "size": 10941,
+   "blob_sha": "51a8e8e5868d8e8768646d7b855b4477ac32b235"
   },
   {
    "path": "research/600036-招商银行/pdf_todo.json",
@@ -3036,8 +3036,8 @@
   },
   {
    "path": "research/600132-重庆啤酒/evidence_ledger_draft.jsonl",
-   "size": 13506,
-   "blob_sha": "30f51d0755e9b8ca8b44d3ac6d2c9c184d48ef80"
+   "size": 14743,
+   "blob_sha": "b93b2419c1271532625086080bc89ac6cb50a6e9"
   },
   {
    "path": "research/600132-重庆啤酒/pdf_todo.json",
@@ -3086,8 +3086,8 @@
   },
   {
    "path": "research/600236-桂冠电力/evidence_ledger_draft.jsonl",
-   "size": 13544,
-   "blob_sha": "a5ff3128617a1e4dae6712b0d216ed879ded02d0"
+   "size": 14799,
+   "blob_sha": "f4e924639c39de3a019c4510e4fe7273094d8b74"
   },
   {
    "path": "research/600236-桂冠电力/pdf_todo.json",
@@ -3136,8 +3136,8 @@
   },
   {
    "path": "research/600276-恒瑞医药/evidence_ledger_draft.jsonl",
-   "size": 13893,
-   "blob_sha": "8a928d2338eccdc82f6eb772ac3e5053a665f853"
+   "size": 15131,
+   "blob_sha": "2176d1461d4ff002120c6399641c95e6b65ca207"
   },
   {
    "path": "research/600276-恒瑞医药/pdf_todo.json",
@@ -3186,8 +3186,8 @@
   },
   {
    "path": "research/600285-羚锐制药/evidence_ledger_draft.jsonl",
-   "size": 14411,
-   "blob_sha": "fe762b2c4cf7c0ea82b184aa2eaac9a1a966708d"
+   "size": 15691,
+   "blob_sha": "d1484a59d36e59bd421d190abbf390f6f483414f"
   },
   {
    "path": "research/600285-羚锐制药/pdf_todo.json",
@@ -3236,8 +3236,8 @@
   },
   {
    "path": "research/600309-万华化学/evidence_ledger_draft.jsonl",
-   "size": 13593,
-   "blob_sha": "cdd6271d65cf5656f461aceadf9a59eddce90375"
+   "size": 14848,
+   "blob_sha": "064045b53cf2d6f4528d248b07ea8a1c8d0320bd"
   },
   {
    "path": "research/600309-万华化学/pdf_todo.json",
@@ -3286,8 +3286,8 @@
   },
   {
    "path": "research/600377-宁沪高速/evidence_ledger_draft.jsonl",
-   "size": 12787,
-   "blob_sha": "3eee94b499e13915b061773141f4b38e2a95a210"
+   "size": 13981,
+   "blob_sha": "0f7a47f4767ea30c2e578ffef15b926479288823"
   },
   {
    "path": "research/600377-宁沪高速/pdf_todo.json",
@@ -3336,8 +3336,8 @@
   },
   {
    "path": "research/600406-国电南瑞/evidence_ledger_draft.jsonl",
-   "size": 13512,
-   "blob_sha": "9fe2fd175600666ffd4442a84e167bd2dcef60da"
+   "size": 14749,
+   "blob_sha": "0a419711e18701a455e18cd3a05b12cf673288bf"
   },
   {
    "path": "research/600406-国电南瑞/pdf_todo.json",
@@ -3386,8 +3386,8 @@
   },
   {
    "path": "research/600563-法拉电子/evidence_ledger_draft.jsonl",
-   "size": 14258,
-   "blob_sha": "9bb344fa9725a9cdbc5236fdb112e4eed177ded8"
+   "size": 15538,
+   "blob_sha": "08f2cb2d0078f2b9e6834ed57e3b97dac0bee6f6"
   },
   {
    "path": "research/600563-法拉电子/pdf_todo.json",
@@ -3436,8 +3436,8 @@
   },
   {
    "path": "research/600600-青岛啤酒/evidence_ledger_draft.jsonl",
-   "size": 11785,
-   "blob_sha": "87f2b2307a997715b42d8f53271f77b2251ea7ce"
+   "size": 12936,
+   "blob_sha": "537107aada5f67dedd413c71818ebeaddac0269b"
   },
   {
    "path": "research/600600-青岛啤酒/pdf_todo.json",
@@ -3486,8 +3486,8 @@
   },
   {
    "path": "research/600660-福耀玻璃/evidence_ledger_draft.jsonl",
-   "size": 12138,
-   "blob_sha": "d831f1719f6c70518d4814eb6e53874eba46a239"
+   "size": 13289,
+   "blob_sha": "6cee4480bc7a7f6c081a6ada64bc346a0b12f4cf"
   },
   {
    "path": "research/600660-福耀玻璃/pdf_todo.json",
@@ -3536,8 +3536,8 @@
   },
   {
    "path": "research/600690-海尔智家/evidence_ledger_draft.jsonl",
-   "size": 12854,
-   "blob_sha": "f61ad1ff63fb1787caef00bb04449c9b54853eba"
+   "size": 14048,
+   "blob_sha": "00d51b434aaddc37fcdd7a5140c2d6f145a186f7"
   },
   {
    "path": "research/600690-海尔智家/pdf_todo.json",
@@ -3586,8 +3586,8 @@
   },
   {
    "path": "research/600803-新奥股份/evidence_ledger_draft.jsonl",
-   "size": 10874,
-   "blob_sha": "747b181d31209616d19f959c557f86a7e7ddf900"
+   "size": 11982,
+   "blob_sha": "4d0456503ddf977f7f7a7e1b981224dcaea4df09"
   },
   {
    "path": "research/600803-新奥股份/pdf_todo.json",
@@ -3636,8 +3636,8 @@
   },
   {
    "path": "research/600809-山西汾酒/evidence_ledger_draft.jsonl",
-   "size": 13593,
-   "blob_sha": "3d8db9a4fef030e3e6a12b34a59aa9651d8a7c62"
+   "size": 14830,
+   "blob_sha": "be797341005b96063f99aea8815d209292ee79c8"
   },
   {
    "path": "research/600809-山西汾酒/pdf_todo.json",
@@ -3686,8 +3686,8 @@
   },
   {
    "path": "research/600885-宏发股份/evidence_ledger_draft.jsonl",
-   "size": 13540,
-   "blob_sha": "5c303b50a74afde387f2f1dce5052af7354fafdd"
+   "size": 14795,
+   "blob_sha": "4b011f2ae6baebd4a8df9367546c004d3e941dc6"
   },
   {
    "path": "research/600885-宏发股份/pdf_todo.json",
@@ -3736,8 +3736,8 @@
   },
   {
    "path": "research/600886-国投电力/evidence_ledger_draft.jsonl",
-   "size": 13610,
-   "blob_sha": "31a86a3070ee54f84eecc25163a4fd9d303acc39"
+   "size": 14865,
+   "blob_sha": "344eff3a9a2dfd41f4d3facc5e6f7e2c6e754076"
   },
   {
    "path": "research/600886-国投电力/pdf_todo.json",
@@ -3786,8 +3786,8 @@
   },
   {
    "path": "research/600887-伊利股份/evidence_ledger_draft.jsonl",
-   "size": 13707,
-   "blob_sha": "6271614ac774f90f966a5f964ea0fe15fbd974ef"
+   "size": 14944,
+   "blob_sha": "0e7950c3df94e4f13586e01cb431ebf4201b97ab"
   },
   {
    "path": "research/600887-伊利股份/pdf_todo.json",
@@ -3836,8 +3836,8 @@
   },
   {
    "path": "research/600900-长江电力/evidence_ledger_draft.jsonl",
-   "size": 13630,
-   "blob_sha": "42c4c132dd4e89031272fc3d2f6935477a812aff"
+   "size": 14867,
+   "blob_sha": "68d68b802f5f3e1714efa075896a1be05d52b6e8"
   },
   {
    "path": "research/600900-长江电力/pdf_todo.json",
@@ -3886,8 +3886,8 @@
   },
   {
    "path": "research/600919-江苏银行/evidence_ledger_draft.jsonl",
-   "size": 9552,
-   "blob_sha": "a908968ff918153e9babd859a23bc37b91c3e458"
+   "size": 10635,
+   "blob_sha": "d035a40b3909aa0cf3ea9f2569e6c342c1b7fcc9"
   },
   {
    "path": "research/600919-江苏银行/pdf_todo.json",
@@ -3936,8 +3936,8 @@
   },
   {
    "path": "research/600926-杭州银行/evidence_ledger_draft.jsonl",
-   "size": 8881,
-   "blob_sha": "ac3cf742307b1ca19d5b18118757f299c3575c95"
+   "size": 9903,
+   "blob_sha": "e75501eb4ddc13aa585aa33270a3cfd09c177dac"
   },
   {
    "path": "research/600926-杭州银行/pdf_todo.json",
@@ -3986,8 +3986,8 @@
   },
   {
    "path": "research/600938-中国海油/evidence_ledger_draft.jsonl",
-   "size": 10085,
-   "blob_sha": "5e548ac1da4b9848b5cbf38487275df6a1002d4c"
+   "size": 11168,
+   "blob_sha": "6e12a6066d4c659dba17076716342a672c9f0159"
   },
   {
    "path": "research/600938-中国海油/pdf_todo.json",
@@ -4041,8 +4041,8 @@
   },
   {
    "path": "research/600941-中国移动/evidence_ledger_draft.jsonl",
-   "size": 10981,
-   "blob_sha": "39938f38e5357aa2b729d16961d8e935050a87f7"
+   "size": 11589,
+   "blob_sha": "22cbc879b219a7328d39badbb45228e670ff76e6"
   },
   {
    "path": "research/600941-中国移动/pdf_todo.json",
@@ -4086,8 +4086,8 @@
   },
   {
    "path": "research/600989-宝丰能源/evidence_ledger_draft.jsonl",
-   "size": 13581,
-   "blob_sha": "21c2123e473f33fddd835044b8498805edb1352c"
+   "size": 14818,
+   "blob_sha": "35766b06580fd01106ac0531ed7ba0f49fa5b309"
   },
   {
    "path": "research/600989-宝丰能源/pdf_todo.json",
@@ -4136,8 +4136,8 @@
   },
   {
    "path": "research/601006-大秦铁路/evidence_ledger_draft.jsonl",
-   "size": 11859,
-   "blob_sha": "117546bba38a14c20dbbda2d3b4166a8afe28d1d"
+   "size": 13028,
+   "blob_sha": "20f4ed8cebaad3f047887a88d853e01f91e69a11"
   },
   {
    "path": "research/601006-大秦铁路/pdf_todo.json",
@@ -4186,8 +4186,8 @@
   },
   {
    "path": "research/601009-南京银行/evidence_ledger_draft.jsonl",
-   "size": 10538,
-   "blob_sha": "a73e55bf227ebe7f49cfeb598f51690f17a5b95e"
+   "size": 11646,
+   "blob_sha": "fbac45aea19808c5f9422de880e81f49dc5e07ca"
   },
   {
    "path": "research/601009-南京银行/pdf_todo.json",
@@ -4236,8 +4236,8 @@
   },
   {
    "path": "research/601088-中国神华/evidence_ledger_draft.jsonl",
-   "size": 8872,
-   "blob_sha": "bf2e375947946272c062258ffd8a52e948a7735f"
+   "size": 9915,
+   "blob_sha": "954a2b7e00754d09851350b32f09a7a7b103c1e5"
   },
   {
    "path": "research/601088-中国神华/pdf_todo.json",
@@ -4286,8 +4286,8 @@
   },
   {
    "path": "research/601100-恒立液压/evidence_ledger_draft.jsonl",
-   "size": 12709,
-   "blob_sha": "4c24d1dd2b85110b696479babb999e9780fdb6a5"
+   "size": 13903,
+   "blob_sha": "1ee58555dd7ca8289173daf9c99f50ec5760d291"
   },
   {
    "path": "research/601100-恒立液压/pdf_todo.json",
@@ -4336,8 +4336,8 @@
   },
   {
    "path": "research/601128-常熟银行/evidence_ledger_draft.jsonl",
-   "size": 9559,
-   "blob_sha": "0e8f33d618de60a726c0befab6d28d3b230db17f"
+   "size": 10642,
+   "blob_sha": "3924969e00dc6e1f225e4bb64c3da21919c5c6ad"
   },
   {
    "path": "research/601128-常熟银行/pdf_todo.json",
@@ -4386,8 +4386,8 @@
   },
   {
    "path": "research/601225-陕西煤业/evidence_ledger_draft.jsonl",
-   "size": 11894,
-   "blob_sha": "0507e076461ced5088bb8694cb6b34d2341e6cf5"
+   "size": 13046,
+   "blob_sha": "0d5a546ae87843fc6f367897b2b798beac3372cf"
   },
   {
    "path": "research/601225-陕西煤业/pdf_todo.json",
@@ -4436,8 +4436,8 @@
   },
   {
    "path": "research/601298-青岛港/evidence_ledger_draft.jsonl",
-   "size": 10855,
-   "blob_sha": "0ec1f1770a9b9a4c3b478ffce1cba9829e267074"
+   "size": 11981,
+   "blob_sha": "b15779d37ef8109e306b5ecb1754af3e47534313"
   },
   {
    "path": "research/601298-青岛港/pdf_todo.json",
@@ -4486,8 +4486,8 @@
   },
   {
    "path": "research/601319-中国人保/evidence_ledger_draft.jsonl",
-   "size": 9841,
-   "blob_sha": "f8efb669a3752d0ed01ce8d096c873d12d8f8cba"
+   "size": 10924,
+   "blob_sha": "7584b86f7bc8b00ab570dc3815111abcd5497170"
   },
   {
    "path": "research/601319-中国人保/pdf_todo.json",
@@ -4536,8 +4536,8 @@
   },
   {
    "path": "research/601601-中国太保/evidence_ledger_draft.jsonl",
-   "size": 10694,
-   "blob_sha": "6da22c61a8b632f007e6f50bccd16858f311caaf"
+   "size": 11820,
+   "blob_sha": "fe7fdf58fd1b01b138aa643d7cc94e167808c958"
   },
   {
    "path": "research/601601-中国太保/pdf_todo.json",
@@ -4586,8 +4586,8 @@
   },
   {
    "path": "research/601628-中国人寿/evidence_ledger_draft.jsonl",
-   "size": 9902,
-   "blob_sha": "f7d9ea9a8f7b0bd38af419cb01ad2c25d1a254a8"
+   "size": 10967,
+   "blob_sha": "6947c035262c67f1e44f937faf4623c22a10bb61"
   },
   {
    "path": "research/601628-中国人寿/pdf_todo.json",
@@ -4641,8 +4641,8 @@
   },
   {
    "path": "research/601728-中国电信/evidence_ledger_draft.jsonl",
-   "size": 11682,
-   "blob_sha": "5e396b736ab2e837ca6ce62daf45ed80e5def5cc"
+   "size": 12333,
+   "blob_sha": "f6743a6ed6f40e9879835c4a46cac8097a3c0fe7"
   },
   {
    "path": "research/601728-中国电信/pdf_todo.json",
@@ -4686,8 +4686,8 @@
   },
   {
    "path": "research/601838-成都银行/evidence_ledger_draft.jsonl",
-   "size": 10528,
-   "blob_sha": "a429166cc29fdc7f5ee14d7bf10dd99a0ec1ddd7"
+   "size": 11636,
+   "blob_sha": "43a1d204858fcd9fdbc84d9439450aa153cdb18c"
   },
   {
    "path": "research/601838-成都银行/pdf_todo.json",
@@ -4736,8 +4736,8 @@
   },
   {
    "path": "research/601882-海天精工/evidence_ledger_draft.jsonl",
-   "size": 13591,
-   "blob_sha": "8585b5ac50ed4e99ae01f5eaa5f6b3ad24cf766d"
+   "size": 14828,
+   "blob_sha": "64c872b42c11c2866b4e108ad657bc1335f5fbb3"
   },
   {
    "path": "research/601882-海天精工/pdf_todo.json",
@@ -4786,8 +4786,8 @@
   },
   {
    "path": "research/601899-紫金矿业/evidence_ledger_draft.jsonl",
-   "size": 12014,
-   "blob_sha": "9ac8089ab09c05d826eaec0b0c98e60644bbddde"
+   "size": 13166,
+   "blob_sha": "a932ea011a608c507960ce3de5b788a20fddb544"
   },
   {
    "path": "research/601899-紫金矿业/pdf_todo.json",
@@ -4836,8 +4836,8 @@
   },
   {
    "path": "research/601919-中远海控/evidence_ledger_draft.jsonl",
-   "size": 13523,
-   "blob_sha": "8e4e3407940ffe4148b798796ea177341e8e590b"
+   "size": 14761,
+   "blob_sha": "d27a511b2d66506bec363c139352b6041ec8c6d8"
   },
   {
    "path": "research/601919-中远海控/pdf_todo.json",
@@ -4886,8 +4886,8 @@
   },
   {
    "path": "research/601985-中国核电/evidence_ledger_draft.jsonl",
-   "size": 12721,
-   "blob_sha": "0bd2fd7a049224dda7cd493701618e83fcc2a6fd"
+   "size": 13915,
+   "blob_sha": "eeeabb2f1e920e9ec0b3db086e3811fec1472c9d"
   },
   {
    "path": "research/601985-中国核电/pdf_todo.json",
@@ -4936,8 +4936,8 @@
   },
   {
    "path": "research/603040-新坐标/evidence_ledger_draft.jsonl",
-   "size": 12275,
-   "blob_sha": "61a7b8c141f9e4b154a089e519e4b690eed678a9"
+   "size": 13477,
+   "blob_sha": "9d993d8ea99b95b5060f7293d1e8a6cafec5762f"
   },
   {
    "path": "research/603040-新坐标/pdf_todo.json",
@@ -4986,8 +4986,8 @@
   },
   {
    "path": "research/603129-春风动力/evidence_ledger_draft.jsonl",
-   "size": 12506,
-   "blob_sha": "df26ef9ac169ed194642487ff7c90505c5aa7cba"
+   "size": 13701,
+   "blob_sha": "81b9c5b102452ebcb8818885e9d101c309d23163"
   },
   {
    "path": "research/603129-春风动力/pdf_todo.json",
@@ -5036,8 +5036,8 @@
   },
   {
    "path": "research/603195-公牛集团/evidence_ledger_draft.jsonl",
-   "size": 13645,
-   "blob_sha": "228ae4cdfc576a94a02073c35a8a50521f766aca"
+   "size": 14900,
+   "blob_sha": "acca418627438d3175a153ddb43e75f444acd586"
   },
   {
    "path": "research/603195-公牛集团/pdf_todo.json",
@@ -5086,8 +5086,8 @@
   },
   {
    "path": "research/603288-海天味业/evidence_ledger_draft.jsonl",
-   "size": 13573,
-   "blob_sha": "6952e5ef39701693d5aa5e250a52b83f9719d317"
+   "size": 14828,
+   "blob_sha": "0e66195b34c1e1600f47d2ea2f158d5cb1d5af6b"
   },
   {
    "path": "research/603288-海天味业/pdf_todo.json",
@@ -5136,8 +5136,8 @@
   },
   {
    "path": "research/603338-浙江鼎力/evidence_ledger_draft.jsonl",
-   "size": 12644,
-   "blob_sha": "92e4d8a29de351585b9106f6df7417b34a365e6a"
+   "size": 13856,
+   "blob_sha": "f08a392c23a004267be919d11fef212400127427"
   },
   {
    "path": "research/603338-浙江鼎力/pdf_todo.json",
@@ -5186,8 +5186,8 @@
   },
   {
    "path": "research/603444-吉比特/evidence_ledger_draft.jsonl",
-   "size": 14374,
-   "blob_sha": "fdf13cc0f7bfe39bf91380d21104f2812cc1a585"
+   "size": 15654,
+   "blob_sha": "24d0fc9708f920e676a45f3c5ea12397e6ef58fa"
   },
   {
    "path": "research/603444-吉比特/pdf_todo.json",
@@ -5236,8 +5236,8 @@
   },
   {
    "path": "research/603568-伟明环保/evidence_ledger_draft.jsonl",
-   "size": 13617,
-   "blob_sha": "5ddda4d22c1d2fe3b3668d0a93110c0793752014"
+   "size": 14854,
+   "blob_sha": "88052516581372bd583f191757f702d3653f3985"
   },
   {
    "path": "research/603568-伟明环保/pdf_todo.json",
@@ -5286,8 +5286,8 @@
   },
   {
    "path": "research/603605-珀莱雅/evidence_ledger_draft.jsonl",
-   "size": 13478,
-   "blob_sha": "47bddf3b5a8e7cbf34691e6cb51eed464cc1bb07"
+   "size": 14733,
+   "blob_sha": "6c1d3af1fa0b74e7caa477bcd7d60e4df11c5b8d"
   },
   {
    "path": "research/603605-珀莱雅/pdf_todo.json",
@@ -5336,8 +5336,8 @@
   },
   {
    "path": "research/603816-顾家家居/evidence_ledger_draft.jsonl",
-   "size": 13563,
-   "blob_sha": "5fb802c763e3a55ca9102c1bee9168d4fd157c1b"
+   "size": 14818,
+   "blob_sha": "3a6b0021d5d3452c78aa22eb951e471267cf60af"
   },
   {
    "path": "research/603816-顾家家居/pdf_todo.json",
@@ -5386,8 +5386,8 @@
   },
   {
    "path": "research/603855-华荣股份/evidence_ledger_draft.jsonl",
-   "size": 13542,
-   "blob_sha": "29de38a28a4168e30194d1bcac3ecf6176c0bbe9"
+   "size": 14797,
+   "blob_sha": "9018fc09b4b7f085b6051c74a10f26b46f90d129"
   },
   {
    "path": "research/603855-华荣股份/pdf_todo.json",
@@ -5436,8 +5436,8 @@
   },
   {
    "path": "research/603868-飞科电器/evidence_ledger_draft.jsonl",
-   "size": 12439,
-   "blob_sha": "9643ce3510ec5647f7e9001dd91eed36111d62cd"
+   "size": 13633,
+   "blob_sha": "4c588f92e6a0a799d033f830f3d9d53fc9aa8dff"
   },
   {
    "path": "research/603868-飞科电器/pdf_todo.json",
@@ -5486,8 +5486,8 @@
   },
   {
    "path": "research/605099-共创草坪/evidence_ledger_draft.jsonl",
-   "size": 13573,
-   "blob_sha": "72524c5de2047b8b8e12d72488ff7f71f49e1f53"
+   "size": 14810,
+   "blob_sha": "801e349031b88aa49ed65e04fe2f1b8187127342"
   },
   {
    "path": "research/605099-共创草坪/pdf_todo.json",
@@ -5561,8 +5561,8 @@
   },
   {
    "path": "research/605117-德业股份/evidence_ledger_draft.jsonl",
-   "size": 45863,
-   "blob_sha": "78806237a791e5a2696a77b88bcc782079781134"
+   "size": 45905,
+   "blob_sha": "21cce109471aed0cce634718413911afd5bea258"
   },
   {
    "path": "research/605117-德业股份/pdf_todo.json",
@@ -5611,8 +5611,8 @@
   },
   {
    "path": "research/605499-东鹏饮料/evidence_ledger_draft.jsonl",
-   "size": 13471,
-   "blob_sha": "d480069ec453c94aa8293c6eb5378afd0b7a68b4"
+   "size": 14708,
+   "blob_sha": "0dcb7411fb10c910f4b28f91ee3dac9f1a2e329b"
   },
   {
    "path": "research/605499-东鹏饮料/pdf_todo.json",
@@ -5636,13 +5636,13 @@
   },
   {
    "path": "scripts/audit_draft_batch.py",
-   "size": 3170,
-   "blob_sha": "d4128fd52c1e1a50b8364b84d60750b8cf176f5a"
+   "size": 3223,
+   "blob_sha": "b6927744e74375724a7cb35a20b9213ac420884a"
   },
   {
    "path": "scripts/batch_p1_draft.py",
-   "size": 55835,
-   "blob_sha": "cad4909a6609c596c11d1cc7706ab542490a8a3b"
+   "size": 56201,
+   "blob_sha": "7a97a4e0891c211b9e866aefcd32e6bc4b5cf4b4"
   },
   {
    "path": "scripts/batch_p1_stage.py",
@@ -5706,8 +5706,8 @@
   },
   {
    "path": "scripts/dividend_review.py",
-   "size": 38364,
-   "blob_sha": "b363b8b8b414fc10f24078562819e29276da8561"
+   "size": 38534,
+   "blob_sha": "560672590a37c5ce67c320a98aa38584d3d4d808"
   },
   {
    "path": "scripts/dividend_review_template.html",
@@ -5755,6 +5755,11 @@
    "blob_sha": "06078217ad5fe403658cc031ad4cd35c2c4aedd0"
   },
   {
+   "path": "scripts/repair_draft_ledgers.py",
+   "size": 9553,
+   "blob_sha": "c0c88ed5218aadcfbebec9823072a1de621655a3"
+  },
+  {
    "path": "scripts/research_kit/api_expand.py",
    "size": 9087,
    "blob_sha": "4d93396bfe5788ae7b5007241ff0a88321fbea40"
@@ -5796,8 +5801,8 @@
   },
   {
    "path": "scripts/research_kit/pipeline_config.py",
-   "size": 2221,
-   "blob_sha": "413d36075ad1a88b8ebf49eddcb89998216e71ed"
+   "size": 2393,
+   "blob_sha": "11310c9f89eab7c6a18c55c701e747e71a70ad02"
   },
   {
    "path": "scripts/research_kit/research_kit.py",
@@ -5846,8 +5851,8 @@
   },
   {
    "path": "src/evidence.py",
-   "size": 7449,
-   "blob_sha": "4734a3a294fa40378a85db2bbd5112b7c1025314"
+   "size": 8092,
+   "blob_sha": "08ab3ef8261339cf50b32d0294d64e26a5039d00"
   },
   {
    "path": "src/fetch_anchors.py",
@@ -5886,8 +5891,8 @@
   },
   {
    "path": "src/research.py",
-   "size": 43561,
-   "blob_sha": "e03469eb80e2cf185f94c70ef9e941f4f5989d12"
+   "size": 44275,
+   "blob_sha": "7fa80c2ef6587c380e8aac98d1c7ddd9a61e7e68"
   },
   {
    "path": "src/research_queue.py",
@@ -5910,9 +5915,14 @@
    "blob_sha": "81d907ee69f14bc2fb2c887e23624ae30c3e9ed5"
   },
   {
+   "path": "tests/conftest.py",
+   "size": 3887,
+   "blob_sha": "025c2f732590faf9e1867838d6de559870261266"
+  },
+  {
    "path": "tests/test_api_recheck.py",
-   "size": 3916,
-   "blob_sha": "80a1d605fb925d8be61414af9d0551ee99918e0b"
+   "size": 4055,
+   "blob_sha": "002f6f9585c947aecb0ba5ecd238075b094429f3"
   },
   {
    "path": "tests/test_brand.py",
@@ -5926,8 +5936,8 @@
   },
   {
    "path": "tests/test_dividend_review.py",
-   "size": 34396,
-   "blob_sha": "17acda67a5a3bc3ee48be1d2aea9a2474dfadf9b"
+   "size": 34543,
+   "blob_sha": "8e2cc6875c18ccc8dd9f38d6d45787eb8e373f9d"
   },
   {
    "path": "tests/test_dsm_daily.py",
@@ -5966,8 +5976,8 @@
   },
   {
    "path": "tests/test_signoff.py",
-   "size": 4718,
-   "blob_sha": "bcc6ad3eea3072a750341fa3048e97d7097a5c81"
+   "size": 4849,
+   "blob_sha": "e91cdd551c11adbb63a42a743536e72e4950de8f"
   },
   {
    "path": "tests/test_statistics.py",
