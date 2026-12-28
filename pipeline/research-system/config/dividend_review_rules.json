@@ -210,10 +210,10 @@
   },
   "outputs": {
     "dir": "output/dividend_review",
-    "json": "高股息介入复核-2026-12-26.json",
-    "csv": "高股息介入复核-2026-12-26.csv",
-    "md": "高股息介入复核-2026-12-26.md",
-    "html": "高股息介入观察-2026-12-26.html"
+    "json": "高股息介入复核-{date}.json",
+    "csv": "高股息介入复核-{date}.csv",
+    "md": "高股息介入复核-{date}.md",
+    "html": "高股息介入观察-{date}.html"
   },
   "ocf": {
     "source": "card_system/_dsm_cache/cashflow.csv · NETCASH_OPERATE（现金流量表年报 12-31，合并口径，元）",

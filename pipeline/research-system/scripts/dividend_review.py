@@ -589,7 +589,8 @@ def summarize(rows: list) -> dict:
 
 
 def write_outputs(rows: list, cfg: dict, out_dir: Path | None = None) -> dict:
-    o = cfg["outputs"]
+    snap = cfg["snapshot"]["scan_as_of"]
+    o = {k: (v.replace("{date}", snap) if isinstance(v, str) else v) for k, v in cfg["outputs"].items()}
     out_dir = Path(out_dir) if out_dir else (RS / o["dir"])
     out_dir.mkdir(parents=True, exist_ok=True)
     summary = summarize(rows)
@@ -629,7 +630,7 @@ def render_md(payload: dict) -> str:
     d = meta["defaults"]
     L = []
     A = L.append
-    A("# 观企 · 高股息 / 股东回报标的介入时机复核（2026-12-26）\n")
+    A(f"# 观企 · 高股息 / 股东回报标的介入时机复核（{meta['snapshot']['scan_as_of']}）\n")
     A(f"> 规则版本 `dividend_review_rules.json` v{meta['rule_version']} ｜ 价格快照 {meta['snapshot']['price_as_of']} ｜ 季报 {meta['snapshot']['q3_review']} ｜ 估值快照 {meta['snapshot']['valuation_as_of']}")
     A("> 边界：研究复核规则，只给研究介入条件（A/B/C/D）与条件化观察阈值，**不是买卖建议、目标价或收益预测**；J 信号不参与判定；数据为 S3/派生口径，不写证据台账（`verified=0`）。\n")
     A("## 1. 一句话结论\n")

@@ -92,7 +92,7 @@ def main() -> int:
         for old in deliv_root.glob(pat):
             old.unlink()
     for key in ("html", "csv", "md", "json"):
-        name = dr_rules["outputs"][key]
+        name = dr_rules["outputs"][key].replace("{date}", dr_rules["snapshot"]["scan_as_of"])
         src = dr_out / name
         if not src.exists():
             raise RuntimeError(f"缺少应生成产物：{src}")

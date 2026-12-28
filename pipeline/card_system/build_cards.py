@@ -320,7 +320,7 @@ def dividend_link_html() -> str:
     """延伸页面入口：高股息介入观察（文件名取自规则配置 outputs.html）。"""
     try:
         r = json.loads((RS / "config" / "dividend_review_rules.json").read_text(encoding="utf-8"))
-        name = r["outputs"]["html"]
+        name = r["outputs"]["html"].replace("{date}", r["snapshot"]["scan_as_of"])
         ver = r.get("version", "")
         return f'<a href="本期交付/{name}">高股息介入观察 · A/B/C/D 研究介入等级（规则 v{ver}）</a>'
     except Exception:  # noqa: BLE001

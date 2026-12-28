@@ -9,6 +9,7 @@
 - **私有测试摆脱本机 `output/` 与外部快照硬依赖**：新增 `tests/conftest.py` 声明各集成测试所需文件，缺失时显式 skip 并打印缺失路径；私有 CI 新增 `pytest` 测试步骤。干净环境/云端实测 **26 passed, 79 skipped, 0 failed**，本机带产物 **105 passed**；私有 README 更新。
 - **CI 鲜度透明与定时兜底**：新增 `write_refresh_status.py` 生成 `data/refresh_status.json`，简报顶部显式展示 K线/公告日期及是否落后（不再静默用旧数据）；公开仓 `daily-delivery.yml` 增加 `schedule`（工作日 UTC 09:30 / 北京 17:30）兜底触发。
 - **文档与本地 git 收口**：`CURRENT_STATE.md` 原「9 项 OK」更正为 15 项 OK，核对时间与私有提交/tag/规则版本同步；公开与私有本地 git 分支均用离线对象重建精确对齐远端 HEAD 且工作区干净。
+- **交付面三处小修**：高股息页可见口径段由「v1.2.0 红旗只落 B2」改为「v1.2.0 起红旗只落 B2 待解项、不新增否决（v1.3.0 仅把强周期口径提示移出红旗，阈值与快照基准不变）」；产物文件名改用 `{date}` 占位符，由 `dividend_review.py` / `run_daily.py` / `build_cards.py` 按 `snapshot.scan_as_of` 展开（快照更新后文件名自动跟随，不再写死 2026-12-26），md 标题日期同步取快照日；补齐本地公开仓缺失的祖先 commit/tree/blob 对象，`git log` / `git show` 恢复可用。
 - 新增 `test_14`、`test_15`，共 **15 项公开契约测试全过**。冻结约束仍守：偏好总权重 40/25/15/10/10、J 不进分、min_bars=120、证据台账 10 行 `verified=0`、不输出买卖建议与目标价。
 
 ## v2.6.12 — 2026-12-28

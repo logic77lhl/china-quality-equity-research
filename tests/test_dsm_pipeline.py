@@ -171,8 +171,9 @@ class DsmPipelineTest(unittest.TestCase):
         self.assertIn("不是目标价", rules["implied_return"]["desc"])
         self.assertEqual(rules["derived"]["dps_cagr_years"], 5)
 
+        outs = {k: v.replace("{date}", rules["snapshot"]["scan_as_of"]) for k, v in rules["outputs"].items()}
         out = RS / "output" / "dividend_review"
-        j = json.loads((out / rules["outputs"]["json"]).read_text(encoding="utf-8"))
+        j = json.loads((out / outs["json"]).read_text(encoding="utf-8"))
         self.assertEqual(j["meta"]["rule_version"], "1.3.0")
         s = j["meta"]["summary"]
         self.assertEqual((s["total"], s["A"], s["B1"], s["B2"], s["C"], s["D"]), (178, 0, 32, 104, 13, 29))
@@ -225,12 +226,12 @@ class DsmPipelineTest(unittest.TestCase):
         self.assertEqual(sum(1 for r in rows if r["is_cyc"]), 24)
         self.assertTrue(all(r["primary_basis"] == "norm_10y_median" for r in rows if r["is_cyc"]))
 
-        with open(out / rules["outputs"]["csv"], encoding="utf-8-sig", newline="") as fh:
+        with open(out / outs["csv"], encoding="utf-8-sig", newline="") as fh:
             cr = list(csv.DictReader(fh))
         self.assertEqual(len(cr), 178)
-        md = (out / rules["outputs"]["md"]).read_text(encoding="utf-8")
+        md = (out / outs["md"]).read_text(encoding="utf-8")
         self.assertIn("不是买卖建议、目标价或收益预测", md)
-        html = (out / rules["outputs"]["html"]).read_text(encoding="utf-8")
+        html = (out / outs["html"]).read_text(encoding="utf-8")
         self.assertIn("高股息介入观察", html)
         self.assertIn('id="div-data"', html)
         self.assertIn("不是目标价", html)
@@ -240,9 +241,9 @@ class DsmPipelineTest(unittest.TestCase):
 
         # 本期交付同步 + 首页入口可达
         for k in ("html", "csv", "md", "json"):
-            self.assertTrue((REPO / "本期交付" / rules["outputs"][k]).exists(), rules["outputs"][k])
+            self.assertTrue((REPO / "本期交付" / outs[k]).exists(), outs[k])
         index = (REPO / "index.html").read_text(encoding="utf-8")
-        self.assertIn(f'本期交付/{rules["outputs"]["html"]}', index)
+        self.assertIn(f'本期交付/{outs["html"]}', index)
         self.assertIn("高股息介入观察", index)
 
         # 仓库布局下的路径解析（数据源指到 repo 内文件）
