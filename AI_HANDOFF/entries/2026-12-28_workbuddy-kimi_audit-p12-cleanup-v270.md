@@ -70,4 +70,10 @@
 ## 7. 验证与上线验收
 
 - 本地：`unittest` **15 项 OK**；JS 语法检查通过；私有本机 pytest **105 passed**、干净目录 **26 passed / 79 skipped**；私有 `pre_sync_check.py --compile` OK（`evidence_lines=10 verified=0`）。
-- 提交 / CI / 线上验收：待推送后回填真实 SHA 与 run ID。
+- **私有仓闭环**：推送提交 **`bff71e6ed9beb8155ac6dc3041688bf14d7cbc08`**（119 文件），打 tag **`v2.1.2-research-2026-12-28`**（指向同一 SHA）；私有 CI `redline-check` run **`52202661283`** success，日志实测 `26 passed, 79 skipped`。本地 `research-system/.git` 经离线对象重建精确对齐该提交，`git status` 干净。公开仓 `private_repo_manifest.json`（1185 文件）与 `private_repo_summary.json` 已刷新指向该提交与 tag。
+- **公开仓闭环**：业务提交 **`1f35c26b157f5c4719c1d49ca4fb050529154ae5`**（31 文件）→ CI run **`52203984096`**（3m20s 全绿，CI 内 `run_daily.py` 重算卡片与高股息后 **15 项测试全过**，产生正常每日交付提交 **`1e0157e187103825cd05b45591717702a5320d91`**；经逐字段比对，该提交与本地 `company_cards.json` / 分红 JSON 内容 **0 字段差异**）。随后补齐 `data/draft_summary.json` 的 Pages `_site` 拷贝白名单并加进 `test_15`，回填提交见其后 `docs(handoff)`。
+- **线上验收（HTTP 200 实测）**：
+  - 线上 `company_cards.json` 五粮液：`ret=50.0`、`score=47.4`、`research_status="草稿台账待人工签认"`、`draft.records=17`；
+  - 卡片「要验证的事」本地 Chrome 截图核对：首要验证点、草稿进度卡、近期公告线索、季度表层次清晰；
+  - 使用 GitHub MCP `get_file_contents` 回读远端 `data/refresh_status.json` 校验一致。
+- 本节最终回填提交与 CI run 结果：推送后以真实记录为准（本地测试与对齐由接手者复验，不伪造未跑结果）。

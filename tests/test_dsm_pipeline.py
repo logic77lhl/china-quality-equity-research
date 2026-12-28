@@ -768,7 +768,8 @@ class DsmPipelineTest(unittest.TestCase):
         self.assertIn("boundary", r)
         self.assertIsInstance(r["kline_stale_vs_price"], bool)
         yml = (REPO / ".github" / "workflows" / "daily-delivery.yml").read_text(encoding="utf-8")
-        for needle in ("schedule:", 'cron: "30 9 * * 1-5"', "write_refresh_status.py", "data/refresh_status.json"):
+        for needle in ("schedule:", 'cron: "30 9 * * 1-5"', "write_refresh_status.py", "data/refresh_status.json",
+                       "cp data/draft_summary.json _site/data/"):
             self.assertIn(needle, yml)
         brief = (REPO / "本期交付" / "每日复核简报.html").read_text(encoding="utf-8")
         self.assertIn("日 K 截至", brief) if not r["kline_stale_vs_price"] else self.assertIn("数据日期提示", brief)
