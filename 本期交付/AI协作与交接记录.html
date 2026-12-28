@@ -675,9 +675,13 @@ README.md / CHANGELOG.md              # 面向用户/使用者的说明与版本
 
 ## 6. 提交、工作流与线上验收
 
-- 公开仓提交：见本节回填（推送后以实际 sha 为准）。
-- github actions `daily-delivery.yml`：run id 与结果待验收后回填。
-- 线上验收：pages 首页、`data/kline/603444.json`、交接页 http 200 待验收后回填。
+- 公开仓提交：`c3e164bb20765d0c79541155f6f61534cce35894`（191 个文件，含 178 个单股 k 线文件）；本文档与交接页回填提交见本提交后一条 `docs(handoff)`。
+- github actions `daily-delivery.yml`：手动 dispatch run `52195187691`（head `c3e164bb`）成功完成，**未产生任何新提交**（幂等）。
+- 线上验收（2026-12-28 实测）：
+  - pages 首页 http 200，**1,077,079 bytes**，含 `ensurekline` / `data/kline/` / `ma20` / `近 10 年`，已无内嵌 `kline-data`；
+  - `data/kline/603444.json` http 200（125,544 bytes），**2,423 根**日 k 与 **2,423** 个对齐 j 值（2017-01-04 起至 2026-12-25）；
+  - 北交所 `data/kline/920138.json` http 200，92 根（2026-08-12 上市起全部历史）；
+  - 交接页 http 200，`entry_count = 19`（416,647 bytes），随后因本节回填更新。
  workbuddy kimi-k3.2-flash 20261228-kline-10y-ma-kdj"><details><summary><span class="etitle">技术面拉长至近 10 年 + MA/J 副图 + 单股按需加载（v2.6.11）</span><span class="emet">2026-12-28 07:58 ～ 08:40 ｜ WorkBuddy</span></summary><div class="ebody"><div class="badges"><span>AI：WorkBuddy</span><span>模型：Kimi-K3.2-Flash</span><span>设备：PC-Windows-WorkBuddy</span><span class="badge-wide">提交：china-quality-equity-research: 登记提交见 entry 第 6 节</span></div><p class="summary">按用户「数据不够多」反馈，技术面 K 线从 250 根扩至约 2016 年以来（中位 2700 根、178/178 含北交所）；腾讯批量 501 后改用新浪日线+qfq.js 乘法因子换算前复权（正价格、除息连续、最新日 J 与卡片偏差中位 0.0）。新增 MA20/60/120 开关与 KDJ 日 J 副图（20/80 虚线）、5 档周期切换；改为单股 data/kline/&lt;code&gt;.json 按需 fetch，首页从 2.91MB 瘦回约 1.08MB；CI 站点白名单与 test_12 同步更新，12 项全过。规则/权重/冻结台账未动。</p><h2>交接记录：技术面拉长至 10 年 + MA/J 指标 + 按需加载（v2.6.11）</h2>
 <div class="twrap"><table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td>记录 ID</td><td><code>20261228-kline-10y-ma-kdj</code></td></tr><tr><td>时间</td><td>2026-12-28 07:58 ～ 08:40（北京时间）</td></tr><tr><td>工具 / 模型</td><td>WorkBuddy / Kimi-K3.2-Flash</td></tr><tr><td>设备标签</td><td>PC-Windows-WorkBuddy</td></tr><tr><td>涉及仓库</td><td><code>china-quality-equity-research</code>（Public：数据文件、脚本、页面、CI、交接记录）</td></tr></tbody></table></div>
 <h3>1. 用户原话与意图</h3>
@@ -693,7 +697,7 @@ README.md / CHANGELOG.md              # 面向用户/使用者的说明与版本
 <h3>5. 边界与未变项</h3>
 <ul><li>K 线仍为静态快照（截至 2026-12-25），后续手工刷新跑 <code>fetch_price_kline.py</code>；CI 不联网抓行情接口。</li><li>不改观企偏好权重（40/25/15/10/10，J 不进分）、不改价格规则 v2.0.0、不动 178 张卡片数据与 10 行 <code>verified=0</code> 证据台账；不输出买卖建议与目标价。</li></ul>
 <h3>6. 提交、工作流与线上验收</h3>
-<ul><li>公开仓提交：见本节回填（推送后以实际 SHA 为准）。</li><li>GitHub Actions <code>daily-delivery.yml</code>：run ID 与结果待验收后回填。</li><li>线上验收：Pages 首页、<code>data/kline/603444.json</code>、交接页 HTTP 200 待验收后回填。</li></ul><p class="ghlink"><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/entries/2026-12-28_workbuddy-kimi_kline-10y-ma-kdj-v2611.md" target="_blank" rel="noopener">在 GitHub 查看本篇原文（entries/2026-12-28_workbuddy-kimi_kline-10y-ma-kdj-v2611.md）↗</a></p></div></details></article><article class="entry" id="entry-20261228-technical-tab" data-eid="20261228-technical-tab" data-search="# 卡片新增独立「技术面」标签页（v2.6.10）：近一年日 k 线 + 价格信号
+<ul><li>公开仓提交：<code>c3e164bb20765d0c79541155f6f61534cce35894</code>（191 个文件，含 178 个单股 K 线文件）；本文档与交接页回填提交见本提交后一条 <code>docs(handoff)</code>。</li><li>GitHub Actions <code>daily-delivery.yml</code>：手动 dispatch run <code>52195187691</code>（head <code>c3e164bb</code>）成功完成，<strong>未产生任何新提交</strong>（幂等）。</li><li>线上验收（2026-12-28 实测）：</li><li>Pages 首页 HTTP 200，<strong>1,077,079 bytes</strong>，含 <code>ensureKline</code> / <code>data/kline/</code> / <code>MA20</code> / <code>近 10 年</code>，已无内嵌 <code>kline-data</code>；</li><li><code>data/kline/603444.json</code> HTTP 200（125,544 bytes），<strong>2,423 根</strong>日 K 与 <strong>2,423</strong> 个对齐 J 值（2017-01-04 起至 2026-12-25）；</li><li>北交所 <code>data/kline/920138.json</code> HTTP 200，92 根（2026-08-12 上市起全部历史）；</li><li>交接页 HTTP 200，<code>ENTRY_COUNT = 19</code>（416,647 bytes），随后因本节回填更新。</li></ul><p class="ghlink"><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/entries/2026-12-28_workbuddy-kimi_kline-10y-ma-kdj-v2611.md" target="_blank" rel="noopener">在 GitHub 查看本篇原文（entries/2026-12-28_workbuddy-kimi_kline-10y-ma-kdj-v2611.md）↗</a></p></div></details></article><article class="entry" id="entry-20261228-technical-tab" data-eid="20261228-technical-tab" data-search="# 卡片新增独立「技术面」标签页（v2.6.10）：近一年日 k 线 + 价格信号
 
 | 字段 | 内容 |
 |---|---|

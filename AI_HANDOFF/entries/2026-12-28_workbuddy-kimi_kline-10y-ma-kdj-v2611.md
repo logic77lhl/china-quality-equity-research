@@ -45,6 +45,10 @@
 
 ## 6. 提交、工作流与线上验收
 
-- 公开仓提交：见本节回填（推送后以实际 SHA 为准）。
-- GitHub Actions `daily-delivery.yml`：run ID 与结果待验收后回填。
-- 线上验收：Pages 首页、`data/kline/603444.json`、交接页 HTTP 200 待验收后回填。
+- 公开仓提交：`c3e164bb20765d0c79541155f6f61534cce35894`（191 个文件，含 178 个单股 K 线文件）；本文档与交接页回填提交见本提交后一条 `docs(handoff)`。
+- GitHub Actions `daily-delivery.yml`：手动 dispatch run `52195187691`（head `c3e164bb`）成功完成，**未产生任何新提交**（幂等）。
+- 线上验收（2026-12-28 实测）：
+  - Pages 首页 HTTP 200，**1,077,079 bytes**，含 `ensureKline` / `data/kline/` / `MA20` / `近 10 年`，已无内嵌 `kline-data`；
+  - `data/kline/603444.json` HTTP 200（125,544 bytes），**2,423 根**日 K 与 **2,423** 个对齐 J 值（2017-01-04 起至 2026-12-25）；
+  - 北交所 `data/kline/920138.json` HTTP 200，92 根（2026-08-12 上市起全部历史）；
+  - 交接页 HTTP 200，`ENTRY_COUNT = 19`（416,647 bytes），随后因本节回填更新。
