@@ -74,8 +74,8 @@ class DsmPipelineTest(unittest.TestCase):
         self.assertTrue(index_p.exists(), "index.html 不存在，请先运行 python pipeline/run_daily.py")
         index = index_p.read_text(encoding="utf-8")
         self.assertIn("公司卡片目录", index)
-        self.assertIn("过去 5 / 10 年财报与分红", index)
-        self.assertIn("护城河 / 首要验证点", index)
+        self.assertIn("盈利与分红", index)
+        self.assertIn("首要验证点", index)
         self.assertIn("不输出买卖建议、目标价", index)
         # 首页为纯自包含 HTML，不链接任何 Markdown 文件
         self.assertFalse(re.search(r'href=["\'][^"\']+\.md', index), "首页不应包含 .md 直链")
@@ -358,8 +358,8 @@ class DsmPipelineTest(unittest.TestCase):
         self.assertIn("不构成买卖建议", rm["boundary"])
         self.assertIn("未进入观企偏好分", rm["boundary"])
         self.assertIn("不适用", rm["financial_note"])
-        # 52 周为价格层尾 250 根派生；DSM metrics 尚未产出该列时应显式标注待更新
-        self.assertIn("待 DSM 下一交易日更新", rm["formula_52w"] + (REPO / "index.html").read_text(encoding="utf-8"))
+        # 52 周为价格层尾 250 根派生；DSM metrics 未产出该列时页面注明按日 K 现算
+        self.assertIn("按「价格与报价」页日 K 现算", (REPO / "index.html").read_text(encoding="utf-8"))
 
         cs = cards["cards"]
         self.assertEqual(len(cs), 178)
@@ -621,13 +621,15 @@ class DsmPipelineTest(unittest.TestCase):
 
 
     def test_11_fundamentals_onepager_contract(self):
-        """一眼看懂一页判断：五句基本面板块与趋势条存在，原明细折叠可查、契约字符串不丢。"""
+        """结论与反方首屏：规则生成正文（单季背离、分红断档、家底、16 倍参照）+ 最该怀疑，复核分收进折叠区。"""
         index = (REPO / "index.html").read_text(encoding="utf-8")
-        for needle in ("overviewHtml", "sparkRoe", "靠什么赚钱", "赚钱稳不稳",
-                       "回报与质量", "现在贵不贵", "最该怀疑", "复核分拆解与更多指标",
-                       "金融业口径", "信号 ≠ 买点"):
+        for needle in ("overviewHtml", "verdictHtml", "sparkRoe", "结论与反方", "生意与结构",
+                       "盈利与分红", "家底与现金", "价格与报价", "证据与待核实",
+                       "最该怀疑", "复核分拆解与更多指标", "金融业口径", "信号 ≠ 买点",
+                       "单季营收同比", "未分红", "格雷厄姆 16 倍"):
             self.assertIn(needle, index)
         self.assertIn("不输出买卖建议、目标价", index)
+        self.assertNotIn("filter(a=>a.dps>0)", index)  # 未分红年份不再被整行过滤
 
 
     def test_12_technical_tab_contract(self):

@@ -68,6 +68,12 @@ h3{margin:0 0 10px;font-size:15px;font-weight:600}
 .jlabel{color:var(--muted);font-size:12px}
 .jtext{font-size:13.5px;line-height:1.6}
 .jwarn{background:var(--amberbg);border:1px solid #f3e0be;border-radius:9px;padding:9px 12px;margin-top:8px;border-bottom:0}
+.verdict{font-size:13.8px;line-height:1.75}
+.verdict p{margin:0 0 9px}.verdict p:last-child{margin-bottom:0}
+.verdict b{font-weight:600}
+.alertbox{background:#fff7ec;border:1px solid #f0dcb8;border-radius:9px;padding:9px 12px;margin:9px 0 0;font-size:13px;line-height:1.65}
+.alertbox b{color:var(--amber)}
+.neg{color:var(--amber)}
 .box{background:#fafbfd;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
 .box h3{margin-bottom:8px}
 .prefhead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:8px}
@@ -144,7 +150,8 @@ details.more[open] summary{margin-bottom:6px}
     <p><b>复核分：</b>观企偏好分，仅用于研究复核顺序，非买卖信号。按质量 40% / 估值 25% / 股东回报 15% / 成长 10% / 季报健康 10% 加权；按 178 家里的相对位置计算，缺项按 50 分中性，价格信号不计入。分红率 >100% 属透支分红（与高股息红旗口径一致），回报子分按 50 中性封顶。</p>
     <p><b>其他口径：</b>「自由现金流」= 经营收到的现金 − 投入；「账面净现金」= 货币资金 − 有息负债；银行/保险不适用这两项，只展示经营现金流与资产规模；「距一年高点」按近 250 根日线最高/最低算。缺失一律显示「—」，不当 0。</p>
     <p><b>靠什么赚钱：</b>取自 2025 年报「分产品 / 分行业 / 分地区」主营构成（东方财富 F10 公开财报口径），默认展示收入占比前 4 项；个别公司原表分类有重叠，占比之和可能超过 100%，以年报原文为准。缺失显示「—」。</p>
-    <p><b>公告核查线索：</b>「要验证的事」页内列出近期公开公告标题、日期与详情链接（东方财富公告索引，非逐条 PDF 人工签认），未入正式证据台账；可用「复制 AI 核查指令」交给已接入公告 MCP 的 AI 深查。</p>
+    <p><b>公告核查线索：</b>「证据与待核实」页内列出近期公开公告标题、日期与详情链接（东方财富公告索引，非逐条 PDF 人工签认），未入正式证据台账；可用「复制 AI 核查指令」交给已接入公告 MCP 的 AI 深查。</p>
+    <p><b>点进去的六个页签：</b>结论与反方（规则自动汇总的正文判断 + 最该怀疑）→ 生意与结构 → 盈利与分红（保留未分红年份、单季同比单列）→ 家底与现金 → 价格与报价（市盈率对照格雷厄姆 16 倍历史参照线，K 线仅作报价记录）→ 证据与待核实。正文由固定规则从年报数据生成，不依赖 AI 现场编写；未做深研的公司不编护城河结论。</p>
     <p><b>技术面：</b>约 2016 年以来前复权日 K（新浪日线按乘法复权因子换算，178 家含北交所统一口径），<b>红涨绿跌</b>，与季报三色分开看；叠加 MA20/60/120 均线与 KDJ(9,3,3) 日 J 副图（20/80 阈值虚线），支持近 3 月 / 1 年 / 3 年 / 5 年 / 10 年切换；打开「技术面」才按需下载该股数据。偏低/新低 ≠ 买点，不进偏好分。</p>
     <p>价格信号偏低 ≠ 买点；两层信号分开看、不合成一个分数。本页只做研究复核，不输出买卖建议、目标价；证据台账 10 条待核实，不自动改写研究结论。</p>
   </details>
@@ -153,12 +160,12 @@ details.more[open] summary{margin-bottom:6px}
 <div class="mask" id="mask"><div class="modal" id="modal">
   <div class="mhead"><h2 id="mname"></h2><span id="mtags"></span><button class="close" id="close">关闭</button></div>
   <div class="tabs" id="mtabs">
-    <button class="tab on" data-tab="overview">一眼看懂</button>
-    <button class="tab" data-tab="business">靠什么赚钱</button>
-    <button class="tab" data-tab="tech">技术面</button>
-    <button class="tab" data-tab="money">钱与风险</button>
-    <button class="tab" data-tab="history">过去 5 / 10 年财报与分红</button>
-    <button class="tab" data-tab="check">要验证的事</button>
+    <button class="tab on" data-tab="overview">结论与反方</button>
+    <button class="tab" data-tab="business">生意与结构</button>
+    <button class="tab" data-tab="history">盈利与分红</button>
+    <button class="tab" data-tab="money">家底与现金</button>
+    <button class="tab" data-tab="tech">价格与报价</button>
+    <button class="tab" data-tab="check">证据与待核实</button>
   </div>
   <div class="mbody" id="mbody"></div>
 </div></div>
@@ -324,21 +331,31 @@ function annTable(ann){
   return `<div class="mini"><table><thead><tr><th>年份</th><th class="num">营收(亿)</th><th class="num">同比</th><th class="num">归母(亿)</th><th class="num">同比</th><th class="num">ROE</th><th class="num">毛利率</th><th class="num">每股分红</th><th class="num">分红率</th></tr></thead><tbody>${ann.map(a=>`<tr>
     <td>${a.y}${a.y===2026?' *':''}</td><td class="num">${num(a.rev)}</td><td class="num">${a.revYoY==null?'—':num(a.revYoY)+'%'}</td>
     <td class="num">${num(a.np)}</td><td class="num">${a.npYoY==null?'—':num(a.npYoY)+'%'}</td><td class="num">${a.roe==null?'—':num(a.roe)+'%'}</td>
-    <td class="num">${a.gm==null?'—':num(a.gm)+'%'}</td><td class="num">${a.dps?num(a.dps,3):'—'}</td><td class="num">${a.payout==null?'—':num(a.payout)+'%'}</td>
+    <td class="num">${a.gm==null?'—':num(a.gm)+'%'}</td><td class="num">${a.dps==null?'—':num(a.dps,2)}</td><td class="num">${a.payout==null?'—':num(a.payout)+'%'}</td>
   </tr>`).join('')}</tbody></table></div>`;
 }
 function qTable(qs){
-  return `<div class="mini"><table><thead><tr><th>报告期</th><th class="num">营收(亿)</th><th class="num">营收同比</th><th class="num">归母(亿)</th><th class="num">归母同比</th><th class="num">ROE</th></tr></thead><tbody>${qs.map(q=>`<tr>
-    <td>${esc(q.label)}</td><td class="num">${num(q.rev)}</td><td class="num">${q.revYoY==null?'—':num(q.revYoY)+'%'}</td>
-    <td class="num">${num(q.np)}</td><td class="num">${q.npYoY==null?'—':num(q.npYoY)+'%'}</td>
+  const cell = (cum, sq) => {
+    const c = cum==null?'—':num(cum,1)+'%';
+    const s = sq==null?'—':`<span class="${sq<0?'neg':''}">${num(sq,1)}%</span>`;
+    return `${c} / ${s}`;
+  };
+  return `<div class="mini"><table><thead><tr><th>报告期</th><th class="num">营收(亿)</th><th class="num">营收同比 累计 / 单季</th><th class="num">归母(亿)</th><th class="num">归母同比 累计 / 单季</th><th class="num">ROE</th></tr></thead><tbody>${qs.map(q=>`<tr>
+    <td>${esc(q.label)}</td><td class="num">${num(q.rev)}</td><td class="num">${cell(q.revYoY,q.qRevYoY)}</td>
+    <td class="num">${num(q.np)}</td><td class="num">${cell(q.npYoY,q.qNpYoY)}</td>
     <td class="num">${q.roe==null?'—':num(q.roe)+'%'}</td>
   </tr>`).join('')}</tbody></table></div>`;
 }
-function divTable(ann){
-  const ds = ann.filter(a=>a.dps>0);
-  return ds.length ? `<div class="mini"><table><thead><tr><th>年度</th><th class="num">每股分红(元)</th><th class="num">对应股息率</th><th class="num">派息比例</th></tr></thead><tbody>${ds.map(a=>`<tr>
-    <td>${a.y}</td><td class="num">${num(a.dps,3)}</td><td class="num">${a.yield==null?'—':num(a.yield,2)+'%'}</td><td class="num">${a.payout==null?'—':num(a.payout)+'%'}</td>
-  </tr>`).join('')}</tbody></table></div>` : '<div class="caption">暂无分红记录。</div>';
+function divTable(c){
+  const ann = c.annual10 || [];
+  if(!ann.length) return '<div class="caption">暂无分红记录。</div>';
+  const ds = divStats(ann);
+  return `<div class="mini"><table><thead><tr><th>年度</th><th class="num">每股分红(元)</th><th class="num">对应股息率</th><th class="num">派息比例</th></tr></thead><tbody>${ann.map(a=>{
+    const zero = !(a.dps > 0);
+    const before = ds.firstPos == null || a.y < ds.firstPos;
+    const dcell = zero ? (before ? '—' : '<span class="tag t-amber">未分红</span>') : num(a.dps,2);
+    return `<tr><td>${a.y}</td><td class="num">${dcell}</td><td class="num">${(zero||a.yield==null)?'—':num(a.yield,2)+'%'}</td><td class="num">${(zero||a.payout==null)?'—':num(a.payout,1)+'%'}</td></tr>`;
+  }).join('')}</tbody></table></div>`;
 }
 function prefHtml(c){
   if(!c.pref) return '';
@@ -378,15 +395,15 @@ function fcfHtml(c){
       ['商誉/归母', pct(b.goodwill_to_equity)], ['应收/营收', pct(b.receivable_to_rev)],
       ['存货/营收', pct(b.inventory_to_rev)]
     ];
-  const top = fin ? all.slice(0,4) : [all[0],all[1],all[2],all[9],all[5]];
+  const top = fin ? all.slice(0,4) : [all[0],all[1],all[9],all[10],all[5],all[12]];
   const kpi = arr => `<div class="kpis">${arr.map(([s,v,t])=>`<div class="kpi"${t?` title="${esc(t)}"`:''}><b>${esc(v)}</b><span>${esc(s)}</span></div>`).join('')}</div>`;
   const note = fin
-    ? '银行/保险不按自由现金流、净现金口径计算（投入与存款含义不同），这里只看经营现金流和资产规模。'
+    ? '金融业口径：银行/保险不按自由现金流、净现金口径计算（投入与存款含义不同），这里只看经营现金流和资产规模。'
     : '自由现金流 = 经营现金流净额 − 购建长期资产支付的现金；账面净现金 = 货币资金 − 有息负债；均为年报口径。' + (b.debt_zero_assumed ? ' 有息负债原表未列示，按 0 计。' : '');
   return `<div class="box"><h3>现金流与家底</h3><div class="caption">年报 ${esc(String(f.year || b.year || '—'))} · 仅作研究信息</div>
     ${kpi(top)}
     <details class="more"><summary>展开全部 ${all.length} 项与口径</summary>
-      ${kpi(all)}<p>原口径名：FCF 与资产负债（年报派生）。${esc(note)} ${esc(fm.boundary || '')}</p>
+      ${kpi(all)}<p>原口径名：FCF 与资产负债（年报派生）。${esc(note)} 仅用于研究复核与信息展示，不构成买卖建议、目标价或收益预测；未进入观企偏好分。</p>
     </details>
   </div>`;
 }
@@ -416,7 +433,6 @@ function riskHtml(c){
     all.push(['一年最高 / 最低', `${d.high==null?'—':Number(d.high).toFixed(2)} / ${d.low==null?'—':Number(d.low).toFixed(2)}`]);
   }
   const top = [
-    ...(fin ? [] : [all[0]]),
     ['减值合计', yi(i.impairment_fy)],
     ...(s.available ? [['激励费用', s.status==='unparsed' ? '未识别' : yi(s.amount_fy),'股权激励费用 / 股份支付']] : []),
     ...(d.available ? [['距一年高点', d.off_high_pct==null?'—':f2(d.off_high_pct,2)+'%','距52周高%']] : [])
@@ -430,12 +446,12 @@ function riskHtml(c){
     else if(s.status==='missing') notes.push('股份支付：缺 2025 年报，显示「—」。');
     else notes.push(`股份支付：2025 年报附注抽取，负数为冲回。`);
   }
-  if(!(d && d.available)) notes.push('距52周高%：待 DSM 下一交易日更新（当前 metrics 尚未含该列）。');
+  if(!(d && d.available)) notes.push('距一年高点按「价格与报价」页日 K 现算，不依赖本表。');
   return `<div class="box"><h3>偿债与风险线索</h3><div class="caption">年报 ${esc(String(i.year || s.year || '—'))} · 仅作研究信息</div>
     ${kpi(top)}
     <details class="more"><summary>展开全部明细与口径</summary>
       ${kpi(all)}
-      <p>原口径名：利息保障 · 减值 · 股份支付 · 52周回撤。${notes.map(esc).join(' ｜ ')} ${esc(rm.boundary || '')}</p>
+      <p>原口径名：利息保障 · 减值 · 股份支付 · 52周回撤。${notes.map(esc).join(' ｜ ')} 仅用于研究复核与信息展示，不构成买卖建议、目标价或收益预测；未进入观企偏好分。</p>
     </details>
   </div>`;
 }
@@ -455,15 +471,34 @@ function mixHtml(c){
   const m = M[c.code];
   if(!m || !(m.products||[]).length) return '<div class="box"><h3>靠什么赚钱</h3><div class="caption">这家公司的主营构成暂缺，显示「—」。</div></div>';
   const p = m.products, label = m.report_label || '2025年报';
-  const brief = `${label}：主营业务收入主要来自「${p[0].name}」${num(p[0].ratio,1)}%${p[1]?`，其次「${p[1].name}」${num(p[1].ratio,1)}%`:''}。`;
+  const top2 = p.slice(0,2).reduce((s,x)=>s+(x.ratio||0),0);
+  const facts = [];
+  let f0 = `「${esc(p[0].name)}」是第一大业务，占营收 ${num(p[0].ratio,1)}%${p[0].gpm!=null?`、毛利率 ${num(p[0].gpm,1)}%`:''}`;
+  if (p[1]) f0 += `；第二是「${esc(p[1].name)}」${num(p[1].ratio,1)}%${p[1].gpm!=null?`、毛利率 ${num(p[1].gpm,1)}%`:''}`;
+  f0 += `；前两大合计 ${num(top2,1)}%${top2>=80?'，收入集中在这两块':''}。`;
+  facts.push(f0);
+  const gm = p.filter(x=>x.gpm!=null);
+  if (gm.length>=2){
+    const hi = gm.reduce((a,b)=>a.gpm>b.gpm?a:b), lo = gm.reduce((a,b)=>a.gpm<b.gpm?a:b);
+    if (hi.gpm - lo.gpm >= 15) facts.push(`各业务毛利率差距明显：「${esc(hi.name)}」${num(hi.gpm,1)}%，「${esc(lo.name)}」${num(lo.gpm,1)}%。`);
+  }
+  const regs = m.regions || [];
+  if (regs.length){
+    let r = `收入主要来自「${esc(regs[0].name)}」${num(regs[0].ratio,1)}%`;
+    const out = regs.find(x=>/境外|海外|国外|出口/.test(x.name||''));
+    if (out) r += `，海外/境外占 ${num(out.ratio,1)}%`;
+    facts.push(r + '。');
+  }
+  const moatNote = c.dossier ? '' : '<div class="caption" style="margin:8px 0 0">观企尚未对这家公司做护城河复核，这里只陈列年报主营构成事实，不下「护城河宽/窄」的结论。</div>';
   const more = (m.industries||[]).length || (m.regions||[]).length
     ? `<details class="more"><summary>分行业 / 分地区</summary>
         ${(m.industries||[]).length?`<h3>按行业</h3>${mixRows(m.industries)}`:''}
         ${(m.regions||[]).length?`<h3 style="margin-top:12px">按地区</h3>${mixRows(m.regions)}`:''}
       </details>` : '';
   return `<div class="box"><h3>靠什么赚钱</h3><div class="caption">${esc(label)} · 分产品口径 · 东方财富 F10 主营构成</div>
-    <div class="lead" style="margin-bottom:10px">${esc(brief)}</div>
-    ${mixRows(p)}
+    <div class="verdict"><p>${facts.join('')}</p></div>
+    ${moatNote}
+    <div style="margin-top:10px">${mixRows(p)}</div>
     ${more}
     <details class="more"><summary>口径与边界</summary>
       <p>收入占比与毛利率来自年报「主营业务分产品 / 分行业 / 分地区情况」表（东方财富 F10 公开财报口径），金额单位亿元；前 4 项按收入占比降序。个别公司原表分类重叠，占比之和可能超过 100%，以年报原文为准；缺失显示「—」，不当 0；未进入观企偏好分。</p>
@@ -479,31 +514,156 @@ function sparkRoe(ann){
       return `<rect x="${4+i*gap}" y="${H-h}" width="${bw}" height="${h}" rx="2" fill="var(--blue)" opacity="${(0.5+0.5*a.roe/max).toFixed(2)}"/><text x="${4+i*gap+bw/2}" y="${H+11}" text-anchor="middle" font-size="10" fill="#7a8794">${String(a.y).slice(2)}</text>`;}).join('')
     + '</svg>';
 }
-function overviewHtml(c,k){
+function q3Label(t){ return ({'红':'需核查','黄':'留意','绿':'正常'})[t] || '—'; }
+function divStats(ann){
+  ann = ann || [];
+  const pos = ann.filter(a => (a.dps || 0) > 0);
+  const firstPos = pos.length ? pos[0].y : null;
+  const zeros = [], cuts = [];
+  ann.forEach((a, i) => {
+    if (firstPos == null || a.y <= firstPos) return;
+    if (!(a.dps > 0)) zeros.push(a.y);
+    else if (i > 0 && (ann[i-1].dps || 0) > 0 && a.dps < ann[i-1].dps * 0.7) {
+      cuts.push({y: a.y, from: ann[i-1].dps, to: a.dps, pct: (a.dps / ann[i-1].dps - 1) * 100});
+    }
+  });
+  return {ann, pos, firstPos, zeros, cuts};
+}
+function npStats(ann){
+  const arr = (ann || []).filter(a => a.np != null);
+  if (arr.length < 3) return null;
+  const sum = arr.reduce((s, a) => s + a.np, 0);
+  const min = arr.reduce((m, a) => a.np < m.np ? a : m);
+  const max = arr.reduce((m, a) => a.np > m.np ? a : m);
+  return {avg: sum / arr.length, min, max, n: arr.length, y0: arr[0].y, y1: arr[arr.length-1].y};
+}
+function revPath(a5){
+  if (!a5 || a5.length < 3) return '';
+  const first = a5[0], last = a5[a5.length - 1];
+  let peak = a5[0].rev, peakY = a5[0].y, worst = 0, wPeakY = null, wPeakVal = null, wTroughY = null, wTrough = null;
+  a5.forEach(a => {
+    if (a.rev > peak) { peak = a.rev; peakY = a.y; }
+    const dd = (a.rev / peak - 1) * 100;
+    if (dd < worst) { worst = dd; wPeakY = peakY; wPeakVal = peak; wTroughY = a.y; wTrough = a.rev; }
+  });
+  const negs = a5.filter(a => a.revYoY != null && a.revYoY < 0);
+  const sgn = v => (v > 0 ? '+' : '') + num(v, 1) + '%';
+  if (!negs.length) return `近 5 年营收从 ${num(first.rev,1)} 亿逐年增至 ${num(last.rev,1)} 亿`;
+  if (worst <= -5) {
+    let s = `${wPeakY} 年营收 ${num(wPeakVal,1)} 亿见顶，${wTroughY} 年降到 ${num(wTrough,1)} 亿（累计 ${num(worst,1)}%）`;
+    if (last.y > wTroughY) s += `，${last.y} 年回升到 ${num(last.rev,1)} 亿（${sgn(last.revYoY)}）`;
+    return s;
+  }
+  const worstY = negs.reduce((m, a) => a.revYoY < m.revYoY ? a : m);
+  return `近 5 年营收 ${num(first.rev,1)} → ${num(last.rev,1)} 亿，最弱一年 ${worstY.y} 年同比 ${num(worstY.revYoY,1)}%`;
+}
+function verdictHtml(c, k){
   const m = M[c.code] || {}, p = m.products || [];
-  const top2 = p.slice(0,2).reduce((s,x)=>s+(x.ratio||0),0);
-  const biz = p.length
-    ? `${esc(p[0].name)} ${num(p[0].ratio,1)}%${p[1]?` + ${esc(p[1].name)} ${num(p[1].ratio,1)}%`:''}${p.length>1?`，前两项占 ${num(top2,1)}%`:''}`
-    : '主营构成暂缺，显示「—」';
-  const a5 = c.annual5 || [], r0 = a5[0], r1 = a5[a5.length-1];
-  const earn = `${k.roe_avg5==null?'盈利数据 —':`近 5 年盈利均值 ${k.roe_avg5}%`}${k.roe_min5!=null?`、最低 ${k.roe_min5}%`:''}${r0&&r1&&r0.rev!=null&&r1.rev!=null?`；营收 ${num(r0.rev,1)} 亿 → ${num(r1.rev,1)} 亿`:''}`;
-  const fin = c.fcf && c.fcf.applicable && c.balance;
-  const cash = [];
-  if(c.payout2025!=null) cash.push(`分红率 ${c.payout2025}%`);
-  if(k.gm2025!=null) cash.push(`毛利率 ${k.gm2025}%`);
-  if(k.netcash5!=null) cash.push(`利润变现金 ${k.netcash5}`);
-  if(fin && c.fcf.fcf_fy!=null) cash.push(`自由现金流 ${num(c.fcf.fcf_fy,2)} 亿${c.fcf.fcf_fy>0?'（为正）':''}`);
-  if(fin && c.balance.net_cash!=null) cash.push(`账上净现金${c.balance.net_cash>0?'为正':'为负'}`);
-  else if(!fin && c.fcf && c.fcf.ocf_fy!=null) cash.push(`经营现金流 ${num(c.fcf.ocf_fy,2)} 亿（金融业口径）`);
-  const quality = cash.join('、') || '数据待补';
-  const price = `${c.pe==null?'市盈率 —':`市盈率 ${num(c.pe,1)} 倍`}${c.pe_pct5==null?'':`，处在近 5 年 ${num(c.pe_pct5,1)}% 的位置`}；价格信号 ${jTag(c.jtag)}（信号 ≠ 买点）`;
-  const d = [
-    ['靠什么赚钱', biz],
-    ['赚钱稳不稳', earn + sparkRoe(a5)],
-    ['回报与质量', quality],
-    ['现在贵不贵', price]
-  ].map(([l,t])=>`<div class="judge"><span class="jlabel">${l}</span><span class="jtext">${t}</span></div>`).join('');
-  const doubt = `<div class="judge jwarn"><span class="jlabel">最该怀疑</span><span class="jtext">${esc(c.verify_point || '—')}${c.q3_trigger?`；季报触发：${esc(c.q3_trigger)}`:''}</span></div>`;
+  const b = c.balance || {}, f = c.fcf || {}, fin = !!(b.is_fin || f.is_fin);
+  const a10 = c.annual10 || [], a5 = c.annual5 || [];
+  const q0 = (c.quarters || [])[0];
+  const ps = [], warns = [];
+  if (p.length) {
+    const top2 = p.slice(0, 2).reduce((s, x) => s + (x.ratio || 0), 0);
+    let s = `收入主要来自「${esc(p[0].name)}」${num(p[0].ratio,1)}%${p[0].gpm != null ? `（毛利率 ${num(p[0].gpm,1)}%）` : ''}`;
+    if (p[1]) s += `和「${esc(p[1].name)}」${num(p[1].ratio,1)}%`;
+    s += `，前两项合计 ${num(top2,1)}%${top2 >= 80 ? '，收入集中度较高' : ''}。`;
+    ps.push(s);
+  }
+  {
+    const bits = [];
+    if (k.roe_avg5 != null) bits.push(`近 5 年 ROE 均值 ${k.roe_avg5}%${k.roe_min5 != null ? `、最低 ${k.roe_min5}%` : ''}`);
+    const rp = revPath(a5);
+    if (rp) bits.push(rp);
+    const ns = npStats(a10);
+    if (ns) bits.push(`${ns.y0}–${ns.y1} 年归母净利润平均 ${num(ns.avg,1)} 亿，最差一年 ${num(ns.min.np,1)} 亿（${ns.min.y}），最好 ${num(ns.max.np,1)} 亿（${ns.max.y}）`);
+    if (bits.length) ps.push(`盈利与波动：${bits.join('；')}。`);
+  }
+  {
+    const ds = divStats(a10);
+    let s;
+    if (ds.firstPos == null) s = `近 10 年没有分红记录（${a10.length ? a10[0].y + '–' + a10[a10.length-1].y : '—'}）。`;
+    else {
+      const last = a10[a10.length - 1];
+      s = `2025 年分红率 ${num(c.payout2025,1)}%${c.div_yield != null ? `、股息率 ${num(c.div_yield,2)}%` : ''}，每股分红 ${num(last.dps,1)} 元`;
+      if (ds.cuts.length) {
+        const big = ds.cuts.reduce((x, y) => x.pct < y.pct ? x : y);
+        s += `；但 10 年里每股分红有 ${ds.cuts.length} 次超三成下调，最大一次 ${big.y} 年从 ${num(big.from,1)} 元降到 ${num(big.to,1)} 元（${num(big.pct,0)}%）`;
+      }
+      const maxDps = a10.reduce((x, y) => (y.dps || 0) > (x.dps || 0) ? y : x);
+      if (maxDps && maxDps.y !== last.y && last.dps > 0 && last.dps < maxDps.dps * 0.85) s += `；2025 年分红仍低于 ${maxDps.y} 年 ${num(maxDps.dps,1)} 元的高点`;
+      if (ds.zeros.length) s += `；${ds.zeros.map(y => y + ' 年').join('、')}未分红`;
+      s += '。';
+    }
+    ps.push(`分红：${s}`);
+  }
+  if (fin) {
+    if (f.ocf_fy != null || b.total_assets != null) ps.push(`家底：金融业不按自由现金流、净现金口径计算；2025 年经营现金流 ${num(f.ocf_fy,1)} 亿，总资产 ${num(b.total_assets,1)} 亿，归母净资产 ${num(b.parent_equity,1)} 亿。`);
+  } else if (b.available) {
+    let s = `账面净现金 ${num(b.net_cash,1)} 亿${b.net_cash_to_mcap != null ? `（占市值 ${num(b.net_cash_to_mcap,1)}%）` : ''}，有息负债率 ${num(b.int_debt_ratio,1)}%，流动比率 ${num(b.current_ratio,2)}`;
+    if (b.goodwill_to_equity != null) s += `，商誉占归母 ${num(b.goodwill_to_equity,1)}%`;
+    if (b.receivable_to_rev != null) s += `，应收占营收 ${num(b.receivable_to_rev,1)}%`;
+    if (f.available && f.fcf_fy != null) s += `；2025 年自由现金流 ${num(f.fcf_fy,2)} 亿（经营现金流 ${num(f.ocf_fy,2)} 亿 − 投入 ${num(f.capex_fy,2)} 亿），自由现金流收益率 ${num(f.fcf_yield,1)}%`;
+    ps.push(`家底：${s}。`);
+    if (b.net_cash != null && b.net_cash < 0) warns.push(`账面净现金为负（${num(b.net_cash,1)} 亿），有息负债需要留意。`);
+    if (b.goodwill_to_equity != null && b.goodwill_to_equity >= 30) warns.push(`商誉占归母净资产 ${num(b.goodwill_to_equity,1)}%，并购标的业绩不达预期时有减值风险。`);
+    if (b.receivable_to_rev != null && b.receivable_to_rev >= 30) warns.push(`应收占营收 ${num(b.receivable_to_rev,1)}%，收入里含较多应收账款。`);
+    if (b.int_debt_ratio != null && b.int_debt_ratio >= 40) warns.push(`有息负债率 ${num(b.int_debt_ratio,1)}%，杠杆偏高。`);
+  }
+  {
+    let s;
+    if (c.pe == null) s = '市盈率暂缺';
+    else if (c.pe <= 0) s = '当前归母为负，市盈率不适用，16 倍参照不适用';
+    else s = `市盈率 ${num(c.pe,1)} 倍，${c.pe < 16 ? '低于' : '高于'}格雷厄姆 16 倍的历史参照上限${c.pe_pct5 != null ? `，处自身近 5 年 ${num(c.pe_pct5,1)}% 分位` : '（上市不足 5 年，无 5 年分位）'}`;
+    if (c.pb != null) s += `；市净率 ${num(c.pb,2)} 倍${c.pb < 1 ? '，市价低于账面净资产' : (c.pb >= 2 ? '，市值明显高于账面净资产，价格主要对应未来盈利而非资产本身' : '')}`;
+    if (!fin && b.net_cash_to_mcap != null) s += `，净现金相当于市值的 ${num(b.net_cash_to_mcap,1)}%`;
+    if (c.div_yield != null) s += `；股息率 ${num(c.div_yield,2)}%`;
+    s += '。';
+    ps.push(`价格：${s}`);
+  }
+  if (q0 && c.q3 === '绿' && ((q0.qRevYoY != null && q0.qRevYoY < 0) || (q0.qNpYoY != null && q0.qNpYoY < 0))) {
+    let s = `季报灯显示「${q3Label(c.q3)}」，但 ${esc(q0.label)} 单季营收同比 ${num(q0.qRevYoY,1)}%、单季归母同比 ${num(q0.qNpYoY,1)}%`;
+    if (q0.revYoY != null) s += `，而累计同比是 ${num(q0.revYoY,1)}%${q0.npYoY != null ? ` / ${num(q0.npYoY,1)}%` : ''}`;
+    const negRev = q0.qRevYoY != null && q0.qRevYoY < 0, negNp = q0.qNpYoY != null && q0.qNpYoY < 0;
+    s += (negRev && negNp) ? '——单季营收、归母都已转负，累计数字还看不出来。'
+      : (negRev ? '——单季营收已同比转负，累计数字还看不出来。' : '——单季归母已同比转负，累计数字还看不出来。');
+    warns.unshift(s);
+  }
+  if (c.payout2025 != null && c.payout2025 > 100) warns.push(`2025 年分红率 ${num(c.payout2025,1)}%，超过当年归母净利润（透支分红），需核对是否含特别分红或动用留存收益。`);
+  const body = ps.map(x => `<p>${x}</p>`).join('');
+  const alert = warns.length ? `<div class="alertbox">${warns.slice(0, 3).map(w => `<div><b>留意：</b>${w}</div>`).join('')}</div>` : '';
+  const vp = String(c.verify_point || '—').replace(/[。；;]\s*$/, '');
+  const doubt = `<div class="judge jwarn" style="margin-top:10px"><span class="jlabel">最该怀疑</span><span class="jtext">${esc(vp)}${c.q3_trigger ? `；季报触发：${esc(c.q3_trigger)}` : ''}</span></div>`;
+  return `<div class="box" style="padding:12px 14px"><div class="verdict">${body}</div>${alert}${doubt}</div>`;
+}
+function familyHtml(c){
+  const b = c.balance || {}, f = c.fcf || {}, fin = !!(b.is_fin || f.is_fin);
+  if(!b.available && !f.available) return '';
+  let s;
+  if (fin) {
+    s = `银行/保险不按自由现金流与净现金口径计算（投入与存款含义不同）：2025 年经营现金流 ${num(f.ocf_fy,1)} 亿，总资产 ${num(b.total_assets,1)} 亿，归母净资产 ${num(b.parent_equity,1)} 亿，货币资金 ${num(b.monetary,1)} 亿。`;
+  } else {
+    let s = `账面净现金 ${num(b.net_cash,1)} 亿（货币资金 ${num(b.monetary,1)} 亿 − 有息负债 ${num(b.int_debt,2)} 亿），${b.net_cash_to_mcap!=null?`占市值 ${num(b.net_cash_to_mcap,1)}%`:'占市值 —'}；有息负债率 ${num(b.int_debt_ratio,1)}%，流动比率 ${num(b.current_ratio,2)}`;
+    if (b.goodwill_to_equity != null) s += `，商誉占归母 ${num(b.goodwill_to_equity,1)}%`;
+    if (b.receivable_to_rev != null) s += `，应收占营收 ${num(b.receivable_to_rev,1)}%`;
+    s += `。2025 年自由现金流 ${num(f.fcf_fy,2)} 亿（经营现金流 ${num(f.ocf_fy,2)} − 投入 ${num(f.capex_fy,2)}），自由现金流收益率 ${num(f.fcf_yield,1)}%${f.years_used?`，近 5 年有 ${f.positive_years_5y}/${f.years_used} 年为正`:''}。`;
+  }
+  return `<div class="box"><h3>家底一句话</h3><div class="verdict"><p>${esc(s)}</p></div></div>`;
+}
+function priceRefHtml(c){
+  const b = c.balance || {}, fin = !!b.is_fin;
+  let s;
+  if (c.pe == null) s = '市盈率暂缺';
+  else if (c.pe <= 0) s = '当前归母为负，市盈率不适用，格雷厄姆 16 倍参照不适用';
+  else s = `市盈率 ${num(c.pe,1)} 倍，${c.pe < 16 ? '低于' : '高于'}《证券分析》第 39 章所说 16 倍投资上限${c.pe_pct5 != null ? `；处自身近 5 年 ${num(c.pe_pct5,1)}% 分位` : '；上市不足 5 年，无 5 年分位'}`;
+  if (c.pb != null) s += `。市净率 ${num(c.pb,2)} 倍${c.pb < 1 ? '，市价低于账面净资产' : (c.pb >= 2 ? '，市值明显高于账面净资产，价格主要对应未来盈利而非资产本身' : '')}`;
+  if (!fin && b.net_cash_to_mcap != null) s += `；账面净现金 ${num(b.net_cash,1)} 亿，相当于市值的 ${num(b.net_cash_to_mcap,1)}%`;
+  if (c.div_yield != null) s += `；股息率 ${num(c.div_yield,2)}%`;
+  s += '。';
+  return `<div class="box"><h3>价格与估值参照</h3><div class="verdict"><p>${esc(s)}</p></div>
+    <div class="caption" style="margin:8px 0 0">16 倍上限与 10 倍常规线是格雷厄姆对 1930 年代美国公司的经验参照（《证券分析》第 39 章），只作对照，不是买卖阈值，也不参与复核分。价格偏低 ≠ 买点。</div></div>`;
+}
+function overviewHtml(c,k){
   const kpis = [
     ['5年盈利 均/低', k.roe_avg5==null?'—':`${k.roe_avg5}% / ${k.roe_min5==null?'—':k.roe_min5+'%'}`,'5年ROE 均值/最低'],
     ['投入回报', k.roic_avg5==null?'—':`${k.roic_avg5}%`,'5年均 ROIC'],
@@ -511,15 +671,16 @@ function overviewHtml(c,k){
     ['毛利率', k.gm2025==null?'—':`${k.gm2025}%`,'2025 毛利率'],
     ['分红率', c.payout2025==null?'—':`${c.payout2025}%`,'派息比例'],
     ['市值 / 市盈率', `${c.mcap==null?'—':c.mcap+'亿'} / ${c.pe==null?'—':c.pe+'x'}`,'总市值 / PE'],
-    ['估值位置', c.pe_pct5==null?'—':`${c.pe_pct5}%`,'PE 5年分位'],
-    ['距一年高点', (c.drawdown52 && c.drawdown52.off_high_pct!=null) ? f2pct(c.drawdown52.off_high_pct) : '—']
+    ['估值位置', c.pe_pct5==null?'—':`${c.pe_pct5}%`,'PE 5年分位']
   ];
+  if (c.drawdown52 && c.drawdown52.off_high_pct!=null) kpis.push(['距一年高点', f2pct(c.drawdown52.off_high_pct)]);
   const finLine = `最新季报 ${q3Tag(c.q3)}：营收 ${c.q3_rev==null?'—':c.q3_rev+'亿'}（${c.q3_rev_yoy==null?'—':c.q3_rev_yoy+'%'}），归母 ${c.q3_np==null?'—':c.q3_np+'亿'}（${c.q3_np_yoy==null?'—':c.q3_np_yoy+'%'}）`;
-  return `<div class="box" style="padding:6px 14px 10px">${d}${doubt}</div>
+  return `${verdictHtml(c,k)}
     <details class="more" style="margin-top:10px;border-top:0"><summary>复核分拆解与更多指标</summary>
       ${prefHtml(c)}
       <h3>关键数字</h3><div class="kpis">${kpis.map(([s,v,t])=>`<div class="kpi"${t?` title="${esc(t)}"`:''}><b>${esc(v)}</b><span>${esc(s)}</span></div>`).join('')}</div>
-      <p style="margin-top:10px">${finLine}；收盘 ${c.close==null?'—':c.close+'元'}，日/周/月 J = ${num(c.d)} / ${num(c.w)} / ${num(c.mo)}（${esc(c.jtag)}${c.signal_change&&c.signal_change!=='无变化'?'，'+esc(c.signal_change):''}）。</p>
+      <h3 style="margin-top:12px">近 5 年 ROE 走势</h3>${sparkRoe(c.annual5)}
+      <p style="margin-top:10px">${finLine}；收盘 ${c.close==null?'—':c.close+'元'}，日/周/月 J = ${num(c.d)} / ${num(c.w)} / ${num(c.mo)}（${esc(c.jtag)}${c.signal_change&&c.signal_change!=='无变化'?'，'+esc(c.signal_change):''}）；价格信号 ${jTag(c.jtag)}（信号 ≠ 买点）。</p>
       ${c.q3_trigger?`<p>季报触发项：${esc(c.q3_trigger)}</p>`:''}
     </details>`;
 }
@@ -706,7 +867,7 @@ function techHtml(c){
     const msg = KFAIL[c.code]
       ? `日 K 数据加载失败（${esc(KFAIL[c.code])}）。请确认通过网络页面访问（直接双击本地 file:// 页面浏览器会拦截读取），<button type="button" class="tab mini" data-kretry="${c.code}" style="display:inline-block;padding:2px 8px">重试</button>`
       : '正在按需加载该股日 K 数据（单股约 100KB，只下载一次，已缓存）…';
-    return sigBox + `<div class="box"><div class="caption">${msg}</div></div>`;
+    return priceRefHtml(c) + sigBox + `<div class="box"><div class="caption">${msg}</div></div>`;
   }
   const bars = kd.bars || [], js = kd.j || [];
   const lim = kRange || 2700, start = Math.max(0, bars.length - lim), rows = bars.slice(start);
@@ -723,21 +884,42 @@ function techHtml(c){
   }).join('');
   const srcTxt = kd.source === 'sina_qfq' ? '新浪前复权日K' : '日K（来源待核）';
   const firstLab = bars[0] ? fmtKDate(bars[0][0]) : '—';
-  return `<div class="box"><div class="prefhead"><b>股价走势 · 技术面</b><span class="caption" style="margin:0">${srcTxt} · 共 ${bars.length} 根（${firstLab} 起）</span></div>
+  return priceRefHtml(c) + sigBox + `<div class="box"><div class="prefhead"><b>股价走势 · 技术面</b><span class="caption" style="margin:0">${srcTxt} · 共 ${bars.length} 根（${firstLab} 起） · 仅作市场报价记录</span></div>
     <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px">${rBtns}</div>
     <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 2px"><span class="caption" style="margin:0">均线开关：</span>${mBtns}</div>
     ${klineSvg(bars, js)}
     <div class="klegend"><span class="kup">■ 红涨</span><span class="kdown">■ 绿跌</span><span style="color:#2563eb">— MA20</span><span style="color:#7c3aed">— MA60</span><span style="color:#d97706">— MA120</span><span style="color:#4f46e5">— 日 J ${js.length?num(js[js.length-1],1):''}</span><span>（虚线 20 / 80）</span>${chgHtml}</div>
     <div class="caption" style="margin-top:6px">本区间实际显示 ${rows.length} 根；上市未满 10 年的按实际全部历史显示。数据截至 ${last ? fmtKDate(last[0]) : '—'}（静态快照）。</div>
-    </div>` + sigBox;
+    </div>`;
 }
 function draftHtml(c){
   const d = c.draft;
   if(!d) return '';
-  return `<div class="box" style="background:#f8faff;border-color:#dce8fb"><h3>研究草稿台账进度（私有仓同步）</h3>
-    <div style="font-size:13px">共 <b>${d.records}</b> 条：S1 事实 <b>${d.fact}</b> 条 · 二手主张 <b>${d.claim}</b> 条 · 推断 ${d.inference} 条 · 预测 ${d.prediction} 条</div>
-    <div class="caption" style="margin-top:4px">待回 S1 原文核对（claim）：${d.needs_s1_crosscheck} 条${d.correction_applied_pending ? '；勘误已入正文待签认：' + d.correction_applied_pending + ' 条' : ''}。全部未签认（verified=0），正文在私有研究仓，此处只同步计数。</div>
-  </div>`;
+  return `<details class="more"><summary>研究草稿台账（内部进度，共 ${d.records} 条记录）</summary>
+    <div class="box" style="margin-top:8px">
+      <div style="font-size:13px">已对照原文的事实 <b>${d.fact}</b> 条 · 二手主张 <b>${d.claim}</b> 条 · 推断 ${d.inference} 条 · 预测 ${d.prediction} 条</div>
+      <div class="caption" style="margin-top:4px">其中 ${d.needs_s1_crosscheck} 条主张待回原文核对${d.correction_applied_pending ? '；勘误已入正文待签认 ' + d.correction_applied_pending + ' 条' : ''}。全部未人工签认（verified=0），正文在私有研究仓，此处只同步计数。</div>
+    </div></details>`;
+}
+function recordHtml(c){
+  const a10 = c.annual10 || [];
+  const ns = npStats(a10);
+  const ds = divStats(a10);
+  const bits = [];
+  if (ns) bits.push(`${ns.y0}–${ns.y1} 年归母净利润平均 ${num(ns.avg,1)} 亿，最差 ${num(ns.min.np,1)} 亿（${ns.min.y}），最好 ${num(ns.max.np,1)} 亿（${ns.max.y}）`);
+  if (ds.firstPos == null) bits.push('10 年里没有分红记录');
+  else {
+    let s = (ds.firstPos === a10[0].y) ? `10 年（${a10[0].y}–${a10[a10.length-1].y}）每年都有分红` : `10 年里自 ${ds.firstPos} 年起有分红`;
+    if (ds.zeros.length) s += `，${ds.zeros.map(y=>y+' 年').join('、')}中断未分红`;
+    if (ds.cuts.length) {
+      const big = ds.cuts.reduce((x,y)=>x.pct<y.pct?x:y);
+      s += `，每股分红 ${ds.cuts.length} 次超三成下调（最大 ${big.y} 年 ${num(big.from,1)} → ${num(big.to,1)} 元，${num(big.pct,0)}%）`;
+    }
+    if (!ds.zeros.length && !ds.cuts.length) s += '，未中断、无大幅下调';
+    bits.push(s);
+  }
+  return `<div class="box"><h3>10 年记录一句话</h3><div class="verdict"><p>${bits.join('；')}。</p></div>
+    <div class="caption" style="margin:8px 0 0">表里保留每股分红为 0 的年份；早于首次分红的年份多为未上市或上市前，不判「未分红」。</div></div>`;
 }
 
 function body(){
@@ -754,23 +936,26 @@ function body(){
   } else if(tab==='tech'){
     inner = techHtml(c);
   } else if(tab==='money'){
-    inner = fcfHtml(c) + riskHtml(c) + `<details class="more"><summary>价格信号怎么读</summary><p>${finLine}；价格信号 ${jTag(c.jtag)}（偏低 ≠ 买点）。</p></details>`;
+    inner = familyHtml(c) + fcfHtml(c) + riskHtml(c) + `<details class="more"><summary>价格信号怎么读</summary><p>${finLine}；价格信号 ${jTag(c.jtag)}（偏低 ≠ 买点）。</p></details>`;
   } else if(tab==='history'){
     inner = c.has_fin
-      ? `<div class="tabs" style="padding:0;border:0;margin-bottom:10px"><button class="tab mini ${range===5?'on':''}" data-r="5">近 5 年</button><button class="tab mini ${range===10?'on':''}" data-r="10">近 10 年</button></div>
+      ? recordHtml(c) + `<div class="tabs" style="padding:0;border:0;margin:6px 0 10px"><button class="tab mini ${range===5?'on':''}" data-r="5">近 5 年</button><button class="tab mini ${range===10?'on':''}" data-r="10">近 10 年</button></div>
          ${svgChart(ann)}<div class="caption">蓝柱 = 营业收入（亿元）｜红线 = 归母净利润（亿元）</div>${annTable(ann)}
-         <h3 style="margin-top:16px">分红明细</h3>${divTable(c.annual10)}`
+         <h3 style="margin-top:16px">分红明细（含未分红年份）</h3>${divTable(c)}`
       : '<div class="quote">这家公司基本面与分红历史正在补抓，暂只展示已核实的总单指标与最新季报。</div>';
   } else {
-    inner = `<div class="caption">对应：护城河 / 首要验证点</div>
+    const statusMap = {'草稿台账待人工签认':'有研究草稿，尚未人工签认','未研究':'尚未做单独研究','已入总单':'在观察总单中，尚未形成独立复核结论'};
+    inner = `${noticeHtml(c)}
       <div class="box"><h3>首要验证点</h3><div class="quote">${esc(c.verify_point || '—')}</div>
-        <div style="margin-top:8px"><button type="button" class="tab mini" data-copy-ai="${c.code}" style="padding:5px 11px;font-size:12px">复制 AI 核查指令</button> <span class="caption" style="margin:0">粘贴给已接公告 MCP 的 AI 即可深查</span></div>
-        ${c.moat_question?`<details class="more"><summary>护城河待验证问题（不是结论）</summary><p>${esc(c.moat_question)}</p></details>`:''}</div>
+        <details class="more"><summary>需要更深核查？复制核查指令给已接公告工具的 AI（可选）</summary>
+          <p>这条指令会把上面的验证点与本地公告索引一起交给 AI 去查原文；不用它也不影响本页内容。</p>
+          <button type="button" class="tab mini" data-copy-ai="${c.code}" style="padding:5px 11px;font-size:12px;margin-top:4px">复制 AI 核查指令</button>
+        </details>
+      </div>
+      <h3>最近季度（同比 = 累计 / 单季）</h3>${c.quarters.length?qTable(c.quarters):'<div class="caption">季度序列待补抓；上方已列出最新季报。</div>'}
       ${draftHtml(c)}
-      ${noticeHtml(c)}
-      <h3>最近季度</h3>${c.quarters.length?qTable(c.quarters):'<div class="caption">季度序列待补抓；上方已列出最新季报。</div>'}
       ${dossierHtml}
-      <div class="caption" style="margin-top:12px">研究状态：${esc(c.research_status)}。除德业草稿外，其余公司未形成独立复核结论。</div>`;
+      <div class="caption" style="margin-top:12px">研究状态：${esc(statusMap[c.research_status] || c.research_status || '—')}。${c.dossier ? '' : '这家公司尚未形成独立复核结论：以上是年报事实、公告线索与待核实问题，不是结论。'}</div>`;
   }
   return inner + `<div class="boundary">只做研究复核，不输出买卖建议、目标价。</div>`;
 }
