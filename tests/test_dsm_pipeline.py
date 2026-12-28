@@ -678,5 +678,45 @@ class DsmPipelineTest(unittest.TestCase):
         self.assertNotIn("kline", pm["weights"])
 
 
+
+    def test_13_notices_brief_and_mcp_ci_contract(self):
+        """公告核查线索、AI 核查指令、每日简报与 CI 自动刷新 K 线/公告接线契约。"""
+        np = REPO / "data" / "notices.json"
+        self.assertTrue(np.is_file(), "缺少 data/notices.json")
+        nd = json.loads(np.read_text(encoding="utf-8"))
+        self.assertEqual(nd.get("schema_version"), "1.0")
+        self.assertEqual(nd["coverage"]["total"], 178)
+        self.assertGreaterEqual(nd["coverage"]["with_notices"], 170)
+        self.assertIn("未进入观企偏好分", nd.get("boundary", ""))
+        cards = json.loads((REPO / "data" / "company_cards.json").read_text(encoding="utf-8"))["cards"]
+        for c in cards:
+            rows = nd["items"].get(c["code"]) or []
+            self.assertGreaterEqual(len(rows), 1, c["code"])
+            for x in rows[:3]:
+                self.assertRegex(x["date"], r"^\d{4}-\d{2}-\d{2}$")
+                self.assertTrue(x["title"], c["code"])
+                self.assertTrue(x["url"].startswith("https://data.eastmoney.com/notices/detail/"), x["url"])
+        index = (REPO / "index.html").read_text(encoding="utf-8")
+        for needle in ("data-copy-ai", "aiPrompt", "noticeHtml", "data/notices.json",
+                       "复制 AI 核查指令", "近期公告核查线索", "本期交付/每日复核简报.html"):
+            self.assertIn(needle, index)
+        self.assertNotIn(".md\"", index)  # 首页无 md 直链
+
+        brief = REPO / "本期交付" / "每日复核简报.html"
+        self.assertTrue(brief.is_file())
+        b = brief.read_text(encoding="utf-8")
+        for needle in ("每日复核简报", "分开看，不合成一个分数", "季报需核查", "不输出买卖建议"):
+            self.assertIn(needle, b)
+        self.assertNotIn(".md", b)
+
+        yml = (REPO / ".github" / "workflows" / "daily-delivery.yml").read_text(encoding="utf-8")
+        for needle in ("fetch_price_kline.py", "fetch_notices.py", "build_brief.py",
+                       "data/kline", "data/notices.json"):
+            self.assertIn(needle, yml)
+
+        pm = json.loads((REPO / "data" / "company_cards.json").read_text(encoding="utf-8"))["pref_meta"]
+        self.assertNotIn("notice", pm["weights"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -387,6 +387,26 @@
       "status": "已完成并上线（本地 12 项 OK；提交/CI/线上验收见 entry 第 6 节）",
       "tests": "unittest 12 OK；JS 语法检查通过；本地 HTTP + Chrome headless 桌面与 390px 手机真实 fetch 截图核对",
       "redline_checked": true
+    },
+    {
+      "id": "20261228-mcp-workflow",
+      "entry_file": "entries/2026-12-28_workbuddy-kimi_mcp-workflow-v2612.md",
+      "dates": "2026-12-28 08:37 ～ 09:10",
+      "title": "4 个 MCP 接入工作流落地（v2.6.12）：公告核查线索、K线/公告 CI 自动日更、每日复核简报",
+      "ai_tool": "WorkBuddy",
+      "model": "Kimi-K3.2-Flash",
+      "device_label": "PC-Windows-WorkBuddy",
+      "evidence_basis": "用户「全力去做」指令；GitHub/自选股/通达信/邮箱四 MCP 只读与授权写实测、178 家日 J 对账、13 项测试与截图核对",
+      "repos": [
+        "china-quality-equity-research(Public, 脚本/数据索引/页面/CI/交接规范)"
+      ],
+      "commits": {
+        "china-quality-equity-research": "见 entry 第 5 节回填"
+      },
+      "summary": "将 GitHub/自选股/通达信/邮箱 4 个 MCP 落入工作流：PROTOCOL 第 7 节固化用法与实测坑；K 线与公开公告索引接入 CI 日更（护栏回滚旧文件、日期不倒退）；「要验证的事」接入 178/178 公告索引（1424 条）与一键复制 AI 核查指令；新增每日复核简报页（价格与季报分开、距高点自算）；自选股对账日 J 177/178 偏差≤0.01，同步「观企全部卡片」(178) 与「观企季报核查」(21 红灯+2 对照) 分组；13 项测试全过，红线与权重未改。",
+      "status": "已完成并上线（本地 13 项 OK；提交/CI/线上验收见 entry 第 5 节）",
+      "tests": "unittest 13 OK；JS 语法检查通过；本地 HTTP + Chrome headless 公告页与简报页桌面/手机截图核对",
+      "redline_checked": true
     }
   ]
 }

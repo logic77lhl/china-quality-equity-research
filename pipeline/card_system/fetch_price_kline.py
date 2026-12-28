@@ -98,7 +98,7 @@ def kdj_j_series(bars: list[list], n: int = 9, m1: int = 3, m2: int = 3) -> list
     return out
 
 
-def one(code: str, name: str) -> tuple[str, dict]:
+def one(code: str, name: str) -> tuple[str, dict, dict]:
     bars = fetch_qfq_bars(code)
     j = kdj_j_series(bars) if bars else []
     rec = {
@@ -109,84 +109,94 @@ def one(code: str, name: str) -> tuple[str, dict]:
         "bars": bars,
         "j": j,
     }
-    (KDIR / f"{code}.json").write_text(
-        json.dumps(rec, ensure_ascii=False, separators=(",", ":")) + "\n",
-        encoding="utf-8", newline="\n",
-    )
     meta = {
         "name": name, "source": "sina_qfq", "bars": len(bars),
         "first_date": bars[0][0] if bars else "",
         "last_date": bars[-1][0] if bars else "",
         "j_last": j[-1] if j else None,
     }
-    return code, meta
+    return code, meta, rec
 
 
-def main() -> None:
+def main() -> int:
     KDIR.mkdir(parents=True, exist_ok=True)
     cards = [(c["code"], c["name"], c.get("d")) for c in json.loads(CARDS.read_text(encoding="utf-8"))["cards"]]
-    metas, errors = {}, []
+    old_manifest = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
+    old_cards = (old_manifest or {}).get("cards", {}) or {}
+    fetched: dict[str, tuple] = {}
     with ThreadPoolExecutor(max_workers=3) as ex:
         futs = {ex.submit(one, code, name): code for code, name, _ in cards}
-        done = 0
         for fut in as_completed(futs):
             code = futs[fut]
             try:
-                _, meta = fut.result()
-                metas[code] = meta
+                c2, meta, rec = fut.result()
+                fetched[c2] = (meta, rec)
             except Exception as exc:  # noqa: BLE001
-                print(f"FAIL {code}: {type(exc).__name__} {str(exc)[:80]}")
-                errors.append(code)
-            done += 1
-            if done % 20 == 0:
-                print(f"progress {done}/{len(cards)}")
+                print(f"WARN fetch fail {code}: {type(exc).__name__} {str(exc)[:60]}")
     # 失败补一轮串行重试
     for code, name, _ in cards:
-        if code not in metas:
+        if code not in fetched:
             try:
-                _, metas[code] = one(code, name)
+                _, meta, rec = one(code, name)
+                fetched[code] = (meta, rec)
                 print(f"retry OK {code}")
             except Exception as exc:  # noqa: BLE001
                 print(f"retry FAIL {code}: {exc}")
 
-    ordered = {code: metas[code] for code, _, _ in cards if code in metas}
-    lens = [v["bars"] for v in ordered.values()]
+    metas = {}
+    import sys as _sys
+    for code, name, _ in cards:
+        fp = KDIR / f"{code}.json"
+        old_meta = old_cards.get(code) or {}
+        fm = fetched.get(code)
+        use_rec, use_meta = None, None
+        if fm:
+            meta, rec = fm
+            bars = rec.get("bars") or []
+            ok = len(bars) >= 20
+            if ok and old_meta.get("last_date") and bars[-1][0] < old_meta["last_date"]:
+                ok = False  # 新数据日期反而更旧，拒绝覆盖
+            if ok:
+                use_rec, use_meta = rec, meta
+        if use_rec is None and fp.is_file():
+            old_rec = json.loads(fp.read_text(encoding="utf-8"))
+            use_rec = old_rec
+            bars = old_rec.get("bars") or []
+            use_meta = {**old_meta, "name": name, "bars": len(bars),
+                        "first_date": bars[0][0] if bars else "",
+                        "last_date": bars[-1][0] if bars else ""}
+        if use_rec is not None:
+            text = json.dumps(use_rec, ensure_ascii=False, separators=(",", ":")) + "\n"
+            if not (fp.exists() and fp.read_text(encoding="utf-8") == text):
+                fp.write_text(text, encoding="utf-8", newline="\n")
+            metas[code] = use_meta
+
+    lens = [v["bars"] for v in metas.values()]
+    with_kline = sum(1 for x in lens if x >= 20)
     manifest = {
         "schema_version": "2.0",
         "dir": "data/kline/",
         "source": "新浪前复权日K（新浪日线 getKLineData + qfq.js 乘法复权因子换算，178 家统一口径，含北交所）",
-        "as_of": time.strftime("%Y-%m-%d"),
+        "as_of": time.strftime("%Y-%m-%d") if with_kline >= 170 else old_manifest.get("as_of", ""),
         "bars_per_stock": "约 2016 年以来全部日线（受 datalen=2700 与上市日期限制）",
         "coverage": {
             "total": len(cards),
-            "with_kline": sum(1 for x in lens if x >= 20),
-            "sina_qfq": sum(1 for v in ordered.values() if v["source"] == "sina_qfq"),
+            "with_kline": with_kline,
+            "sina_qfq": sum(1 for v in metas.values() if v["source"] == "sina_qfq"),
             "min_bars": min(lens) if lens else 0,
             "max_bars": max(lens) if lens else 0,
             "median_bars": sorted(lens)[len(lens) // 2] if lens else 0,
-            "last_date": max((v["last_date"] for v in ordered.values() if v["last_date"]), default=""),
+            "last_date": max((v.get("last_date", "") for v in metas.values()), default=""),
         },
         "boundary": "K线红涨绿跌（A股习惯），与季报三色分开看；均线与 J 曲线基于前复权日K自算（KDJ 9,3,3 日J序列），卡片日/周/月信号按 DSM 规则 v2.0.0（min_bars=120）计算；仅作研究信息，不输出买卖建议、目标价；未进入观企偏好分。",
-        "cards": ordered,
+        "cards": metas,
     }
-    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + "\n",
-                        encoding="utf-8", newline="\n")
-    diffs = []
-    for code, _, d_card in cards:
-        m = metas.get(code, {})
-        if d_card is not None and m.get("j_last") is not None:
-            diffs.append(abs(round(m["j_last"] - d_card, 2)))
-    diffs.sort()
-    print(json.dumps({
-        "missing": [c for c, _, _ in cards if c not in metas],
-        "manifest_bytes": MANIFEST.stat().st_size,
-        "total_files_bytes": sum((KDIR / f"{c}.json").stat().st_size for c in ordered),
-        "j_vs_card_d_diff_median": diffs[len(diffs) // 2] if diffs else None,
-        "j_vs_card_d_diff_p90": diffs[int(len(diffs) * 0.9)] if diffs else None,
-        "j_vs_card_d_diff_max": diffs[-1] if diffs else None,
-        **manifest["coverage"],
-    }, ensure_ascii=False))
+    mtext = json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + "\n"
+    if not (MANIFEST.exists() and MANIFEST.read_text(encoding="utf-8") == mtext):
+        MANIFEST.write_text(mtext, encoding="utf-8", newline="\n")
+    print(json.dumps({"manifest_bytes": MANIFEST.stat().st_size, **manifest["coverage"]}, ensure_ascii=False))
+    return 0 if with_kline >= 170 else 2
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

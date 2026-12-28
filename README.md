@@ -6,8 +6,9 @@
 > - 在线可读总览页（手机直接点）：[本期交付/AI协作与交接记录.html](https://logic77lhl.github.io/china-quality-equity-research/本期交付/AI协作与交接记录.html)
 > - 仓库目录与规则 Markdown：[`AI_HANDOFF/`](https://github.com/logic77lhl/china-quality-equity-research/tree/main/AI_HANDOFF)（新接手 AI 先读 `AI_HANDOFF/CURRENT_STATE.md`、`PROTOCOL.md`、`REPO_MAP.md`、`HANDOFF_LOG.md`）
 > - 相关仓：`logic77lhl/daily-stock-metrics`（Public，数据采集 DSM）、`logic77lhl/guanqi-research`（**Private**，研究执行工作台私有仓，已于 2026-12-27 同步至 `db54c82c` / tag `v2.1.1-research-2026-12-27`；公开仓与私有仓分工详见下方「## 0.」节）
+> - **MCP 协同（v2.6.12 起）**：已接入 GitHub、腾讯自选股、通达信、智能体邮箱 4 个 MCP。换电脑/手机 AI 优先用 GitHub MCP 直接读写仓库（免本地 `git clone`），用法与行情/公告/邮箱工具的实测约束统一见 [`AI_HANDOFF/PROTOCOL.md`](https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/PROTOCOL.md) 第 7 节。
 
-一页看清「这个名单一共有哪些公司」，点任意一家打开统一公司卡片：优势与核心指标、近 5/10 年营收与利润、最近季度、分红、护城河/首要验证点、最新季报与 KDJ-J 价格信号。首页顶部「延伸页面」可进入 **高股息介入观察**（178 家 A/B1/B2/C/D 研究介入等级与条件化观察阈值）。
+一页看清「这个名单一共有哪些公司」，点任意一家打开统一公司卡片：五句基本面判断、主营 1/2/3/4 与营收占比、近 10 年技术面 K 线与均线/J 副图（按需加载单股数据）、FCF 与风险、近 5/10 年财报分红、要验证的事（附最新公开公告线索与一键复制 AI 核查指令）。首页「延伸页面」可进入 **高股息介入观察**、**每日复核简报**（随 CI 自动刷新）与 **AI 协作交接记录**；技术面 K 线与公开公告索引已接入 `daily-delivery.yml` 自动日更（带失败回滚护栏，不覆盖成旧数据）。
 
 ## 0. 公开仓与私有研究仓的分工与同步状态（换电脑 / 换 AI 必读）
 

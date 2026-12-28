@@ -85,3 +85,38 @@ AI_HANDOFF/entries/YYYY-MM-DD_<ai-tool>-<model-short>_<任务slug>.md
 - Python 虚拟环境：工作区 `./.venv/Scripts/python.exe`（含 pandas/pymupdf/pytest/requests）；托管 Python `C:\Users\user\.workbuddy\binaries\python\versions\3.13.12\python.exe`。
 - 装包用 `C:\Users\user\.local\bin\uv.exe` + 清华镜像，裸 `pip install` 曾静默失败；装完必须实际 import 验证。
 - 本机 Bash 缺部分 coreutils，PowerShell 直接调用 stdout 捕获可能为空；含中文 `.ps1` 必须带 UTF-8 BOM。新电脑应先实测再套用。
+
+## 7. 外部连接器（MCP）使用规范（2026-12-28 实测接入）
+
+已验证可用连接器：**GitHub**（`github`）、**腾讯自选股**（`westock-mcp`）、**通达信**（`tdx-connector`）、**智能体邮箱**（`agent-mail`）。连接成功后优先用于以下场景，但所有业务红线不变。
+
+### 7.1 GitHub MCP（跨设备读写仓库首选）
+
+- **换电脑 / 手机端 AI 读写**：优先用 `mcp__github__get_file_contents` 读文件、`mcp__github__create_or_update_file` / `mcp__github__push_files` 提交文件，不必 `git clone` 或走本机代理 `git push`（本机 `git fetch` TLS 失败、`raw.githubusercontent.com` 超时、批量 POST blob 偶发 502 均已实测）。
+- **无本地测试环境时不得声称测试已通过**：用 GitHub MCP 推改动后，通过 `gh workflow run daily-delivery.yml`（或 `gh api -X POST repos/.../actions/workflows/daily-delivery.yml/dispatches`）触发 CI，由 GitHub Actions 的 `unittest` 步骤验证（GitHub MCP 工具列表不含 workflow dispatch 工具）。
+- **权限边界**：只有账号授权且确有私有仓权限的 MCP 会话才可读 `logic77lhl/guanqi-research`；公开仓内容与外部无私有权限 AI 仍只能读公开 `private_repo_summary.json` / `private_repo_manifest.json`，**严禁把私有仓正文、PDF 原文、密钥写进公开仓**。
+- 大批量推送优先分批（每批 20～30 个文件）；本地 `git fetch` 失败时**绝不对过期的本地 `origin/main` 执行 `git reset --hard`**（会把工作区退回旧版），应通过 `gh api` 拉 raw 恢复文件。编辑 Markdown 文档时含反引号的内容不要放进 bash 双引号字符串（会被 shell 当命令替换执行），用编辑器精确替换。
+
+### 7.2 行情与技术指标 MCP（自选股 westock / 通达信 tdx）
+
+- **已实测口径一致性**：自选股 `data_technical(group='kdj', codes=...)` 批量返回的 `KDJ_J` 与卡片日 J **178 家中 177 家偏差 ≤0.01**（仅北交所 `920138` 差 1.66）；日线最新收盘、北交所代码（`sh/sz/bj` 前缀）均正常。适合本机交互会话或定时任务里的行情/KDJ 交叉核验与备用通道。
+- **自选股 K 线接口的坑**：`data_kline` 单码 `limit=3000` 实测只回 **250 根**，且 `nodes` 为**倒序（最新在前）**；拉更长历史须用 `start`/`end` 日期分段再按时间正序拼接。
+- **通达信 K 线**：`tdx_kline` 日线须显式传 `period='4'`，`tqFlag='1'` 前复权，`setcode` 沪 `1` / 深 `0` / 北交所 `2`；单次 `wantNum` 上限 1000，可用 `startxh` 偏移分页。只用 `Open/High/Low/Close/Volume/Amount`，勿用 `Settle/up/down` 等内部字段当价格。
+- **冻结规则不因 MCP 改变**：`min_bars=120` 门槛不变（自选股对 92 根的 `920138` 也会给出 J=-8.02，卡片仍须显示「数据不足」）；KDJ 的 J 不进偏好分；`market_review_rules.json` 仍 v2.0.0。
+- **禁止输出目标价卡片**：通达信 MCP App 候选卡片含「预测目标价」等，**一律不接、不渲染**。红线：不输出目标价、买卖建议、仓位指令。
+
+### 7.3 公告 / 新闻 / 核查 MCP（westock `data_notice` / tdx `wenda_*`）
+
+- 卡片「要验证的事」内的公告列表来自公开仓 `data/notices.json`（东财公告索引，CI 自动刷新），只是**公开核查线索**，不等于已入正式证据台账（`evidence.jsonl` 仍为 10 行 `verified=0`）。
+- 深研核查用 `westock data_notice`（快，`url` 字段常为空）或 `tdx wenda_notice_query` / `wenda_news_query`（带官方 PDF 链接与摘要）。
+- **`wenda` 实测坑**：单次耗时约 **20 秒**，且传 `bdate/edate` 后仍可能返回区间外条目——**严禁用 `wenda` 对 178 家做批量抓取**；仅单家按需核查，且必须在本地按返回条目的日期字段二次过滤，查不到就明说查不到、禁止编造。
+
+### 7.4 智能体邮箱（agent-mail）
+
+- 主邮箱 `tuka9202@agent.qq.com`，限额每分钟 10 请求、每天发信 50 封、附件合计 ≤20MB，支持 `body_format='HTML'`。
+- `SendMessage` 默认需要用户确认（返回 `CONFIRMATION_REQUIRED` 时须向用户展示摘要并获明确同意后带 `confirmation_token` 重试，**严禁未经同意自动重发**）；无人值守定时发信须用户在自动化任务中显式授权。
+- 适合发送每日复核简报 HTML 到用户指定邮箱（**收件邮箱必须由用户提供**，不猜地址），或作为跨设备异步留言通道。
+
+### 7.5 自选股写操作纪律
+
+- `portfolio_watchlist_remove` 实测会忽略 `group_id`、把股票移入「待删除」分组（非物理删除），且不会从自定义组成员列表中清除；移动成员容易造成多组重复。**除非用户明确要求增删自选或设价位提醒，否则不调用写接口**；确需调整时先向用户说明影响并回读核验。本次已同步的分组：`9` =「观企全部卡片」（178 家卡片公司）、`10` =「观企季报核查」（含全部 21 只季报红灯股，另含 2 只对照股）。

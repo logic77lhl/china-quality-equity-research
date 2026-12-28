@@ -132,7 +132,7 @@ details.more[open] summary{margin-bottom:6px}
     </table>
   </div>
 
-  <div class="extlinks" id="extlinks">延伸页面：<a href="本期交付/高股息介入观察-2026-12-26.html">高股息介入观察 · A/B/C/D 研究介入等级（规则 v1.2.0）</a> · <a href="本期交付/AI协作与交接记录.html">谁做过什么（交接记录）</a></div>
+  <div class="extlinks" id="extlinks">延伸页面：<a href="本期交付/高股息介入观察-2026-12-26.html">高股息介入观察 · A/B/C/D 研究介入等级（规则 v1.2.0）</a> · <a href="本期交付/每日复核简报.html">每日复核简报</a> · <a href="本期交付/AI协作与交接记录.html">谁做过什么（交接记录）</a></div>
 
   <details class="help">
     <summary>颜色怎么读 · 口径与边界（点开）</summary>
@@ -141,6 +141,7 @@ details.more[open] summary{margin-bottom:6px}
     <p><b>复核分：</b>观企偏好分，仅用于研究复核顺序，非买卖信号。按质量 40% / 估值 25% / 股东回报 15% / 成长 10% / 季报健康 10% 加权；按 178 家里的相对位置计算，缺项按 50 分中性，价格信号不计入。</p>
     <p><b>其他口径：</b>「自由现金流」= 经营收到的现金 − 投入；「账面净现金」= 货币资金 − 有息负债；银行/保险不适用这两项，只展示经营现金流与资产规模；「距一年高点」按近 250 根日线最高/最低算。缺失一律显示「—」，不当 0。</p>
     <p><b>靠什么赚钱：</b>取自 2025 年报「分产品 / 分行业 / 分地区」主营构成（东方财富 F10 公开财报口径），默认展示收入占比前 4 项；个别公司原表分类有重叠，占比之和可能超过 100%，以年报原文为准。缺失显示「—」。</p>
+    <p><b>公告核查线索：</b>「要验证的事」页内列出近期公开公告标题、日期与详情链接（东方财富公告索引，非逐条 PDF 人工签认），未入正式证据台账；可用「复制 AI 核查指令」交给已接入公告 MCP 的 AI 深查。</p>
     <p><b>技术面：</b>约 2016 年以来前复权日 K（新浪日线按乘法复权因子换算，178 家含北交所统一口径），<b>红涨绿跌</b>，与季报三色分开看；叠加 MA20/60/120 均线与 KDJ(9,3,3) 日 J 副图（20/80 阈值虚线），支持近 3 月 / 1 年 / 3 年 / 5 年 / 10 年切换；打开「技术面」才按需下载该股数据。偏低/新低 ≠ 买点，不进偏好分。</p>
     <p>价格信号偏低 ≠ 买点；两层信号分开看、不合成一个分数。本页只做研究复核，不输出买卖建议、目标价；证据台账 10 条待核实，不自动改写研究结论。</p>
   </details>
@@ -615,6 +616,70 @@ function klineSvg(bars, jArr){
   });
   return s + '</svg>';
 }
+let NDATA = null, NLOADING = false, NFAIL = false;
+function ensureNotices(){
+  if(NDATA || NLOADING || NFAIL) return;
+  NLOADING = true;
+  fetch('data/notices.json', {cache:'force-cache'})
+    .then(r => { if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(d => {
+      NDATA = d; NLOADING = false;
+      if(cur && tab === 'check') $('mbody').innerHTML = body();
+    })
+    .catch(() => { NFAIL = true; NLOADING = false; if(cur && tab === 'check') $('mbody').innerHTML = body(); });
+}
+function kindTag(k){
+  const map = {'分红':'t-blue','回购':'t-purple','股东变动':'t-orange','业绩与调研':'t-blue','风险关注':'t-orange','其他':'t-gray'};
+  return `<span class="tag ${map[k] || 't-gray'}" style="font-size:10.5px;padding:0 6px">${esc(k || '其他')}</span>`;
+}
+function noticeHtml(c){
+  if(!NDATA) ensureNotices();
+  const rows = (NDATA && NDATA.items && NDATA.items[c.code]) || [];
+  let bodyHtml = '';
+  if(rows.length){
+    bodyHtml = `<ul style="list-style:none;padding:0;margin:6px 0 0">${rows.slice(0,6).map(x =>
+      `<li style="padding:6px 0;border-bottom:1px dashed #edf1f6;font-size:12.5px">
+        <div style="display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;margin-bottom:2px">
+          <span>${esc(x.date)}</span><span>${kindTag(x.kind)} ${esc(x.cat || '')}</span>
+        </div>
+        <a class="nlink" data-u="${esc(x.url)}" href="https://data.eastmoney.com/notices/" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none">${esc(x.title)}</a>
+      </li>`).join('')}</ul>`;
+  } else if(!NDATA && !NFAIL){
+    bodyHtml = '<div class="caption">正在加载近期公告索引…</div>';
+  } else {
+    bodyHtml = '<div class="caption">在线页面可展示近期公告索引（离线或未加载时，可直接点上方「复制 AI 核查指令」让 AI 现场查）。</div>';
+  }
+  return `<div class="box"><h3>近期公告核查线索 <span class="caption" style="font-weight:400">${rows.length ? '最近 ' + Math.min(6, rows.length) + ' 条' : ''}</span></h3>
+    ${bodyHtml}
+    <div class="caption" style="margin-top:6px">公开公告索引，未逐条核对 PDF 原文、未入正式证据台账；点标题打开公开详情页查看交易所原文。</div>
+  </div>`;
+}
+function aiPrompt(c){
+  const rows = (NDATA && NDATA.items && NDATA.items[c.code]) || [];
+  const nlines = rows.slice(0,3).map(x => `${x.date} ${x.title}`).join('；') || '暂无本地索引';
+  return `请帮我核查上市公司【${c.name}（${c.code}）】，行业：${c.industry}，当前季报状态：${c.q3}（${c.q3_trigger || '无触发项摘要'}）。
+我们的首要验证点是：${c.verify_point || '—'}
+本地已有近期公告索引：${nlines}
+
+请调用你可用的公告/资讯 MCP 工具（优先腾讯自选股 westock 的 data_notice / data_news，或通达信 tdx 的 wenda_notice_query / wenda_news_query；wenda 查询务必传具体 bdate/edate 并在本地按日期二次过滤，因为后端可能返回区间外结果且耗时约20秒），完成：
+1. 核查近 90 天与「首要验证点」相关的正式公告（分红/减持/回购/业绩预告/诉讼/大客户或产能变化等），列出公告日期、标题与官方原文链接（PDF 或交易所/公开详情页链接）；
+2. 核查近 30 天相关新闻与研报观点（如有），明确区分「公司公告事实」与「媒体/卖方观点」，标注来源与日期；
+3. 给出对这 1 个验证点的客观事实小结：支持证据有哪些、风险/反方证据有哪些、还缺哪份原文没核实；
+4. 严格约束：查不到就明说查不到、绝不编造公告或数字；不输出目标价、不输出买卖建议或仓位指令；不修改任何本地证据台账（evidence.jsonl 保持 verified=0）与偏好分权重。`;
+}
+function copyText(txt, done){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt, done));
+  } else fallbackCopy(txt, done);
+}
+function fallbackCopy(txt, done){
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  document.body.removeChild(ta); done();
+}
+
 function techHtml(c){
   const kd = KCACHE[c.code], dd = c.drawdown52 || {};
   const bars0 = kd ? (kd.bars || []) : [];
@@ -687,7 +752,9 @@ function body(){
   } else {
     inner = `<div class="caption">对应：护城河 / 首要验证点</div>
       <div class="box"><h3>首要验证点</h3><div class="quote">${esc(c.verify_point || '—')}</div>
+        <div style="margin-top:8px"><button type="button" class="tab mini" data-copy-ai="${c.code}" style="padding:5px 11px;font-size:12px">复制 AI 核查指令</button> <span class="caption" style="margin:0">粘贴给已接公告 MCP 的 AI 即可深查</span></div>
         ${c.moat_question?`<details class="more"><summary>护城河待验证问题（不是结论）</summary><p>${esc(c.moat_question)}</p></details>`:''}</div>
+      ${noticeHtml(c)}
       <h3>最近季度</h3>${c.quarters.length?qTable(c.quarters):'<div class="caption">季度序列待补抓；上方已列出最新季报。</div>'}
       ${dossierHtml}
       <div class="caption" style="margin-top:12px">研究状态：${esc(c.research_status)}。除德业草稿外，其余公司未形成独立复核结论。</div>`;
@@ -719,6 +786,14 @@ $('mbody').onclick = e => {
   if(km){ const n=+km.dataset.kma; kMA[n]=!kMA[n]; $('mbody').innerHTML=body(); return; }
   const krt=e.target.closest('[data-kretry]');
   if(krt){ delete KFAIL[krt.dataset.kretry]; $('mbody').innerHTML=body(); return; }
+  const cai=e.target.closest('[data-copy-ai]');
+  if(cai){
+    const cc=C.find(x=>x.code===cai.dataset.copyAi);
+    if(cc){ const old=cai.textContent; copyText(aiPrompt(cc), ()=>{ cai.textContent='已复制 ✓'; setTimeout(()=>{ cai.textContent=old; },1800); }); }
+    return;
+  }
+  const nl=e.target.closest('.nlink');
+  if(nl){ e.preventDefault(); window.open(nl.dataset.u, '_blank', 'noopener'); return; }
   const t=e.target.closest('.tab[data-r]');
   if(t){ range=+t.dataset.r; $('mbody').innerHTML=body(); }
 };

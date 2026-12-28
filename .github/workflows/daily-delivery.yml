@@ -54,6 +54,12 @@ jobs:
           DSM_SHA: ${{ inputs.dsm_sha }}
         run: python pipeline/run_daily.py
 
+      - name: Refresh K-line & public notices (guarded) and build daily brief
+        run: |
+          python pipeline/card_system/fetch_price_kline.py || (echo "K线刷新未达标，回滚保留旧文件" && git checkout -- data/price_kline.json data/kline || true)
+          python pipeline/card_system/fetch_notices.py || (echo "公告刷新未达标，回滚保留旧文件" && git checkout -- data/notices.json || true)
+          python pipeline/card_system/build_brief.py
+
       - name: Offline tests, link check & redlines
         run: python -m unittest discover -s tests -v
 
@@ -61,7 +67,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html data/company_cards.json 本期交付 data/price_history \
+          git add index.html data/company_cards.json data/price_kline.json data/kline data/notices.json 本期交付 data/price_history \
             pipeline/research-system/output/dividend_review \
             pipeline/research-system/output/daily_status.json \
             pipeline/research-system/output/market_review/market_review_ledger.json \
@@ -92,6 +98,7 @@ jobs:
           cp -r 本期交付 _site/
           cp data/company_cards.json _site/data/
           cp data/price_kline.json _site/data/
+          cp data/notices.json _site/data/
           cp -r data/kline _site/data/
           touch _site/.nojekyll
 
