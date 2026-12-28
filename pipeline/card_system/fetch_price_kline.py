@@ -1,15 +1,20 @@
 # -*- coding: utf-8 -*-
-"""抓取 178 家公司近 250 根日 K，产出 data/price_kline.json（供卡片「技术面」标签页使用）。
+"""抓取 178 家公司长期前复权日 K 与 KDJ-J 序列，按单股文件落盘（供卡片「技术面」按需加载）。
 
-数据源：腾讯证券前复权日线 web.ifzq.gtimg.cn/appstock/app/fqkline/get（与 DSM 计算 KDJ-J 同口径）；
-        北交所 4 家腾讯历史不足，回退新浪日线（不复权，卡内标注 source=sina）。
-纯标准库，仅手工刷新时运行；CI 直接读已提交的 JSON，不联网抓本接口。
-每根 K 线格式：[YYMMDD, open, close, high, low, volume]，价格保留 2 位、成交量保留整数。
-边界：红涨绿跌（A 股习惯），与季报三色分开看；仅作研究信息，不输出买卖建议、目标价；不进偏好分。
+数据源：新浪日线 getKLineData（datalen=2700，覆盖约 2016 年以来，北交所同覆盖）
+      + 新浪复权因子 qfq.js（乘法因子 f，前复权价 = 原始价 / f；按日期取最新一条 d <= 交易日的因子）。
+      乘法前复权在除息日收益率连续、不会出现减法前复权早期的负价格；178 家统一口径。
+产物：
+  - data/kline/<code>.json  单股完整前复权日线与逐日 J 序列（前端只在打开「技术面」时 fetch 对应文件）
+  - data/price_kline.json   轻量清单（schema 2.0：覆盖统计、时间范围、来源与边界说明，不含 bars）
+纯标准库，仅手工刷新时运行；CI 直接读已提交文件，不联网抓行情接口。
+K 线行格式：[YYMMDD, open, close, high, low, volume]；J 数组与 bars 逐根对齐。
+边界：红涨绿跌（A股习惯），与季报三色分开看；仅作研究信息，不输出买卖建议、目标价；不进偏好分。
 """
 from __future__ import annotations
 
 import json
+import re
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -18,9 +23,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 CARDS = REPO / "data" / "company_cards.json"
-OUT = REPO / "data" / "price_kline.json"
-BARS = 250
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+MANIFEST = REPO / "data" / "price_kline.json"
+KDIR = REPO / "data" / "kline"
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/122 Safari/537.36"
+SINA_DATALEN = 2700
 
 
 def prefix(code: str) -> str:
@@ -31,83 +37,155 @@ def prefix(code: str) -> str:
     return "bj"
 
 
-def get(url: str, referer: str) -> bytes:
+def get_text(url: str) -> str:
     last = None
-    for attempt in range(3):
+    for attempt in range(5):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Referer": referer})
-            with urllib.request.urlopen(req, timeout=18) as r:
-                return r.read()
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Referer": "https://finance.sina.com.cn/"})
+            with urllib.request.urlopen(req, timeout=25) as r:
+                body = r.read().decode("utf-8", errors="strict")
+            if body.strip():
+                return body
+            last = RuntimeError("empty body")
         except Exception as exc:  # noqa: BLE001
             last = exc
-            time.sleep(0.5 * (attempt + 1))
+        time.sleep(0.6 * (attempt + 1))
     raise RuntimeError(f"GET failed: {last}")
 
 
-def tencent(code: str) -> list[list]:
+def fetch_qfq_bars(code: str) -> list[list]:
     sym = prefix(code) + code
-    url = f"https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={sym},day,,,{BARS},qfq"
-    d = json.loads(get(url, "https://gu.qq.com/").decode("utf-8"))
-    obj = (d.get("data") or {}).get(sym) or {}
-    raw = obj.get("qfqday") or obj.get("day") or []
-    return [[r[0][2:].replace("-", ""), round(float(r[1]), 2), round(float(r[2]), 2),
-             round(float(r[3]), 2), round(float(r[4]), 2), round(float(r[5]))] for r in raw if len(r) >= 6]
+    url_bars = ("https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/"
+                f"CN_MarketData.getKLineData?symbol={sym}&scale=240&ma=no&datalen={SINA_DATALEN}")
+    raw = json.loads(get_text(url_bars))
+    time.sleep(0.12)
+    url_fac = f"https://finance.sina.com.cn/realstock/company/{sym}/qfq.js"
+    txt = get_text(url_fac)
+    m = re.search(r"\{.*\}", txt, re.S)
+    fac = sorted(
+        [(x["d"].replace("-", ""), float(x["f"])) for x in json.loads(m.group(0))["data"]],
+        key=lambda x: x[0], reverse=True,
+    )  # newest first
+    out = []
+    for r in raw:
+        d8 = r["day"].replace("-", "")
+        # fac 从新到旧排序：第一条 d <= 交易日的记录即为当期有效因子
+        f = next((fv for dt, fv in fac if d8 >= dt), fac[-1][1])
+        out.append([
+            d8[2:],
+            round(float(r["open"]) / f, 2),
+            round(float(r["close"]) / f, 2),
+            round(float(r["high"]) / f, 2),
+            round(float(r["low"]) / f, 2),
+            round(float(r["volume"])),
+        ])
+    return out
 
 
-def sina(code: str) -> list[list]:
-    sym = prefix(code) + code
-    url = ("https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/"
-           f"CN_MarketData.getKLineData?symbol={sym}&scale=240&ma=no&datalen={BARS}")
-    rows = json.loads(get(url, "https://finance.sina.com.cn/").decode("utf-8"))
-    return [[r["day"][2:].replace("-", ""), round(float(r["open"]), 2), round(float(r["close"]), 2),
-             round(float(r["high"]), 2), round(float(r["low"]), 2), round(float(r["volume"]))] for r in rows]
+def kdj_j_series(bars: list[list], n: int = 9, m1: int = 3, m2: int = 3) -> list:
+    """与 market_review.py::kdj_j 同式：窗口不足 9 根用已有根数，平盘 RSV=50，EMA alpha=1/3,1/3。"""
+    k = d = None
+    a1, a2 = 1.0 / m1, 1.0 / m2
+    out = []
+    for i, b in enumerate(bars):
+        w = bars[max(0, i - n + 1):i + 1]
+        lo = min(x[4] for x in w)
+        hi = max(x[3] for x in w)
+        rsv = 50.0 if hi == lo else (b[2] - lo) / (hi - lo) * 100.0
+        k = rsv if k is None else a1 * rsv + (1 - a1) * k
+        d = k if d is None else a2 * k + (1 - a2) * d
+        out.append(round(3 * k - 2 * d, 2))
+    return out
 
 
 def one(code: str, name: str) -> tuple[str, dict]:
-    try:
-        rows = tencent(code)
-        if len(rows) >= 20:
-            return code, {"name": name, "source": "tencent_qfq", "bars": rows[-BARS:]}
-    except Exception:  # noqa: BLE001
-        pass
-    try:
-        rows = sina(code)
-        if len(rows) >= 20:
-            return code, {"name": name, "source": "sina", "bars": rows[-BARS:]}
-    except Exception as exc:  # noqa: BLE001
-        print(f"WARN {code} {name}: {type(exc).__name__} {str(exc)[:80]}")
-    return code, {"name": name, "source": "none", "bars": []}
+    bars = fetch_qfq_bars(code)
+    j = kdj_j_series(bars) if bars else []
+    rec = {
+        "schema_version": "2.0",
+        "code": code,
+        "name": name,
+        "source": "sina_qfq",
+        "bars": bars,
+        "j": j,
+    }
+    (KDIR / f"{code}.json").write_text(
+        json.dumps(rec, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8", newline="\n",
+    )
+    meta = {
+        "name": name, "source": "sina_qfq", "bars": len(bars),
+        "first_date": bars[0][0] if bars else "",
+        "last_date": bars[-1][0] if bars else "",
+        "j_last": j[-1] if j else None,
+    }
+    return code, meta
 
 
 def main() -> None:
-    data = json.loads(CARDS.read_text(encoding="utf-8"))
-    cards = [(c["code"], c["name"]) for c in data["cards"]]
-    result = {}
-    with ThreadPoolExecutor(max_workers=6) as ex:
-        futs = {ex.submit(one, code, name): code for code, name in cards}
+    KDIR.mkdir(parents=True, exist_ok=True)
+    cards = [(c["code"], c["name"], c.get("d")) for c in json.loads(CARDS.read_text(encoding="utf-8"))["cards"]]
+    metas, errors = {}, []
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        futs = {ex.submit(one, code, name): code for code, name, _ in cards}
+        done = 0
         for fut in as_completed(futs):
-            code, rec = fut.result()
-            result[code] = rec
-    ordered = {code: result[code] for code, _ in cards}
-    lens = [len(v["bars"]) for v in ordered.values()]
-    payload = {
-        "schema_version": "1.0",
-        "source": "腾讯证券前复权日K（qfqday，与 DSM KDJ 同口径）；北交所回退新浪日K（不复权）",
+            code = futs[fut]
+            try:
+                _, meta = fut.result()
+                metas[code] = meta
+            except Exception as exc:  # noqa: BLE001
+                print(f"FAIL {code}: {type(exc).__name__} {str(exc)[:80]}")
+                errors.append(code)
+            done += 1
+            if done % 20 == 0:
+                print(f"progress {done}/{len(cards)}")
+    # 失败补一轮串行重试
+    for code, name, _ in cards:
+        if code not in metas:
+            try:
+                _, metas[code] = one(code, name)
+                print(f"retry OK {code}")
+            except Exception as exc:  # noqa: BLE001
+                print(f"retry FAIL {code}: {exc}")
+
+    ordered = {code: metas[code] for code, _, _ in cards if code in metas}
+    lens = [v["bars"] for v in ordered.values()]
+    manifest = {
+        "schema_version": "2.0",
+        "dir": "data/kline/",
+        "source": "新浪前复权日K（新浪日线 getKLineData + qfq.js 乘法复权因子换算，178 家统一口径，含北交所）",
         "as_of": time.strftime("%Y-%m-%d"),
-        "bars_limit": BARS,
+        "bars_per_stock": "约 2016 年以来全部日线（受 datalen=2700 与上市日期限制）",
         "coverage": {
-            "total": len(cards), "with_kline": sum(1 for x in lens if x >= 20),
-            "tencent_qfq": sum(1 for v in ordered.values() if v["source"] == "tencent_qfq"),
-            "sina": sum(1 for v in ordered.values() if v["source"] == "sina"),
-            "min_bars": min(lens), "max_bars": max(lens),
-            "last_date": max((v["bars"][-1][0] for v in ordered.values() if v["bars"]), default=""),
+            "total": len(cards),
+            "with_kline": sum(1 for x in lens if x >= 20),
+            "sina_qfq": sum(1 for v in ordered.values() if v["source"] == "sina_qfq"),
+            "min_bars": min(lens) if lens else 0,
+            "max_bars": max(lens) if lens else 0,
+            "median_bars": sorted(lens)[len(lens) // 2] if lens else 0,
+            "last_date": max((v["last_date"] for v in ordered.values() if v["last_date"]), default=""),
         },
-        "boundary": "K线红涨绿跌（A股习惯），与季报三色分开看；价格信号来自 DSM 规则 v2.0.0（KDJ 9,3,3，min_bars=120）；仅作研究信息，不输出买卖建议、目标价；未进入观企偏好分。",
+        "boundary": "K线红涨绿跌（A股习惯），与季报三色分开看；均线与 J 曲线基于前复权日K自算（KDJ 9,3,3 日J序列），卡片日/周/月信号按 DSM 规则 v2.0.0（min_bars=120）计算；仅作研究信息，不输出买卖建议、目标价；未进入观企偏好分。",
         "cards": ordered,
     }
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n",
-                   encoding="utf-8", newline="\n")
-    print(json.dumps({"out": str(OUT), "bytes": OUT.stat().st_size, **payload["coverage"]}, ensure_ascii=False))
+    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + "\n",
+                        encoding="utf-8", newline="\n")
+    diffs = []
+    for code, _, d_card in cards:
+        m = metas.get(code, {})
+        if d_card is not None and m.get("j_last") is not None:
+            diffs.append(abs(round(m["j_last"] - d_card, 2)))
+    diffs.sort()
+    print(json.dumps({
+        "missing": [c for c, _, _ in cards if c not in metas],
+        "manifest_bytes": MANIFEST.stat().st_size,
+        "total_files_bytes": sum((KDIR / f"{c}.json").stat().st_size for c in ordered),
+        "j_vs_card_d_diff_median": diffs[len(diffs) // 2] if diffs else None,
+        "j_vs_card_d_diff_p90": diffs[int(len(diffs) * 0.9)] if diffs else None,
+        "j_vs_card_d_diff_max": diffs[-1] if diffs else None,
+        **manifest["coverage"],
+    }, ensure_ascii=False))
 
 
 if __name__ == "__main__":

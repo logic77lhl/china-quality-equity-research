@@ -367,6 +367,26 @@
       "status": "已完成并上线（本地 12 项 OK；提交/CI/线上验收见 entry 第 6 节）",
       "tests": "unittest 12 OK；JS 语法与运行时探针通过；Chrome headless 桌面+390px手机视觉核对",
       "redline_checked": true
+    },
+    {
+      "id": "20261228-kline-10y-ma-kdj",
+      "entry_file": "entries/2026-12-28_workbuddy-kimi_kline-10y-ma-kdj-v2611.md",
+      "dates": "2026-12-28 07:58 ～ 08:40",
+      "title": "技术面拉长至近 10 年 + MA/J 副图 + 单股按需加载（v2.6.11）",
+      "ai_tool": "WorkBuddy",
+      "model": "Kimi-K3.2-Flash",
+      "device_label": "PC-Windows-WorkBuddy",
+      "evidence_basis": "用户原话「数据不够多」并选「技术面：拉长历史 + 加指标」；新浪日线+qfq.js 乘法因子实测、腾讯 501 拦截记录、12 项测试与本地 HTTP 真实加载截图",
+      "repos": [
+        "china-quality-equity-research(Public, 数据文件/脚本/页面/CI/交接记录)"
+      ],
+      "commits": {
+        "china-quality-equity-research": "登记提交见 entry 第 6 节"
+      },
+      "summary": "按用户「数据不够多」反馈，技术面 K 线从 250 根扩至约 2016 年以来（中位 2700 根、178/178 含北交所）；腾讯批量 501 后改用新浪日线+qfq.js 乘法因子换算前复权（正价格、除息连续、最新日 J 与卡片偏差中位 0.0）。新增 MA20/60/120 开关与 KDJ 日 J 副图（20/80 虚线）、5 档周期切换；改为单股 data/kline/<code>.json 按需 fetch，首页从 2.91MB 瘦回约 1.08MB；CI 站点白名单与 test_12 同步更新，12 项全过。规则/权重/冻结台账未动。",
+      "status": "已完成并上线（本地 12 项 OK；提交/CI/线上验收见 entry 第 6 节）",
+      "tests": "unittest 12 OK；JS 语法检查通过；本地 HTTP + Chrome headless 桌面与 390px 手机真实 fetch 截图核对",
+      "redline_checked": true
     }
   ]
 }

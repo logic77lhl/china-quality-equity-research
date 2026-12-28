@@ -80,7 +80,7 @@ details.more[open] summary{margin-bottom:6px}
 .mini{overflow:auto;border:1px solid var(--line);border-radius:9px;margin-top:8px}
 .mini table{font-size:12px}.mini th,.mini td{padding:6px 9px}
 .chart{width:100%;height:200px;display:block;border:1px solid var(--line);border-radius:9px;background:#fff;margin-bottom:8px}
-.kchart{width:100%;height:260px;display:block;border:1px solid var(--line);border-radius:9px;background:#fff;margin:8px 0}
+.kchart{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:9px;background:#fff;margin:8px 0}
 .klegend{color:var(--muted);font-size:11.5px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .kup{color:var(--red)}.kdown{color:var(--green)}
 .mixhead,.mixrow{display:grid;grid-template-columns:minmax(96px,1.2fr) 1.4fr 52px 76px 60px;gap:8px;align-items:center;font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--line)}
@@ -141,7 +141,7 @@ details.more[open] summary{margin-bottom:6px}
     <p><b>复核分：</b>观企偏好分，仅用于研究复核顺序，非买卖信号。按质量 40% / 估值 25% / 股东回报 15% / 成长 10% / 季报健康 10% 加权；按 178 家里的相对位置计算，缺项按 50 分中性，价格信号不计入。</p>
     <p><b>其他口径：</b>「自由现金流」= 经营收到的现金 − 投入；「账面净现金」= 货币资金 − 有息负债；银行/保险不适用这两项，只展示经营现金流与资产规模；「距一年高点」按近 250 根日线最高/最低算。缺失一律显示「—」，不当 0。</p>
     <p><b>靠什么赚钱：</b>取自 2025 年报「分产品 / 分行业 / 分地区」主营构成（东方财富 F10 公开财报口径），默认展示收入占比前 4 项；个别公司原表分类有重叠，占比之和可能超过 100%，以年报原文为准。缺失显示「—」。</p>
-    <p><b>技术面：</b>近 250 根日 K（腾讯前复权，北交所回退新浪不复权），<b>红涨绿跌</b>，与季报三色分开看；价格信号按 KDJ(9,3,3)、min_bars=120 每日更新，偏低/新低 ≠ 买点，不进偏好分。</p>
+    <p><b>技术面：</b>约 2016 年以来前复权日 K（新浪日线按乘法复权因子换算，178 家含北交所统一口径），<b>红涨绿跌</b>，与季报三色分开看；叠加 MA20/60/120 均线与 KDJ(9,3,3) 日 J 副图（20/80 阈值虚线），支持近 3 月 / 1 年 / 3 年 / 5 年 / 10 年切换；打开「技术面」才按需下载该股数据。偏低/新低 ≠ 买点，不进偏好分。</p>
     <p>价格信号偏低 ≠ 买点；两层信号分开看、不合成一个分数。本页只做研究复核，不输出买卖建议、目标价；证据台账 10 条待核实，不自动改写研究结论。</p>
   </details>
 </div>
@@ -161,11 +161,10 @@ details.more[open] summary{margin-bottom:6px}
 
 <script id="card-data" type="application/json">__CARDS_JSON__</script>
 <script id="mix-data" type="application/json">__MIX_JSON__</script>
-<script id="kline-data" type="application/json">__KLINE_JSON__</script>
 <script>
 const D = JSON.parse(document.getElementById('card-data').textContent);
 const M = (JSON.parse(document.getElementById('mix-data').textContent) || {}).cards || {};
-const K = (JSON.parse(document.getElementById('kline-data').textContent) || {}).cards || {};
+const KCACHE = {}, KFAIL = {}, KLOADING = {};
 const C = D.cards;
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -268,7 +267,33 @@ function render(){
 }
 $('rows').onclick = e => { const tr=e.target.closest('tr[data-code]'); if (tr) open(tr.dataset.code); };
 
-let cur = null, range = 5, tab = 'overview', kRange = 60;
+let cur = null, range = 5, tab = 'overview', kRange = 250;
+let kMA = {20: true, 60: true, 120: false};
+const KRANGES = [[60,'近 3 月'],[250,'近 1 年'],[750,'近 3 年'],[1250,'近 5 年'],[2700,'近 10 年']];
+function ensureKline(code){
+  if(KCACHE[code] || KLOADING[code] || KFAIL[code]) return;
+  KLOADING[code] = true;
+  fetch('data/kline/' + encodeURIComponent(code) + '.json', {cache:'force-cache'})
+    .then(r => { if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(d => {
+      KCACHE[code] = d; delete KLOADING[code];
+      if(cur && cur.code === code && tab === 'tech') $('mbody').innerHTML = body();
+    })
+    .catch(e => {
+      KFAIL[code] = String(e && e.message || e); delete KLOADING[code];
+      if(cur && cur.code === code && tab === 'tech') $('mbody').innerHTML = body();
+    });
+}
+function maSeries(bars, n){
+  const out = new Array(bars.length).fill(null);
+  let sum = 0;
+  for(let i=0;i<bars.length;i++){
+    sum += bars[i][2];
+    if(i >= n) sum -= bars[i-n][2];
+    if(i >= n-1) out[i] = sum / n;
+  }
+  return out;
+}
 function svgChart(ann){
   const W=920,H=200,pl=48,pr=48,pt=18,pb=28;
   const max = Math.max(1, ...ann.map(a=>Math.max(a.rev||0,a.np||0)));
@@ -494,59 +519,149 @@ function overviewHtml(c,k){
       ${c.q3_trigger?`<p>季报触发项：${esc(c.q3_trigger)}</p>`:''}
     </details>`;
 }
-function klineSvg(bars){
-  const rows = (bars||[]).slice(-kRange);
+function fmtKDate(d){
+  const s = String(d);
+  return `20${s.slice(0,2)}-${s.slice(2,4)}-${s.slice(4,6)}`;
+}
+function maPath(arr, py, pl, iw){
+  let d = '', started = false;
+  arr.forEach((v, i) => {
+    if(v == null) return;
+    const x = (pl + iw*i + iw/2).toFixed(1), y = py(v).toFixed(1);
+    d += (started ? 'L' : 'M') + x + ' ' + y;
+    started = true;
+  });
+  return d;
+}
+function klineSvg(bars, jArr){
+  const all = bars || [];
+  const lim = kRange || 2700;
+  const start = Math.max(0, all.length - lim);
+  const rows = all.slice(start), js = (jArr || []).slice(start);
   if(!rows.length) return '<div class="caption">日 K 数据暂缺，显示「—」。</div>';
-  const W=920,H=260,pl=10,pr=56,pt=14,ph=172,vTop=192,vH=52;
-  const hi=Math.max(...rows.map(r=>r[3])), lo=Math.min(...rows.map(r=>r[4]));
-  const pad=(hi-lo)*0.06||1, ymax=hi+pad, ymin=lo-pad;
-  const vmax=Math.max(...rows.map(r=>r[5]),1);
-  const iw=(W-pl-pr)/rows.length, bw=Math.max(1,Math.min(9,iw*0.62));
-  const py=v=>pt+ph-(v-ymin)/(ymax-ymin)*ph;
-  let s=`<svg class="kchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="近${rows.length}根日K线" xmlns="http://www.w3.org/2000/svg">`;
+  const maMap = {20: maSeries(all, 20).slice(start), 60: maSeries(all, 60).slice(start), 120: maSeries(all, 120).slice(start)};
+  const activeMa = [20, 60, 120].filter(n => kMA[n]);
+  const W = 920, H = 396, pl = 8, pr = 58;
+  const pt = 16, ph = 202, vTop = 230, vH = 42, jTop = 284, jH = 76;
+  let hi = Math.max(...rows.map(r => r[3])), lo = Math.min(...rows.map(r => r[4]));
+  activeMa.forEach(n => { maMap[n].forEach(v => { if(v != null){ hi = Math.max(hi, v); lo = Math.min(lo, v); } }); });
+  const pad = (hi - lo) * 0.06 || 1, ymax = hi + pad, ymin = lo - pad;
+  const vmax = Math.max(...rows.map(r => r[5]), 1);
+  const iw = (W - pl - pr) / rows.length, bw = Math.max(1, Math.min(9, iw * 0.62));
+  const py = v => pt + ph - (v - ymin) / (ymax - ymin) * ph;
+  const longView = rows.length > 320;
+  let s = `<svg class="kchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="近${rows.length}根日K线与KDJ" xmlns="http://www.w3.org/2000/svg">`;
+  // 主图网格与价格刻度
   for(let i=0;i<=4;i++){
-    const y=pt+ph*i/4, v=ymax-(ymax-ymin)*i/4;
-    s+=`<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#e9edf3"/>`;
-    s+=`<text x="${W-pr+5}" y="${y+4}" font-size="10" fill="#7a8794">${num(v,2)}</text>`;
+    const y = pt + ph*i/4, v = ymax - (ymax - ymin)*i/4;
+    s += `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#edf1f6"/>`;
+    s += `<text x="${W-pr+5}" y="${y+3}" font-size="10" fill="#7a8794">${num(v,2)}</text>`;
   }
-  rows.forEach((r,i)=>{
-    const x=pl+iw*i+iw/2, o=r[1], c=r[2], h=r[3], l=r[4], vol=r[5];
-    const col=c>=o?'#b42318':'#177245';
-    const y1=py(Math.max(o,c)), y2=py(Math.min(o,c));
-    s+=`<line x1="${x}" y1="${py(h)}" x2="${x}" y2="${py(l)}" stroke="${col}" stroke-width="1"/>`;
-    s+=`<rect x="${x-bw/2}" y="${y1}" width="${bw}" height="${Math.max(1,y2-y1)}" fill="${col}"/>`;
-    const vh=Math.max(1,(vol/vmax)*vH);
-    s+=`<rect x="${x-bw/2}" y="${vTop+vH-vh}" width="${bw}" height="${vh}" fill="${col}" opacity="0.45"/>`;
+  s += `<text x="${pl+4}" y="${pt+11}" font-size="10" fill="#8a94a6">${longView ? '收盘线 + 高低区间（超320根自动简化为折线）' : '日 K 蜡烛图'} · MA 叠加</text>`;
+  // K 线或收盘线
+  if(!longView){
+    rows.forEach((r, i) => {
+      const x = pl + iw*i + iw/2, o = r[1], c = r[2], h = r[3], l = r[4], vol = r[5];
+      const col = c >= o ? '#b42318' : '#177245';
+      const y1 = py(Math.max(o, c)), y2 = py(Math.min(o, c));
+      s += `<line x1="${x}" y1="${py(h)}" x2="${x}" y2="${py(l)}" stroke="${col}" stroke-width="1"/>`;
+      s += `<rect x="${x-bw/2}" y="${y1}" width="${bw}" height="${Math.max(1,y2-y1)}" fill="${col}"/>`;
+    });
+  } else {
+    rows.forEach((r, i) => {
+      const x = pl + iw*i + iw/2, c = r[2], o = r[1];
+      const col = c >= o ? '#b42318' : '#177245';
+      s += `<line x1="${x}" y1="${py(r[3])}" x2="${x}" y2="${py(r[4])}" stroke="${col}" stroke-width="0.7" opacity="0.32"/>`;
+    });
+    s += `<path d="${maPath(rows.map(r => r[2]), py, pl, iw)}" fill="none" stroke="#1e3a8a" stroke-width="1.4"/>`;
+  }
+  // 均线（蓝/紫/橙，避开红绿蜡烛与季报三色）
+  const maColor = {20:'#2563eb', 60:'#7c3aed', 120:'#d97706'};
+  activeMa.forEach(n => {
+    s += `<path d="${maPath(maMap[n], py, pl, iw)}" fill="none" stroke="${maColor[n]}" stroke-width="1.2" opacity="0.92"/>`;
   });
-  [0,Math.floor(rows.length/2),rows.length-1].forEach(i=>{
-    const d=rows[i][0], lab=`20${d.slice(0,2)}-${d.slice(2,4)}-${d.slice(4)}`;
-    const x=pl+iw*i+iw/2;
-    s+=`<text x="${x}" y="${H-6}" text-anchor="middle" font-size="10" fill="#7a8794">${lab}</text>`;
+  // 成交量
+  s += `<text x="${pl+4}" y="${vTop+10}" font-size="10" fill="#8a94a6">成交量</text>`;
+  rows.forEach((r, i) => {
+    const x = pl + iw*i + iw/2, vol = r[5], o = r[1], c = r[2];
+    const col = c >= o ? '#b42318' : '#177245';
+    const vh = Math.max(1, (vol/vmax)*vH);
+    s += `<rect x="${x-bw/2}" y="${vTop+vH-vh}" width="${bw}" height="${vh}" fill="${col}" opacity="0.45"/>`;
   });
-  return s+'</svg>';
+  // J 副图
+  s += `<line x1="${pl}" y1="${jTop-6}" x2="${W-pr}" y2="${jTop-6}" stroke="#e6ebf2"/>`;
+  s += `<text x="${pl+4}" y="${jTop+11}" font-size="10" fill="#8a94a6">日 J 值 · KDJ(9,3,3)</text>`;
+  if(js.length){
+    let jlo = Math.min(0, ...js), jhi = Math.max(100, ...js);
+    const jpad = (jhi - jlo) * 0.05 || 1;
+    jlo -= jpad; jhi += jpad;
+    const pyj = v => jTop + 14 + (jhi - v) / (jhi - jlo) * (jH - 14);
+    [80, 20].forEach(lv => {
+      const y = pyj(lv);
+      s += `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>`;
+      s += `<text x="${W-pr+5}" y="${y+3}" font-size="9" fill="#7a8794">${lv}</text>`;
+    });
+    const pts = js.map((v, i) => `${(pl + iw*i + iw/2).toFixed(1)},${pyj(v).toFixed(1)}`).join(' ');
+    s += `<polyline points="${pts}" fill="none" stroke="#4f46e5" stroke-width="1.2"/>`;
+    const jLast = js[js.length-1];
+    s += `<circle cx="${pl + iw*(js.length-1) + iw/2}" cy="${pyj(jLast)}" r="2.5" fill="#4f46e5"/>`;
+  }
+  // X 轴日期刻度（5 档）
+  [0, 0.25, 0.5, 0.75, 1].forEach(k => {
+    const idx = Math.min(rows.length - 1, Math.round(k * (rows.length - 1)));
+    const full = fmtKDate(rows[idx][0]), lab = rows.length > 150 ? full.slice(0, 7) : full;
+    const x = pl + iw*idx + iw/2;
+    s += `<text x="${Math.min(W-pr, Math.max(pl+24, x))}" y="${H-8}" text-anchor="middle" font-size="10" fill="#7a8794">${lab}</text>`;
+  });
+  return s + '</svg>';
 }
 function techHtml(c){
-  const kd = K[c.code] || {}, bars = kd.bars || [], last = bars[bars.length-1];
-  const dd = c.drawdown52 || {};
-  const src = kd.source==='tencent_qfq' ? '腾讯前复权日K' : kd.source==='sina' ? '新浪日K（不复权）' : '—';
+  const kd = KCACHE[c.code], dd = c.drawdown52 || {};
+  const bars0 = kd ? (kd.bars || []) : [];
+  const offSelf = bars0.length >= 20 ? (bars0[bars0.length-1][2] / Math.max(...bars0.slice(-250).map(r => r[3])) - 1) * 100 : null;
+  const offTxt = dd.off_high_pct != null ? f2pct(dd.off_high_pct) : (offSelf != null ? num(offSelf, 1) + '%' : '—');
   const kpis = [
     ['价格信号', jTag(c.jtag), 1],
-    ['收盘', last?num(last[2],2)+'元':'—'],
-    ['距一年高点', dd.off_high_pct==null?'—':f2pct(dd.off_high_pct)],
+    ['收盘', num(c.close, 2) + '元'],
+    ['距一年高点', offTxt],
     ['日/周/月 J', `${num(c.d)} / ${num(c.w)} / ${num(c.mo)}`],
     ['信号变化', esc(c.signal_change || '无变化')]
   ];
-  return `<div class="box"><div class="prefhead"><b>价格走势</b><span class="caption" style="margin:0">${esc(src)} · 共 ${bars.length} 根日线</span></div>
-    <div class="tabs" style="padding:0;border:0;margin:8px 0 0"><button class="tab mini ${kRange===60?'on':''}" data-kr="60">近 3 月</button><button class="tab mini ${kRange===250?'on':''}" data-kr="250">近 1 年</button></div>
-    ${klineSvg(bars)}
-    <div class="klegend"><span class="kup">■ 红涨</span><span class="kdown">■ 绿跌</span><span>上：日 K · 下：成交量</span></div>
-    </div>
-    <div class="box"><h3>当前价格信号</h3>
-      <div class="kpis">${kpis.map(([s,v,h])=>`<div class="kpi"><b>${h?v:esc(v)}</b><span>${esc(s)}</span></div>`).join('')}</div>
-      <details class="more"><summary>口径与边界</summary>
-        <p>K 线为日线（腾讯前复权，北交所回退新浪不复权；${esc(src)}），A 股习惯<b>红涨绿跌</b>，与季报「正常/留意/需核查」两套色系分开看。价格信号按 DSM 规则 v2.0.0：KDJ(9,3,3)、min_bars=120，日 J&lt;20 偏低、J&lt;0 新低、J&gt;80 偏高；价格层每日更新，与季报层不合成一个分数。偏低/新低 ≠ 买点；仅作研究信息，不输出买卖建议、目标价，未进入观企偏好分。</p>
-      </details>
-    </div>`;
+  const sigBox = `<div class="box"><h3>当前价格信号</h3>
+    <div class="kpis">${kpis.map(([s,v,h])=>`<div class="kpi"><b>${h?v:esc(v)}</b><span>${esc(s)}</span></div>`).join('')}</div>
+    <details class="more"><summary>口径与边界</summary>
+      <p>K 线为日线前复权（新浪日线按乘法复权因子 qfq.js 换算，178 家含北交所统一口径），A 股习惯<b>红涨绿跌</b>，与季报「正常/留意/需核查」两套色系分开看。均线 MA20/60/120 与日 J 曲线由前复权序列自算，「距一年高点」在 DSM 该列未下发时按近 250 根日 K 高点自算；卡片日/周/月信号按 DSM 规则 v2.0.0（KDJ 9,3,3、min_bars=120）每日更新，偏低/新低 ≠ 买点；仅作研究信息，不输出买卖建议、目标价，未进入观企偏好分。数据为静态快照，刷新脚本 fetch_price_kline.py。</p>
+    </details>
+  </div>`;
+  if(!kd){
+    if(!KFAIL[c.code]) ensureKline(c.code);
+    const msg = KFAIL[c.code]
+      ? `日 K 数据加载失败（${esc(KFAIL[c.code])}）。请确认通过网络页面访问（直接双击本地 file:// 页面浏览器会拦截读取），<button type="button" class="tab mini" data-kretry="${c.code}" style="display:inline-block;padding:2px 8px">重试</button>`
+      : '正在按需加载该股日 K 数据（单股约 100KB，只下载一次，已缓存）…';
+    return sigBox + `<div class="box"><div class="caption">${msg}</div></div>`;
+  }
+  const bars = kd.bars || [], js = kd.j || [];
+  const lim = kRange || 2700, start = Math.max(0, bars.length - lim), rows = bars.slice(start);
+  const last = bars[bars.length - 1];
+  const chg = (last && rows.length) ? (last[2] / rows[0][2] - 1) * 100 : null;
+  const chgHtml = chg == null ? '' : `<b class="${chg >= 0 ? 'kup' : 'kdown'}">本区间涨跌 ${chg >= 0 ? '+' : ''}${num(chg,1)}%</b>`;
+  const rBtns = KRANGES.map(([v, lab]) => `<button type="button" class="tab mini ${kRange===v?'on':''}" data-kr="${v}" style="padding:5px 9px;font-size:11.5px">${lab}</button>`).join('');
+  const mBtns = [[20,'MA20'],[60,'MA60'],[120,'MA120']].map(([n, lab]) => {
+    const col = {20:'#2563eb',60:'#7c3aed',120:'#d97706'}[n];
+    const st = kMA[n]
+      ? `padding:5px 9px;font-size:11.5px;background:#f4f7ff;color:${col};border:1px solid ${col};font-weight:600`
+      : 'padding:5px 9px;font-size:11.5px';
+    return `<button type="button" class="tab mini" data-kma="${n}" style="${st}">${lab}</button>`;
+  }).join('');
+  const srcTxt = kd.source === 'sina_qfq' ? '新浪前复权日K' : '日K（来源待核）';
+  const firstLab = bars[0] ? fmtKDate(bars[0][0]) : '—';
+  return `<div class="box"><div class="prefhead"><b>股价走势 · 技术面</b><span class="caption" style="margin:0">${srcTxt} · 共 ${bars.length} 根（${firstLab} 起）</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px">${rBtns}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 2px"><span class="caption" style="margin:0">均线开关：</span>${mBtns}</div>
+    ${klineSvg(bars, js)}
+    <div class="klegend"><span class="kup">■ 红涨</span><span class="kdown">■ 绿跌</span><span style="color:#2563eb">— MA20</span><span style="color:#7c3aed">— MA60</span><span style="color:#d97706">— MA120</span><span style="color:#4f46e5">— 日 J ${js.length?num(js[js.length-1],1):''}</span><span>（虚线 20 / 80）</span>${chgHtml}</div>
+    <div class="caption" style="margin-top:6px">本区间实际显示 ${rows.length} 根；上市未满 10 年的按实际全部历史显示。数据截至 ${last ? fmtKDate(last[0]) : '—'}（静态快照）。</div>
+    </div>` + sigBox;
 }
 function body(){
   const c=cur, k=c.core, ann = range===5 ? c.annual5 : c.annual10;
@@ -582,7 +697,7 @@ function body(){
 const f2pct = v => Number(v).toFixed(2)+'%';
 function open(code){
   cur = C.find(c=>c.code===code); if(!cur) return;
-  range = 5; tab = 'overview'; kRange = 60;
+  range = 5; tab = 'overview'; kRange = 250;
   $('mname').innerHTML = `${esc(cur.name)}<span class="code">${cur.code} · ${esc(cur.market)}</span>`;
   $('mtags').innerHTML = [cur.group, q3Tag(cur.q3), jTag(cur.jtag), cur.has_fin?'<span class="tag t-green">完整财报</span>':'<span class="tag t-amber">待补抓</span>'].join(' ');
   document.querySelectorAll('#mtabs .tab').forEach(b=>b.classList.toggle('on', b.dataset.tab===tab));
@@ -600,6 +715,10 @@ $('mtabs').onclick = e => {
 $('mbody').onclick = e => {
   const kr=e.target.closest('.tab[data-kr]');
   if(kr){ kRange=+kr.dataset.kr; $('mbody').innerHTML=body(); return; }
+  const km=e.target.closest('[data-kma]');
+  if(km){ const n=+km.dataset.kma; kMA[n]=!kMA[n]; $('mbody').innerHTML=body(); return; }
+  const krt=e.target.closest('[data-kretry]');
+  if(krt){ delete KFAIL[krt.dataset.kretry]; $('mbody').innerHTML=body(); return; }
   const t=e.target.closest('.tab[data-r]');
   if(t){ range=+t.dataset.r; $('mbody').innerHTML=body(); }
 };
