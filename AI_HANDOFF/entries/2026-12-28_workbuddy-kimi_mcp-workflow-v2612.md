@@ -47,4 +47,12 @@
 
 ## 5. 提交、工作流与线上验收
 
-- 公开仓提交与 CI run、线上验收：待推送后在本节回填真实 SHA 与 run ID。
+- 公开仓业务与交接登记提交：`25893f2c80d5f10ed7a37a74116245feebd215d0`（17 个文件）；本节回填提交为随后的 `docs(handoff)`。
+- GitHub Actions `daily-delivery.yml`：手动 dispatch run **`52197593192`**（head `25893f2c`）耗时 **2m44s 全绿成功**。
+  - 云端实测日志：`fetch_price_kline.py` 在 GitHub runner 上成功抓取 **178/178**（`sina_qfq=178`、`median_bars=2700`），`fetch_notices.py` **178/178**（`fresh_today=178`、1424 条），`build_brief.py` 生成 27,204 bytes，CI 内 `Ran 13 tests OK`，提交阶段输出「内容无变化（同一交易日幂等），跳过提交」，**无 CI 额外提交**。
+- 线上验收（2026-12-28 实测 HTTP 200）：
+  - 首页 200 / **1,082,499 bytes**（含 `data-copy-ai`、`noticeHtml`、简报入口）；
+  - `data/notices.json` 200（178/178 覆盖，1424 条索引）；
+  - `本期交付/每日复核简报.html` 200（27,204 bytes，含「分开看，不合成一个分数」）；
+  - 交接页 200（`ENTRY_COUNT = 20`，含 `20261228-mcp-workflow`）。
+- 邮箱通道自测：调用 `agent-mail SendMessage`（收件人与发件人均为 `tuka9202@agent.qq.com` 自测）按服务安全策略返回 `42801 CONFIRMATION_REQUIRED`（`operation_summary`: from `tuka9202@agent.qq.com` → to `tuka9202@agent.qq.com`，主题「观企 · 每日复核简报（邮箱通道自测）」），按规则**未未经用户确认自动重发**，留待用户确认或提供常用邮箱后发送。
