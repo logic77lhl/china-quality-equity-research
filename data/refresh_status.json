@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "price_as_of": "2026-12-25",
+  "price_as_of": "2026-12-28",
   "kline_coverage": 178,
-  "kline_last_date": "2026-12-25",
+  "kline_last_date": "2026-12-28",
   "kline_stale_vs_price": false,
   "notice_coverage": 178,
-  "notice_latest_date": "2026-12-28",
+  "notice_latest_date": "2026-12-29",
   "note": "K 线最新交易日与价格日期一致",
   "boundary": "仅记录数据新鲜度状态；快照落后不阻断流水线，但必须显式披露，不静默使用旧数据。"
 }
