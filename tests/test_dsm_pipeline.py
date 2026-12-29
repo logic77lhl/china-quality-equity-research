@@ -176,38 +176,63 @@ class DsmPipelineTest(unittest.TestCase):
         j = json.loads((out / outs["json"]).read_text(encoding="utf-8"))
         self.assertEqual(j["meta"]["rule_version"], "1.3.0")
         s = j["meta"]["summary"]
-        self.assertEqual((s["total"], s["A"], s["B1"], s["B2"], s["C"], s["D"]), (178, 0, 32, 104, 13, 29))
-        self.assertNotIn("cyclical_normalized", s["flag_by"])
-        self.assertEqual(s["A"] + s["B1"] + s["B2"] + s["C"] + s["D"], 178)
-        self.assertEqual((s["B1_near"], s["B1_far"], s["B2_near"], s["yield_ge_6"]), (6, 26, 14, 12))
-        self.assertEqual(s["veto_by"], {"V4_DOWNTREND": 20, "V1_CASH_COVER": 2,
-                                        "V3_DIV_INSTABILITY": 5, "V0_NO_DIVIDEND": 3})
-        self.assertEqual(s["ocf_basis"], {"actual": 168})
-        self.assertEqual(s["flag_by"]["ocf_cover_weak"], 5)
-        self.assertEqual((s["flag_by"]["payout_90_100"], s["flag_by"]["fcf_yield_below_div"],
-                          s["flag_by"]["ocf_below_div_latest"], s["flag_by"]["leverage_high"],
-                          s["flag_by"]["goodwill_high"], s["flag_by"]["working_capital_high"]),
-                         (13, 56, 14, 9, 4, 19))
-        self.assertNotIn("profit_negative", s["flag_by"])
-        self.assertEqual(s["implied_below_req"], 82)
         rows = j["rows"]
+        self.assertEqual(s["total"], 178)
         self.assertEqual(len(rows), 178)
         self.assertEqual([r["seq"] for r in rows], list(range(1, 179)))
+        self.assertNotIn("cyclical_normalized", s["flag_by"])
+        self.assertEqual(s["A"] + s["B1"] + s["B2"] + s["C"] + s["D"], 178)
+        # 档位家数随每日股价（主锚股息率）变动，不写死某日快照；改为汇总与逐行自洽 + 逐行校验分档规则
+        from collections import Counter
+        sub_by = Counter(r["sub"] for r in rows)
+        self.assertEqual({k: s[k] for k in ("A", "B1", "B2", "C", "D")},
+                         {k: sub_by.get(k, 0) for k in ("A", "B1", "B2", "C", "D")})
+        self.assertEqual(s["B1_near"], sum(1 for r in rows if r["sub"] == "B1" and r["tier"] == "near"))
+        self.assertEqual(s["B1_far"], sum(1 for r in rows if r["sub"] == "B1" and r["tier"] == "far"))
+        self.assertEqual(s["B2_near"], sum(1 for r in rows if r["sub"] == "B2" and r["tier"] == "near"))
+        self.assertEqual(s["yield_ge_6"], sum(1 for r in rows if r["y_primary"] >= 6.0))
+        self.assertEqual(s["veto_by"], dict(Counter(v["code"] for r in rows for v in r["vetoes"])))
+        self.assertEqual(s["flag_by"], dict(Counter(f["code"] for r in rows for f in r["flags"])))
+        self.assertEqual(s["ocf_basis"], dict(Counter(r["ocf_basis"] for r in rows if r.get("ocf_basis"))))
+        self.assertEqual(s["implied_below_req"],
+                         sum(1 for r in rows if r.get("implied_spread_pp") is not None and r["implied_spread_pp"] < 0))
+        # 分档规则（vetoes→D / missing→C / flags→B2 / 主锚≥6%→A / 其余→B1；B 档再按 5% 分 near/far）
+        for r in rows:
+            code = r["code"]
+            if r["vetoes"]:
+                self.assertEqual((r["grade"], r["sub"]), ("D", "D"), code)
+            elif r["missing"]:
+                self.assertEqual((r["grade"], r["sub"]), ("C", "C"), code)
+            elif r["flags"]:
+                self.assertEqual((r["grade"], r["sub"]), ("B", "B2"), code)
+            elif r["y_primary"] >= d["normal_yield_pct"]:
+                self.assertEqual((r["grade"], r["sub"]), ("A", "A"), code)
+            else:
+                self.assertEqual((r["grade"], r["sub"]), ("B", "B1"), code)
+            if r["grade"] == "B":
+                self.assertEqual(r["tier"], "near" if r["y_primary"] >= d["b_near_yield_pct"] else "far", code)
+            else:
+                self.assertEqual(r["tier"], "", code)
+        self.assertEqual(set(s["veto_by"]) - set(rules["vetoes"]), set())
+        self.assertEqual(set(s["flag_by"]) - set(rules["flags"]), set())
+        # OCF 口径以现金流量表实际值（NETCASH_OPERATE）为主
+        ob = s["ocf_basis"]
+        self.assertGreaterEqual(ob.get("actual", 0), int(0.9 * sum(ob.values())))
+        self.assertNotIn("profit_negative", s["flag_by"])
         by = {r["code"]: r for r in rows}
-        # v1.3.0：9 家零红旗强周期公司因不再被口径标签误锁而由 B2 回到 B1
+        # v1.3.0：9 家零红旗强周期公司因不再被口径标签误锁而不再落 B2（A 或 B1 取决于当日股价）
         for mc in ("600546", "601919", "601001", "601225", "601298", "000933", "600989", "002648", "601899"):
-            self.assertEqual(by[mc]["sub"], "B1", mc)
-        # 海澜之家 600398 分红率 90.9% 触发 payout_90_100 → B2 near
-        self.assertEqual([(r["code"], r["name"]) for r in rows if r["sub"] == "A"], [])
-        self.assertEqual((by["600398"]["grade"], by["600398"]["sub"], by["600398"]["tier"]), ("B", "B2", "near"))
-        self.assertEqual([f["code"] for f in by["600398"]["flags"]], ["payout_90_100"])
-        self.assertGreaterEqual(by["600398"]["y_primary"], 6.0)
-        # 派生覆盖：隐含要求回报率 176 可算 / 105 可比 / 82 低于 r_req；新红旗覆盖 82 家
+            self.assertIn(by[mc]["sub"], ("A", "B1"), mc)
+            self.assertEqual(by[mc]["flags"], [], mc)
+        # 海澜之家 600398 分红率 90.9% 触发 payout_90_100 → B2
+        self.assertEqual((by["600398"]["grade"], by["600398"]["sub"]), ("B", "B2"))
+        self.assertIn("payout_90_100", [f["code"] for f in by["600398"]["flags"]])
+        # 派生覆盖：隐含要求回报率与对照项应覆盖绝大多数公司；新红旗家族确有生效
         new_flags = {"payout_90_100", "profit_negative", "fcf_yield_below_div", "ocf_below_div_latest",
                      "leverage_high", "goodwill_high", "working_capital_high"}
-        self.assertEqual(sum(1 for r in rows if r["implied_return_pct"] is not None), 176)
-        self.assertEqual(sum(1 for r in rows if r["implied_spread_pp"] is not None), 105)
-        self.assertEqual(sum(1 for r in rows if any(f["code"] in new_flags for f in r["flags"])), 82)
+        self.assertGreaterEqual(sum(1 for r in rows if r["implied_return_pct"] is not None), 170)
+        self.assertGreaterEqual(sum(1 for r in rows if r["implied_spread_pp"] is not None), 100)
+        self.assertGreaterEqual(sum(1 for r in rows if any(f["code"] in new_flags for f in r["flags"])), 50)
         for r in rows:
             if r["sub"] == "D":
                 self.assertTrue(r["vetoes"], r["code"])
@@ -217,9 +242,9 @@ class DsmPipelineTest(unittest.TestCase):
                 self.assertTrue(r["missing"], r["code"])
             if r["sub"] == "B2":
                 self.assertTrue(r["flags"], r["code"])
-        # 301128 强瑞技术：实际 OCF 0.65 ≥ 0.6 解除 V1（v1.0 估算 0.58 为 D）→ B2 far
+        # 301128 强瑞技术：实际 OCF 0.65 ≥ 0.6 解除 V1（v1.0 估算 0.58 为 D）→ B2
         r = by["301128"]
-        self.assertEqual((r["sub"], r["tier"], r["ocf_cover_5y"], r["ocf_basis"]), ("B2", "far", 0.65, "actual"))
+        self.assertEqual((r["sub"], r["ocf_cover_5y"], r["ocf_basis"]), ("B2", 0.65, "actual"))
         self.assertIn("ocf_cover_weak", [f["code"] for f in r["flags"]])
         # 金融 10 家（7 银行 + 3 保险）缺资本数据封顶 C（或更高否决）；强周期 24 家主锚用 10 年中位
         self.assertEqual(sum(1 for r in rows if r["is_fin"]), 10)
