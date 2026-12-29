@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated": "2026-12-26",
+  "updated": "2026-12-29",
   "current": "2026Q3",
   "date_tag": "2026-12-26",
   "valuation_snapshot": "2026-12-24",
@@ -36,7 +36,8 @@
       "prev_period": "2026Q2",
       "prev_year": "2025Q3",
       "deadline": "2026-11-13",
-      "announced": true
+      "announced": true,
+      "stale_after": "2027-02-12"
     },
     "2026Q4": {
       "report_date": "2026-12-31",
@@ -45,7 +46,8 @@
       "prev_period": "2026Q3",
       "prev_year": "2025Q4",
       "deadline": "2027-02-12",
-      "announced": false
+      "announced": false,
+      "stale_after": "2027-04-30"
     }
   }
 }

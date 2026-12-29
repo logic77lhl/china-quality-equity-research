@@ -168,6 +168,19 @@ def build() -> Path:
         )
         entry_cards.append(card)
 
+    # 页脚免责声明所需的日期：价格截至取 company_cards.json，财报期取 periods.json 的 current
+    price_as_of, period = "—", "—"
+    try:
+        _cards = json.loads((REPO / "data" / "company_cards.json").read_text(encoding="utf-8"))
+        price_as_of = _cards.get("price_as_of") or _cards.get("as_of") or "—"
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        _periods = json.loads((REPO / "pipeline" / "research-system" / "config" / "periods.json").read_text(encoding="utf-8"))
+        period = _periods.get("current") or "—"
+    except Exception:  # noqa: BLE001
+        pass
+
     page = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -216,6 +229,7 @@ th{{background:#f9fafb}}
 .entry.extra{{display:none}}
 #elist.showall .entry.extra{{display:block}}
 .morebtn{{border:1px solid var(--line);background:var(--card);color:var(--brand);border-radius:8px;padding:6px 12px;font-size:12.5px;cursor:pointer;margin-left:8px}}
+.foot{{margin-top:18px;padding:10px 13px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--sub);font-size:12px;line-height:1.65}}
 </style>
 </head>
 <body>
@@ -233,6 +247,7 @@ th{{background:#f9fafb}}
 {"".join(doc_sections)}
 <h2 class="sec" id="entries">做事记录（最新在前）<button class="morebtn" id="showall" onclick="showAll()">显示全部 {len(entries)} 条</button></h2>
 <div id="elist">{"".join(entry_cards)}</div>
+<div class="foot" id="disclaimer"><b>免责声明：</b>本页是项目协作与交接记录，不是投资分析页面，<b>不构成任何投资建议</b>、买卖推荐、目标价或收益预测。页面涉及的价格数据截至 {esc(price_as_of)}，财报期为 {esc(period)}；数据可能存在延迟、缺失或口径差异，请以交易所公告与公司定期报告原文为准。据此操作，风险自担。</div>
 </div>
 <script>
 const ENTRY_COUNT = {len(entries)};

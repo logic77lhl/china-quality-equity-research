@@ -11,11 +11,14 @@ import html
 import json
 from pathlib import Path
 
+from period import check_stale, load as load_period
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 CARDS = REPO / "data" / "company_cards.json"
 NOTICES = REPO / "data" / "notices.json"
 OUT = REPO / "本期交付" / "每日复核简报.html"
+PERIOD = load_period()
 
 
 def esc(s) -> str:
@@ -50,7 +53,7 @@ def brief_summary() -> dict:
     cold = sorted([c for c in cs if price_bucket(c) in ("偏低", "新低")],
                   key=lambda c: (c.get("d") if c.get("d") is not None else 999))
     reds = [c for c in cs if c.get("q3") == "红"]
-    return {"as_of": data.get("price_as_of") or data.get("as_of"), "report": "2026Q3",
+    return {"as_of": data.get("price_as_of") or data.get("as_of"), "report": PERIOD["period"],
             "q": q, "p": p, "changed": len(changed), "cold": cold, "reds": reds}
 
 
@@ -156,7 +159,8 @@ details summary{{cursor:pointer;color:#1d5fd6;font-size:12.5px;margin-top:6px}}
 {freshness_banner()}
 <div class="box" style="background:#f7faff;border-color:#dce8fb">
   季报层（正常 {s["q"]["正常"]} / 留意 {s["q"]["留意"]} / 需核查 {s["q"]["需核查"]}）与价格层（偏低 {s["p"]["偏低"]}、新低 {s["p"]["新低"]}、偏高 {s["p"]["偏高"]}、中性 {s["p"]["中性"]}、数据不足 {s["p"]["数据不足"]}）<b>分开看，不合成一个分数</b>。
-  <br><b>边界：</b>只做研究复核，不输出买卖建议或目标价；价格偏低/新低 ≠ 买点；公告为公开索引，未自动改写正式证据台账。
+  <br><b>边界：</b>只做研究复核，<b>不构成任何投资建议</b>，不输出买卖建议或目标价；价格偏低/新低 ≠ 买点；公告为公开索引，未自动改写正式证据台账。
+  <br><b>免责声明：</b>本页为公开财报与行情数据的整理与研究复核记录，不构成任何投资建议、买卖推荐、目标价或收益预测。价格数据截至 {esc(s["as_of"])}，财报期为 {esc(s["report"])}；数据可能存在延迟、缺失或口径差异，请以交易所公告与公司定期报告原文为准。据此操作，风险自担。
 </div>
 <h2>一、价格偏冷（偏低 / 新低）名单 · 按日 J 从低到高</h2>
 <div class="box scroll">{cold_html}</div>
@@ -170,6 +174,7 @@ details summary{{cursor:pointer;color:#1d5fd6;font-size:12.5px;margin-top:6px}}
 
 
 def main() -> None:
+    check_stale(PERIOD)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     text = render_html()
     if not (OUT.exists() and OUT.read_text(encoding="utf-8") == text):

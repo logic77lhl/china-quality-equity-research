@@ -20,8 +20,11 @@ import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
+from period import check_stale, load as load_period
+
 HERE = Path(__file__).resolve().parent
 WORKSPACE = HERE.parent
+PERIOD = load_period()
 REPO = WORKSPACE.parent
 RS = WORKSPACE / "research-system"
 CACHE = Path(os.environ.get("DSM_CARD_CACHE", str(HERE / "_dsm_cache")))
@@ -92,8 +95,9 @@ def load_roster() -> list[dict]:
 
 
 def load_q3() -> dict:
+    # 季报文件名来自 research-system/config/periods.json（经 period.py 适配），换季只改配置
     return {r["代码"]: r for r in json.loads(
-        (RS / "output/periodic_review/季报复核-2026Q3.json").read_text(encoding="utf-8"))["rows"]}
+        (RS / "output/periodic_review" / PERIOD["review_json"]).read_text(encoding="utf-8"))["rows"]}
 
 
 def load_cards() -> dict:
@@ -212,7 +216,7 @@ PREF_LABELS = {
     "roe_avg5": "ROE 5年均值", "roe_min5": "ROE 5年最低", "roic_avg5": "ROIC 5年均值",
     "netcash5": "5年累计净现比", "pe_inv": "PE-TTM", "pe_pct5": "PE 5年分位",
     "payout2025": "2025分红率", "div_yield": "股息率", "q3_rev_yoy": "Q3营收同比",
-    "q3_np_yoy": "Q3归母同比", "q3": "2026Q3季报复核",
+    "q3_np_yoy": "Q3归母同比", "q3": PERIOD["review_col"],
 }
 Q3_HEALTH = {"绿": 100.0, "黄": 55.0, "红": 10.0}
 
@@ -588,6 +592,7 @@ def attach_income_risk(cards: list, inc_txt: str, sbc_txt: str) -> dict:
 
 def build(offline: bool = False, as_of_override: str = "", out_html: Path | None = None,
           out_json: Path | None = None, dsm_run_url: str = "") -> dict:
+    check_stale(PERIOD)  # 季报配置过期直接失败，不静默展示过期季报
     roster = load_roster()
     q3map = load_q3()
     facts = load_facts()
@@ -731,7 +736,7 @@ def build(offline: bool = False, as_of_override: str = "", out_html: Path | None
                 "available": any(_f(m.get(k)) is not None for k in ("52周最高", "52周最低", "距52周高%")),
             },
             "mcap": _f(r.get("总市值(亿)")), "pe": _f(r.get("PE_TTM")), "pb": _f(r.get("PB")),
-            "q3": q.get("季报级别") or r.get("2026Q3季报复核") or "",
+            "q3": q.get("季报级别") or r.get(PERIOD["review_col"]) or "",
             "q3_trigger": q.get("触发项", ""),
             "q3_rev": q.get("Q3累计营收(亿)"), "q3_rev_yoy": q.get("Q3累计营收同比"),
             "q3_np": q.get("Q3累计归母(亿)"), "q3_np_yoy": q.get("Q3累计归母同比"),
@@ -761,6 +766,7 @@ def build(offline: bool = False, as_of_override: str = "", out_html: Path | None
 
     out = {
         "generated": time.strftime("%Y-%m-%d %H:%M", time.localtime()),
+        "period": PERIOD["period"],
         "as_of": dsm_date, "price_as_of": as_of, "total": len(cards),
         "fin_covered": sum(1 for c in cards if c["has_fin"]),
         "dsm_run_url": dsm_run_url,
@@ -769,7 +775,7 @@ def build(offline: bool = False, as_of_override: str = "", out_html: Path | None
             "weights": PREF_WEIGHTS, "neutral": PREF_NEUTRAL,
             "dims": [{"key": k, "name": nm, "weight": PREF_WEIGHTS[k]} for k, nm in PREF_DIMS],
             "method": "各子项在 178 家名单内换算百分位（0-100，越高越靠前）；质量=ROE5年均值/5年最低/ROIC5年均值/5年累计净现比各1/4（金融不适用项记50中性并标注）；"
-                      "估值=1/PE 55%+PE5年分位45%；股东回报=有效分红率（100%封顶）50%+股息率50%，分红率>100%时回报子分按50中性封顶（对齐高股息透支红旗）；成长=2026Q3营收同比50%+归母同比50%；"
+                      "估值=1/PE 55%+PE5年分位45%；股东回报=有效分红率（100%封顶）50%+股息率50%，分红率>100%时回报子分按50中性封顶（对齐高股息透支红旗）；成长=" + PERIOD["period"] + "营收同比50%+归母同比50%；"
                       "季报健康=绿100/黄55/红10；缺失子项记50中性并标注。J信号属价格层，独立展示、不计入。",
             "boundary": "仅用于研究复核顺序，不是买卖建议、目标价或收益预测。",
         },
@@ -799,7 +805,8 @@ def build(offline: bool = False, as_of_override: str = "", out_html: Path | None
     tpl = (HERE / "template.html").read_text(encoding="utf-8")
     html = (tpl.replace("__CARDS_JSON__", jtext.replace("</", "<\\/"))
                .replace("__MIX_JSON__", mix_text.replace("</", "<\\/"))
-               .replace("__DIV_LINK__", dividend_link_html()))
+               .replace("__DIV_LINK__", dividend_link_html())
+               .replace("__PERIOD__", PERIOD["period"]))
     hpath.write_text(html, encoding="utf-8", newline="\n")
     print(json.dumps({"total": out["total"], "fin_covered": out["fin_covered"],
                       "as_of": dsm_date, "mix_embedded": mix_text != "{}",

@@ -28,6 +28,13 @@ HERE = Path(__file__).resolve().parent
 RS = HERE.parent
 WORKSPACE = RS.parent
 
+# 季报口径单一来源：与卡片系统共用 pipeline/card_system/period.py（读 research-system/config/periods.json）
+if str(RS.parent / "card_system") not in sys.path:
+    sys.path.insert(0, str(RS.parent / "card_system"))
+from period import check_stale as _check_period_stale, load as _load_period  # noqa: E402
+
+PERIOD = _load_period()
+
 
 def _first(*cands: Path) -> Path:
     """按顺序取第一个存在的路径（兼容本地工作区与 GitHub 仓库 pipeline/ 两种目录布局）。"""
@@ -46,7 +53,7 @@ DIV = CACHE_DIR / "dividends.csv"
 CF = CACHE_DIR / "cashflow.csv"
 # 全市场扫描标志：本地 output/full_market_scan/market_dataset.csv；仓库 research-system/data/scan_flags.csv
 SCAN = _first(RS / "output" / "full_market_scan" / "market_dataset.csv", RS / "data" / "scan_flags.csv")
-Q3 = RS / "output" / "periodic_review" / "季报复核-2026Q3.json"
+Q3 = RS / "output" / "periodic_review" / PERIOD["review_json"]
 
 
 def _find_val() -> Path:
@@ -683,7 +690,9 @@ def main(argv=None) -> int:
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--out-dir", default="")
     args = ap.parse_args(argv)
+    _check_period_stale(PERIOD)
     cfg = load_rules()
+    cfg.setdefault("snapshot", {})["q3_review"] = PERIOD["period"]
     rows = build_rows(cfg)
     res = write_outputs(rows, cfg, Path(args.out_dir) if args.out_dir else None)
     if not args.quiet:
