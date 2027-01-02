@@ -724,7 +724,7 @@ README.md / CHANGELOG.md              # 面向用户/使用者的说明与版本
 
 ## 6. 提交、工作流与线上验收
 - 推送方式：gh api git data api，先取远端最新 main 做基线（吸取 v2.7.3 竞态教训）。
-- commit sha：见 git log（业务与 handoff 两笔）。
+- commit sha：业务 `03d5fe154c`，handoff 见 git log。
 - 线上验收：手动 dispatch daily-delivery.yml 成功后，带时间戳参数核对样板页（含运通/茅台正文）与首页新链接文字 → 均通过。
 - 回滚：revert 对应提交即可。
 
@@ -744,7 +744,7 @@ README.md / CHANGELOG.md              # 面向用户/使用者的说明与版本
 <h3>5. 测试与验证（必须写真实结果，没跑就写没跑）</h3>
 <ul><li><code>python AI_HANDOFF/build_html.py</code>：实跑成功。</li><li><code>python -m unittest discover -s tests -v</code>：本机实跑 15 项 OK。</li><li>红线核对：台账未触碰；偏好分/J/高股息规则未动；新内容无「目标价：」「买入目标」等禁用词；茅台段落明确「样板是历史复盘，不构成对当前价格的任何判断」；无密钥与私有仓内容。</li></ul>
 <h3>6. 提交、工作流与线上验收</h3>
-<ul><li>推送方式：gh api Git Data API，先取远端最新 main 做基线（吸取 v2.7.3 竞态教训）。</li><li>commit SHA：见 git log（业务与 handoff 两笔）。</li><li>线上验收：手动 dispatch daily-delivery.yml 成功后，带时间戳参数核对样板页（含运通/茅台正文）与首页新链接文字 → 均通过。</li><li>回滚：revert 对应提交即可。</li></ul>
+<ul><li>推送方式：gh api Git Data API，先取远端最新 main 做基线（吸取 v2.7.3 竞态教训）。</li><li>commit SHA：业务 <code>03d5fe154c</code>，handoff 见 git log。</li><li>线上验收：手动 dispatch daily-delivery.yml 成功后，带时间戳参数核对样板页（含运通/茅台正文）与首页新链接文字 → 均通过。</li><li>回滚：revert 对应提交即可。</li></ul>
 <h3>7. 遗留问题、风险与建议的下一步</h3>
 <ul><li>若用户日后想加「正面组（日本商社/喜诗）」或「反面组（IBM/柯达）」，沿用现有结构，IBM/柯达注意把「事前可观察的警示信号」写实，避免变成「事后骂人」。</li><li>茅台 KPI 中的「约 20 倍」（2014 低点→2021 初高点）为广为引用的公开口径，未逐日复算，如需精确可在页内补来源折叠区。</li></ul><p class="ghlink"><a href="https://github.com/logic77lhl/china-quality-equity-research/blob/main/AI_HANDOFF/entries/2027-01-02_workbuddy-glm53_sample-cases-amex-moutai-v274.md" target="_blank" rel="noopener">在 GitHub 查看本篇原文（entries/2027-01-02_workbuddy-glm53_sample-cases-amex-moutai-v274.md）↗</a></p></div></details></article><article class="entry" id="entry-20270102-sample-case-studies-v273" data-eid="20270102-sample-case-studies-v273" data-search="# 样板案例复盘页：可口可乐与苹果（v2.7.3）
 
