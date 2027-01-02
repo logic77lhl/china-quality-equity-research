@@ -44,9 +44,19 @@
 ## 3. 本仓（公开仓）目录职责
 
 ```text
-.github/workflows/daily-delivery.yml  # 唯一工作流：只接受 workflow_dispatch（DSM 推送 + 手动），跑流水线 + 单测 + 部署 Pages
+.github/workflows/
+  daily-delivery.yml                  # 每日：DSM 推送 + 手动 + 兜底 cron，跑流水线 + 单测 + 部署 Pages
+  screening-refresh.yml               # 每年 5 月 1 日 + 手动：全市场初筛年度刷新（抓新一年年报 → 重算 → 提交 → 触发 daily-delivery）
 pipeline/
   run_daily.py                        # 流水线编排（标准库）：dsm_daily 价格层 → build_cards 卡片 → dividend_review → 同步本期交付 → AI_HANDOFF HTML
+  screening/                          # 全市场初筛（可复现模块：快照 data/ → screen.py 重算 → build_page.py 渲染）
+    config/rules.json                 # 三市场门槛、评分权重、滚动窗口定义、年度刷新规则（手写源文件）
+    scripts/fetch.py                  # 抓取层：东财公开接口 + 新浪现价 + 腾讯不复权 K 线，按年增量更新快照
+    scripts/screen.py                 # 计算层：现行名单 + 初筛评分 + 22 年滚动窗口 + 退出归因 + 六条结论
+    scripts/build_page.py             # 渲染层：生成 本期交付/全市场初筛-三市场与历史窗口.html
+    scripts/run.py                    # 入口：每年 5 月后到期才联网抓取，否则只重算渲染（--offline / --refresh）
+    data/                             # 紧凑快照：a_annual / a_interim / a_q3_2026 / hk_annual .json.gz、a_price、a_hist_px、live_us、funnel、meta
+    output/screening.json             # 计算结果（三市场名单 + 评分 + 滚动窗口 + 归因 + 结论）
   card_system/
     build_cards.py                    # 卡片/偏好分/FCF/risk 派生生成器（手写源文件）
     template.html                     # 首页模板（手写源文件；含全部 CSS/JS 与 riskHtml 等渲染函数）
@@ -74,7 +84,8 @@ data/
   company_cards.json                  # 178 卡数据（自动生成）
   price_history/                      # 每日价格层 JSON 归档（目前仅保留最新一份）
 tests/
-  test_dsm_pipeline.py                # test_01 ~ test_09（CI 离线 unittest 入口）
+  test_dsm_pipeline.py                # test_01 ~ test_15（CI 离线 unittest 入口）
+  test_screening.py                   # 全市场初筛 7 项（计数自洽 / 评分有界 / 窗口连续 / 行过门槛 / 归因事件 / A 股无 ST 重复 / 页面已渲染）
 本期交付/                             # 页面入口与季度/年度快照产物；会整目录部署到 Pages
   高股息介入观察-2026-12-26.html       # 高股息在线页（入口文件名来自规则 config outputs）
   价格层定期复核-2026-12-25.html 等    # 价格层 / 估值提醒 2.2 / 季度变化 / 季报复核 / 年度复核 / P1 深研卡
@@ -88,7 +99,7 @@ README.md / CHANGELOG.md              # 面向用户/使用者的说明与版本
 
 ## 4. 哪些不要手改、哪些可以改
 
-- **不要手改（由脚本生成，下次流水线会覆盖或导致口径漂移）**：`index.html`、`data/company_cards.json`、`data/price_history/*.json`、`pipeline/research-system/output/daily_status.json`、`pipeline/research-system/output/market_review/*`（除理解后修改生成器）、`pipeline/research-system/output/dividend_review/*`、`本期交付/价格层*`、`本期交付/高股息介入*`、`本期交付/AI协作与交接记录.html`。
+- **不要手改（由脚本生成，下次流水线会覆盖或导致口径漂移）**：`index.html`、`data/company_cards.json`、`本期交付/全市场初筛-三市场与历史窗口.html` 与 `pipeline/screening/output/`、`pipeline/screening/data/`（改口径改 `pipeline/screening/config/rules.json` / `screen.py`，再跑 `python pipeline/screening/scripts/run.py --offline`）、`data/price_history/*.json`、`pipeline/research-system/output/daily_status.json`、`pipeline/research-system/output/market_review/*`（除理解后修改生成器）、`pipeline/research-system/output/dividend_review/*`、`本期交付/价格层*`、`本期交付/高股息介入*`、`本期交付/AI协作与交接记录.html`。
 - **改了要立刻重生成产物**：改 `template.html` / `build_cards.py` 后 → 跑 `python pipeline/run_daily.py`（在线模式，CI 里也是这么跑；本地没 `_dsm_cache` 时 `--offline` 会因缺 CSV 报错）或推到 GitHub 触发 `daily-delivery.yml`。改 `AI_HANDOFF/*.md` 后 → 跑 `python AI_HANDOFF/build_html.py`。
 - **手写源文件（放心改，但按规则升版本/写记录）**：`config/*.json`（规则，注意版本纪律）、`scripts/*.py`、`build_cards.py`、`template.html`、`tests/test_dsm_pipeline.py`、`README.md`、`CHANGELOG.md`、`AI_HANDOFF/*.md`（除自动生成的 HTML）。
 
