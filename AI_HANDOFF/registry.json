@@ -429,6 +429,26 @@
       "status": "已完成并上线（本地 15 项 OK；公开提交/CI/线上验收见 entry 第 7 节回填）",
       "tests": "公开 unittest 15 OK；私有本机 105 passed；私有干净/CI 26 passed 79 skipped",
       "redline_checked": true
+    },
+    {
+      "id": "20270102-sample-case-studies-v273",
+      "entry_file": "entries/2027-01-02_workbuddy-glm53_sample-case-studies-v273.md",
+      "dates": "2027-01-02 12:48 ～ 13:10",
+      "title": "新增样板案例复盘页：可口可乐与苹果（v2.7.3），首页延伸页面加入口",
+      "ai_tool": "WorkBuddy",
+      "model": "GLM-5.3-Flash",
+      "device_label": "PC-Windows-WorkBuddy",
+      "evidence_basis": "本次会话亲自操作：codeload zip 对齐远端 main(b066ea6)、本地编辑、unittest 实跑、gh api 推送与线上验收",
+      "repos": [
+        "china-quality-equity-research(Public)"
+      ],
+      "commits": {
+        "china-quality-equity-research": "见本文件所在提交（git log 查询）"
+      },
+      "summary": "应「想要一些样板的例子（可口可乐、Apple）」的诉求，新增 本期交付/样板案例-可口可乐与苹果.html：两个全球经典案例按观企五维（质量40/估值25/股东回报15/成长10/经营健康10）拆解，各含生意与结构、五维画像、时间线、三条样板要点与 A 股卡片映射，末尾五维共性收束表；数据经 WebSearch 多源核实并标注口径与免责。template.html 与 index.html 延伸页面行同步插入链接（两处一致，CI 重生成不漂移）。偏好分、J 信号、高股息规则、卡片数据均未动。",
+      "status": "已完成并上线",
+      "tests": "python -m unittest discover -s tests -v（本机实跑，结果见 entry 第 5 节）",
+      "redline_checked": "台账未触碰(10 条 verified=0)、无 signoff、偏好分权重未动、J 规则未动、无目标价/买卖建议禁用词、无密钥与私有仓内容"
     }
   ]
 }
