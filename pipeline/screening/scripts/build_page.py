@@ -172,8 +172,6 @@ h3{margin:20px 0 6px;font-size:14.5px;font-weight:600}
 .topnav a{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px}
 .topnav a:hover{border-color:var(--blue);text-decoration:none}
 .lead{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0 4px}
-.lead p{margin:5px 0}
-.lead .em{color:var(--blue);font-weight:600}
 .note{color:var(--muted);font-size:12.5px}
 .cards{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:150px;flex:1 1 160px}
@@ -209,13 +207,7 @@ details.plain{margin:8px 0;border:1px solid var(--line);border-radius:10px;backg
 details.plain summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:14px;background:#FBF9F6}
 details.plain .box{border:0;margin:0;border-radius:0;border-top:1px solid var(--line)}
 .foot{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-.concl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 4px}
-.cbox{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:8px;padding:11px 14px}
-.cbox .ck{font-size:12.5px;color:var(--muted);font-weight:500}
-.cbox .cv{font-family:var(--num);font-size:22px;font-weight:600;color:var(--blue);line-height:1.3;margin:2px 0 4px}
-.cbox p{margin:0;font-size:12.5px;line-height:1.65}
-@media(max-width:900px){.concl{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){h1{font-size:22px}.kpi{min-width:120px}.concl{grid-template-columns:1fr}}
+@media(max-width:640px){h1{font-size:22px}.kpi{min-width:120px}}
 """
 
 P = []
@@ -224,27 +216,25 @@ P.append('<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="UTF-8">\n
 P.append('<title>观企 · 全市场初筛：一把尺子，三个市场，22 年</title>\n<style>' + CSS + '</style>\n</head>\n<body>\n<div class="wrap">\n')
 
 # 顶部
-concl_html = "".join(
-    f'<div class="cbox"><div class="ck">{esc(c["k"])}</div><div class="cv">{esc(c["v"])}</div>'
-    f'<p>{esc(c["text"])}</p></div>' for c in CONCL)
+SRC_LINK = {"② 漏斗": "#funnel", "③ 逐年表": "#history", "③ 出榜归因": "#att",
+            "③ 连续在榜": "#streak", "③ 全部 243 家": "#ever"}
+concl_rows = "".join(
+    f'<tr><td><b>{esc(c["k"])}</b></td><td class="n"><b class="hi">{esc(c["v"])}</b></td>'
+    f'<td>{esc(c["ev"])}</td><td class="c"><a href="{SRC_LINK.get(c["src"], "#history")}">{esc(c["src"])}</a></td></tr>'
+    for c in CONCL)
+concl_tbl = ('<div class="tablebox"><table><thead><tr><th>项目</th><th class="n">数字</th><th>依据</th>'
+             '<th class="c">出处</th></tr></thead><tbody>' + concl_rows + '</tbody></table></div>')
 P.append(f'''<div class="brand">观企 · GUANQI</div>
-<h1>全市场初筛：一把尺子，三个市场，22 年</h1>
-<div class="sub">A 股全市场（含金融）· 港股 · 美股 · A 股 22 年滚动五年窗口 ｜ 数据快照 {SNAP} ｜ 每年 5 月年报出齐后自动更新 ｜ 研究名录，不构成投资建议</div>
+<h1>全市场初筛：A 股 {MK["A"]["n"]} · 港股 {MK["HK"]["n"]} · 美股 {MK["US"]["n"]} · 22 年滚动窗口</h1>
+<div class="sub">数据快照 {SNAP} ｜ 口径 <code>pipeline/screening/config/rules.json</code> ｜ 每年 5 月年报出齐后自动更新 ｜ 研究名录，不构成投资建议</div>
 <div class="topnav">
   <a href="../index.html">← 返回公司卡片目录</a>
   <a href="样板案例-可口可乐与苹果.html">样板案例复盘（13 例）</a>
   <a href="#concl">⓪ 结论</a><a href="#list">① 名单</a><a href="#funnel">② 漏斗</a><a href="#history">③ 滚动窗口</a><a href="#rule">④ 口径与边界</a>
 </div>
 
-<div class="lead">
-<p>这页只做一件事：把 178 张卡片用的同一套门槛，拿到<span class="em">样本外</span>（港股、美股）和<span class="em">更早的年代</span>（2000 年起）跑一遍，看它到底筛出谁、能留住谁。</p>
-<p><b>一句话答案：</b>现在三个市场共 <b>{TOT["uniq"]} 家</b>（A 股 {MK["A"]["n"]}、港股 {MK["HK"]["n"]}、美股 {MK["US"]["n"]}）；过去 22 年每年一榜，共 <b>{HS["n_ever"]} 家</b>上过榜，只有 <b>{HS["n_still"]} 家</b>今天还在现行名单。</p>
-<p class="note" style="margin-bottom:0">机械筛选只决定「<b>先读谁的年报</b>」，不是买入名单；本页不含目标价、买卖建议或收益预测。</p>
-</div>
-
-<h2 id="concl">⓪ 结论：跑完 22 年，我们看到六件事</h2>
-<div class="concl">{concl_html}</div>
-<p class="note">每条结论都对应下方可核查的表：①② 对应第 ① 节名单与第 ② 节漏斗；③④⑤⑥ 对应第 ③ 节滚动窗口与出榜归因。</p>
+<h2 id="concl">⓪ 结论</h2>
+{concl_tbl}
 ''')
 
 # ① 名单
@@ -256,42 +246,49 @@ P.append(f'''
 <div class="kpi"><b>{MK["US"]["n"]}<span class="u">家</span></b><span>美股（基础样本 {MK["US"]["sample"]:,}，只含美元报表）</span></div>
 <div class="kpi"><b>{TOT["uniq"]}<span class="u">家</span></b><span>去重后合计（{TOT["codes"]} 家次，A/H 重复 {TOT["dup"]} 家）</span></div>
 </div>
-<div class="box"><p style="margin:0"><b>初筛评分（0–100）</b> = 质量 40%（ROE 五年均值、ROE 五年最低）＋ 估值 25%（PE 越低分越高）＋ 股东回报 15%（五年均分红率、股息率）＋ 成长 10%（最新季报归母同比）＋ 经营健康 10%（五年净现比；金融不适用，按 50 中性）。<br><span class="note">同一市场的名单内算相对位置（A 股 {MK["A"]["n"]} 家一起排、港股 {MK["HK"]["n"]} 家一起排、美股 {MK["US"]["n"]} 家一起排）；分红率 &gt;100% 回报分封顶 50；ROE &gt;100% 按 100% 计。它只用于本页排序，不是首页复核分，也不是买卖信号。</span></p></div>
+<div class="tablebox dense"><table><thead><tr><th>评分维度</th><th class="n">权重</th><th>子项（同一市场名单内百分位，0–100）</th></tr></thead><tbody>
+<tr><td>质量</td><td class="n">40%</td><td>ROE 五年均值 50% ＋ ROE 五年最低 50%（ROE &gt;100% 按 100% 计）</td></tr>
+<tr><td>估值</td><td class="n">25%</td><td>100 − PE 百分位</td></tr>
+<tr><td>股东回报</td><td class="n">15%</td><td>五年均分红率 50% ＋ 股息率 50%（分红率 &gt;100% 封顶 50 分）</td></tr>
+<tr><td>成长</td><td class="n">10%</td><td>最新季报归母同比（缺失按 50）</td></tr>
+<tr><td>经营健康</td><td class="n">10%</td><td>五年净现比（金融不适用，按 50）</td></tr>
+</tbody></table></div>
+<p class="note">评分只用于本页排序；不是首页复核分，不是买卖信号。</p>
 
 <h3 id="a-list">A 股 · {MK["A"]["n"]} 家（非金融 {MK["A"]["nonfin"]} + 金融 {MK["A"]["fin"]}）</h3>
 {score_table("A", A_S)}
-<p class="note">A 股口径：五年年报 {META["latest_annual_year"] - 4}–{META["latest_annual_year"]} + {META["latest_quarter"]} 季报 + 现价。金融 {MK["A"]["fin"]} 家走同一漏斗的变体（ROE 均 ≥10%、去掉净现比、分红率 ≥25%、PE ≤10、季报 ≥−30%）。</p>
+<p class="note">年报 {META["latest_annual_year"] - 4}–{META["latest_annual_year"]} ＋ {META["latest_quarter"]} 季报 ＋ 现价；金融 {MK["A"]["fin"]} 家走变体（ROE 均 ≥10%、无净现比、分红率 ≥25%、PE ≤10、季报 ≥−30%）。</p>
 
 <h3>港股 · {MK["HK"]["n"]} 家（非金融 {MK["HK"]["nonfin"]} + 金融 {MK["HK"]["fin"]}）</h3>
 {score_table("HK", HK_S)}
-<p class="note">港股样本 {MK["HK"]["sample"]} 家 = 五年年报齐全且市值 ≥ 50 亿港元（<b>不是全市场</b>）；PE/PB 用市值反推现价后重算。金融 {MK["HK"]["fin"]} 家另加 PB ≤ 1.5、PE ≤ 15、股息率 ≥ 3%。沪上阿姨 2025 年 5 月上市，五年 ROE 含上市前（招股书）年份，持续性要单独看。</p>
+<p class="note">样本 {MK["HK"]["sample"]} = 五年年报齐全 ＋ 市值 ≥50 亿港元（非全市场）；PE/PB 按市值反推现价重算；金融另加 PB ≤1.5、PE ≤15、股息率 ≥3%；沪上阿姨 2025-05 上市，ROE 含上市前年份。</p>
 
-<h4>港股龙头与中概股去哪了（2027-01 手工核对）</h4>
+<h4>港股龙头与中概股：卡在哪一关（2027-01 手工核对）</h4>
 <table>
-<thead><tr><th>公司</th><th>五年指标（东财港股库 / 手工核对）</th><th>卡在哪一关</th><th>一句话</th></tr></thead>
+<thead><tr><th>公司</th><th>五年指标</th><th>卡在哪一关</th></tr></thead>
 <tbody>
-<tr><td>网易-S 09999</td><td>ROE 均 22.0 / 低 19.0、派 54%、股息率 2.6%、PE 14.9</td><td>——</td><td><b>名单内唯一中概</b>（评分 46.1）：游戏现金流 + 分红兑现，全过</td></tr>
-<tr><td>腾讯控股 00700</td><td>ROE 均 22.5 / 低 15.1、净现比 1.17、PE 11.7</td><td>分红关：派息率均 25.3% &lt; 30%、股息率 1.5% &lt; 2%</td><td>质量满分，差的是「愿意分」——每年数百亿港元回购 v1.3 口径不计入，是全部龙头里<b>最接近过线</b>的</td></tr>
-<tr><td>港交所 00388</td><td>ROE 均 25.1 / 低 20.3、派 140%、股息率 4.0%</td><td>估值关：PE 22.6 &gt; 20</td><td>高质量 + 高分红，只是常年不便宜；跌下来就会自己进榜</td></tr>
-<tr><td>汇丰控股 00005</td><td>ROE 均 10.0 / 低 6.4</td><td>质量关：ROE 低 6.4% &lt; 12%</td><td>2018–19 低利率年拖低下限，属「周期下行期不达标」</td></tr>
-<tr><td>友邦保险 01299</td><td>ROE 低 0.6（2022 IFRS17 重述）</td><td>质量关：ROE 低 &lt; 12%</td><td>会计准则切换年击穿下限，五年窗口口径下无解</td></tr>
-<tr><td>阿里巴巴-W 09988</td><td>东财港股库<b>无年报行</b>（3 月底年结被标成季报口径）→ 整家未进样本；手工核：ROE 低 6.7 &lt; 12、股息率 1.2% &lt; 2%（派息率 40% 够）</td><td>数据源缺口 + 质量关 + 分红关</td><td>财年错位公司在本数据源里整家缺位；即便补齐，ROE 下限与股息率也过不了</td></tr>
-<tr><td>京东集团-SW 09618</td><td>2021 年 ROE −1.8 → 被「五年全盈利」前置剔除；ROE 均 8.0</td><td>前置剔除 + 质量关</td><td>亏损年击穿；派息率 2025 年起 50% 但五年均值不达</td></tr>
-<tr><td>美团-W / 小米集团-W / 理想汽车-W</td><td>美团 2025 年 ROE −14.4；小米 ROE 低 1.8；理想 ROE 低 −4.7</td><td>质量关 + 分红关（三家均未分红）</td><td>仍在「留存投增长」阶段，与分红门槛天然错配</td></tr>
+<tr><td>网易-S 09999</td><td>ROE 均 22.0 / 低 19.0、派 54%、股息率 2.6%、PE 14.9</td><td>—（评分 46.1，名单内唯一中概）</td></tr>
+<tr><td>腾讯控股 00700</td><td>ROE 均 22.5 / 低 15.1、净现比 1.17、PE 11.7</td><td>分红关：派息率 25.3% &lt; 30%、股息率 1.5% &lt; 2%（回购不计入 v1.3 口径）</td></tr>
+<tr><td>港交所 00388</td><td>ROE 均 25.1 / 低 20.3、派 140%、股息率 4.0%</td><td>估值关：PE 22.6 &gt; 20</td></tr>
+<tr><td>汇丰控股 00005</td><td>ROE 均 10.0 / 低 6.4</td><td>质量关：ROE 低 6.4% &lt; 12%</td></tr>
+<tr><td>友邦保险 01299</td><td>ROE 低 0.6（2022 IFRS17）</td><td>质量关：ROE 低 &lt; 12%</td></tr>
+<tr><td>阿里巴巴-W 09988</td><td>库内无年报行（3 月年结）；手工核 ROE 低 6.7、股息率 1.2%、派 40%</td><td>未进样本（财年错位）；补齐后质量关 ＋ 分红关</td></tr>
+<tr><td>京东集团-SW 09618</td><td>2021 ROE −1.8；ROE 均 8.0；2025 派 50%</td><td>前置剔除（五年全盈利）＋ 质量关</td></tr>
+<tr><td>美团-W 03690 / 小米集团-W 01810 / 理想汽车-W 02015</td><td>美团 2025 ROE −14.4；小米低 1.8；理想低 −4.7</td><td>质量关 ＋ 分红关（三家未分红）</td></tr>
 </tbody>
 </table>
-<p class="note"><b>美股侧的中概 ADR 同样不在样本</b>：拼多多、百度、腾讯音乐、中通、富途等是人民币 / 港元报表，被「只留美元报表」的过滤挡在外面（这是有意过滤——本币报表会让股息率虚高 6–7 倍）。即便放进样本，按 2025 财年口径也多数过不了：拼多多、百度从未分红，阿里派息率 18.9% &lt; 30%，腾讯音乐 ROE 均 9.7% &lt; 15%，中通 ROE 低 9.7% &lt; 12%，富途派息率 8% &lt; 30%。<b>结论：中概股集体缺位不是漏筛，是这套五关与它们错配</b>——门槛筛的是「已经把现金分给股东」的公司，中概目前的主流股东回报方式是「留存 + 回购」。要纳入中概需要「回购视同分红」的口径变体，属规则变更，不在本页擅自改。</p>
+<p class="note">美股侧中概 ADR（拼多多 / 百度 / 腾讯音乐 / 中通 / 富途）为本币报表，被美元报表过滤排除（本币「股息支付」÷ 美元市值虚高 6–7 倍）；按 2025 财年口径亦不过：拼多多、百度未分红，阿里派 18.9% &lt; 30%，腾讯音乐 ROE 均 9.7% &lt; 15%，中通 ROE 低 9.7% &lt; 12%，富途派 8% &lt; 30%。纳入中概需「回购视同分红」口径变体，属规则变更。</p>
 
 <h3>美股 · {MK["US"]["n"]} 家（只含美元报表；百富门 A/B 双类股只列 A）</h3>
 {score_table("US", US_S)}
-<p class="note">美股基础样本 {MK["US"]["sample"]:,} 家（五年 EPS 全正、有行情、美元报表）。标签：MLP = 合伙制（分红含少数股东分配，「分红率」偏高）；ROE&gt;100% = 回购致负净资产；&lt;10亿$ = 小盘；分红率&gt;100% = 超额派息。金融仅 {MK["US"]["fin"]} 家通过，美股的银行/保险指标东财缺，<b>不能据此说美股的金融怎样</b>。</p>
+<p class="note">基础样本 {MK["US"]["sample"]:,}（五年 EPS 全正、有行情、美元报表）；金融仅 {MK["US"]["fin"]} 家通过（大银行指标东财缺）。标签：MLP = 合伙制（分红含少数股东分配）；ROE&gt;100% = 回购致负净资产；&lt;10亿$ = 小盘；分红率&gt;100% = 超额派息。</p>
 ''')
 
 # ② 漏斗
 P.append(f'''
 <h2 id="funnel">② 漏斗：每一关还剩多少</h2>
 {fun_tbl}
-<p class="note">读法：每列自上而下是「过完这一关还剩多少家」。A 股非金融 5,108 → 335 那一刀最狠（ROE 每年 ≥12% 直接砍掉 93%）；港股样本本身已经先过了「五年年报齐全 + 市值 ≥ 50 亿」两关；美股非金融最后 61 → {MK["US"]["n"]} 是只留美元报表（末行 48+1=49，再剔除百富门 B 类股——与 A 类同一公司只保留 A——才是最终 48 家）。</p>
+<p class="note">每列 = 过完该关后剩余家数。美股末行 49 − 百富门 B 类股（与 A 类同公司只留 A）= {MK["US"]["n"]}。</p>
 ''')
 
 # ③ 滚动窗口
@@ -305,25 +302,28 @@ P.append(f'''
 <div class="kpi"><b>{HS["avg_persist"]}<span class="u">%</span></b><span>入榜 5 年后仍在榜（各年平均）</span></div>
 <div class="kpi"><b>{HS["n_still"]}<span class="u">家</span></b><span>现行名单 {HS["n_live"]} 家里曾在滚动榜上的（另 {HS["n_live_new"]} 家是今年才进来的）</span></div>
 </div>
-<p class="note"><b>怎么滑：</b>第 T 年这一榜 = T−4…T 五个年报 + <b>当年 12-31 不复权收盘价</b>，T 从 {YEARS[0]} 到 {YEARS[-1]} 每年滑一格，共 {HS["n_windows"]} 榜（第一榜 {YEARS[0] - 4}–{YEARS[0]}，最后一榜 {YEARS[-1] - 4}–{YEARS[-1]}）。门槛与现行同一套（金融走变体），不叠加「最新季报」这一票，2021 年起并入中期分红。年末价共 1,546 条、缺 11 条（双汇发展 2006、招商港口 2006–2008/2010–2013、航天信息 2015、国海证券 2016、越秀资本 2016），缺价候选不参与对应年份的窗口。<br>
-<b>为什么不用四个切块：</b>同样 2000–2019 这段，四个不重叠窗口（2000–04 / 05–09 / 10–14 / 15–19）只看见 {HS["old_hist"]} 家，滑起来看见 {HS["roll16"]} 家——<b>{HS["cut_pct"]}% 的公司只在窗口中间年份通过，被切块整个剪掉</b>。逐年表里看得到每一次进、出。</p>
+<div class="tablebox dense"><table><thead><tr><th>窗口口径</th><th>值</th></tr></thead><tbody>
+<tr><td>第 T 年一榜</td><td>T−4…T 五年年报 ＋ T 年 12-31 不复权收盘价；T = {YEARS[0]}…{YEARS[-1]}，每年滑 1 格，共 {HS["n_windows"]} 榜</td></tr>
+<tr><td>门槛</td><td>与现行同一套（金融走变体）；不叠加最新季报；2021 年起并入中期分红</td></tr>
+<tr><td>年末价</td><td>1,546 条，缺 11 条（双汇发展 2006、招商港口 2006–2008 / 2010–2013、航天信息 2015、国海证券 2016、越秀资本 2016）——缺价候选不参与对应年份</td></tr>
+<tr><td>切块对比</td><td>2000–2019 段：四个不重叠窗口 {HS["old_hist"]} 家 vs 滚动 {HS["roll16"]} 家（{HS["cut_pct"]}% 只在窗口中间年份通过）</td></tr>
+<tr><td>在榜年数分布</td><td>{tdist_txt}</td></tr>
+</tbody></table></div>
 {year_tbl}
-<p class="note">读法：{empty_txt} 年那一榜是空的——16 家过了质量四关，但当年 12-31 的 PE 最低也有 22.1，全被估值关挡住；2008 年跌下来，立刻新进 12 家。近三年在榜 {min(y["n"] for y in HIST["years"][-3:])}–{max(y["n"] for y in HIST["years"][-3:])} 家，不是标准变松，是这两年「又便宜又高分红的公司」变多了。<br>
-<b>在榜年数分布：</b>{tdist_txt}——绝大多数公司只是「路过」这张榜。</p>
-
-<h3>为什么出榜：{ATT.get("events", "—")} 次退出事件的主因</h3>
+<h3 id="att">为什么出榜：{ATT.get("events", "—")} 次退出事件的主因</h3>
 {att_tbl}
-<p class="note">{esc(ATT.get("note", ""))} 一句话：出榜一半是 ROE 掉下硬线（赚少了），三分之一是估值修复（贵了），因分红中断出榜的极少。</p>
+<p class="note">{esc(ATT.get("note", ""))}</p>
 
-<h3>谁一直在榜（连续在榜 ≥ 7 年，共 {len(streaks7)} 段）</h3>
+<h3 id="streak">谁一直在榜（连续在榜 ≥ 7 年，共 {len(streaks7)} 段）</h3>
 {streak_tbl}
-<p class="note">连续最久：{'、'.join(HS["max_run_names"])} 2010–{YEARS[-1]} 连续 {HS["max_run"]} 年；连续 ≥10 年 {sum(1 for x in streaks7 if x["n"] >= 10)} 段，其中非金融 {sum(1 for x in streaks7 if x["n"] >= 10 and not x["fin"])} 段（{'、'.join(f'{x["name"]} {x["n"]} 年' for x in streaks7 if x["n"] >= 10 and not x["fin"]) or "无"}）。连续在榜 ≥ 7 年的 {len(streaks7)} 段里，金融占 {n_streak7_fin} 段。</p>
-
-<details class="plain"><summary>全部 {HS["n_ever"]} 家上过榜的公司（首次入榜 / 最后在榜 / 最长连续 / 累计在榜 / 现行是否在内）</summary>
+<details class="plain" id="ever"><summary>全部 {HS["n_ever"]} 家上过榜的公司（首次入榜 / 最后在榜 / 最长连续 / 累计在榜 / 现行是否在内）</summary>
 {ever_tbl}
 </details>
 
-<div class="box"><p style="margin:0"><b>港股 2019 单年锚点：</b>港股没有五年窗口年度库，只做了 2019-12-31 单年粗锚（ROE ≥12% / PE ≤20 / 股息率 ≥2%），{hk_anchor.get("n", "—")} 只 → 与今天 {MK["HK"]["n"]} 家名单重合 <b>{len(hk_anchor.get("overlap", []))} 家</b>（{ "、".join(hk_anchor.get("overlap", [])) }）。<br><span class="note"><b>美股历史锚点：数据缺口，不编。</b>iFinD 的美股历史年度条件返回 0，东财美股 F10 只保留最新重述值，拿不到 2019 年的时点 PE 与股息率——本页不给美股历史名单。</span></p></div>
+<div class="tablebox dense"><table><thead><tr><th>历史锚点</th><th>结果</th></tr></thead><tbody>
+<tr><td>港股 2019-12-31 单年粗锚（ROE ≥12% / PE ≤20 / 股息率 ≥2%）</td><td>{hk_anchor.get("n", "—")} 只 → 与现行 {MK["HK"]["n"]} 家重合 <b>{len(hk_anchor.get("overlap", []))} 家</b>（{"、".join(hk_anchor.get("overlap", []))}）</td></tr>
+<tr><td>美股历史锚点</td><td>无：iFinD 历史年度条件返回 0，东财美股 F10 只留最新重述值，拿不到时点 PE 与股息率</td></tr>
+</tbody></table></div>
 ''')
 
 # ④ 口径与边界
@@ -333,7 +333,7 @@ P.append(f'''
 <div class="box">
 <p style="margin-top:0"><b>非金融（五个市场同一套）：</b>五年每年 ROE ≥ 12% 且五年均值 ≥ 15% → 五年累计净现比 ≥ 0.8 → 连续 5 年分红 → 五年平均分红率 ≥ 30% → 时点 PE ≤ 20 且股息率 ≥ 2% → 最新季报归母同比 ≥ −15%（历史窗口无此票）。</p>
 <p><b>金融（银行 / 保险 / 证券 / 多元金融，同一漏斗变体）：</b>五年均 ROE ≥ 10% → 去掉净现比 → 连续 5 年分红 → 五年平均分红率 ≥ 25% → PE ≤ 10 且股息率 ≥ 2% → 最新季报同比 ≥ −30%。港股金融另加 PB ≤ 1.5、PE ≤ 15、股息率 ≥ 3%；港股非金融加 ROE ≤ 100%、分红率 ≤ 120% 的上限。</p>
-<p class="note" style="margin-bottom:0">金融不剔掉、也不单开系列：A 股四大行、保险、券商是压舱石一样的存在——A 股金融样本 118 家通过 {MK["A"]["fin"]} 家（{MK["A"]["fin"] / 118 * 100:.0f}%），非金融 5,108 家通过 {MK["A"]["nonfin"]} 家（{MK["A"]["nonfin"] / 5108 * 100:.1f}%），金融的通过率是非金融的 {MK["A"]["fin"] / 118 / (MK["A"]["nonfin"] / 5108):.0f} 倍。</p>
+<p class="note" style="margin-bottom:0">A 股金融 118 家通过 {MK["A"]["fin"]} 家（{MK["A"]["fin"] / 118 * 100:.0f}%）；非金融 5,108 家通过 {MK["A"]["nonfin"]} 家（{MK["A"]["nonfin"] / 5108 * 100:.1f}%）；通过率 {MK["A"]["fin"] / 118 / (MK["A"]["nonfin"] / 5108):.0f} 倍。</p>
 </div></details>
 
 <details class="plain"><summary>样本边界：三个市场各筛了谁</summary>
@@ -344,7 +344,7 @@ P.append(f'''
 <li><b>美股：</b>6,013 家覆盖 → 五年齐全 4,221 → 有行情 3,802 → 五年 EPS 全正 1,188 → <b>基础样本 {MK["US"]["sample"]:,}</b>（非金融 {MK["US"]["nonfin"]} / 金融 {MK["US"]["fin"]}）；只含美元报表（本币报表会算出 5,000%+ 的假股息率）。</li>
 </ul></div></details>
 
-<details class="plain"><summary>已知失真（读名单前请看完这 8 条）</summary>
+<details class="plain"><summary>已知失真（8 条）</summary>
 <div class="box">
 <ul class="tight" style="margin:0">
 <li><b>幸存者偏差：</b>历史窗口只用东财历史年度业绩库里仍有记录的公司，已退市者可能整条缺失，所以「{HS["n_ever"]} 家里 {HS["n_still"]} 家今天还在现行名单」是<b>乐观上限</b>。</li>
@@ -355,14 +355,14 @@ P.append(f'''
 <li><b>美股</b> 只纳入美元报表——人民币 / 港元报表的中概 ADR（阿里、拼多多、百度、富途等）不在样本；这些 ADR 现金流量表「股息支付」为本币金额，与美元市值相除会虚高 6–7 倍，不过滤会把股息率算错，故直接排除。</li>
 <li><b>美股</b>：① 只含美元报表；② MLP 的股息含少数股东分配（派息率虚高）；③ 回购致负净资产（ROE 失真，评分已按 100% 封顶）；④ {sum(1 for x in US_S if x.get("mcap") is not None and x["mcap"] < 10)} 家市值 &lt; 10 亿美元；⑤ 大银行无指标，金融只 {MK["US"]["fin"]} 家通过。</li>
 <li><b>A/H 重复 {TOT["dup"]} 家</b>（{"、".join(TOT["dup_names"])}）已在标签里标 A+H；北交所 4 家（同力股份、广咨国际、明阳科技、迅安科技）保留在 A 股名单。</li>
-<li><b>能算的只有约 60%：</b>护城河、生意结构、成长来源、管理层，机械筛选一项都不回答——只决定「先去读谁的年报」。</li>
+<li><b>机械筛选不回答</b>护城河、生意结构、成长来源、管理层。</li>
 </ul></div></details>
 ''')
 
 P.append(f'''
 <div class="foot">
-观企 · GUANQI ｜ 全市场初筛名单 ｜ 数据快照 {SNAP} ｜ 历史复盘与研究名录，不构成投资建议、不含目标价、不预测收益。<br>
-复现：<code>python pipeline/screening/scripts/run.py</code>（口径见 <code>pipeline/screening/config/rules.json</code>）｜ 相关页面：<a href="../index.html">公司卡片目录（178 家）</a> · <a href="样板案例-可口可乐与苹果.html">样板案例复盘（13 例）</a> · <a href="AI协作与交接记录.html">AI 协作与交接记录</a>
+数据快照 {SNAP} ｜ 研究名录，不构成投资建议、不含目标价、不预测收益。<br>
+复现：<code>python pipeline/screening/scripts/run.py</code>（口径 <code>pipeline/screening/config/rules.json</code>）｜ <a href="../index.html">公司卡片目录（178 家）</a> · <a href="样板案例-可口可乐与苹果.html">样板案例复盘（13 例）</a> · <a href="AI协作与交接记录.html">AI 协作与交接记录</a>
 </div>
 </div>
 </body>

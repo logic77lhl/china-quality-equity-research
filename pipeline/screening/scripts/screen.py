@@ -593,59 +593,51 @@ def roll_stats(roll, live_a_codes):
 
 # ================================================================ 结论
 def conclusions(markets, totals, hist, att, meta):
+    """结论表数据行：项目 / 数字 / 依据（只放数字，不写修辞）/ 出处。"""
     s = hist["stats"]
     A, HK, US = markets["A"], markets["HK"], markets["US"]
     reasons = att.get("by_main", {}) if att else {}
     ev = att.get("events", 0) if att else 0
-    top_reason = sorted(reasons.items(), key=lambda kv: -kv[1])[:3] if reasons else []
     sample = A["sample"] + HK["sample"] + US["sample"]
     ns = [y["n"] for y in hist["years"]]
     last3 = [y["n"] for y in hist["years"][-3:]]
     nonfin10 = [x for x in hist["streaks"] if x["n"] >= 10 and not x["fin"]]
-    nonfin10_txt = "、".join(f"{x['name']}（{x['start']}–{x['end']}，{x['n']} 年）" for x in nonfin10) or "无"
+    nonfin10_txt = "、".join(f"{x['name']} {x['n']} 年" for x in nonfin10) or "无"
 
     def pct(n):
-        return round(n / ev * 100) if ev else None
+        return round(n / ev * 100) if ev else 0
+
+    def rpct(k):
+        return f"{pct(reasons.get(k, 0))}%"
 
     out = []
     out.append(dict(
-        k="门槛极严，稀缺的是「同时便宜」",
-        v=f"{totals['uniq']} 家",
-        text=f"三个市场 {sample:,} 家样本里，用同一套质量 + 估值 + 分红门槛，现在只有 {totals['uniq']} 家"
-             f"（A 股 {A['n']}、港股 {HK['n']}、美股 {US['n']}，去重后）过关。"
-             f"A 股 {A['sample']:,} 家里 {A['n']} 家（{A['n'] / A['sample'] * 100:.1f}%）；光第一关「ROE 每年 ≥12%」就砍掉 93%。"))
+        k="通过率", v=f"{totals['uniq']} / {sample:,}",
+        ev=f"A 股 {A['sample']:,} → {A['n']}（{A['n'] / A['sample'] * 100:.1f}%）；港股 {HK['sample']} → {HK['n']}；美股 {US['sample']:,} → {US['n']}；A 股第一关 ROE≥12% 剩 335（−93%）",
+        src="② 漏斗"))
     out.append(dict(
-        k="通过不是永久标签：5 年留存约三分之一",
-        v=f"{s['avg_persist']}%",
-        text=f"22 年滚动窗口里一共 {s['n_ever']} 家上过榜，每年在榜中位数 {st.median(ns):.0f} 家；"
-             f"入榜 5 年后还在榜的只有 {s['avg_persist']}%。{s['ever_2y']}/{s['n_ever']} 家（{s['ever_2y'] / s['n_ever'] * 100:.0f}%）"
-             f"只在一两年里出现过，在榜满 10 年的只有 {s['tenure_dist'].get('10+', 0)} 家。"))
+        k="5 年留存", v=f"{s['avg_persist']}%",
+        ev=f"{s['n_ever']} 家上过榜；在榜中位数 {st.median(ns):.0f} 家/年（区间 {min(ns)}–{max(ns)}）；"
+           f"{s['ever_2y']} 家（{s['ever_2y'] / s['n_ever'] * 100:.0f}%）只出现 1–2 年；满 10 年 {s['tenure_dist'].get('10+', 0)} 家",
+        src="③ 逐年表"))
     if ev:
-        det = "、".join(f"{k} {pct(v)}%" for k, v in top_reason)
         out.append(dict(
-            k="出榜一半是赚少了，三分之一是贵了",
-            v=f"{pct(top_reason[0][1])}%",
-            text=f"{ev} 次「上年在榜、下年出榜」的退出事件里，主因：{det}。"
-                 f"ROE 掉下「每年 12% / 五年均值 15%」的硬线是最常见原因；其次是变贵（PE 越过 20 倍或股息率跌破 2%）；"
-                 f"真正因为分红中断或分红率下降的最少。"))
+            k="出榜主因", v=f"ROE {rpct('盈利下滑 (ROE)')} · 变贵 {rpct('估值变贵 (PE/股息率)')}",
+            ev=f"{ev} 次退出：现金流 {rpct('现金流转弱 (净现比)')}、分红率 {rpct('分红率下降')}、中断 {rpct('分红中断/减少')}、数据缺失 {rpct('数据缺失/退市')}",
+            src="③ 出榜归因"))
     out.append(dict(
-        k="能在榜上待久的，几乎只有一种公司",
-        v=f"{s['max_run']} 年",
-        text=f"连续在榜最久 {s['max_run']} 年：{'、'.join(s['max_run_names'])}；连续 ≥7 年共 {s['n_streak7']} 段，金融占 {s['streak7_fin']} 段。"
-             f"连续 ≥10 年的非金融只有 {nonfin10_txt}。"
-             f"低增长 + 高分红 + 低估值，才是「长期便宜」的常态。"))
+        k="最长连续在榜", v=f"{s['max_run']} 年",
+        ev=f"{'、'.join(s['max_run_names'])}；≥7 年 {s['n_streak7']} 段（金融 {s['streak7_fin']} 段）；≥10 年非金融：{nonfin10_txt}",
+        src="③ 连续在榜"))
     out.append(dict(
-        k="榜单是周期出现的，不是稳定存在的",
-        v=(f"{'、'.join(str(y) for y in s['empty_years'])} 空榜" if s["empty_years"] else f"{min(ns)}–{max(ns)} 家"),
-        text=(f"2007 年整榜为空（16 家过了质量关，最低 PE 22.1）；2008 年立刻新进 "
-              f"{next(y['entries'] for y in hist['years'] if y['t'] == 2008)} 家。"
-              f"近三年在榜 {min(last3)}–{max(last3)} 家，不是门槛松了，是便宜的高分红公司变多了。"
-              if s["empty_years"] else f"近三年在榜 {min(last3)}–{max(last3)} 家。")))
+        k="空榜年份", v=("、".join(str(y) for y in s["empty_years"]) if s["empty_years"] else "无"),
+        ev=(f"16 家过质量关、时点 PE 最低 22.1；次年新进 {next(y['entries'] for y in hist['years'] if y['t'] == 2008)} 家；近三年在榜 {min(last3)}–{max(last3)} 家"
+            if s["empty_years"] else f"近三年在榜 {min(last3)}–{max(last3)} 家"),
+        src="③ 逐年表"))
     out.append(dict(
-        k="今天的名单，八成来自同一批老面孔",
-        v=f"{round(s['n_still'] / s['n_live'] * 100)}%",
-        text=f"现行 A 股 {s['n_live']} 家里 {s['n_still']} 家（{round(s['n_still'] / s['n_live'] * 100)}%）曾在 22 年滚动榜上出现过；"
-             f"只是今年才第一次上榜的有 {s['n_live_new']} 家。"))
+        k="现行名单来源", v=f"{s['n_still']} / {s['n_live']}",
+        ev=f"{round(s['n_still'] / s['n_live'] * 100)}% 曾在 22 年滚动榜出现；{s['n_live_new']} 家今年首次入榜",
+        src="③ 全部 243 家"))
     return out
 
 
