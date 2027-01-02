@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>观企 · 样板案例复盘：可口可乐与苹果</title>
+<style>
+:root{--bg:#f7f9fc;--card:#fff;--ink:#1b2430;--muted:#667585;--line:#e5eaf0;--blue:#1d5fd6;--soft:#eef4ff;--green:#177245;--greenbg:#e9f7ef;--amber:#9a5b00;--amberbg:#fff5e0;--red:#b42318;--redbg:#fdecea;--purple:#6b3bb5;--purplebg:#f1e9ff;--graybg:#f1f4f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:24px 16px 60px}
+.brand{color:var(--blue);font-size:11px;letter-spacing:.18em;font-weight:600}
+h1{margin:2px 0 4px;font-size:23px;font-weight:600}
+h2{margin:30px 0 10px;font-size:18px;font-weight:600}
+h3{margin:0 0 8px;font-size:15px;font-weight:600}
+.sub{color:var(--muted);font-size:12.5px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.lead{background:#f7faff;border:1px solid #dce8fb;border-radius:12px;padding:13px 16px;margin-bottom:16px}
+.lead p{margin:6px 0}
+.oneliner{border-left:3px solid var(--blue);background:var(--soft);border-radius:0 9px 9px 0;padding:10px 14px;font-size:14px;margin:10px 0 14px}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:500;white-space:nowrap}
+.t-blue{background:var(--soft);color:var(--blue)}.t-green{background:var(--greenbg);color:var(--green)}.t-amber{background:var(--amberbg);color:var(--amber)}.t-purple{background:var(--purplebg);color:var(--purple)}.t-gray{background:var(--graybg);color:var(--muted)}.t-red{background:var(--redbg);color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.kpi{background:#fafbfd;border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+.kpi b{display:block;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}.kpi span{color:var(--muted);font-size:11.5px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:var(--card)}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#fafbfd;color:var(--muted);font-weight:500;font-size:12px}
+.tblbox{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow-x:auto;margin:10px 0}
+.dim{white-space:nowrap;font-weight:600}
+.timeline{list-style:none;margin:10px 0;padding:0}
+.timeline li{position:relative;padding:0 0 14px 22px;border-left:2px solid var(--line);margin-left:6px}
+.timeline li:last-child{border-left-color:transparent}
+.timeline li::before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.timeline li.warn::before{background:var(--amber)}
+.timeline b{font-weight:600}
+.tdate{color:var(--muted);font-size:12px;margin-right:6px;white-space:nowrap}
+.lesson{border-left:3px solid var(--amber);background:var(--amberbg);border-radius:0 9px 9px 0;padding:11px 14px;margin:10px 0;font-size:13.5px}
+.lesson h3{margin:0 0 6px;font-size:13.5px;color:var(--amber)}
+.map{background:var(--soft);border:1px solid #dce8fb;border-radius:9px;padding:11px 14px;margin:10px 0;font-size:13.5px}
+.map b{color:var(--blue)}
+.foot{color:var(--muted);font-size:12px}
+.boundary{margin-top:22px;padding:12px 15px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:12.5px}
+.backlink{margin:14px 0 0;font-size:12.5px}
+.backlink a{color:var(--blue);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:5px 11px;background:var(--card)}
+.backlink a:hover{border-color:var(--blue)}
+.quote{color:var(--muted);font-style:normal;padding:8px 12px;border-left:3px solid var(--purple);background:var(--purplebg);border-radius:0 8px 8px 0;font-size:13px;margin:10px 0}
+@media(max-width:640px){h1{font-size:19px}th,td{padding:8px 7px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">观企 · GUANQI</div>
+  <h1>样板案例复盘：可口可乐与苹果</h1>
+  <div class="sub">用两个被研究得最透的全球经典案例，演示观企五维框架到底怎么读一家公司 · 2027-01-02 整理</div>
+
+  <div class="lead">
+    <p>卡片目录里的 178 家 A 股公司目前大多处于「未研究」状态，复核分只是研究顺序的排序工具。这套框架（质量 40% / 估值 25% / 股东回报 15% / 成长 10% / 经营健康 10%）放到真实公司上怎么用？本页把两个经典案例按同样的五维拆一遍——看完再回到卡片，就知道每个维度在问什么问题。</p>
+    <p class="foot">本页是历史复盘与教学示例，<b>不构成任何投资建议</b>、买卖推荐或收益预测。文中数字来自公开资料整理（致股东信、公司年报与公开报道），四舍五入与口径差异难免，请以原文为准。</p>
+  </div>
+
+  <h2>案例一：可口可乐（KO）— 1988 年建仓</h2>
+  <div class="box">
+    <div class="oneliner"><b>一句话：</b>品牌 + 浓缩液的轻资产印钞机——但「好生意」没能救「贵价格」。同一家公司，15 倍市盈率买入的人赚了 10 倍，46 倍接盘的人等了 13 年才解套。</div>
+
+    <h3>生意与结构</h3>
+    <p>可口可乐卖的是<b>浓缩液和品牌授权</b>：全球的装瓶厂、车队、冷柜这些重资产环节交给独立灌装商。公司自己资本开支极低，利润几乎是可自由支配的现金。巴菲特看中的是品牌定价权、覆盖全球的分销网络，以及「无论经济好坏，每天都会被喝掉」的需求稳定性。买入前他已跟踪研究了 7 年。</p>
+
+    <div class="kpis">
+      <div class="kpi"><span>建仓市盈率（1988）</span><b>约 15 倍</b></div>
+      <div class="kpi"><span>累计投入（1988–1994）</span><b>约 13 亿美元</b></div>
+      <div class="kpi"><span>持股（拆股调整后）</span><b>4 亿股 · 约 7%</b></div>
+      <div class="kpi"><span>1998 年底市盈率</span><b>约 45–50 倍</b></div>
+      <div class="kpi"><span>连续提高分红</span><b>60 余年</b></div>
+      <div class="kpi"><span>伯克希尔累计股息</span><b>超 120 亿美元</b></div>
+    </div>
+
+    <h3>五维画像</h3>
+    <div class="tblbox"><table>
+      <tr><th style="width:110px">维度</th><th>表现</th><th style="width:90px">强/弱</th></tr>
+      <tr><td class="dim">质量 40%</td><td>品牌定价权 + 轻资产浓缩液模式，ROE 常年 30% 上下，利润几乎全部转为自由现金流</td><td><span class="tag t-green">强</span></td></tr>
+      <tr><td class="dim">估值 25%</td><td>1987 股灾后建仓，市盈率约 15 倍，处于历史偏低区</td><td><span class="tag t-green">偏低</span></td></tr>
+      <tr><td class="dim">股东回报 15%</td><td>连续 60 余年提高股息；1994 年伯克希尔收股息 0.75 亿美元，2022 年已达 7.04 亿</td><td><span class="tag t-green">极强</span></td></tr>
+      <tr><td class="dim">成长 10%</td><td>1988–1998 净利润年复合约 14.7%；此后放缓至个位数</td><td><span class="tag t-amber">前强后缓</span></td></tr>
+      <tr><td class="dim">经营健康 10%</td><td>需求稳定、资产负债表干净，数十年无重大暴雷记录</td><td><span class="tag t-green">稳</span></td></tr>
+    </table></div>
+
+    <h3>时间线</h3>
+    <ul class="timeline">
+      <li><span class="tdate">1987-10</span>全球股灾，股价较高点跌去约四分之一</li>
+      <li><span class="tdate">1988–1989</span>开始建仓，市盈率约 15 倍；两年投入约 10 亿美元，持股达总股本约 7%</li>
+      <li><span class="tdate">1994</span>最后一次加仓凑整，累计成本约 13 亿美元、4 亿股（拆股调整后）——<b>此后 30 余年未减持</b></li>
+      <li><span class="tdate">1988–1998</span>净利润年复合约 14.7%，股价上涨约 10 倍；1998 年底市盈率约 45–50 倍</li>
+      <li class="warn"><span class="tdate">1998–2013</span><b>失落的十余年</b>：净利润仍在增长，但估值从约 46 倍消化到约 13 倍，股价原地踏步，期间最多腰斩</li>
+      <li><span class="tdate">至今</span>仅分红伯克希尔已累计收回超 120 亿美元；巴菲特在股东大会上承认，没在 50 倍市盈率时卖出是个错误</li>
+    </ul>
+
+    <h3>三条样板要点</h3>
+    <div class="lesson"><h3>① 质量决定「值不值得研究」</h3>轻资产 + 提价权 = 现金创造力。对应卡片「质量 40%」：5 年盈利（ROE）高分的公司，先去「生意与结构」页签确认高 ROE 是靠品牌提价、靠周转，还是靠高杠杆堆出来的。</div>
+    <div class="lesson"><h3>② 估值决定「回报的节奏」</h3>同一家公司：1988 年 15 倍买入 → 10 年 10 倍；1998 年 46 倍接盘 → 13 年不涨。对应卡片「价格与报价」页签的市盈率对照格雷厄姆 16 倍历史参照线——这条线不是买卖点，是提醒你「为 1 块钱盈利付了多少钱」。<b>伟大公司救不了买贵的价格。</b></div>
+    <div class="lesson"><h3>③ 股东回报是「失速期的压舱石」</h3>股价原地踏步的十几年里，可口可乐的股息<b>每一年都在涨，从未中断</b>。对应卡片「股东回报 15%」：分红连续性、分红率，以及分红率 &gt;100% 的透支红旗。</div>
+
+    <div class="map"><b>用回 A 股卡片：</b>再打开饮料、白酒、食品类卡片（如东鹏饮料、承德露露、贵州茅台、双汇发展）时，问题清单是——品牌能不能提价？增长靠量还是靠价？分红连续多少年、有没有透支？<b>但注意：像样板 ≠ 该买。</b>A 股消费品公司的渠道、竞争与治理结构与可口可乐差异很大，必须独立验证，卡片不会因「像可口可乐」而加分。</div>
+  </div>
+
+  <h2>案例二：苹果（AAPL）— 2016 年建仓</h2>
+  <div class="box">
+    <div class="oneliner"><b>一句话：</b>市场按「硬件见顶」定价，巴菲特按「消费生态」研究——在好价格买到了好生意，伯克希尔史上最赚钱的单笔投资。</div>
+
+    <h3>生意与结构</h3>
+    <p>苹果手机全球出货份额约 15%，却长期拿走全行业约 85% 的利润；硬件是入口，iOS 生态与服务业务（App Store、iCloud 等，毛利率约 70%）把用户锁在系统里。巴菲特打破了自己「不碰科技股」的惯例——他看懂的不是技术，是<b>用户黏性</b>：换掉 iPhone 意味着付出学习成本，这与消费者离不开可口可乐是同一种生意属性。</p>
+
+    <div class="kpis">
+      <div class="kpi"><span>建仓期市盈率（2016）</span><b>约 10–15 倍</b></div>
+      <div class="kpi"><span>累计投入（2016–2018）</span><b>约 360–375 亿美元</b></div>
+      <div class="kpi"><span>买入前后 ROE</span><b>约 37%</b></div>
+      <div class="kpi"><span>手机份额 / 行业利润</span><b>约 15% / 约 85%</b></div>
+      <div class="kpi"><span>2017–2025 累计回购</span><b>约 6,834 亿美元</b></div>
+      <div class="kpi"><span>累计回报（披露口径）</span><b>约 5.3 倍</b></div>
+    </div>
+
+    <h3>五维画像</h3>
+    <div class="tblbox"><table>
+      <tr><th style="width:110px">维度</th><th>表现</th><th style="width:90px">强/弱</th></tr>
+      <tr><td class="dim">质量 40%</td><td>iOS 生态粘性 + 品牌；ROE 约 37%（大额回购进一步放大每股盈利）</td><td><span class="tag t-green">强</span></td></tr>
+      <tr><td class="dim">估值 25%</td><td>2016 年 iPhone 销量下滑、市场担心见顶，市盈率被压到十年低点</td><td><span class="tag t-green">显著偏低</span></td></tr>
+      <tr><td class="dim">股东回报 15%</td><td>2017–2025 财年累计回购约 6,834 亿美元、现金分红约 1,296 亿美元；回购注销持续增厚每股价值</td><td><span class="tag t-green">极强</span></td></tr>
+      <tr><td class="dim">成长 10%</td><td>硬件放缓，服务业务二次增长曲线接棒</td><td><span class="tag t-purple">结构性</span></td></tr>
+      <tr><td class="dim">经营健康 10%</td><td>自由现金流巨大、供应链体系稳定</td><td><span class="tag t-green">稳</span></td></tr>
+    </table></div>
+
+    <h3>时间线</h3>
+    <ul class="timeline">
+      <li><span class="tdate">2016 Q1</span>首次披露建仓约 980 万股；当时 iPhone 出现多年少见的销量下滑，市场担忧增长见顶</li>
+      <li><span class="tdate">2016–2018</span>持续加仓，2018 年中完成主要建仓，累计投入约 360–375 亿美元</li>
+      <li><span class="tdate">2020</span>苹果 1:4 拆股，伯克希尔持股折合约 10 亿股</li>
+      <li><span class="tdate">2017–2025</span>累计回购约 6,834 亿美元、分红约 1,296 亿美元，每股价值持续增厚</li>
+      <li><span class="tdate">2026-05</span>据公开披露，这笔投入累计价值约 1,850 亿美元，税前收益约 1,500 亿美元——巴菲特职业生涯最成功的一笔投资</li>
+    </ul>
+
+    <h3>三条样板要点</h3>
+    <div class="lesson"><h3>① 「看不懂」是行业标签，不是公司判决</h3>巴菲特回避的是「变化太快、看不清十年后格局的科技行业」，但当一家科技公司的用户行为像消费者公司一样稳定时，它就在能力圈内。对应卡片「生意与结构」页签：先问这家公司靠什么赚钱、客户为什么离不开，再贴行业标签。</div>
+    <div class="lesson"><h3>② 回购是股东回报的另一半</h3>苹果把大部分利润以回购注销的方式还给股东，金额远超现金分红。对应卡片：目前「分红率」只统计现金分红、回购不进分——看「家底与现金」页签的自由现金流时要意识到，FCF 的去向有分红、回购、还债、再投资四种，<b>分红率低 ≠ 股东回报差</b>，要看钱最终有没有回到股东手里。</div>
+    <div class="lesson"><h3>③ 「担心见顶」≠「质量变坏」</h3>2016 年市场担心 iPhone 峰值，但用户粘性、利润份额都没变，估值却在十年低点。对应卡片「价格信号」：价格偏低只是温度计、不是买点；真正的功课是确认<b>质量有没有变化</b>——这正是观企把「财报层」和「价格层」分成两套信号、不合成一个分数的原因。</div>
+
+    <div class="map"><b>用回 A 股卡片：</b>再看消费电子、供应链类卡片（如立讯精密、工业富联）时要注意——给苹果供货的「卖水人」和苹果本人是两种生意：供应链公司赚的是制造利润，毛利低、客户集中度高。<b>不能因为「苹果好」就推断供应链同样好，反之亦然。</b>验证「核心白马」标签时看利润份额与议价能力，而不是只看收入规模。</div>
+  </div>
+
+  <h2>两个案例合起来：五维框架怎么用</h2>
+  <div class="tblbox"><table>
+    <tr><th style="width:96px">维度</th><th>可口可乐教的事</th><th>苹果教的事</th><th>回到卡片核对什么</th></tr>
+    <tr><td class="dim">质量 40%</td><td>轻资产 + 提价权 = 现金机器</td><td>生态粘性 = 用户离不开</td><td>5 年盈利高的公司，去「生意与结构」确认钱从哪来</td></tr>
+    <tr><td class="dim">估值 25%</td><td>46 倍接盘等了 13 年</td><td>10 倍买在「见顶恐慌」</td><td>「价格与报价」的市盈率对照线：只提醒、不指挥</td></tr>
+    <tr><td class="dim">股东回报 15%</td><td>股息穿越失速期</td><td>回购是另一半回报</td><td>分红连续性、&gt;100% 透支红旗；FCF 去向</td></tr>
+    <tr><td class="dim">成长 10%</td><td>放缓仍靠分红撑住长期回报</td><td>服务接棒硬件</td><td>增长是提价/结构性的，还是靠堆量、靠概念</td></tr>
+    <tr><td class="dim">经营健康 10%</td><td>数十年无暴雷记录</td><td>现金流巨大</td><td>季报三色灯与「最该怀疑」清单</td></tr>
+  </table></div>
+  <div class="quote">两张样板最终指向同一件事：<b>质量是入场券，估值决定节奏，股东回报穿越失速期。</b>观企的复核分把这三件事压缩成一个数字方便排序，但排序永远代替不了打开卡片后的独立验证。</div>
+
+  <div class="boundary"><b>边界声明：</b>本页仅为研究方法的教学复盘，不构成任何投资建议、买卖推荐、目标价或收益预测。可口可乐与苹果均为美股上市公司，本页使用的历史数据来自公开资料整理（致股东信、公司财报与公开报道），可能与原文存在四舍五入或口径差异，请以原文为准。观企卡片内没有任何公司因「像可口可乐 / 苹果」而加分或减分；复核分只是研究复核顺序，不是买入信号。</div>
+
+  <div class="backlink"><a href="../index.html">← 返回公司卡片目录</a></div>
+</div>
+</body>
+</html>
