@@ -85,5 +85,24 @@ class TestScreening(unittest.TestCase):
         self.assertNotIn("None", h)
 
 
+    def test_moat_coverage_and_levels(self):
+        moat = self.screen.jload(self.screen.CONF / "moat.json")
+        a_codes = {r["code"] for r in self.out["markets"]["A"]["rows"]}
+        m_codes = {c["code"] for c in moat["companies"]}
+        self.assertEqual(a_codes, m_codes, "moat.json 必须恰好覆盖 77 家 A 股名单")
+        for c in moat["companies"]:
+            self.assertIn(c["level"], ("强", "中", "弱"), c["code"])
+            for t in c["types"]:
+                self.assertIn(t, moat["types_vocab"], (c["code"], t))
+            self.assertTrue(c.get("note"), c["code"])
+            self.assertTrue(c.get("risk"), c["code"])
+        # 渲染页与全表行数
+        p = REPO / "本期交付" / "77家护城河核查.html"
+        self.assertTrue(p.exists())
+        h = io.open(str(p), encoding="utf-8").read()
+        self.assertIn("读完年报后的分层", h)
+        self.assertNotIn("None", h)
+
+
 if __name__ == "__main__":
     unittest.main()
