@@ -449,6 +449,26 @@
       "status": "已完成并上线",
       "tests": "python -m unittest discover -s tests -v（本机实跑，结果见 entry 第 5 节）",
       "redline_checked": "台账未触碰(10 条 verified=0)、无 signoff、偏好分权重未动、J 规则未动、无目标价/买卖建议禁用词、无密钥与私有仓内容"
+    },
+    {
+      "id": "20270102-sample-cases-amex-moutai-v274",
+      "entry_file": "entries/2027-01-02_workbuddy-glm53_sample-cases-amex-moutai-v274.md",
+      "dates": "2027-01-02 13:13 ～ 13:35",
+      "title": "样板案例页扩至四案例：美国运通与贵州茅台危机对照（v2.7.4）",
+      "ai_tool": "WorkBuddy",
+      "model": "GLM-5.3-Flash",
+      "device_label": "PC-Windows-WorkBuddy",
+      "evidence_basis": "本次会话亲自操作：本地编辑、WebSearch 多源核实（茅台2013年报原文）、unittest 实跑、gh api 推送与线上验收",
+      "repos": [
+        "china-quality-equity-research(Public)"
+      ],
+      "commits": {
+        "china-quality-equity-research": "见 git log（业务与 handoff 两笔）"
+      },
+      "summary": "应用户「还有哪些例子、要前后一致不套答案」的诉求：先提六组候选并明确选例标准（把结局遮住、只看当时可观察的五维特征）与排除标准（亚马逊/特斯拉等事前不可验证不入选），用户选定危机对照组；新增美国运通1964（65→35美元、索赔1.5亿vs净资产7800万、实地核查、两年获利约2000万）与贵州茅台2013-2014（266→118元、PE(TTM)8.83倍历史新低、2013净利151.4亿仍+13.7%）两案例，运通股东回报维与茅台成长/健康维如实标注中性/瑕疵；收束表扩四案例列；首页链接文字同步更新。页面文件名不变。",
+      "status": "已完成并上线",
+      "tests": "python -m unittest discover -s tests -v → 15 项 OK（本机实跑）",
+      "redline_checked": "台账未触碰、偏好分/J/高股息规则未动、无目标价禁用词、茅台段明示『样板是历史复盘不构成对当前价格的判断』、无密钥"
     }
   ]
 }
