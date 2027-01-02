@@ -669,6 +669,26 @@
       "status": "已完成并上线",
       "tests": "unittest 23 项 OK；页面 158,645 字符；线上 200",
       "redline_checked": "数字不变；无目标价与买卖建议；无密钥；口径变更留待规则层"
+    },
+    {
+      "id": "20270102-deai-copy-v2120",
+      "entry_file": "entries/2027-01-02_workbuddy-glm53_deai-copy-v2120.md",
+      "dates": "2027-01-02 20:46 ～ 21:15",
+      "title": "初筛页文字层重做：只留数字与口径（v2.12.0）",
+      "ai_tool": "WorkBuddy",
+      "model": "GLM-5.3-Flash",
+      "device_label": "PC-Windows-WorkBuddy",
+      "evidence_basis": "量化正文 3,484→1,075 字与表格 9→13；23 项测试；CI run 53299666016；线上 ?t= 验收修辞关键词清零",
+      "repos": [
+        "china-quality-equity-research(Public)"
+      ],
+      "commits": {
+        "china-quality-equity-research": "bda5cef87f（业务，v2.12.0）"
+      },
+      "summary": "按用户批评重做文字层：删导语与结论卡（改 6 行结论表 项目/数字/依据/出处）、删各节复述与修辞段、评分说明改权重表、锚点改表；screen.py conclusions() 改纯数据行；正文 3,484→1,075 字（−69%），表格 9→13；数字全部不变。",
+      "status": "已完成并上线",
+      "tests": "unittest 23 项 OK；标签配平；线上 200",
+      "redline_checked": "无目标价与买卖建议；无密钥；口径未改"
     }
   ]
 }
