@@ -51,6 +51,7 @@
   - `https://logic77lhl.github.io/china-quality-equity-research/本期交付/样板案例-可口可乐与苹果.html` → 200。
   - 首页 index.html 中含「样板案例复盘（可口可乐 / 苹果）」链接 → 200。
   - Pages 部署由 `daily-delivery.yml` 的 Pages 步骤覆盖 `本期交付/` 目录（新文件随部署生效）。
+- 竞态修复：推送前远端 main 已被同日另一轮 daily delivery 前移（b066ea6 → 15650f7，改动 daily-delivery.yml、company_cards.json、index.html），业务提交 2a42c05 一度用旧数据底稿覆盖了 index.html。已取 15650f7 版 index.html 为底重新单点插入样板链接并补推（见下方修复 SHA）；`data/company_cards.json` 未被我方触碰，远端保持最新。教训：推送脚本对「远端移动且改动了同一文件」的情况应拉取远端最新文件为底，而非本地旧底稿直接提交。
 - 遗留验收项：若推送时 Pages 部署未即时完成，等下一次 daily delivery 或手动 dispatch 后复验。
 
 ## 7. 遗留问题、风险与建议的下一步
