@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>观企 · 公司卡片目录</title>
 <style>
-:root{--bg:#fbf9f5;--card:#fffdf9;--ink:#0b0d10;--muted:#6f6a60;--line:#e9e3d7;--brand:#0f9d6b;--brand-soft:#e6f5ee;--blue:#1d5fd6;--soft:#eaf2fb;--green:#177245;--greenbg:#e9f7ef;--amber:#9a5b00;--amberbg:#fff5e0;--red:#b42318;--redbg:#fdecea;--purple:#6b3bb5;--purplebg:#f1e9ff;--orange:#a84b00;--orangebg:#fff0e0;--graybg:#f1ece2}
+:root{--bg:#f7f9fc;--card:#fff;--ink:#1b2430;--muted:#667585;--line:#e5eaf0;--blue:#1d5fd6;--soft:#eef4ff;--green:#177245;--greenbg:#e9f7ef;--amber:#9a5b00;--amberbg:#fff5e0;--red:#b42318;--redbg:#fdecea;--purple:#6b3bb5;--purplebg:#f1e9ff;--orange:#a84b00;--orangebg:#fff0e0;--graybg:#f1f4f8}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
 .wrap{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
 header{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
-.brand{color:var(--brand);font-size:11px;letter-spacing:.18em;font-weight:600}
+.brand{color:var(--blue);font-size:11px;letter-spacing:.18em;font-weight:600}
 h1{margin:2px 0 3px;font-size:24px;font-weight:600}
 .sub{color:var(--muted);font-size:12.5px}
 .stats{display:flex;gap:8px;flex-wrap:wrap}
@@ -18,33 +18,33 @@ h1{margin:2px 0 3px;font-size:24px;font-weight:600}
 .stat b{font-size:18px;font-weight:600;margin-right:3px}.stat span{color:var(--muted);font-size:11.5px}
 .bar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:12px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
 input[type=search]{flex:1;min-width:210px;padding:10px 13px;border:1px solid var(--line);border-radius:9px;font-size:14px;outline:none}
-input[type=search]:focus{border-color:var(--brand)}
+input[type=search]:focus{border-color:var(--blue)}
 select{padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:12.5px;color:var(--ink)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:#f6f2ea;border-radius:18px;padding:5px 11px;font-size:12px;cursor:pointer;user-select:none}
-.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chip{border:1px solid var(--line);background:#f8fafc;border-radius:18px;padding:5px 11px;font-size:12px;cursor:pointer;user-select:none}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .count{color:var(--muted);font-size:12px;margin-left:auto;white-space:nowrap}
 .tablebox{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
 th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 th:first-child,td:first-child{padding-left:18px}
 th:last-child,td:last-child{padding-right:18px}
-th{background:#faf7f0;color:var(--muted);font-weight:500;font-size:12px;cursor:pointer;position:sticky;top:0;z-index:1}
-th:hover{color:var(--brand)}
-tbody tr{cursor:pointer}tbody tr:hover{background:#f7f1e6}
+th{background:#fafbfd;color:var(--muted);font-weight:500;font-size:12px;cursor:pointer;position:sticky;top:0;z-index:1}
+th:hover{color:var(--blue)}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f2f7ff}
 .num{text-align:center;font-variant-numeric:tabular-nums}
 .tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:500}
 .t-red{background:var(--redbg);color:var(--red)}.t-green{background:var(--greenbg);color:var(--green)}.t-amber{background:var(--amberbg);color:var(--amber)}
 .t-blue{background:var(--soft);color:var(--blue)}.t-purple{background:var(--purplebg);color:var(--purple)}.t-orange{background:var(--orangebg);color:var(--orange)}.t-gray{background:var(--graybg);color:var(--muted)}
 .nm{font-weight:600}.code{color:var(--muted);font-size:11.5px;margin-left:6px;font-variant-numeric:tabular-nums}
 .extlinks{margin:12px 0 0;font-size:12.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.extlinks a{color:var(--brand);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:5px 11px;background:var(--card)}
-.extlinks a:hover{border-color:var(--brand)}
+.extlinks a{color:var(--blue);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:5px 11px;background:var(--card)}
+.extlinks a:hover{border-color:var(--blue)}
 details.help{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 13px;font-size:12.5px;color:var(--muted)}
 details.help summary{cursor:pointer;color:var(--ink);font-weight:500}
 details.help[open] summary{margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .help p{margin:5px 0}.help b{color:var(--ink);font-weight:500}
-.mask{position:fixed;inset:0;background:rgba(28,22,12,.45);display:none;z-index:20;align-items:flex-start;justify-content:center;padding:20px 10px}
+.mask{position:fixed;inset:0;background:rgba(15,25,40,.45);display:none;z-index:20;align-items:flex-start;justify-content:center;padding:20px 10px}
 .mask.open{display:flex}
 .modal{background:var(--card);border-radius:14px;width:min(880px,100%);max-height:calc(100vh - 40px);overflow:auto}
 .mhead{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:13px 18px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;z-index:2}
@@ -52,16 +52,16 @@ details.help[open] summary{margin-bottom:8px;padding-bottom:6px;border-bottom:1p
 .close{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:12.5px;color:var(--ink)}
 .tabs{display:flex;gap:6px;padding:10px 18px 0;flex-wrap:wrap;border-bottom:1px solid var(--line);background:var(--card)}
 .tab{border:1px solid var(--line);background:var(--card);border-radius:8px 8px 0 0;padding:7px 13px;font-size:13px;cursor:pointer;color:var(--muted);margin-bottom:-1px}
-.tab.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .tab.mini{border-radius:7px;margin:0 3px 8px 0;padding:4px 10px;font-size:12px}
-.tab.mini.on{background:var(--brand);color:#fff}
+.tab.mini.on{background:var(--blue);color:#fff}
 .mbody{padding:16px 18px 26px}
 h3{margin:0 0 10px;font-size:15px;font-weight:600}
 .caption{color:var(--muted);font-size:12px;margin:-5px 0 10px}
-.lead{background:#faf6ec;border:1px solid #eadfc8;border-radius:9px;padding:10px 13px;margin-bottom:12px}
+.lead{background:#f7faff;border:1px solid #dce8fb;border-radius:9px;padding:10px 13px;margin-bottom:12px}
 .lead details.more{margin-top:6px;border-top:0;padding-top:0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:8px}
-.kpi{background:#faf7f0;border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+.kpi{background:#fafbfd;border:1px solid var(--line);border-radius:9px;padding:9px 11px}
 .kpi b{display:block;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}.kpi span{color:var(--muted);font-size:11.5px}
 .judge{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line)}
 .judge:last-of-type{border-bottom:0}
@@ -74,28 +74,28 @@ h3{margin:0 0 10px;font-size:15px;font-weight:600}
 .alertbox{background:#fff7ec;border:1px solid #f0dcb8;border-radius:9px;padding:9px 12px;margin:9px 0 0;font-size:13px;line-height:1.65}
 .alertbox b{color:var(--amber)}
 .neg{color:var(--amber)}
-.box{background:#faf7f0;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.box{background:#fafbfd;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
 .box h3{margin-bottom:8px}
 .prefhead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:8px}
-.prefscore{font-size:26px;font-weight:600;color:var(--brand);font-variant-numeric:tabular-nums}
+.prefscore{font-size:26px;font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums}
 .pb{display:grid;grid-template-columns:72px 1fr 40px;gap:8px;align-items:center;font-size:12px;margin:4px 0}
-.pt{height:7px;background:var(--brand-soft);border-radius:4px;overflow:hidden}.pf{height:100%;background:var(--brand);border-radius:4px}
+.pt{height:7px;background:#e7edf6;border-radius:4px;overflow:hidden}.pf{height:100%;background:var(--blue);border-radius:4px}
 .pv{text-align:right;font-variant-numeric:tabular-nums}
 details.more{margin-top:9px;border-top:1px solid var(--line);padding-top:8px;font-size:12.5px;color:var(--muted)}
-details.more summary{cursor:pointer;color:var(--brand);font-weight:500}
+details.more summary{cursor:pointer;color:var(--blue);font-weight:500}
 details.more[open] summary{margin-bottom:6px}
 .quote{border-left:3px solid var(--amber);background:var(--amberbg);border-radius:0 8px 8px 0;padding:9px 12px;font-size:13px}
 .mini{overflow:auto;border:1px solid var(--line);border-radius:9px;margin-top:8px}
 .mini table{font-size:12px}.mini th,.mini td{padding:6px 9px}
-.chart{width:100%;height:200px;display:block;border:1px solid var(--line);border-radius:9px;background:var(--card);margin-bottom:8px}
-.kchart{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:9px;background:var(--card);margin:8px 0}
+.chart{width:100%;height:200px;display:block;border:1px solid var(--line);border-radius:9px;background:#fff;margin-bottom:8px}
+.kchart{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:9px;background:#fff;margin:8px 0}
 .klegend{color:var(--muted);font-size:11.5px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .kup{color:var(--red)}.kdown{color:var(--green)}
 .mixhead,.mixrow{display:grid;grid-template-columns:minmax(96px,1.2fr) 1.4fr 52px 76px 60px;gap:8px;align-items:center;font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--line)}
 .mixhead{font-size:11.5px;color:var(--muted);padding-top:0}
 .mixrow:last-child{border-bottom:0}
 .mixnm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mt{display:block;height:8px;background:var(--brand-soft);border-radius:4px;overflow:hidden}.mf{display:block;height:100%;background:var(--brand);border-radius:4px}
+.mt{display:block;height:8px;background:#e7edf6;border-radius:4px;overflow:hidden}.mf{display:block;height:100%;background:var(--blue);border-radius:4px}
 .mixr{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .mixv{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
 .boundary{margin-top:14px;padding:9px 12px;background:var(--card);border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:12px}
@@ -114,7 +114,7 @@ details.more[open] summary{margin-bottom:6px}
     <div class="stats" id="stats"></div>
   </header>
 
-  <div class="extlinks" id="extlinks">延伸页面：__DIV_LINK__ · <a href="本期交付/样板案例-可口可乐与苹果.html">样板案例复盘（可乐 / 苹果 / 运通 / 茅台）</a> · <a href="本期交付/每日复核简报.html">每日复核简报</a> · <a href="本期交付/AI协作与交接记录.html">谁做过什么（交接记录）</a></div>
+  <div class="extlinks" id="extlinks">延伸页面：__DIV_LINK__ · <a href="本期交付/样板案例-可口可乐与苹果.html">样板案例复盘（11 例：正面 / 危机 / 反面）</a> · <a href="本期交付/每日复核简报.html">每日复核简报</a> · <a href="本期交付/AI协作与交接记录.html">谁做过什么（交接记录）</a></div>
 
   <div class="bar">
     <input type="search" id="q" placeholder="搜公司名、代码或行业，例如 茅台 / 600519">
@@ -317,15 +317,15 @@ function svgChart(ann){
   let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
   for(let i=0;i<=4;i++){
     const y=pt+(H-pt-pb)*i/4, v=max*(1-i/4);
-    s+=`<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#ece5d8"/>`;
-    s+=`<text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#8a8478">${Math.round(v)}</text>`;
+    s+=`<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#e9edf3"/>`;
+    s+=`<text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#7a8794">${Math.round(v)}</text>`;
   }
   const pts=[];
   ann.forEach((a,i)=>{
     const x=pl+iw*i+iw/2, yr=pt+(H-pt-pb)*(1-(a.rev||0)/max), yn=pt+(H-pt-pb)*(1-(a.np||0)/max);
-    s+=`<rect x="${x-bw-1}" y="${yr}" width="${bw}" height="${Math.max(1,pt+H-pt-pb-yr)}" fill="var(--brand-soft)" rx="2"/>`;
-    s+=`<text x="${x}" y="${H-8}" text-anchor="middle" font-size="11" fill="#8a8478">${a.y}</text>`;
-    s+=`<text x="${x-bw/2-1}" y="${yr-4}" text-anchor="middle" font-size="9" fill="var(--brand)">${num(a.rev,0)}</text>`;
+    s+=`<rect x="${x-bw-1}" y="${yr}" width="${bw}" height="${Math.max(1,pt+H-pt-pb-yr)}" fill="#bcd4ff" rx="2"/>`;
+    s+=`<text x="${x}" y="${H-8}" text-anchor="middle" font-size="11" fill="#5b6874">${a.y}</text>`;
+    s+=`<text x="${x-bw/2-1}" y="${yr-4}" text-anchor="middle" font-size="9" fill="#1d5fd6">${num(a.rev,0)}</text>`;
     pts.push([x+bw+1,yn]);
   });
   s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#b42318" stroke-width="2"/>`;
@@ -516,7 +516,7 @@ function sparkRoe(ann){
   const max = Math.max(...ys.map(a=>a.roe), 1), bw=34, gap=48, H=28, W=gap*(ys.length-1)+bw+8;
   return `<svg viewBox="0 0 ${W} ${H+14}" style="width:${W}px;max-width:100%;height:${H+14}px;display:block;margin-top:5px" role="img" aria-label="近五年盈利趋势">`
     + ys.map((a,i)=>{const h=Math.max(2,Math.round(a.roe/max*H));
-      return `<rect x="${4+i*gap}" y="${H-h}" width="${bw}" height="${h}" rx="2" fill="var(--brand)" opacity="${(0.5+0.5*a.roe/max).toFixed(2)}"/><text x="${4+i*gap+bw/2}" y="${H+11}" text-anchor="middle" font-size="10" fill="#8a8478">${String(a.y).slice(2)}</text>`;}).join('')
+      return `<rect x="${4+i*gap}" y="${H-h}" width="${bw}" height="${h}" rx="2" fill="var(--blue)" opacity="${(0.5+0.5*a.roe/max).toFixed(2)}"/><text x="${4+i*gap+bw/2}" y="${H+11}" text-anchor="middle" font-size="10" fill="#7a8794">${String(a.y).slice(2)}</text>`;}).join('')
     + '</svg>';
 }
 function q3Label(t){ return ({'红':'需核查','黄':'留意','绿':'正常'})[t] || '—'; }
@@ -724,10 +724,10 @@ function klineSvg(bars, jArr){
   // 主图网格与价格刻度
   for(let i=0;i<=4;i++){
     const y = pt + ph*i/4, v = ymax - (ymax - ymin)*i/4;
-    s += `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#ece5d8"/>`;
-    s += `<text x="${W-pr+5}" y="${y+3}" font-size="10" fill="#8a8478">${num(v,2)}</text>`;
+    s += `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#edf1f6"/>`;
+    s += `<text x="${W-pr+5}" y="${y+3}" font-size="10" fill="#7a8794">${num(v,2)}</text>`;
   }
-  s += `<text x="${pl+4}" y="${pt+11}" font-size="10" fill="#8a8478">${longView ? '收盘线 + 高低区间（超320根自动简化为折线）' : '日 K 蜡烛图'} · MA 叠加</text>`;
+  s += `<text x="${pl+4}" y="${pt+11}" font-size="10" fill="#8a94a6">${longView ? '收盘线 + 高低区间（超320根自动简化为折线）' : '日 K 蜡烛图'} · MA 叠加</text>`;
   // K 线或收盘线
   if(!longView){
     rows.forEach((r, i) => {
@@ -743,7 +743,7 @@ function klineSvg(bars, jArr){
       const col = c >= o ? '#b42318' : '#177245';
       s += `<line x1="${x}" y1="${py(r[3])}" x2="${x}" y2="${py(r[4])}" stroke="${col}" stroke-width="0.7" opacity="0.32"/>`;
     });
-    s += `<path d="${maPath(rows.map(r => r[2]), py, pl, iw)}" fill="none" stroke="#0b7d55" stroke-width="1.4"/>`;
+    s += `<path d="${maPath(rows.map(r => r[2]), py, pl, iw)}" fill="none" stroke="#1e3a8a" stroke-width="1.4"/>`;
   }
   // 均线（蓝/紫/橙，避开红绿蜡烛与季报三色）
   const maColor = {20:'#2563eb', 60:'#7c3aed', 120:'#d97706'};
@@ -751,7 +751,7 @@ function klineSvg(bars, jArr){
     s += `<path d="${maPath(maMap[n], py, pl, iw)}" fill="none" stroke="${maColor[n]}" stroke-width="1.2" opacity="0.92"/>`;
   });
   // 成交量
-  s += `<text x="${pl+4}" y="${vTop+10}" font-size="10" fill="#8a8478">成交量</text>`;
+  s += `<text x="${pl+4}" y="${vTop+10}" font-size="10" fill="#8a94a6">成交量</text>`;
   rows.forEach((r, i) => {
     const x = pl + iw*i + iw/2, vol = r[5], o = r[1], c = r[2];
     const col = c >= o ? '#b42318' : '#177245';
@@ -759,8 +759,8 @@ function klineSvg(bars, jArr){
     s += `<rect x="${x-bw/2}" y="${vTop+vH-vh}" width="${bw}" height="${vh}" fill="${col}" opacity="0.45"/>`;
   });
   // J 副图
-  s += `<line x1="${pl}" y1="${jTop-6}" x2="${W-pr}" y2="${jTop-6}" stroke="#ebe3d4"/>`;
-  s += `<text x="${pl+4}" y="${jTop+11}" font-size="10" fill="#8a8478">日 J 值 · KDJ(9,3,3)</text>`;
+  s += `<line x1="${pl}" y1="${jTop-6}" x2="${W-pr}" y2="${jTop-6}" stroke="#e6ebf2"/>`;
+  s += `<text x="${pl+4}" y="${jTop+11}" font-size="10" fill="#8a94a6">日 J 值 · KDJ(9,3,3)</text>`;
   if(js.length){
     let jlo = Math.min(0, ...js), jhi = Math.max(100, ...js);
     const jpad = (jhi - jlo) * 0.05 || 1;
@@ -768,8 +768,8 @@ function klineSvg(bars, jArr){
     const pyj = v => jTop + 14 + (jhi - v) / (jhi - jlo) * (jH - 14);
     [80, 20].forEach(lv => {
       const y = pyj(lv);
-      s += `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#b3aa99" stroke-width="1" stroke-dasharray="4 3"/>`;
-      s += `<text x="${W-pr+5}" y="${y+3}" font-size="9" fill="#8a8478">${lv}</text>`;
+      s += `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>`;
+      s += `<text x="${W-pr+5}" y="${y+3}" font-size="9" fill="#7a8794">${lv}</text>`;
     });
     const pts = js.map((v, i) => `${(pl + iw*i + iw/2).toFixed(1)},${pyj(v).toFixed(1)}`).join(' ');
     s += `<polyline points="${pts}" fill="none" stroke="#4f46e5" stroke-width="1.2"/>`;
@@ -781,7 +781,7 @@ function klineSvg(bars, jArr){
     const idx = Math.min(rows.length - 1, Math.round(k * (rows.length - 1)));
     const full = fmtKDate(rows[idx][0]), lab = rows.length > 150 ? full.slice(0, 7) : full;
     const x = pl + iw*idx + iw/2;
-    s += `<text x="${Math.min(W-pr, Math.max(pl+24, x))}" y="${H-8}" text-anchor="middle" font-size="10" fill="#8a8478">${lab}</text>`;
+    s += `<text x="${Math.min(W-pr, Math.max(pl+24, x))}" y="${H-8}" text-anchor="middle" font-size="10" fill="#7a8794">${lab}</text>`;
   });
   return s + '</svg>';
 }
@@ -807,11 +807,11 @@ function noticeHtml(c){
   let bodyHtml = '';
   if(rows.length){
     bodyHtml = `<ul style="list-style:none;padding:0;margin:6px 0 0">${rows.slice(0,6).map(x =>
-      `<li style="padding:6px 0;border-bottom:1px dashed #ece5d8;font-size:12.5px">
+      `<li style="padding:6px 0;border-bottom:1px dashed #edf1f6;font-size:12.5px">
         <div style="display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;margin-bottom:2px">
           <span>${esc(x.date)}</span><span>${kindTag(x.kind)} ${esc(x.cat || '')}</span>
         </div>
-        <a class="nlink" data-u="${esc(x.url)}" href="https://data.eastmoney.com/notices/" target="_blank" rel="noopener" style="color:var(--brand);text-decoration:none">${esc(x.title)}</a>
+        <a class="nlink" data-u="${esc(x.url)}" href="https://data.eastmoney.com/notices/" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none">${esc(x.title)}</a>
       </li>`).join('')}</ul>`;
   } else if(!NDATA && !NFAIL){
     bodyHtml = '<div class="caption">正在加载近期公告索引…</div>';
@@ -883,7 +883,7 @@ function techHtml(c){
   const mBtns = [[20,'MA20'],[60,'MA60'],[120,'MA120']].map(([n, lab]) => {
     const col = {20:'#2563eb',60:'#7c3aed',120:'#d97706'}[n];
     const st = kMA[n]
-      ? `padding:5px 9px;font-size:11.5px;background:#f6f1e6;color:${col};border:1px solid ${col};font-weight:600`
+      ? `padding:5px 9px;font-size:11.5px;background:#f4f7ff;color:${col};border:1px solid ${col};font-weight:600`
       : 'padding:5px 9px;font-size:11.5px';
     return `<button type="button" class="tab mini" data-kma="${n}" style="${st}">${lab}</button>`;
   }).join('');
