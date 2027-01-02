@@ -649,6 +649,26 @@
       "status": "已完成并上线",
       "tests": "unittest 23 项 OK（新增 moat 覆盖校验）；页面 63,130 字符；线上 200",
       "redline_checked": "判断结构非景气；无目标价与买卖建议；无密钥；金融指标缺失边界已标注"
+    },
+    {
+      "id": "20270102-hk-moat-zhonggai-v2110",
+      "entry_file": "entries/2027-01-02_workbuddy-glm53_hk-moat-zhonggai-v2110.md",
+      "dates": "2027-01-02 20:25 ～ 20:55",
+      "title": "港股龙头与中概股去哪了（v2.11.0）",
+      "ai_tool": "WorkBuddy",
+      "model": "GLM-5.3-Flash",
+      "device_label": "PC-Windows-WorkBuddy",
+      "evidence_basis": "hk_2021-2025 / us_rows 原始缓存逐家重算核对；unittest 23 项 OK；CI run 53297942913；线上 ?t= 七关键词验收",
+      "repos": [
+        "china-quality-equity-research(Public)"
+      ],
+      "commits": {
+        "china-quality-equity-research": "edbcc0ffc7（业务，v2.11.0）"
+      },
+      "summary": "新增「港股龙头与中概股去哪了」核对表：网易-S 唯一过线（46.1），腾讯最接近（死在分红关）、港交所死在估值关、阿里整家缺位（东财港股库无 3 月年结年报行）、京东 2021 亏损前置剔除、美团/小米/理想未分红；美股 ADR 本币股息虚高 6-7 倍故被美元报表过滤排除；结论=中概缺位是五关与留存+回购错配，口径变体不做擅自改。",
+      "status": "已完成并上线",
+      "tests": "unittest 23 项 OK；页面 158,645 字符；线上 200",
+      "redline_checked": "数字不变；无目标价与买卖建议；无密钥；口径变更留待规则层"
     }
   ]
 }
