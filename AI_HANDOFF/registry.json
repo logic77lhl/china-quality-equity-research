@@ -569,6 +569,26 @@
    "status": "已完成并上线",
    "tests": "python -m unittest discover -s tests → 15 项 OK；HTMLParser 栈检查通过；禁用词/链接校验通过；线上 ?t= 验收 200",
    "redline_checked": "未动卡片数据/证据台账/偏好分/J 信号/高股息规则；页面写明初筛评分只用于本页排序、不是首页复核分、不是买卖信号；无目标价与买卖建议；无 md 直链；无密钥"
+  },
+  {
+   "id": "20270102-rolling-window-v282",
+   "entry_file": "entries/2027-01-02_workbuddy-glm53_rolling-window-v282.md",
+   "dates": "2027-01-02 18:18 ～ 19:05",
+   "title": "历史窗口改为 22 年滚动五年窗口（v2.8.2）",
+   "ai_tool": "WorkBuddy",
+   "model": "GLM-5.3-Flash",
+   "device_label": "PC-Windows-WorkBuddy",
+   "evidence_basis": "本次会话亲自操作：_screen_roll.py 实跑 22 榜（补抓 1,194 个年末价）、_patch_page3.py 改写 _build_page2.py 重生成、unittest 实跑、gh api 两笔提交、workflow run 53284477994 与线上带时间戳验收",
+   "repos": [
+    "china-quality-equity-research(Public)"
+   ],
+   "commits": {
+    "china-quality-equity-research": "2bdc96ce7e（业务，v2.8.2）；handoff 见 git log"
+   },
+   "summary": "按用户「历史窗口的动态性呢 滑动窗口怎么选的」把四个不重叠切块改成 22 年滚动五年窗口（T=2004..2025 每年一榜：T-4..T 年报 + T 年 12-31 收盘价，同一套五关、金融变体、2021 起并中期分红）：22 榜去重 243 家上过榜（切块只看见 51），现行 71 家里 59 家曾在榜上；最长连续在榜 16 年（工行、中行 2010-2025）；入榜 5 年留存均值 34%；2007 空榜（16 家过质量关、PE 最低 22.1）；新增逐年表与 243 家名单。入口文案、CHANGELOG、摘要与边界同步。",
+   "status": "已完成并上线",
+   "tests": "python -m unittest discover -s tests → 15 项 OK；HTMLParser 栈检查通过；表行数 450；禁用词 / 链接校验通过；线上 ?t= 验收 200",
+   "redline_checked": "未动卡片数据/证据台账/偏好分/J 信号/高股息规则；无目标价与买卖建议；无 md 直链；无密钥"
   }
  ]
 }
