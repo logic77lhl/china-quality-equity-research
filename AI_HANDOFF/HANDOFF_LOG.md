@@ -17,6 +17,7 @@
 
 | 时间（北京时间） | AI 工具 / 模型 | 设备标签 | 任务与核心结果 | 状态 | 提交 / 依据 | 详情 |
 |---|---|---|---|---|---|---|
+| 2027-01-02 16:40 ～ 17:45 | WorkBuddy（GLM-5.3-Flash） | PC-Windows-WorkBuddy | 新增「全市场初筛」页（v2.8.0）：A 股全市场（含金融）55+16、港股 24+11、美股 48 家；A 股 2000–2019 四个历史五年窗口 61 家次/去重 51 家通过、今天仍在名单 11 家（21.6%）；港股 2019 锚点 246 只→11 家走到今天；美股历史锚点标为缺口。首页延伸入口同步，15 项测试 OK，CI run 53278955432 成功。 | 已完成并上线（详见详情） | 业务 b6dace9735；CI 53278955432；线上验收 200 | [](entries/2027-01-02_workbuddy-glm53_all-market-screening-v280.md) |
 | 2027-01-02 16:06 ～ 16:40 | WorkBuddy（GLM-5.3-Flash） | PC-Windows-WorkBuddy | 样板案例页再补比亚迪与宁德时代（v2.7.7）：13 例四组（正面 6 / 危机 2 / 成长 1 / 反面 4）；新增组三「成长对照」，原反面组顺延组四、编号 10–13 顺延；导航/汇总表/首页链接同步。纯页面改动，15 项测试 OK。 | 已完成并上线（详见详情） | 本机 unittest 15 项 OK | [](entries/2027-01-02_workbuddy-glm53_sample-cases-byd-catl-v277.md) |
 | 2027-01-02 15:57 ～ 16:20 | WorkBuddy（GLM-5.3-Flash） | PC-Windows-WorkBuddy | 样板案例页扩至 11 例（v2.7.6）：正面 5（+喜诗/商社/中石油 H）、危机 2、反面 4（IBM/柯达/东阿/康美），新增排除区与 11 行汇总表；首页链接文案同步。纯页面改动，15 项测试 OK。 | 已完成并上线（详见详情） | 本机 unittest 15 项 OK | [](entries/2027-01-02_workbuddy-glm53_sample-cases-expand-11-v276.md) |
 | 2027-01-02 13:21 ～ 13:45 | WorkBuddy（GLM-5.3-Flash） | PC-Windows-WorkBuddy | 首页延伸入口移至顶部（v2.7.5）：用户反馈底部入口不方便，template.html 与 index.html 同步把 extlinks 行移到 header 与搜索栏之间（纯结构改动）；样板案例页页首加返回目录与四案例锚点。15 项测试 OK，gh api 以远端最新为底推送。 | 已完成并上线（详见详情） | 本机 unittest 15 项 OK | [](entries/2027-01-02_workbuddy-glm53_extlinks-top-nav-v275.md) |
