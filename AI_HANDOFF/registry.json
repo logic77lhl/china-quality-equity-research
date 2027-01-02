@@ -549,6 +549,26 @@
    "status": "已完成并上线",
    "tests": "python -m unittest discover -s tests -v → 15 项 OK（工作底本=远端 9885f303 快照，本机实跑）；HTMLParser 与禁用词/链接校验通过；线上 ?t= 验收 200",
    "redline_checked": "未动卡片数据/证据台账/偏好分/J 信号/高股息规则；无目标价与买卖建议禁用词；无 md 直链；无密钥"
+  },
+  {
+   "id": "20270102-screening-rework-v281",
+   "entry_file": "entries/2027-01-02_workbuddy-glm53_screening-rework-v281.md",
+   "dates": "2027-01-02 17:50 ～ 18:45",
+   "title": "全市场初筛页重做：名单 + 初筛评分（0–100）+ 量化指标（v2.8.1）",
+   "ai_tool": "WorkBuddy",
+   "model": "GLM-5.3-Flash",
+   "device_label": "PC-Windows-WorkBuddy",
+   "evidence_basis": "本次会话亲自操作：读取线上 v2.8.0 页面正文、按首页同一权重重算初筛评分、重写 _build_page2.py、unittest 实跑、gh api 两笔提交、workflow run 53281417304 与线上带时间戳验收",
+   "repos": [
+    "china-quality-equity-research(Public)"
+   ],
+   "commits": {
+    "china-quality-equity-research": "7d1af21d33（业务，v2.8.1）；handoff 见 git log"
+   },
+   "summary": "按用户「写了一大堆乱七八糟、评分也没有了、量化指标也没有了」返工 v2.8.0 页面：四段式（一句目的 → 名单 → 漏斗 → 历史 → 折叠口径）；三市场名单各一表按新增「初筛评分」降序（权重同首页复核分 40/25/15/10/10，名单内百分位，金融健康维 50 中性），每家带五维分与 ROE/PE/股息率/分红率/净现比/季报同比；漏斗合成六列十关一表；历史 61 家次压成汇总 + 11 家仍在名单对照 + 50 家次掉队按窗口折叠且原因改短标签。数字不变（71/35/48、143、51/11）。",
+   "status": "已完成并上线",
+   "tests": "python -m unittest discover -s tests → 15 项 OK；HTMLParser 栈检查通过；禁用词/链接校验通过；线上 ?t= 验收 200",
+   "redline_checked": "未动卡片数据/证据台账/偏好分/J 信号/高股息规则；页面写明初筛评分只用于本页排序、不是首页复核分、不是买卖信号；无目标价与买卖建议；无 md 直链；无密钥"
   }
  ]
 }
