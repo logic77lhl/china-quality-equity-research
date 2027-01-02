@@ -17,6 +17,7 @@
 
 | 时间（北京时间） | AI 工具 / 模型 | 设备标签 | 任务与核心结果 | 状态 | 提交 / 依据 | 详情 |
 |---|---|---|---|---|---|---|
+| 2027-01-02 15:57 ～ 16:20 | WorkBuddy（GLM-5.3-Flash） | PC-Windows-WorkBuddy | 样板案例页扩至 11 例（v2.7.6）：正面 5（+喜诗/商社/中石油 H）、危机 2、反面 4（IBM/柯达/东阿/康美），新增排除区与 11 行汇总表；首页链接文案同步。纯页面改动，15 项测试 OK。 | 已完成并上线（详见详情） | 本机 unittest 15 项 OK | [](entries/2027-01-02_workbuddy-glm53_sample-cases-expand-11-v276.md) |
 | 2027-01-02 13:21 ～ 13:45 | WorkBuddy（GLM-5.3-Flash） | PC-Windows-WorkBuddy | 首页延伸入口移至顶部（v2.7.5）：用户反馈底部入口不方便，template.html 与 index.html 同步把 extlinks 行移到 header 与搜索栏之间（纯结构改动）；样板案例页页首加返回目录与四案例锚点。15 项测试 OK，gh api 以远端最新为底推送。 | 已完成并上线（详见详情） | 本机 unittest 15 项 OK | [](entries/2027-01-02_workbuddy-glm53_extlinks-top-nav-v275.md) |
 | 2027-01-02 13:13 ～ 13:35 | WorkBuddy（GLM-5.3-Flash） | PC-Windows-WorkBuddy | 样板案例页扩至四案例（v2.7.4）：新增美国运通 1964（沙拉油骗局危机建仓）与贵州茅台 600519（2013–2014 行业寒冬）危机对照组；选例标准（结局遮住、只看当时可观察特征）与排除标准（亚马逊/特斯拉等）明示；运通股东回报维、茅台成长/健康维如实标注中性/瑕疵（检查清单非打分表）；收束表扩四案例列；首页链接文字更新。数据多源核实，15 项测试 OK；index.html 以远端最新版为底替换（沿用上轮竞态教训）。 | 已完成并上线（详见详情） | 本机 unittest 15 项 OK；gh api 推送 | [](entries/2027-01-02_workbuddy-glm53_sample-cases-amex-moutai-v274.md) |
 | 2027-01-02 12:48 ～ 13:10 | WorkBuddy（GLM-5.3-Flash） | PC-Windows-WorkBuddy | 新增样板案例复盘页（v2.7.3）：可口可乐与苹果两个全球经典案例按观企五维拆解（生意与结构、五维画像、时间线、三条要点、A 股卡片映射），数据 WebSearch 多源核实并标注口径与免责；首页 template.html 与 index.html 延伸页面行同步插入链接（两处一致，CI 重生成不漂移）。偏好分、J 信号、高股息规则、卡片数据均未动。本机 git 直连失败，改走 gh api 推送。 | 已完成并上线（详见详情） | 本机 unittest 实跑；gh api Git Data 推送 | [](entries/2027-01-02_workbuddy-glm53_sample-case-studies-v273.md) |

@@ -489,6 +489,26 @@
       "status": "已完成并上线",
       "tests": "python -m unittest discover -s tests -v → 15 项 OK（本机实跑）",
       "redline_checked": "台账/规则/偏好分未动、无禁用词、无密钥"
+    },
+    {
+      "id": "20270102-sample-cases-expand-11-v276",
+      "entry_file": "entries/2027-01-02_workbuddy-glm53_sample-cases-expand-11-v276.md",
+      "dates": "2027-01-02 15:57 ～ 16:20",
+      "title": "样板案例页扩至 11 例：正面 5 / 危机 2 / 反面 4 + 排除区（v2.7.6）",
+      "ai_tool": "WorkBuddy",
+      "model": "GLM-5.3-Flash",
+      "device_label": "PC-Windows-WorkBuddy",
+      "evidence_basis": "本次会话亲自操作：WebSearch 多源核实数据、本地编辑、unittest 实跑、gh api 推送与线上验收",
+      "repos": [
+        "china-quality-equity-research(Public)"
+      ],
+      "commits": {
+        "china-quality-equity-research": "见 git log（业务与 handoff 两笔）"
+      },
+      "summary": "应用户「这么多年就这么几个例子吗」：样板页由 4 例扩至 11 例，分正面 5（可口可乐 1988、苹果 2016、喜诗糖果 1972、日本五大商社 2019–、中石油 H 2003→2007）/ 危机 2（美国运通 1964、贵州茅台 2013–14）/ 反面 4（IBM 2011–18、柯达 1976–2012、东阿阿胶 2019、康美药业 2018–19），并新增「为什么不选亚马逊/特斯拉/英伟达」边界说明与 11 行汇总表；首页链接文案同步改为「样板案例复盘（11 例：正面 / 危机 / 反面）」。纯页面与文案改动，未动卡片数据与规则。",
+      "status": "已完成并上线",
+      "tests": "python -m unittest discover -s tests -v → 15 项 OK（本机实跑）；HTMLParser 标签闭合 + 锚点全量比对通过",
+      "redline_checked": "台账/规则/偏好分未动、无目标价与买卖建议禁用词、A 股案例只做历史复盘并附边界声明、无密钥"
     }
   ]
 }
