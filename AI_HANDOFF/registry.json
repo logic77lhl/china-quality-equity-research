@@ -609,6 +609,26 @@
       "status": "已完成并上线",
       "tests": "unittest 22 项 OK（新增 test_screening 7 项）；run.py --offline 10s 重算+渲染；页面标签配平；线上 ?t= 200",
       "redline_checked": "未动卡片数据/证据台账/偏好分/J 信号/高股息规则；无目标价与买卖建议；无 md 直链；无密钥"
+    },
+    {
+      "id": "20270102-screening-audit-v291",
+      "entry_file": "entries/2027-01-02_workbuddy-glm53_screening-audit-v291.md",
+      "dates": "2027-01-02 19:35 ～ 20:05",
+      "title": "系统审计 + 披露补丁（v2.9.1）",
+      "ai_tool": "WorkBuddy",
+      "model": "GLM-5.3-Flash",
+      "device_label": "PC-Windows-WorkBuddy",
+      "evidence_basis": "全链路对账 offline 重算 vs screening.json vs 页面 vs 线上；22 项测试；CI run 53292932430；线上 ?t= 验收",
+      "repos": [
+        "china-quality-equity-research(Public)"
+      ],
+      "commits": {
+        "china-quality-equity-research": "40738c839a（业务，v2.9.1）"
+      },
+      "summary": "系统审计：计数/评分边界/窗口自洽/归因合计/去重口径/红线/快照/工作流/跨文档全部核对无误；补两处披露（漏斗 BF_B 注、年末价缺 11 条），数字不变。",
+      "status": "已完成并上线",
+      "tests": "unittest 22 项 OK；页面 156,675 字符；线上 200",
+      "redline_checked": "未动卡片数据/台账/偏好分/J 信号/高股息规则；无目标价与买卖建议；无密钥"
     }
   ]
 }
