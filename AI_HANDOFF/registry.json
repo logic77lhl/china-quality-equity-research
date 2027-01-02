@@ -629,6 +629,26 @@
       "status": "已完成并上线",
       "tests": "unittest 22 项 OK；页面 156,675 字符；线上 200",
       "redline_checked": "未动卡片数据/台账/偏好分/J 信号/高股息规则；无目标价与买卖建议；无密钥"
+    },
+    {
+      "id": "20270102-moat-check-77-v2100",
+      "entry_file": "entries/2027-01-02_workbuddy-glm53_moat-check-77-v2100.md",
+      "dates": "2027-01-02 20:04 ～ 20:45",
+      "title": "77 家护城河核查（v2.10.0）",
+      "ai_tool": "WorkBuddy",
+      "model": "GLM-5.3-Flash",
+      "device_label": "PC-Windows-WorkBuddy",
+      "evidence_basis": "moat.json 手写 77 家判断；build_moat_page 渲染；unittest 23 项 OK；CI run 53295720838；线上 ?t= 九关键词验收",
+      "repos": [
+        "china-quality-equity-research(Public)"
+      ],
+      "commits": {
+        "china-quality-equity-research": "3a14d5edf3（业务，v2.10.0）"
+      },
+      "summary": "初筛第二步：77 家逐家护城河判断入仓（moat.json 手写层），强 14/中 38/弱 25、周期标记 18；页面七段含周期警示（评分前十含三家周期股，对应出榜 52% 归因）与四层分层（强且非周期 11 家第一梯队）；42 家卡片交叉、35 家框架判断并标注；301028 更名核实（鼎熔岩=原东亚机械）。",
+      "status": "已完成并上线",
+      "tests": "unittest 23 项 OK（新增 moat 覆盖校验）；页面 63,130 字符；线上 200",
+      "redline_checked": "判断结构非景气；无目标价与买卖建议；无密钥；金融指标缺失边界已标注"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # CURRENT_STATE — 当前真实状态快照（新 AI 开工第一份必读）
 
-> 最后核对时间：**2027-01-02 20:05（北京时间）**，核对基准：公开仓 `v2.9.0`（v2.9.0 把全市场初筛做成 `pipeline/screening/` 可复现年度模块——rules.json 口径 + data/ 紧凑快照 + screen.py 确定性重算 + fetch.py 抓取 + run.py 年度判断；页面新增 ⓪ 六条结论、出榜归因、在榜年数分布；复核修正 A 股金融股息率未并中期 → A 股 71→77、去重 143→149；滚动 22 榜 243 家 / 留存 34% / 连续 16 年不变；接入 daily-delivery 与新增 screening-refresh.yml）。
+> 最后核对时间：**2027-01-02 20:45（北京时间）**，核对基准：公开仓 `v2.9.0`（v2.9.0 把全市场初筛做成 `pipeline/screening/` 可复现年度模块——rules.json 口径 + data/ 紧凑快照 + screen.py 确定性重算 + fetch.py 抓取 + run.py 年度判断；页面新增 ⓪ 六条结论、出榜归因、在榜年数分布；复核修正 A 股金融股息率未并中期 → A 股 71→77、去重 143→149；滚动 22 榜 243 家 / 留存 34% / 连续 16 年不变；接入 daily-delivery 与新增 screening-refresh.yml）。
 > **注意时效**：本文件描述的是写入时刻的状态。如果你看到的日期已晚于 2026-12-28，52 周回撤覆盖数等每日指标请以 `data/company_cards.json` 实测和 `registry.json` 最新条目为准，并顺手更新本节。
 
 ## 1. 一句话现状
@@ -10,7 +10,7 @@
 
 | 项目 | 当前版本 / 配置 | 关键口径与基线数字 | 校验位置 |
 |---|---|---|---|
-| 观企仓库版本（CHANGELOG） | **v2.9.1**（系统审计后补两处披露；v2.9.0 初筛模块化）（2027-01-02，全市场初筛做成 `pipeline/screening/` 可复现年度模块 + 结论区；v2.8.2 滚动五年窗口；v2.8.1 重做名单+评分；v2.8.0 新增该页） | v2.6.4 建交接体系；v2.6.5 私有仓补同步；v2.6.6 审计加固；v2.6.7 页面减负；v2.6.8 接入 178 家 2025 年报主营构成；v2.6.9 「一眼看懂」改五句基本判断；v2.6.10 新增独立「技术面」日 K 标签页（只增呈现，不进偏好分）；业务最新 v2.6.3 | `CHANGELOG.md` |
+| 观企仓库版本（CHANGELOG） | **v2.10.0**（77 家护城河核查页 + moat.json 手写分析层；v2.9.1 审计补披露；v2.9.0 初筛模块化）（2027-01-02，全市场初筛做成 `pipeline/screening/` 可复现年度模块 + 结论区；v2.8.2 滚动五年窗口；v2.8.1 重做名单+评分；v2.8.0 新增该页） | v2.6.4 建交接体系；v2.6.5 私有仓补同步；v2.6.6 审计加固；v2.6.7 页面减负；v2.6.8 接入 178 家 2025 年报主营构成；v2.6.9 「一眼看懂」改五句基本判断；v2.6.10 新增独立「技术面」日 K 标签页（只增呈现，不进偏好分）；业务最新 v2.6.3 | `CHANGELOG.md` |
 | 观企偏好分 | 质量 40 / 估值 25 / 股东回报 15 / 成长 10 / 季报健康 10（%） | 178 家内百分位加权，缺失 50 中性，**J 不进分** | `pref_meta` / `test_05` |
 | 价格层规则 `market_review_rules.json` | **v2.0.0** | KDJ(9,3,3)、`min_bars=120`；日 J<20 超卖 / J<0 共振新低 / J>80 超买；无月线周线红黄绿 | `test_01` / `test_02` |
 | 季报三色规则 `review_rules.json` | **v1.0.0**（本次已补入公开仓 `pipeline/research-system/config/`） | 红：ST/累计归母≤-30%/单季亏损/单季同比≤-50%；黄：累计归母≤-10% 等 8 项 | `output/periodic_review/季报复核-2026Q3.json` |
@@ -21,7 +21,7 @@
 - 任务队列 `pipeline/research-system/output/research_queue.json`：`total=146`、`combined_total=205`（146 初筛 + 59 P1）。
 - 公司卡片 `data/company_cards.json`：`total=178`，`as_of="2026-12-25"`、`price_as_of="2026-12-25"`；`research_status` = 163 家「未研究」+ 15 家「已入总单」；德业股份 605117 带草稿 dossier。
 - 测试基线（本次核对实跑）：
-  - 公开仓 `python -m unittest discover -s tests -v`：**22 项 OK**（15 项 + v2.9.0 新增 `test_screening.py` 7 项：计数自洽 / 评分有界 / 窗口连续 / 历史行过门槛 / 归因事件数 / A 股无重复与 ST / 页面已渲染）。
+  - 公开仓 `python -m unittest discover -s tests -v`：**23 项 OK**（15 项 + `test_screening.py` 8 项，含 v2.10.0 moat 覆盖校验：计数自洽 / 评分有界 / 窗口连续 / 历史行过门槛 / 归因事件数 / A 股无重复与 ST / 页面已渲染）。
   - 本地私有仓工作区 `research-system` 的 `pytest tests -q`：**105 passed**（本机有 `output/` 产物）；**干净 clone（无 `output/`）实测 53 passed / 13 failed / 39 errors**，失败/报错均为缺本地 `output/`，换机要跑全套需拷贝或重建 `output/`（私有仓 README 已写明）。私有仓静态检查 `python scripts/pre_sync_check.py --compile`：**OK**（干净 clone 可跑，私有仓 CI `redline-check.yml` 自动执行）。
   - DSM 本地 clone `tests/test_fundamentals.py`：**69 项通过**；DSM `daily.yml` CI 回归测试步骤共跑 **11 个测试脚本**（原 10 个 + 本次新纳入的 `test_fundamentals.py`）。
 
