@@ -104,6 +104,14 @@ def main() -> int:
     if price_json.exists():
         shutil.copy2(price_json, hist / price_json.name)
 
+    # 全市场初筛（可复现模块：data/ 快照 → 重算 → 渲染；每年 5 月后年报落后时自动联网抓取）
+    sc = subprocess.run([sys.executable, "-u", str(PIPE / "screening" / "scripts" / "run.py")],
+                        capture_output=True, text=True, encoding="utf-8", errors="replace")
+    sys.stdout.write(sc.stdout or "")
+    sys.stderr.write(sc.stderr or "")
+    if sc.returncode != 0:
+        print("::warning::全市场初筛刷新失败，保留上一版页面")
+
     # AI_HANDOFF 手机可读交接页（自包含 HTML，Pages 随本期交付目录自动发布）
     hb = subprocess.run([sys.executable, str(REPO / "AI_HANDOFF" / "build_html.py")],
                         cwd=str(REPO), capture_output=True, text=True, encoding="utf-8", errors="replace")

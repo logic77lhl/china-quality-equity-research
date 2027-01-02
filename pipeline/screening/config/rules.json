@@ -1,0 +1,58 @@
+{
+  "version": "1.0.0",
+  "updated": "2027-01-02",
+  "description": "观企全市场初筛口径：同一套质量-估值-分红门槛，跑 A 股（含金融）/ 港股 / 美股；A 股另跑 22 年滚动五年窗口。",
+  "thresholds": {
+    "nonfin": {
+      "roe_min_each_year": 12.0,
+      "roe_avg_5y": 15.0,
+      "cash_to_profit_5y": 0.8,
+      "div_years": 5,
+      "payout_avg_5y": 30.0,
+      "pe_max": 20.0,
+      "div_yield_min": 2.0,
+      "latest_q_yoy_min": -15.0
+    },
+    "fin": {
+      "roe_avg_5y": 10.0,
+      "div_years": 5,
+      "payout_avg_5y": 25.0,
+      "pe_max": 10.0,
+      "div_yield_min": 2.0,
+      "latest_q_yoy_min": -30.0
+    },
+    "hk_extra": {
+      "fin_pb_max": 1.5,
+      "fin_pe_max": 15.0,
+      "fin_div_yield_min": 3.0,
+      "nonfin_roe_max": 100.0,
+      "nonfin_payout_max": 120.0
+    }
+  },
+  "score": {
+    "weights": {"q": 0.4, "v": 0.25, "r": 0.15, "g": 0.10, "h": 0.10},
+    "q_mix": {"roe_avg": 0.5, "roe_min": 0.5},
+    "r_mix": {"payout": 0.5, "divy": 0.5},
+    "payout_cap_for_score": 100.0,
+    "roe_cap_for_score": 100.0,
+    "payout_gt_100_resp_cap": 50.0,
+    "neutral": 50.0,
+    "note": "子项均为同一市场名单内百分位（0-100）；金融的经营健康维按 50 中性；成长维缺失按 50 中性。"
+  },
+  "history": {
+    "window_years": 5,
+    "first_window_end": 2004,
+    "last_window_end": 2025,
+    "price_rule": "窗口末年 12-31 不复权收盘价（腾讯 K 线 bfq）",
+    "merge_interim_dividend_from": 2021,
+    "no_latest_quarter_ticket": true
+  },
+  "fin_industries": ["银行", "保险", "证券", "多元金融", "信托"],
+  "boards_a": ["上交所主板", "上交所科创板", "深交所主板", "深交所创业板", "中小板", "北京证券交易所"],
+  "refresh": {
+    "annual_auto_from_month": 5,
+    "markets_auto": ["A"],
+    "markets_full": ["A", "HK", "US"],
+    "note": "每年 5 月后（上年年报披露完）若 latest_annual_year 落后则自动重抓 A 股年度库并重算滚动窗口；HK/US 体量大，SCREENING_FULL=1 时全量刷新。"
+  }
+}

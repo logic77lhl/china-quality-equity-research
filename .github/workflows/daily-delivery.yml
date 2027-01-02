@@ -75,7 +75,8 @@ jobs:
             pipeline/research-system/output/dividend_review \
             pipeline/research-system/output/daily_status.json \
             pipeline/research-system/output/market_review/market_review_ledger.json \
-            pipeline/research-system/output/market_review/dsm_base_bars.json
+            pipeline/research-system/output/market_review/dsm_base_bars.json \
+            pipeline/screening
           if git diff --cached --quiet; then
             echo "内容无变化（同一交易日幂等），跳过提交"
             exit 0

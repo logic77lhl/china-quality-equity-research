@@ -1,0 +1,34 @@
+{
+  "snapshot_date": "2027-01-02",
+  "latest_annual_year": 2025,
+  "latest_quarter": "2026Q3",
+  "history_last_window_end": 2025,
+  "sources": {
+    "A": "东方财富公开业绩报表接口 RPT_LICO_FN_CPD（年度 + 中期分红 + 2026Q3 季报）+ 腾讯不复权 K 线",
+    "HK": "东方财富港股 F10 RPT_HKF10_FN_MAININDICATOR + 市值行情",
+    "US": "东方财富美股 F10 RPT_USF10_FN_GMAININDICATOR / 现金流 / 行情（只取美元报表）",
+    "history_price": "腾讯 web.ifzq.gtimg.cn 不复权 K 线（年末 12-31 收盘）",
+    "hk_anchor2019": "同花顺 iFinD 港股 2019 年条件选股（ROE≥12% / PE≤20 / 股息率≥2%），一次性锚点"
+  },
+  "counts": {
+    "A_live": {
+      "nonfin": 55,
+      "fin": 22,
+      "sample": 5226
+    },
+    "HK_live": {
+      "nonfin": 24,
+      "fin": 11,
+      "sample": 328
+    },
+    "US_live": {
+      "rows": 49,
+      "listed": 48,
+      "sample": 1147
+    },
+    "history_windows": 22,
+    "history_ever": 243,
+    "old_cut_hist": 51,
+    "A_live_note": "A 股金融股息率门槛统一按「年度+中期合并后的股息率」，2027-01-02 复核修正后 16→22 家"
+  }
+}

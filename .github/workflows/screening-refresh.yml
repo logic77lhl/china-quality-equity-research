@@ -1,0 +1,65 @@
+name: screening-refresh
+
+# 全市场初筛 · 年度刷新：每年 5 月 1 日（上年报披露完）重抓 A 股 + 港股年度库，重算 22 年滚动窗口与名单；
+# 也支持手动触发（workflow_dispatch）。数据快照与页面一起提交，随后触发 daily-delivery 重新部署 Pages。
+on:
+  schedule:
+    - cron: "0 2 1 5 *"
+  workflow_dispatch:
+
+concurrency:
+  group: guanqi-screening-refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+env:
+  TZ: Asia/Shanghai
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh screening snapshots (A + HK) and rebuild page
+        run: python pipeline/screening/scripts/run.py --refresh
+
+      - name: Offline tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Commit and push changes (skip if unchanged)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pipeline/screening 本期交付/全市场初筛-三市场与历史窗口.html
+          if git diff --cached --quiet; then
+            echo "内容无变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "screening refresh $(date +%F)"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::push 连续失败"
+          exit 1
+
+      - name: Trigger daily delivery to redeploy Pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run daily-delivery.yml --repo "${{ github.repository }}"
