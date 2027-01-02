@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>观企 · 公司卡片目录</title>
 <style>
-:root{--bg:#f7f9fc;--card:#fff;--ink:#1b2430;--muted:#667585;--line:#e5eaf0;--blue:#1d5fd6;--soft:#eef4ff;--green:#177245;--greenbg:#e9f7ef;--amber:#9a5b00;--amberbg:#fff5e0;--red:#b42318;--redbg:#fdecea;--purple:#6b3bb5;--purplebg:#f1e9ff;--orange:#a84b00;--orangebg:#fff0e0;--graybg:#f1f4f8}
+:root{--bg:#F6F5F2;--card:#FFFFFF;--ink:#2A2924;--muted:#5A5548;--line:#DED9CA;--line-soft:#ECE8DF;--blue:#5266EB;--soft:#ECEEFF;--green:#2F7D57;--greenbg:#E7F2EC;--amber:#A9762B;--amberbg:#F8EFE0;--red:#B54A3A;--redbg:#F8E9E5;--purple:#6B3BB5;--purplebg:#F1E9FF;--orange:#A84B00;--orangebg:#FBEFE3;--graybg:#EFEBE1;--faint:#8A8478;--num:ui-monospace,"SFMono-Regular","Cascadia Mono",Consolas,monospace;--serif:Georgia,"Times New Roman","Songti SC","STZhongsong","SimSun",serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
 .wrap{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
@@ -21,7 +21,7 @@ input[type=search]{flex:1;min-width:210px;padding:10px 13px;border:1px solid var
 input[type=search]:focus{border-color:var(--blue)}
 select{padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:12.5px;color:var(--ink)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:#f8fafc;border-radius:18px;padding:5px 11px;font-size:12px;cursor:pointer;user-select:none}
+.chip{border:1px solid var(--line);background:#FFFFFF;border-radius:18px;padding:5px 11px;font-size:12px;cursor:pointer;user-select:none}
 .chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .count{color:var(--muted);font-size:12px;margin-left:auto;white-space:nowrap}
 .tablebox{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
@@ -29,9 +29,9 @@ table{border-collapse:collapse;width:100%;font-size:13.5px}
 th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 th:first-child,td:first-child{padding-left:18px}
 th:last-child,td:last-child{padding-right:18px}
-th{background:#fafbfd;color:var(--muted);font-weight:500;font-size:12px;cursor:pointer;position:sticky;top:0;z-index:1}
+th{background:#FBF9F6;color:var(--muted);font-weight:500;font-size:12px;cursor:pointer;position:sticky;top:0;z-index:1}
 th:hover{color:var(--blue)}
-tbody tr{cursor:pointer}tbody tr:hover{background:#f2f7ff}
+tbody tr{cursor:pointer}tbody tr:hover{background:#FBF9F6}
 .num{text-align:center;font-variant-numeric:tabular-nums}
 .tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:500}
 .t-red{background:var(--redbg);color:var(--red)}.t-green{background:var(--greenbg);color:var(--green)}.t-amber{background:var(--amberbg);color:var(--amber)}
@@ -58,28 +58,28 @@ details.help[open] summary{margin-bottom:8px;padding-bottom:6px;border-bottom:1p
 .mbody{padding:16px 18px 26px}
 h3{margin:0 0 10px;font-size:15px;font-weight:600}
 .caption{color:var(--muted);font-size:12px;margin:-5px 0 10px}
-.lead{background:#f7faff;border:1px solid #dce8fb;border-radius:9px;padding:10px 13px;margin-bottom:12px}
+.lead{background:#FBF9F6;border:1px solid #DED9CA;border-radius:9px;padding:10px 13px;margin-bottom:12px}
 .lead details.more{margin-top:6px;border-top:0;padding-top:0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:8px}
-.kpi{background:#fafbfd;border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+.kpi{background:#FBF9F6;border:1px solid var(--line);border-radius:9px;padding:9px 11px}
 .kpi b{display:block;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}.kpi span{color:var(--muted);font-size:11.5px}
 .judge{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line)}
 .judge:last-of-type{border-bottom:0}
 .jlabel{color:var(--muted);font-size:12px}
 .jtext{font-size:13.5px;line-height:1.6}
-.jwarn{background:var(--amberbg);border:1px solid #f3e0be;border-radius:9px;padding:9px 12px;margin-top:8px;border-bottom:0}
+.jwarn{background:var(--amberbg);border:1px solid #E9D9BD;border-radius:9px;padding:9px 12px;margin-top:8px;border-bottom:0}
 .verdict{font-size:13.8px;line-height:1.75}
 .verdict p{margin:0 0 9px}.verdict p:last-child{margin-bottom:0}
 .verdict b{font-weight:600}
-.alertbox{background:#fff7ec;border:1px solid #f0dcb8;border-radius:9px;padding:9px 12px;margin:9px 0 0;font-size:13px;line-height:1.65}
+.alertbox{background:#FCF5E9;border:1px solid #E9DDC5;border-radius:9px;padding:9px 12px;margin:9px 0 0;font-size:13px;line-height:1.65}
 .alertbox b{color:var(--amber)}
 .neg{color:var(--amber)}
-.box{background:#fafbfd;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.box{background:#FBF9F6;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
 .box h3{margin-bottom:8px}
 .prefhead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:8px}
 .prefscore{font-size:26px;font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums}
 .pb{display:grid;grid-template-columns:72px 1fr 40px;gap:8px;align-items:center;font-size:12px;margin:4px 0}
-.pt{height:7px;background:#e7edf6;border-radius:4px;overflow:hidden}.pf{height:100%;background:var(--blue);border-radius:4px}
+.pt{height:7px;background:#EDE7DA;border-radius:4px;overflow:hidden}.pf{height:100%;background:var(--blue);border-radius:4px}
 .pv{text-align:right;font-variant-numeric:tabular-nums}
 details.more{margin-top:9px;border-top:1px solid var(--line);padding-top:8px;font-size:12.5px;color:var(--muted)}
 details.more summary{cursor:pointer;color:var(--blue);font-weight:500}
@@ -95,12 +95,78 @@ details.more[open] summary{margin-bottom:6px}
 .mixhead{font-size:11.5px;color:var(--muted);padding-top:0}
 .mixrow:last-child{border-bottom:0}
 .mixnm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mt{display:block;height:8px;background:#e7edf6;border-radius:4px;overflow:hidden}.mf{display:block;height:100%;background:var(--blue);border-radius:4px}
+.mt{display:block;height:8px;background:#EDE7DA;border-radius:4px;overflow:hidden}.mf{display:block;height:100%;background:var(--blue);border-radius:4px}
 .mixr{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .mixv{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
 .boundary{margin-top:14px;padding:9px 12px;background:var(--card);border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:12px}
 @media(max-width:980px){.hide-m{display:none}th,td{padding:9px 8px}th:first-child,td:first-child{padding-left:12px}th:last-child,td:last-child{padding-right:12px}}
 @media(max-width:640px){h1{font-size:20px}.hide-s{display:none}.mhead,.tabs,.mbody{padding-left:12px;padding-right:12px}.stats{gap:6px}.stat{min-width:0;flex:1 1 auto;padding:6px 8px}.stat b{font-size:15px}.stat span{font-size:10.5px}.bar{gap:8px}.count{margin-left:0;flex:0 0 100%;text-align:right}.tab{font-size:12px;padding:7px 10px}.mixhead,.mixrow{grid-template-columns:minmax(84px,1fr) 1fr 46px 58px 50px;gap:5px;font-size:11.5px}}
+
+/* ===== v3.0 风格层：米白·靛蓝（Mercury 路线） ===== */
+body{-webkit-font-smoothing:antialiased;line-height:1.55}
+.wrap{max-width:1200px;padding:30px 20px 70px}
+header{margin-bottom:16px}
+.brand{color:var(--ink);font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.01em}
+h1{font-family:var(--serif);font-size:36px;font-weight:400;letter-spacing:-.02em;line-height:1.15;margin:6px 0 8px}
+.sub{font-family:var(--num);font-size:11.5px;color:var(--faint);letter-spacing:.01em}
+.stats{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;gap:0}
+.stat{background:transparent;border:0;border-left:1px solid var(--line-soft);border-radius:0;padding:12px 18px;min-width:84px}
+.stat:first-child{border-left:0}
+.stat b{font-family:var(--num);font-size:22px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-right:4px}
+.stat span{font-size:11.5px;color:var(--muted)}
+.bar{background:transparent;border:0;padding:0;margin:2px 0 14px;gap:8px}
+input[type=search]{border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:10px 16px;font-size:13px;min-width:240px}
+input[type=search]::placeholder{color:var(--faint)}
+input[type=search]:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--soft)}
+select{border:1px solid var(--line);border-radius:999px;background:var(--card);padding:8px 12px;font-size:12px}
+.chip{border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);padding:5px 12px;font-size:12px}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:600}
+.count{font-family:var(--num);font-size:11.5px;color:var(--faint)}
+.tablebox{border-radius:10px;border:1px solid var(--line)}
+table{font-size:13px}
+th,td{padding:12px 12px;border-bottom:1px solid var(--line-soft)}
+th{padding:11px 12px;background:#FBF9F6;border-bottom:1px solid var(--line);font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+td.num,th.num{text-align:right}
+th.num{font-family:inherit;font-size:11px}
+td.num{font-family:var(--num);font-size:12.5px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+td.num b{font-weight:600;font-size:15px;letter-spacing:-.02em}
+tbody tr:hover{background:#FBF9F6}
+.nm{font-family:var(--serif);font-weight:600;font-size:15.5px}
+.code{font-family:var(--num);font-size:10.5px;color:var(--faint);letter-spacing:.02em}
+.tag{border-radius:999px;padding:2px 9px;font-size:11px;letter-spacing:.01em}
+.extlinks{font-family:var(--num);font-size:11.5px}
+.extlinks a{border-radius:999px;padding:6px 13px;font-size:12px}
+.extlinks a:hover{color:var(--blue);border-color:var(--blue)}
+details.help{border-radius:10px;padding:10px 16px}
+details.help summary{font-weight:600;color:var(--ink)}
+.mask{background:rgba(42,41,36,.42)}
+.modal{border-radius:12px;border:1px solid var(--line);box-shadow:0 18px 48px rgba(42,41,36,.18)}
+.mhead h2{font-family:var(--serif);font-size:25px;font-weight:400;letter-spacing:-.01em}
+.close{border-radius:999px;padding:6px 15px;border-color:var(--line)}
+.tab{border:0;border-bottom:2px solid transparent;background:transparent;border-radius:0;padding:8px 12px 10px;color:var(--muted)}
+.tab.on{background:transparent;color:var(--ink);border-bottom-color:var(--blue);font-weight:600}
+.tab.mini{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;margin:0 4px 8px 0}
+.tab.mini.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+h3{font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:-.005em}
+.lead{border:1px solid var(--line);border-radius:10px;background:#FBF9F6;padding:12px 15px}
+.kpi{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:10px 12px}
+.kpi b{font-family:var(--num);font-size:19px;letter-spacing:-.02em}
+.jwarn{border:1px solid #E9D9BD;border-radius:8px}
+.alertbox{border:1px solid #E9DDC5;border-radius:8px}
+.box{border:1px solid var(--line);border-radius:10px;background:#FBF9F6}
+.prefscore{font-family:var(--num);font-size:30px;font-weight:600;letter-spacing:-.02em}
+.pt,.mt{height:6px;border-radius:999px}
+.pf,.mf{border-radius:999px}
+.pv,.mixr,.mixv{font-family:var(--num)}
+details.more summary{font-weight:600}
+.mini{border-radius:8px}
+.mini th,.mini td{padding:6px 9px}
+.mini th{font-size:10.5px;letter-spacing:.06em;background:transparent}
+.chart,.kchart{border-radius:8px;background:var(--card)}
+.boundary{border-radius:8px}
+.klegend{font-family:var(--num);font-size:11px}
+@media(max-width:640px){h1{font-size:28px}.stat{padding:9px 12px}.stat b{font-size:18px}}
 </style>
 </head>
 <body>
@@ -117,7 +183,7 @@ details.more[open] summary{margin-bottom:6px}
   <div class="extlinks" id="extlinks">延伸页面：__DIV_LINK__ · <a href="本期交付/样板案例-可口可乐与苹果.html">样板案例复盘（13 例：正面 / 危机 / 成长 / 反面）</a> · <a href="本期交付/每日复核简报.html">每日复核简报</a> · <a href="本期交付/AI协作与交接记录.html">谁做过什么（交接记录）</a></div>
 
   <div class="bar">
-    <input type="search" id="q" placeholder="搜公司名、代码或行业，例如 茅台 / 600519">
+    <input type="search" id="q" placeholder="搜索公司名、代码或行业">
     <div class="chips" id="filters"></div>
     <select id="sort" aria-label="排序">
       <option value="pref">复核分从高到低</option>
@@ -317,19 +383,19 @@ function svgChart(ann){
   let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
   for(let i=0;i<=4;i++){
     const y=pt+(H-pt-pb)*i/4, v=max*(1-i/4);
-    s+=`<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#e9edf3"/>`;
-    s+=`<text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#7a8794">${Math.round(v)}</text>`;
+    s+=`<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#F0EBE1"/>`;
+    s+=`<text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#8A8478">${Math.round(v)}</text>`;
   }
   const pts=[];
   ann.forEach((a,i)=>{
     const x=pl+iw*i+iw/2, yr=pt+(H-pt-pb)*(1-(a.rev||0)/max), yn=pt+(H-pt-pb)*(1-(a.np||0)/max);
-    s+=`<rect x="${x-bw-1}" y="${yr}" width="${bw}" height="${Math.max(1,pt+H-pt-pb-yr)}" fill="#bcd4ff" rx="2"/>`;
-    s+=`<text x="${x}" y="${H-8}" text-anchor="middle" font-size="11" fill="#5b6874">${a.y}</text>`;
-    s+=`<text x="${x-bw/2-1}" y="${yr-4}" text-anchor="middle" font-size="9" fill="#1d5fd6">${num(a.rev,0)}</text>`;
+    s+=`<rect x="${x-bw-1}" y="${yr}" width="${bw}" height="${Math.max(1,pt+H-pt-pb-yr)}" fill="#DDE1FB" rx="2"/>`;
+    s+=`<text x="${x}" y="${H-8}" text-anchor="middle" font-size="11" fill="#8A8478">${a.y}</text>`;
+    s+=`<text x="${x-bw/2-1}" y="${yr-4}" text-anchor="middle" font-size="9" fill="#5266EB">${num(a.rev,0)}</text>`;
     pts.push([x+bw+1,yn]);
   });
-  s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#b42318" stroke-width="2"/>`;
-  pts.forEach((p,i)=>{ s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#b42318"/><text x="${p[0]}" y="${p[1]-7}" text-anchor="middle" font-size="9" fill="#b42318">${num(ann[i].np,0)}</text>`; });
+  s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#B54A3A" stroke-width="2"/>`;
+  pts.forEach((p,i)=>{ s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#B54A3A"/><text x="${p[0]}" y="${p[1]-7}" text-anchor="middle" font-size="9" fill="#B54A3A">${num(ann[i].np,0)}</text>`; });
   return s+'</svg>';
 }
 function annTable(ann){
@@ -516,7 +582,7 @@ function sparkRoe(ann){
   const max = Math.max(...ys.map(a=>a.roe), 1), bw=34, gap=48, H=28, W=gap*(ys.length-1)+bw+8;
   return `<svg viewBox="0 0 ${W} ${H+14}" style="width:${W}px;max-width:100%;height:${H+14}px;display:block;margin-top:5px" role="img" aria-label="近五年盈利趋势">`
     + ys.map((a,i)=>{const h=Math.max(2,Math.round(a.roe/max*H));
-      return `<rect x="${4+i*gap}" y="${H-h}" width="${bw}" height="${h}" rx="2" fill="var(--blue)" opacity="${(0.5+0.5*a.roe/max).toFixed(2)}"/><text x="${4+i*gap+bw/2}" y="${H+11}" text-anchor="middle" font-size="10" fill="#7a8794">${String(a.y).slice(2)}</text>`;}).join('')
+      return `<rect x="${4+i*gap}" y="${H-h}" width="${bw}" height="${h}" rx="2" fill="var(--blue)" opacity="${(0.5+0.5*a.roe/max).toFixed(2)}"/><text x="${4+i*gap+bw/2}" y="${H+11}" text-anchor="middle" font-size="10" fill="#8A8478">${String(a.y).slice(2)}</text>`;}).join('')
     + '</svg>';
 }
 function q3Label(t){ return ({'红':'需核查','黄':'留意','绿':'正常'})[t] || '—'; }
@@ -724,15 +790,15 @@ function klineSvg(bars, jArr){
   // 主图网格与价格刻度
   for(let i=0;i<=4;i++){
     const y = pt + ph*i/4, v = ymax - (ymax - ymin)*i/4;
-    s += `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#edf1f6"/>`;
-    s += `<text x="${W-pr+5}" y="${y+3}" font-size="10" fill="#7a8794">${num(v,2)}</text>`;
+    s += `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#EFEAE0"/>`;
+    s += `<text x="${W-pr+5}" y="${y+3}" font-size="10" fill="#8A8478">${num(v,2)}</text>`;
   }
-  s += `<text x="${pl+4}" y="${pt+11}" font-size="10" fill="#8a94a6">${longView ? '收盘线 + 高低区间（超320根自动简化为折线）' : '日 K 蜡烛图'} · MA 叠加</text>`;
+  s += `<text x="${pl+4}" y="${pt+11}" font-size="10" fill="#8A8478">${longView ? '收盘线 + 高低区间（超320根自动简化为折线）' : '日 K 蜡烛图'} · MA 叠加</text>`;
   // K 线或收盘线
   if(!longView){
     rows.forEach((r, i) => {
       const x = pl + iw*i + iw/2, o = r[1], c = r[2], h = r[3], l = r[4], vol = r[5];
-      const col = c >= o ? '#b42318' : '#177245';
+      const col = c >= o ? '#B54A3A' : '#2F7D57';
       const y1 = py(Math.max(o, c)), y2 = py(Math.min(o, c));
       s += `<line x1="${x}" y1="${py(h)}" x2="${x}" y2="${py(l)}" stroke="${col}" stroke-width="1"/>`;
       s += `<rect x="${x-bw/2}" y="${y1}" width="${bw}" height="${Math.max(1,y2-y1)}" fill="${col}"/>`;
@@ -740,27 +806,27 @@ function klineSvg(bars, jArr){
   } else {
     rows.forEach((r, i) => {
       const x = pl + iw*i + iw/2, c = r[2], o = r[1];
-      const col = c >= o ? '#b42318' : '#177245';
+      const col = c >= o ? '#B54A3A' : '#2F7D57';
       s += `<line x1="${x}" y1="${py(r[3])}" x2="${x}" y2="${py(r[4])}" stroke="${col}" stroke-width="0.7" opacity="0.32"/>`;
     });
-    s += `<path d="${maPath(rows.map(r => r[2]), py, pl, iw)}" fill="none" stroke="#1e3a8a" stroke-width="1.4"/>`;
+    s += `<path d="${maPath(rows.map(r => r[2]), py, pl, iw)}" fill="none" stroke="#3A3A34" stroke-width="1.4"/>`;
   }
   // 均线（蓝/紫/橙，避开红绿蜡烛与季报三色）
-  const maColor = {20:'#2563eb', 60:'#7c3aed', 120:'#d97706'};
+  const maColor = {20:'#4F63E4', 60:'#8C6BD8', 120:'#C08A2E'};
   activeMa.forEach(n => {
     s += `<path d="${maPath(maMap[n], py, pl, iw)}" fill="none" stroke="${maColor[n]}" stroke-width="1.2" opacity="0.92"/>`;
   });
   // 成交量
-  s += `<text x="${pl+4}" y="${vTop+10}" font-size="10" fill="#8a94a6">成交量</text>`;
+  s += `<text x="${pl+4}" y="${vTop+10}" font-size="10" fill="#8A8478">成交量</text>`;
   rows.forEach((r, i) => {
     const x = pl + iw*i + iw/2, vol = r[5], o = r[1], c = r[2];
-    const col = c >= o ? '#b42318' : '#177245';
+    const col = c >= o ? '#B54A3A' : '#2F7D57';
     const vh = Math.max(1, (vol/vmax)*vH);
     s += `<rect x="${x-bw/2}" y="${vTop+vH-vh}" width="${bw}" height="${vh}" fill="${col}" opacity="0.45"/>`;
   });
   // J 副图
-  s += `<line x1="${pl}" y1="${jTop-6}" x2="${W-pr}" y2="${jTop-6}" stroke="#e6ebf2"/>`;
-  s += `<text x="${pl+4}" y="${jTop+11}" font-size="10" fill="#8a94a6">日 J 值 · KDJ(9,3,3)</text>`;
+  s += `<line x1="${pl}" y1="${jTop-6}" x2="${W-pr}" y2="${jTop-6}" stroke="#EDE7DA"/>`;
+  s += `<text x="${pl+4}" y="${jTop+11}" font-size="10" fill="#8A8478">日 J 值 · KDJ(9,3,3)</text>`;
   if(js.length){
     let jlo = Math.min(0, ...js), jhi = Math.max(100, ...js);
     const jpad = (jhi - jlo) * 0.05 || 1;
@@ -768,20 +834,20 @@ function klineSvg(bars, jArr){
     const pyj = v => jTop + 14 + (jhi - v) / (jhi - jlo) * (jH - 14);
     [80, 20].forEach(lv => {
       const y = pyj(lv);
-      s += `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>`;
-      s += `<text x="${W-pr+5}" y="${y+3}" font-size="9" fill="#7a8794">${lv}</text>`;
+      s += `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#B3AA99" stroke-width="1" stroke-dasharray="4 3"/>`;
+      s += `<text x="${W-pr+5}" y="${y+3}" font-size="9" fill="#8A8478">${lv}</text>`;
     });
     const pts = js.map((v, i) => `${(pl + iw*i + iw/2).toFixed(1)},${pyj(v).toFixed(1)}`).join(' ');
-    s += `<polyline points="${pts}" fill="none" stroke="#4f46e5" stroke-width="1.2"/>`;
+    s += `<polyline points="${pts}" fill="none" stroke="#5266EB" stroke-width="1.2"/>`;
     const jLast = js[js.length-1];
-    s += `<circle cx="${pl + iw*(js.length-1) + iw/2}" cy="${pyj(jLast)}" r="2.5" fill="#4f46e5"/>`;
+    s += `<circle cx="${pl + iw*(js.length-1) + iw/2}" cy="${pyj(jLast)}" r="2.5" fill="#5266EB"/>`;
   }
   // X 轴日期刻度（5 档）
   [0, 0.25, 0.5, 0.75, 1].forEach(k => {
     const idx = Math.min(rows.length - 1, Math.round(k * (rows.length - 1)));
     const full = fmtKDate(rows[idx][0]), lab = rows.length > 150 ? full.slice(0, 7) : full;
     const x = pl + iw*idx + iw/2;
-    s += `<text x="${Math.min(W-pr, Math.max(pl+24, x))}" y="${H-8}" text-anchor="middle" font-size="10" fill="#7a8794">${lab}</text>`;
+    s += `<text x="${Math.min(W-pr, Math.max(pl+24, x))}" y="${H-8}" text-anchor="middle" font-size="10" fill="#8A8478">${lab}</text>`;
   });
   return s + '</svg>';
 }
@@ -807,7 +873,7 @@ function noticeHtml(c){
   let bodyHtml = '';
   if(rows.length){
     bodyHtml = `<ul style="list-style:none;padding:0;margin:6px 0 0">${rows.slice(0,6).map(x =>
-      `<li style="padding:6px 0;border-bottom:1px dashed #edf1f6;font-size:12.5px">
+      `<li style="padding:6px 0;border-bottom:1px dashed #EFEAE0;font-size:12.5px">
         <div style="display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;margin-bottom:2px">
           <span>${esc(x.date)}</span><span>${kindTag(x.kind)} ${esc(x.cat || '')}</span>
         </div>
@@ -881,9 +947,9 @@ function techHtml(c){
   const chgHtml = chg == null ? '' : `<b class="${chg >= 0 ? 'kup' : 'kdown'}">本区间涨跌 ${chg >= 0 ? '+' : ''}${num(chg,1)}%</b>`;
   const rBtns = KRANGES.map(([v, lab]) => `<button type="button" class="tab mini ${kRange===v?'on':''}" data-kr="${v}" style="padding:5px 9px;font-size:11.5px">${lab}</button>`).join('');
   const mBtns = [[20,'MA20'],[60,'MA60'],[120,'MA120']].map(([n, lab]) => {
-    const col = {20:'#2563eb',60:'#7c3aed',120:'#d97706'}[n];
+    const col = {20:'#4F63E4',60:'#8C6BD8',120:'#C08A2E'}[n];
     const st = kMA[n]
-      ? `padding:5px 9px;font-size:11.5px;background:#f4f7ff;color:${col};border:1px solid ${col};font-weight:600`
+      ? `padding:5px 9px;font-size:11.5px;background:#F6F1E6;color:${col};border:1px solid ${col};font-weight:600`
       : 'padding:5px 9px;font-size:11.5px';
     return `<button type="button" class="tab mini" data-kma="${n}" style="${st}">${lab}</button>`;
   }).join('');
@@ -893,7 +959,7 @@ function techHtml(c){
     <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px">${rBtns}</div>
     <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 2px"><span class="caption" style="margin:0">均线开关：</span>${mBtns}</div>
     ${klineSvg(bars, js)}
-    <div class="klegend"><span class="kup">■ 红涨</span><span class="kdown">■ 绿跌</span><span style="color:#2563eb">— MA20</span><span style="color:#7c3aed">— MA60</span><span style="color:#d97706">— MA120</span><span style="color:#4f46e5">— 日 J ${js.length?num(js[js.length-1],1):''}</span><span>（虚线 20 / 80）</span>${chgHtml}</div>
+    <div class="klegend"><span class="kup">■ 红涨</span><span class="kdown">■ 绿跌</span><span style="color:#4F63E4">— MA20</span><span style="color:#8C6BD8">— MA60</span><span style="color:#C08A2E">— MA120</span><span style="color:#5266EB">— 日 J ${js.length?num(js[js.length-1],1):''}</span><span>（虚线 20 / 80）</span>${chgHtml}</div>
     <div class="caption" style="margin-top:6px">本区间实际显示 ${rows.length} 根；上市未满 10 年的按实际全部历史显示。数据截至 ${last ? fmtKDate(last[0]) : '—'}（静态快照）。</div>
     </div>`;
 }
