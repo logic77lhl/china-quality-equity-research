@@ -509,6 +509,26 @@
       "status": "已完成并上线",
       "tests": "python -m unittest discover -s tests -v → 15 项 OK（本机实跑）；HTMLParser 标签闭合 + 锚点全量比对通过",
       "redline_checked": "台账/规则/偏好分未动、无目标价与买卖建议禁用词、A 股案例只做历史复盘并附边界声明、无密钥"
+    },
+    {
+      "id": "20270102-sample-cases-byd-catl-v277",
+      "entry_file": "entries/2027-01-02_workbuddy-glm53_sample-cases-byd-catl-v277.md",
+      "dates": "2027-01-02 16:06 ～ 16:40",
+      "title": "样板案例页再补比亚迪与宁德时代，13 例四组（v2.7.7）",
+      "ai_tool": "WorkBuddy",
+      "model": "GLM-5.3-Flash",
+      "device_label": "PC-Windows-WorkBuddy",
+      "evidence_basis": "本次会话亲自操作：WebSearch 核实、本地编辑、unittest 实跑、gh api 推送与线上验收",
+      "repos": [
+        "china-quality-equity-research(Public)"
+      ],
+      "commits": {
+        "china-quality-equity-research": "见 git log（业务与 handoff 两笔）"
+      },
+      "summary": "应用户「比亚迪呢 宁德呢」：样板页由 11 例扩至 13 例，新增 案例六 比亚迪（2008 年 8 港元/10.2 倍 PE 买 10%，2022 起减持、2025 清仓，17 年最高约 3,890%）进正面组；新设「组三 · 成长对照」+ 案例九 宁德时代（2018 上市 23 倍 PE → 2021 高点 692 元/PE 约 160 倍 → 2024 低点 140.4 元，净利同期翻约 11 倍仍跌 80%）；原反面组顺延组四、编号 10–13 顺延；导航/导语/汇总表/收束段与首页链接文案同步改为「13 例：正面 / 危机 / 成长 / 反面」。两 A 股标的均在 178 家卡片内，未动卡片数据与规则。",
+      "status": "已完成并上线",
+      "tests": "python -m unittest discover -s tests -v → 15 项 OK（本机实跑）；HTMLParser + 锚点比对通过",
+      "redline_checked": "台账/规则/偏好分未动、无目标价与买卖建议禁用词、附历史复盘声明、无密钥"
     }
   ]
 }
